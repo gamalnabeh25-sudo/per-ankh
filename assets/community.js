@@ -125,23 +125,44 @@
     return kind + ' · ' + pid.slice(i + 1).replace(/-/g, ' ');
   }
 
+  /* حوار داخل الصفحة بدل prompt/confirm (يعمل جيدًا على الموبايل) */
+  function paDialog(opts, cb) {
+    var back = document.createElement('div'); back.className = 'pa-dlg-back';
+    var box = document.createElement('div'); box.className = 'pa-dlg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    var p = document.createElement('p'); p.textContent = opts.text; box.appendChild(p);
+    var ta = null;
+    if (opts.input) { ta = document.createElement('textarea'); ta.maxLength = opts.max || 500; ta.placeholder = opts.placeholder || ''; box.appendChild(ta); }
+    var row = document.createElement('div'); row.className = 'pa-dlg-row';
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'pa-dlg-ok'; ok.textContent = opts.ok || 'تأكيد';
+    var no = document.createElement('button'); no.type = 'button'; no.textContent = opts.cancel || 'إلغاء';
+    row.append(ok, no); box.appendChild(row); back.appendChild(box); document.body.appendChild(back);
+    function done(v) { document.removeEventListener('keydown', onKey); back.remove(); cb(v); }
+    function onKey(e) { if (e.key === 'Escape') done(null); }
+    document.addEventListener('keydown', onKey);
+    ok.addEventListener('click', function () { done(ta ? ta.value : true); });
+    no.addEventListener('click', function () { done(null); });
+    back.addEventListener('click', function (e) { if (e.target === back) done(null); });
+    (ta || ok).focus();
+  }
+  function askLogin(text) { paDialog({ text: text, ok: 'تسجيل الدخول', cancel: 'لاحقًا' }, function (v) { if (v) location.href = '/?account=1'; }); }
+
   function reportButton(targetType, targetId) {
     var b = el('button', 'co-report', 'إبلاغ');
     b.type = 'button';
     b.addEventListener('click', function () {
       if (!currentUser) {
-        var reason0 = window.confirm('الإبلاغ عن المحتوى متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
-        if (reason0) location.href = '/?account=1';
+        askLogin('الإبلاغ عن المحتوى متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
         return;
       }
-      var reason = window.prompt('ما سبب الإبلاغ عن هذا المحتوى؟');
-      if (!reason || reason.trim().length < 3) return;
-      sb.rpc('report_community_content', {
-        p_target_type: targetType, p_target_id: String(targetId),
-        p_reason: reason.trim()
-      }).then(function (r) {
-        say('coMsg', r.error ? 'تعذر إرسال البلاغ. جرّب لاحقًا.' : 'وصل بلاغك لإدارة الموقع. شكرًا.', !r.error);
-      }).catch(function () { say('coMsg', 'تعذر إرسال البلاغ. جرّب لاحقًا.', false); });
+      paDialog({ text: 'ما سبب الإبلاغ عن هذا المحتوى؟', input: true, max: 500, ok: 'إرسال البلاغ' }, function (reason) {
+        if (!reason || reason.trim().length < 3) return;
+        sb.rpc('report_community_content', {
+          p_target_type: targetType, p_target_id: String(targetId),
+          p_reason: reason.trim()
+        }).then(function (r) {
+          say('coMsg', r.error ? 'تعذر إرسال البلاغ. جرّب لاحقًا.' : 'وصل بلاغك لإدارة الموقع. شكرًا.', !r.error);
+        }).catch(function () { say('coMsg', 'تعذر إرسال البلاغ. جرّب لاحقًا.', false); });
+      });
     });
     return b;
   }
@@ -356,12 +377,19 @@
     }
     function draw(r) {
       host.replaceChildren();
-      var empty = mode === 'quiz' ? 'لا توجد نقاط اختبارات بعد.' : 'لا توجد نقاط بعد. كن أول من يدخل اللوحة!';
+      var empty = mode === 'quiz' ? 'لا توجد نقاط اختبارات بعد.' : (mode === 'daily' ? 'لا نقاط اليوم بعد. كن أول من يظهر!' : mode === 'weekly' ? 'لا نقاط هذا الأسبوع بعد.' : 'لا توجد نقاط بعد. كن أول من يدخل اللوحة!');
       if (!r.data || !r.data.length) { host.append(el('div', 'co-empty', empty)); return; }
       r.data.forEach(function (row, i) {
         var item = el('div', 'co-item co-board-row');
-        var rank = el('span', 'co-rank', String(i + 1));
+        var rank = el('span', 'lb-rank' + (i < 3 ? ' lb-r' + (i + 1) : ''), String(i + 1));
         item.append(rank);
+        item.dataset.mid = row.member_id;
+        if (window.paBanner && row.badges && row.badges.length) item.prepend(window.paBanner(row.badges, true));
+        var lav = el('img', 'lb-av'); lav.alt = '';
+        lav.src = window.paAv.src(row.avatar_url, row.badges || []);
+        lav.dataset.raw = row.avatar_url || '';
+        lav.onerror = function () { lav.onerror = null; lav.src = window.paAv.src(null, row.badges || []); };
+        item.append(lav);
         var mid = el('div', 'co-board-mid');
         var name = el('h3', null, row.display_name || 'عضو');
         mid.append(name);
@@ -375,10 +403,25 @@
         item.addEventListener('click', function () { location.href = '/community/member/?id=' + row.member_id; });
         host.append(item);
       });
+      if (window.paBanner && mode !== 'general' && r.data.length) {
+        var ids = r.data.map(function (x) { return x.member_id; });
+        sb.from('member_badges').select('member_id,badge').in('member_id', ids).then(function (br) {
+          var by = {};
+          (br.data || []).forEach(function (b) { (by[b.member_id] = by[b.member_id] || []).push(b.badge); });
+          host.querySelectorAll('.co-board-row').forEach(function (it) {
+            var t = by[it.dataset.mid];
+            if (t && !it.querySelector('.tb')) it.prepend(window.paBanner(t, true));
+            var li = it.querySelector('.lb-av'); if (t && li && !li.dataset.raw) li.src = window.paAv.src(null, t);
+          });
+        }).catch(function () {});
+      }
     }
     function load() {
       if (mode === 'quiz') {
         sb.from('community_quiz_leaderboard').select('member_id,display_name,avatar_url,quiz_points')
+          .then(draw).catch(function () {});
+      } else if (mode === 'daily' || mode === 'weekly') {
+        sb.from(mode === 'daily' ? 'community_leaderboard_daily' : 'community_leaderboard_weekly').select('member_id,display_name,avatar_url,points')
           .then(draw).catch(function () {});
       } else {
         sb.from('community_leaderboard').select('member_id,display_name,avatar_url,points,badges')
@@ -398,17 +441,28 @@
         if (!r.data) { host.append(el('div', 'co-empty', 'هذا العضو غير موجود أو ملفه خاص.')); return; }
         var m = r.data;
         document.title = m.display_name + ' | مجتمع بر عنخ';
-        var head = el('div', 'co-profile-head');
-        if (m.avatar_url) { var img = el('img', 'co-avatar'); img.src = m.avatar_url; img.alt = ''; head.append(img); }
-        head.append(el('h1', null, m.display_name));
-        if (m.bio) head.append(el('p', 'co-bio', m.bio));
-        head.append(el('span', 'co-hint', 'عضو منذ ' + fmtDate(m.created_at)));
+        var head = el('div', 'co-profile-head tbh');
+        var mBan = window.paBanner ? window.paBanner([]) : null;
+        if (mBan) head.append(mBan);
+        if (window.paTilt) window.paTilt(head);
+        var mTitles = [];
+        var mring = el('div', 'tb-ring'), mimg = el('img', 'acc-photo'); mimg.alt = '';
+        function mset() { mimg.src = window.paAv.src(m.avatar_url, mTitles); }
+        mimg.onerror = function () { mimg.onerror = null; mimg.src = window.paAv.src(null, mTitles); };
+        mset(); mring.append(mimg);
+        var mid = el('div', 'tb-ident'); mid.append(mring, el('h1', 'tb-name', m.display_name));
+        var after = el('div', 'tb-after');
+        if (m.bio) after.append(el('p', 'co-bio', m.bio));
+        after.append(el('span', 'co-hint', 'عضو منذ ' + fmtDate(m.created_at)));
+        head.append(mid, after);
         sb.from('member_badges').select('badge,awarded_at').eq('member_id', id)
           .then(function (br) {
             if (br.data && br.data.length) {
+              mTitles = br.data.map(function (b) { return b.badge; }); mset();
+              if (window.paBanner && mBan) { var nb2 = window.paBanner(mTitles); mBan.replaceWith(nb2); mBan = nb2; }
               var bs = el('div', 'co-meta co-badges');
               br.data.forEach(function (b) { bs.append(el('span', 'co-chip co-badge', b.badge)); });
-              head.append(bs);
+              after.append(bs);
             }
           });
         host.append(head);
@@ -455,15 +509,59 @@
     }
     var uid = currentUser.id;
     document.title = 'نشاطي | مجتمع بر عنخ';
-    var head = el('div', 'co-profile-head');
-    head.append(el('h1', null, currentName));
-    var acc = el('a', 'co-btn co-ghost', 'إعدادات حسابي وملفي (الاسم، الصورة، النبذة، الخصوصية)');
-    acc.href = '/?account=1';
-    head.append(acc);
-    var pub = el('a', 'co-btn co-ghost', 'ملفي العام');
-    pub.href = '/community/member/?id=' + uid;
-    head.append(pub);
+    var head = el('div', 'me-card tbh');
+    var meTitles = [], meAvUrl = null;
+    var ring = el('div', 'tb-ring');
+    var av = el('img', 'acc-photo'); av.alt = '';
+    function setAv() { av.src = window.paAv.src(meAvUrl, meTitles); }
+    av.onerror = function () { av.onerror = null; av.src = window.paAv.src(null, meTitles); };
+    setAv();
+    ring.append(av);
+    var body = el('div', 'me-body tb-after');
+    var ident = el('div', 'tb-ident');
+    ident.append(ring, el('h1', 'tb-name', currentName));
+    var sub = el('p', 'me-sub', 'نشاطك في مجتمع بر عنخ: مساهماتك وحالة مراجعتها وقائمة قراءتك.');
+    var stats = el('div', 'me-stats');
+    var acts = el('div', 'me-actions');
+    var edit = el('a', 'co-btn', 'تعديل حسابي'); edit.href = '/?account=1';
+    var pub = el('a', 'co-btn co-ghost', 'ملفي العام'); pub.href = '/community/member/?id=' + uid;
+    var priv = el('label', 'me-priv');
+    var privTxt = el('span'); privTxt.append('ملفي: ');
+    var privState = el('b', null, '...'); privTxt.append(privState);
+    var sw = el('span', 'acc-switch');
+    var swIn = el('input'); swIn.type = 'checkbox'; swIn.disabled = true; swIn.setAttribute('aria-label', 'ملفي عام');
+    sw.append(swIn, el('span', 'acc-knob'));
+    priv.append(privTxt, sw);
+    function paintPriv() { privState.textContent = swIn.checked ? 'عام' : 'خاص'; }
+    swIn.addEventListener('change', function () {
+      var want = swIn.checked; swIn.disabled = true;
+      sb.from('profiles').update({ is_public: want }).eq('id', uid).then(function (r) {
+        if (r.error) swIn.checked = !want;
+        swIn.disabled = false; paintPriv();
+      }).catch(function () { swIn.checked = !want; swIn.disabled = false; paintPriv(); });
+    });
+    acts.append(edit, pub, priv);
+    body.append(sub, stats, acts);
+    var meBan = window.paBanner ? window.paBanner([]) : null;
+    if (meBan) head.prepend(meBan);
+    head.append(ident, body);
     host.replaceChildren(head);
+    if (window.paTilt) window.paTilt(head);
+    sb.from('profiles').select('avatar_url,is_public').eq('id', uid).maybeSingle().then(function (r) {
+      if (r.data) {
+        meAvUrl = r.data.avatar_url || null; setAv();
+        swIn.checked = r.data.is_public !== false; swIn.disabled = false; paintPriv();
+      }
+    }).catch(function () {});
+    sb.from('member_points').select('points').eq('member_id', uid).maybeSingle().then(function (r) {
+      var s = el('span', 'me-stat'); s.append(el('b', null, String((r.data && r.data.points) || 0)), 'نقطة');
+      stats.prepend(s);
+    }).catch(function () {});
+    sb.from('member_badges').select('badge').eq('member_id', uid).then(function (r) {
+      (r.data || []).forEach(function (b) { stats.append(el('span', 'me-stat me-badge', b.badge)); });
+      meTitles = (r.data || []).map(function (b) { return b.badge; }); setAv();
+      if (window.paBanner && r.data && r.data.length) { var nb = window.paBanner(r.data.map(function (b) { return b.badge; })); if (meBan && meBan.parentNode) meBan.replaceWith(nb); meBan = nb; }
+    }).catch(function () {});
 
     function fill(dst, rows, empty, make) {
       dst.replaceChildren();

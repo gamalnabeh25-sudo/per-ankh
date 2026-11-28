@@ -56,6 +56,28 @@
 
   function esc(s) { return s == null ? '' : String(s); }
 
+  /* حوار داخل الصفحة بدل prompt/confirm (يعمل جيدًا على الموبايل) */
+  function paDialog(opts, cb) {
+    var back = document.createElement('div'); back.className = 'pa-dlg-back';
+    var box = document.createElement('div'); box.className = 'pa-dlg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    var p = document.createElement('p'); p.textContent = opts.text; box.appendChild(p);
+    var ta = null;
+    if (opts.input) { ta = document.createElement('textarea'); ta.maxLength = opts.max || 500; ta.placeholder = opts.placeholder || ''; box.appendChild(ta); }
+    var row = document.createElement('div'); row.className = 'pa-dlg-row';
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'pa-dlg-ok'; ok.textContent = opts.ok || 'تأكيد';
+    var no = document.createElement('button'); no.type = 'button'; no.textContent = opts.cancel || 'إلغاء';
+    row.append(ok, no); box.appendChild(row); back.appendChild(box); document.body.appendChild(back);
+    function done(v) { document.removeEventListener('keydown', onKey); back.remove(); cb(v); }
+    function onKey(e) { if (e.key === 'Escape') done(null); }
+    document.addEventListener('keydown', onKey);
+    ok.addEventListener('click', function () { done(ta ? ta.value : true); });
+    no.addEventListener('click', function () { done(null); });
+    back.addEventListener('click', function (e) { if (e.target === back) done(null); });
+    (ta || ok).focus();
+  }
+  function askLogin(text) { paDialog({ text: text, ok: 'تسجيل الدخول', cancel: 'لاحقًا' }, function (v) { if (v) location.href = '/?account=1'; }); }
+
+
   function init() {
     var host = document.getElementById('pageCommunity');
     if (!host || !window.supabase || !window.supabase.createClient) return;
@@ -68,7 +90,7 @@
     sb.auth.getSession().then(function (ar) {
       authUser = ar && ar.data && ar.data.session && ar.data.session.user;
       paintLocks();
-      if (authUser) loadSaved();
+      if (authUser) { loadSaved(); loadLikes(); } else { liked = false; paintLike(); }
       if (!authUser) {
         // دعوة التسجيل بعد دقيقة من دخول الموقع (مرة في الجلسة، وتعود في الزيارة التالية)
         var nudged = false;
@@ -156,7 +178,7 @@
 
     saveBtn.addEventListener('click', function () {
       if (!authUser) {
-        if (window.confirm('حفظ الصفحات في قائمة قراءتك متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟')) location.href = '/?account=1';
+        askLogin('حفظ الصفحات في قائمة قراءتك متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
         return;
       }
       saveBtn.disabled = true;
@@ -167,13 +189,14 @@
         }).catch(function () { saveBtn.disabled = false; });
         return;
       }
-      var note = window.prompt('ملاحظة خاصة تُحفظ مع الصفحة (اختياري):', '');
-      if (note === null) { saveBtn.disabled = false; return; }
-      sb.rpc('save_reading_item', { p_page_id: pid, p_note: note.trim() }).then(function (r) {
-        saveBtn.disabled = false;
-        if (r.error) { say('تعذر الحفظ. جرّب لاحقًا.', false); return; }
-        saved = true; paintSaved(); say('حُفظت الصفحة في قائمة قراءتك (صفحة «نشاطي»).', true);
-      }).catch(function () { saveBtn.disabled = false; say('تعذر الحفظ. جرّب لاحقًا.', false); });
+      paDialog({ text: 'أضف ملاحظة خاصة تُحفظ مع الصفحة (اختياري).', input: true, max: 500, placeholder: 'ملاحظتك...', ok: 'حفظ في قائمتي', cancel: 'إلغاء' }, function (note) {
+        if (note === null) { saveBtn.disabled = false; return; }
+        sb.rpc('save_reading_item', { p_page_id: pid, p_note: String(note).trim() }).then(function (r) {
+          saveBtn.disabled = false;
+          if (r.error) { say('تعذر الحفظ. جرّب لاحقًا.', false); return; }
+          saved = true; paintSaved(); say('حُفظت الصفحة في قائمة قراءتك (صفحة «نشاطي»).', true);
+        }).catch(function () { saveBtn.disabled = false; say('تعذر الحفظ. جرّب لاحقًا.', false); });
+      });
     });
 
     function paintLike() {
@@ -188,8 +211,20 @@
     }
 
     function loadLikes() {
-      sb.from('page_like_counts').select('likes').eq('page_id', pid).maybeSingle()
-        .then(function (r) { countEl.textContent = (r.data && r.data.likes) || 0; })
+      /* الحالة من الخادم: العدد وهل أعجب هذا العضو بالصفحة (تبقى صحيحة بعد التحديث وعلى أي جهاز) */
+      sb.rpc('get_page_like_state', { p_page_id: pid })
+        .then(function (r) {
+          if (!r.error && r.data) {
+            var row = Array.isArray(r.data) ? r.data[0] : r.data;
+            if (row) {
+              countEl.textContent = row.likes || 0;
+              if (authUser) { liked = !!row.liked; try { localStorage.setItem(likedKey(pid), liked ? '1' : '0'); } catch (e) {} paintLike(); }
+              return;
+            }
+          }
+          return sb.from('page_like_counts').select('likes').eq('page_id', pid).maybeSingle()
+            .then(function (r2) { countEl.textContent = (r2.data && r2.data.likes) || 0; });
+        })
         .catch(function () {});
     }
 
@@ -225,17 +260,18 @@
               sb.auth.getSession().then(function (ar) {
                 var u = ar && ar.data && ar.data.session && ar.data.session.user;
                 if (!u) {
-                  if (window.confirm('الإبلاغ عن المحتوى متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟')) location.href = '/?account=1';
+                  askLogin('الإبلاغ عن المحتوى متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
                   return;
                 }
-                var reason = window.prompt('ما سبب الإبلاغ عن هذا التعليق؟');
-                if (!reason || reason.trim().length < 3) return;
-                sb.rpc('report_community_content', {
-                  p_target_type: 'comment', p_target_id: String(c.id),
-                  p_reason: reason.trim()
-                }).then(function (r) {
-                  say(r.error ? 'تعذر إرسال البلاغ. جرّب لاحقًا.' : 'وصل بلاغك لإدارة الموقع. شكرًا.', !r.error);
-                }).catch(function () { say('تعذر إرسال البلاغ. جرّب لاحقًا.', false); });
+                paDialog({ text: 'ما سبب الإبلاغ عن هذا التعليق؟', input: true, max: 500, ok: 'إرسال البلاغ' }, function (reason) {
+                  if (!reason || reason.trim().length < 3) return;
+                  sb.rpc('report_community_content', {
+                    p_target_type: 'comment', p_target_id: String(c.id),
+                    p_reason: reason.trim()
+                  }).then(function (r) {
+                    say(r.error ? 'تعذر إرسال البلاغ. جرّب لاحقًا.' : 'وصل بلاغك لإدارة الموقع. شكرًا.', !r.error);
+                  }).catch(function () { say('تعذر إرسال البلاغ. جرّب لاحقًا.', false); });
+                });
               });
             });
             head.append(name, date, rep);
@@ -250,14 +286,14 @@
 
     likeBtn.addEventListener('click', function () {
       if (!authUser) {
-        if (window.confirm('الإعجاب متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟')) location.href = '/?account=1';
+        askLogin('الإعجاب متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
         return;
       }
       likeBtn.disabled = true;
       sb.rpc('toggle_page_like', { p_page_id: pid })
         .then(function (r) {
           likeBtn.disabled = false;
-          if (r.error) return;
+          if (r.error) { say('تعذر تسجيل الإعجاب الآن. جرّب مرة أخرى.', false); return; }
           var row = Array.isArray(r.data) ? r.data[0] : r.data;
           if (row) {
             liked = !!row.liked;
@@ -266,13 +302,13 @@
             paintLike();
           }
         })
-        .catch(function () { likeBtn.disabled = false; });
+        .catch(function () { likeBtn.disabled = false; say('تعذر تسجيل الإعجاب الآن. جرّب مرة أخرى.', false); });
     });
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!authUser) {
-        if (window.confirm('التعليق متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟')) location.href = '/?account=1';
+        askLogin('التعليق متاح للأعضاء المسجلين. هل تريد تسجيل الدخول؟');
         return;
       }
       var body = document.getElementById('pcBody').value.trim();

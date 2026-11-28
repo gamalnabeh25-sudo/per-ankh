@@ -77,15 +77,53 @@
     return b;
   }
 
+  function panel(label) {
+    var w = document.createElement('div');
+    w.className = 'pa-lock-panel';
+    w.setAttribute('role', 'region');
+    var card = document.createElement('div');
+    card.className = 'pa-lock-card';
+    card.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="4.2" y="10.4" width="15.6" height="9.6" rx="2.2"></rect>' +
+      '<path d="M7.8 10.4V7.9a4.2 4.2 0 0 1 8.4 0v2.5"></path>' +
+      '<circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"></circle></svg>' +
+      '<strong></strong><p>هذا القسم مفتوح للأعضاء المسجلين. التسجيل مجاني ويحفظ تقدمك على حسابك من أي جهاز.</p>';
+    card.querySelector('strong').textContent = label;
+    var a = document.createElement('a');
+    a.className = 'pa-lock-btn';
+    a.href = '/?account=1';
+    a.textContent = 'سجّل الدخول أو أنشئ حسابًا';
+    card.appendChild(a);
+    w.appendChild(card);
+    return w;
+  }
+
+  function lockSections(locked) {
+    TARGETS.forEach(function (sel) {
+      var host = document.querySelector(sel);
+      if (!host) return;
+      host.classList.add('pa-gate-host');
+      var existing = host.querySelector(':scope > .pa-lock-panel');
+      if (locked) {
+        host.classList.add('pa-locked');
+        if (!existing) {
+          var h = host.querySelector('h2, h3');
+          host.insertBefore(panel(h ? h.textContent.trim().slice(0, 60) : 'قسم للمسجلين'), host.firstChild);
+        }
+        Array.prototype.forEach.call(host.children, function (c) {
+          if (!c.classList.contains('pa-lock-panel')) { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); }
+        });
+      } else {
+        host.classList.remove('pa-locked');
+        if (existing) existing.remove();
+        Array.prototype.forEach.call(host.children, function (c) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); });
+      }
+    });
+  }
+
   function draw() {
     if (state.drawn) return;
     state.drawn = true;
-    TARGETS.forEach(function (sel) {
-      var host = document.querySelector(sel);
-      if (!host || host.querySelector(':scope > .pa-gate-chip')) return;
-      host.classList.add('pa-gate-host');
-      host.appendChild(chip(false));
-    });
     /* الصوت: الشارة في شريط الاستماع الظاهر أعلى الصفحة، وفي المشغّل أيضًا */
     var bar = document.querySelector('.pa-listen') || document.querySelector('.tools');
     if (bar && !bar.querySelector('.pa-gate-chip')) bar.appendChild(chip(true));
@@ -97,6 +135,8 @@
     state.drawn = false;
     draw();
     document.documentElement.classList.toggle('pa-member', !!state.member);
+    lockSections(!state.member);
+    if (state.known) document.dispatchEvent(new CustomEvent('perankh:gate'));
   }
 
   /* الصوت ميزة للمسجلين: الزائر المؤكد يُحوَّل إلى إنشاء الحساب قبل التشغيل. */
@@ -126,10 +166,11 @@
     isMember: function () { return !!state.member; },
     ready: function () { return !!state.known; },
     awardQuiz: awardQuiz,
+    client: client,
     refresh: resolve
   };
 
-  function boot() { resolve(); }
+  function boot() { lockSections(!storedSession()); resolve(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   document.addEventListener('perankh:auth', function () { resolve(); });

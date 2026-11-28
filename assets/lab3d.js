@@ -4,7 +4,8 @@
    Shapes without a documented dimension are labelled schematic in the panel. */
 (function () {
   var canvas = document.getElementById('lab3d');
-  if (!canvas || !window.THREE) return;
+  if (!canvas) return;
+  paThree(function () {
   var T = THREE;
 
   var scene = new T.Scene();
@@ -718,7 +719,7 @@
     }
     renderer.render(scene, camera);
     placeMarkers();
-    requestAnimationFrame(frame);
+    paNext(canvas, frame);
   }
 
   var drag = null;
@@ -820,4 +821,5 @@
     };
     probe.src = src;
   });
+});
 })();

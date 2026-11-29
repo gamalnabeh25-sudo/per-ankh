@@ -47,16 +47,26 @@
 @keyframes cfName{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){.creator .cf-frame,.creator .cf-sweep,.creator .cf-sun,.creator .creator-symbol,.creator .creator-frame h2{animation:none}}
 
-/* Mobile: portrait image. Desktop (768+): wide live-text composition with the same art. */
-@media(max-width:767px){.creator .creator-frame{display:none}}
-@media(min-width:768px){
+/* Mobile: portrait image. Desktop (768+): wide art with live text. */
+@media(max-width:1023px){.creator .creator-frame{display:none}}
+@media(min-width:1024px){
  .creator .fc-figure{display:none}
  .creator{padding:56px 24px 90px}
- .creator .creator-frame{max-width:1240px;min-height:clamp(520px,44vw,620px);padding:48px 26% 160px}
- .creator .cf-bust{left:1%;top:10%;height:78%}
- .creator .cf-column{right:4%;top:9%;height:74%}
- .creator .cf-pyr{width:min(80%,1000px)}
- .creator .creator-eyebrow{max-width:100%}
+ .creator .creator-frame{width:100%;max-width:1240px;aspect-ratio:16/9;min-height:0;padding:clamp(24px,3.6vw,48px) 22% 0 25%;border-radius:2.2%/3.9%;background:#020509 url(/assets/founder-card/wide.webp?v=2) center/100% 100% no-repeat;box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 80px rgba(216,181,107,.10)}
+ .creator .cf-art,.creator .cf-sun,.creator .cf-frame,.creator .creator-frame:before,.creator .creator-frame:after,.creator .cf-sweep{display:none}
+ .creator .creator-frame>*{position:relative;z-index:3}
+ .creator .creator-eyebrow{max-width:100%;font-size:clamp(9px,.95vw,12px);letter-spacing:clamp(2px,.4vw,6px)}
+ .creator .creator-symbol{font-size:clamp(34px,4.6vw,60px);line-height:1.25;margin:0}
+ .creator .creator-label{font-size:clamp(11px,1.15vw,15px)}
+ .creator .creator-frame h2{font-size:clamp(30px,4vw,54px);margin:0}
+ .creator .creator-en{font-size:clamp(12px,1.6vw,21px);margin-top:2px}
+ .creator .creator-archaeology-title{margin:clamp(6px,1vw,14px) auto 0;gap:2px}
+ .creator .creator-archaeology-title span[lang=ar]{font-size:clamp(12px,1.3vw,17px)}
+ .creator .creator-archaeology-title span[lang=en]{font-size:clamp(11px,1.25vw,17px)}
+ .creator .creator-rule{margin:clamp(8px,1.3vw,18px) auto}
+ .creator .creator-frame p{font-size:clamp(13px,1.6vw,22px);line-height:1.5;margin:4px auto}
+ .creator .creator-frame p.creator-note{font-size:clamp(10.5px,1.02vw,14px)!important;line-height:1.55;margin-top:6px;max-width:none!important}
+ .creator .creator-credit{display:none}
 }
 .creator .fc-figure{margin:0 auto;width:min(100%,460px)}
 .creator .fc-img{position:relative;overflow:hidden;border-radius:4.6%/2.4%;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(216,181,107,.12);line-height:0}
@@ -67,3 +77,11 @@
 .creator .creator-btn{display:inline-flex;align-items:center;gap:.5em;margin-top:clamp(18px,3.5vw,28px);padding:.7em 1.7em;border-radius:99px;font-size:clamp(14px,3.6vw,17px);font-weight:700;color:#2b1d06;text-decoration:none;background:linear-gradient(180deg,#fbe7ad,#d8b56b 55%,#a8782c);border:1px solid rgba(255,236,180,.7);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 22px rgba(216,181,107,.28);transition:transform .25s,box-shadow .25s,filter .25s}
 .creator .creator-btn:hover,.creator .creator-btn:focus-visible{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 30px rgba(216,181,107,.45)}
 .creator .creator-btn:focus-visible{outline:2px solid #fff3cf;outline-offset:3px}
+.creator .fc-figure{margin:0 auto;width:min(100%,460px)}
+.creator .fc-img{position:relative;overflow:hidden;border-radius:4.6%/2.4%;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(216,181,107,.12);line-height:0}
+.creator .fc-img img{display:block;width:100%;height:auto}
+.creator .fc-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,226,160,.06) 50%,transparent 58%);background-size:260% 100%;animation:fcShine 12s ease-in-out infinite}
+@keyframes fcShine{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){.creator .fc-shine{animation:none;display:none}}
+@media(min-width:1024px){.creator .fc-figure{display:none}}
+@media(min-width:1024px){.creator .creator-symbol{background:none;filter:none;animation:none;color:inherit;font-size:0;line-height:0;margin:0 auto}.creator .creator-symbol img{display:block;width:clamp(64px,6.4vw,92px);height:auto;margin:4px auto 2px;filter:drop-shadow(0 0 14px rgba(240,190,90,.55))}}

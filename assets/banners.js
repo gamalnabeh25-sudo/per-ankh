@@ -103,7 +103,7 @@
   var uid = 0;
   function svgWrap(inner) { return '<svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
   // Founder's own cover image (his design, shown as-is). Animated overlay is a preview variant: add ?fx=1 to the URL, or set COVER_FX = true.
-  var COVER = '/assets/founder-cover.jpg?v=2', COVER_FX = true;
+  var COVER = '/assets/founder-cover.jpg?v=3', COVER_FX = true;
   function coverBanner(fx) {
     var d = document.createElement('div');
     d.className = 'tb tb-cover' + (fx ? ' tb-cover-fx' : '');

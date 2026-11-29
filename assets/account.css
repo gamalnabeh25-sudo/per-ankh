@@ -346,3 +346,13 @@ body[data-cpage="leaderboard"] .co-points{font-size:15px;padding:5px 12px;border
 @keyframes paFbSweep{0%,30%{background-position:150% 0}70%,100%{background-position:-60% 0}}
 @keyframes paFbTx{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){.pa-fb,.pa-fb:after,.pa-fb-tx{animation:none}}
+/* ---- member cover (every member except the founder) ---- */
+.tb-cover-member .tbc-img{object-fit:cover}
+.tbc-title{position:absolute;left:34.2%;width:31.8%;top:79.5%;text-align:center;z-index:2;pointer-events:none;font-family:PAName,'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-weight:700;font-size:clamp(7px,1.7cqw,15px);letter-spacing:.03em;color:#ffe9a8;text-shadow:0 1px 6px #000,0 0 12px rgba(255,200,100,.35);white-space:nowrap}
+.tb-cover-member .tbc-photo{background:#150a34}
+/* member cover art v2 (ring center 50%/33%, plaque 66-79%) */
+.tb-cover-member .tbc-stage{aspect-ratio:3/2}
+.tb-cover-member .tbc-photo{left:39.1%;top:16.4%;width:21.8%}
+.tb-cover-member .tbc-name{left:32%;width:36%;top:67.4%;height:10.6%}
+.tb-cover-member .tbc-title{left:30.5%;width:39%;top:81%}
+.tb-cover-member .tbc-glow{top:33%}

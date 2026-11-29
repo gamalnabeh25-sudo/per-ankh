@@ -1,6 +1,6 @@
 -- Gamal's own account only. Additive. Revert: REVERT_20261129000100_founder_account.sql
 -- 1) profile photo limit 500 KB -> 2 MB
-update storage.buckets set file_size_limit = 2097152 where id = 'avatars';
+update storage.buckets set file_size_limit = 5242880 where id = 'avatars';
 -- 2) Founder badge + all six member badges, for this one account (matched by email)
 insert into public.member_badges (member_id, badge)
 select u.id, b.badge

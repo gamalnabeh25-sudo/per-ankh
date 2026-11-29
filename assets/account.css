@@ -333,3 +333,16 @@ body[data-cpage="leaderboard"] .co-points{font-size:15px;padding:5px 12px;border
 .me-card.tbh:has(.tb-cover) .me-actions{display:none;padding:12px;position:absolute;top:58px;inset-inline-end:12px;z-index:6;flex-direction:column;align-items:stretch;gap:8px;min-width:200px;padding:12px;border-radius:14px;border:1px solid rgba(255,215,130,.4);background:rgba(14,10,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .me-card.tbh.me-open:has(.tb-cover) .me-actions{display:flex}
 .me-card.tbh:has(.tb-cover) .tb-after{position:static;z-index:auto}
+
+/* ---- founder badge (one profile only) ---- */
+.pa-fb{--fbg:linear-gradient(100deg,#b88a3a 0%,#fff0c4 28%,#e2bd68 50%,#fff6d6 66%,#b88a3a 100%);display:inline-flex;align-items:center;gap:.5em;vertical-align:middle;position:relative;overflow:hidden;isolation:isolate;padding:.38em .95em .38em .75em;border-radius:99px;font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap;color:transparent;border:1px solid rgba(255,226,150,.75);background:linear-gradient(180deg,rgba(40,26,6,.92),rgba(14,9,2,.94));box-shadow:0 0 0 1px rgba(90,63,18,.7),0 6px 18px rgba(0,0,0,.45),0 0 22px rgba(226,189,104,.35),inset 0 0 12px rgba(226,189,104,.18);animation:paFbGlow 5s ease-in-out infinite}
+.pa-fb:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,244,205,.45) 50%,transparent 62%);background-size:260% 100%;background-position:150% 0;animation:paFbSweep 6.5s ease-in-out infinite}
+.pa-fb-ic{width:2.2em;height:1.4em;flex:none;filter:drop-shadow(0 0 5px rgba(240,190,90,.65))}
+.pa-fb-tx{background:var(--fbg);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.04em;animation:paFbTx 8s ease-in-out infinite}
+.pa-fb-s{font-size:11px;padding:.25em .7em .25em .55em;gap:.35em;margin-inline-start:.5em}
+.pa-name-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.2em}
+.tb-after>.pa-fb{display:flex;width:max-content;max-width:100%;margin:6px auto 10px;font-size:17px}
+@keyframes paFbGlow{0%,100%{box-shadow:0 0 0 1px rgba(90,63,18,.7),0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(226,189,104,.28),inset 0 0 10px rgba(226,189,104,.14)}50%{box-shadow:0 0 0 1px rgba(90,63,18,.7),0 6px 18px rgba(0,0,0,.45),0 0 30px rgba(255,214,120,.55),inset 0 0 16px rgba(226,189,104,.28)}}
+@keyframes paFbSweep{0%,30%{background-position:150% 0}70%,100%{background-position:-60% 0}}
+@keyframes paFbTx{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.pa-fb,.pa-fb:after,.pa-fb-tx{animation:none}}

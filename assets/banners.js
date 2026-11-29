@@ -100,6 +100,19 @@
     for (var i = 0; i < ORDER.length; i++) if (titles && titles.indexOf(ORDER[i]) > -1) return ORDER[i];
     return null;
   }
+  // Founder badge: exclusive to one profile id. Shown only when the id matches; the title text from the database is ignored for everyone else.
+  var FOUNDER_ID = 'f43d4acc-0abb-46c9-8860-a9a0fac48113';
+  window.paFounderId = FOUNDER_ID;
+  window.paTitlesFor = function (id, titles) { return (titles || []).filter(function (t) { return t !== 'المؤسس' || id === FOUNDER_ID; }); };
+  window.paFounderBadge = function (id, compact) {
+    if (id !== FOUNDER_ID) return null;
+    var b = document.createElement('span');
+    b.className = 'pa-fb' + (compact ? ' pa-fb-s' : '');
+    b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'المؤسس');
+    b.innerHTML = '<svg class="pa-fb-ic" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="pafbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e2bd68"/><stop offset="1" stop-color="#8a6224"/></linearGradient></defs>' +
+      '<g fill="url(#pafbg)" stroke="#5a3f12" stroke-width=".8" stroke-opacity=".6"><path d="M32 22C26 22 20 18 6 17c4 5 9 8 16 9-5 1-9 3-12 6 8-1 14-2 22-1z"/><path d="M32 22c6 0 12-4 26-5-4 5-9 8-16 9 5 1 9 3 12 6-8-1-14-2-22-1z"/><circle cx="32" cy="17" r="8"/></g><circle cx="32" cy="17" r="3.2" fill="#7a3cff"/><circle cx="31" cy="16" r="1" fill="#fff" opacity=".8"/></svg><span class="pa-fb-tx">المؤسس</span>';
+    return b;
+  };
   var uid = 0;
   function svgWrap(inner) { return '<svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
   // Founder's own cover image (his design, shown as-is). Animated overlay is a preview variant: add ?fx=1 to the URL, or set COVER_FX = true.

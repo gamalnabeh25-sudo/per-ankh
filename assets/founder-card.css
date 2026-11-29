@@ -45,3 +45,6 @@
 @keyframes cfEye{0%,100%{filter:drop-shadow(0 0 14px rgba(240,190,90,.4))}50%{filter:drop-shadow(0 0 26px rgba(255,214,120,.8))}}
 @keyframes cfName{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){.creator .cf-frame,.creator .cf-sweep,.creator .cf-sun,.creator .creator-symbol,.creator .creator-frame h2{animation:none}}
+.creator .creator-btn{display:inline-flex;align-items:center;gap:.5em;margin-top:clamp(18px,3.5vw,28px);padding:.7em 1.7em;border-radius:99px;font-size:clamp(14px,3.6vw,17px);font-weight:700;color:#2b1d06;text-decoration:none;background:linear-gradient(180deg,#fbe7ad,#d8b56b 55%,#a8782c);border:1px solid rgba(255,236,180,.7);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 22px rgba(216,181,107,.28);transition:transform .25s,box-shadow .25s,filter .25s}
+.creator .creator-btn:hover,.creator .creator-btn:focus-visible{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 30px rgba(216,181,107,.45)}
+.creator .creator-btn:focus-visible{outline:2px solid #fff3cf;outline-offset:3px}

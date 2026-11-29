@@ -83,7 +83,9 @@
   function memberLink(memberId, name) {
     var a = el('a', null, name || 'عضو');
     a.href = '/community/member/?id=' + encodeURIComponent(memberId);
-    return a;
+    var fb = window.paFounderBadge && window.paFounderBadge(memberId, true);
+    if (!fb) return a;
+    var w = el('span', 'pa-name-wrap'); w.append(a, fb); return w;
   }
 
   function articleRow(a) {
@@ -380,6 +382,7 @@
       var empty = mode === 'quiz' ? 'لا توجد نقاط اختبارات بعد.' : (mode === 'daily' ? 'لا نقاط اليوم بعد. كن أول من يظهر!' : mode === 'weekly' ? 'لا نقاط هذا الأسبوع بعد.' : 'لا توجد نقاط بعد. كن أول من يدخل اللوحة!');
       if (!r.data || !r.data.length) { host.append(el('div', 'co-empty', empty)); return; }
       r.data.forEach(function (row, i) {
+        if (row.badges) row.badges = window.paTitlesFor ? window.paTitlesFor(row.member_id, row.badges) : row.badges;
         var item = el('div', 'co-item co-board-row');
         var rank = el('span', 'lb-rank' + (i < 3 ? ' lb-r' + (i + 1) : ''), String(i + 1));
         item.append(rank);
@@ -392,10 +395,11 @@
         item.append(lav);
         var mid = el('div', 'co-board-mid');
         var name = el('h3', null, row.display_name || 'عضو');
-        mid.append(name);
+        var lfb = window.paFounderBadge && window.paFounderBadge(row.member_id, true);
+        if (lfb) { var lw = el('span', 'pa-name-wrap'); lw.append(name, lfb); mid.append(lw); } else mid.append(name);
         if (row.badges && row.badges.length) {
           var bs = el('div', 'co-meta');
-          row.badges.forEach(function (b) { bs.append(el('span', 'co-chip co-badge', b)); });
+          row.badges.forEach(function (b) { if (b === 'المؤسس') return; bs.append(el('span', 'co-chip co-badge', b)); });
           mid.append(bs);
         }
         item.append(mid);
@@ -452,16 +456,17 @@
         mset(); mring.append(mimg);
         var mid = el('div', 'tb-ident'); mid.append(mring, el('h1', 'tb-name', m.display_name));
         var after = el('div', 'tb-after');
+        var mfb = window.paFounderBadge && window.paFounderBadge(id, false); if (mfb) after.append(mfb);
         if (m.bio) after.append(el('p', 'co-bio', m.bio));
         after.append(el('span', 'co-hint', 'عضو منذ ' + fmtDate(m.created_at)));
         head.append(mid, after);
         sb.from('member_badges').select('badge,awarded_at').eq('member_id', id)
           .then(function (br) {
             if (br.data && br.data.length) {
-              mTitles = br.data.map(function (b) { return b.badge; }); mset(); if (window.paFx) window.paFx(mring, mTitles);
+              mTitles = window.paTitlesFor(id, br.data.map(function (b) { return b.badge; })); mset(); if (window.paFx) window.paFx(mring, mTitles);
               if (window.paBanner && mBan) { var nb2 = window.paBanner(mTitles); mBan.replaceWith(nb2); mBan = nb2; if (window.paCoverPhoto) window.paCoverPhoto(nb2, m.avatar_url); if (window.paCoverName) window.paCoverName(nb2, m.display_name); }
               var bs = el('div', 'co-meta co-badges');
-              br.data.forEach(function (b) { bs.append(el('span', 'co-chip co-badge', b.badge)); });
+              mTitles.forEach(function (b) { if (b === 'المؤسس') return; bs.append(el('span', 'co-chip co-badge', b)); });
               after.append(bs);
             }
           });
@@ -563,9 +568,10 @@
       stats.prepend(s);
     }).catch(function () {});
     sb.from('member_badges').select('badge').eq('member_id', uid).then(function (r) {
-      (r.data || []).forEach(function (b) { stats.append(el('span', 'me-stat me-badge', b.badge)); });
-      meTitles = (r.data || []).map(function (b) { return b.badge; }); setAv(); if (window.paFx) window.paFx(ring, meTitles);
-      if (window.paBanner && r.data && r.data.length) { var nb = window.paBanner(r.data.map(function (b) { return b.badge; })); if (meBan && meBan.parentNode) meBan.replaceWith(nb); meBan = nb; if (window.paCoverPhoto) window.paCoverPhoto(nb, meAvUrl); if (window.paCoverName) window.paCoverName(nb, currentName); }
+      var okT = window.paTitlesFor(uid, (r.data || []).map(function (b) { return b.badge; }));
+      okT.forEach(function (b) { if (b === 'المؤسس') { var sfb = window.paFounderBadge(uid, true); if (sfb) stats.append(sfb); return; } stats.append(el('span', 'me-stat me-badge', b)); });
+      meTitles = okT; setAv(); if (window.paFx) window.paFx(ring, meTitles);
+      if (window.paBanner && okT.length) { var nb = window.paBanner(okT); if (meBan && meBan.parentNode) meBan.replaceWith(nb); meBan = nb; if (window.paCoverPhoto) window.paCoverPhoto(nb, meAvUrl); if (window.paCoverName) window.paCoverName(nb, currentName); }
     }).catch(function () {});
 
     function fill(dst, rows, empty, make) {

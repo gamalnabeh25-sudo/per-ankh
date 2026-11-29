@@ -1,0 +1,47 @@
+/* Per Ankh: founder card (v1). Art layers are background images; all text stays live. */
+.creator{position:relative;padding:48px 18px 110px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#10283d 0%,#071321 62%,#050c17 100%)}
+.creator .creator-frame{--g1:#f7dd9b;--g2:#d8b56b;--g3:#8a6224;position:relative;isolation:isolate;overflow:hidden;max-width:880px;margin:0 auto;padding:clamp(56px,7vw,84px) clamp(22px,6vw,70px) clamp(150px,24vw,230px);border:0;outline:0;border-radius:28px;text-align:center;
+  background:radial-gradient(ellipse 60% 38% at 50% 34%,rgba(216,181,107,.13),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 100%,rgba(240,168,70,.16),transparent 70%),linear-gradient(180deg,#07142a 0%,#030c1b 55%,#02070f 100%);
+  box-shadow:0 40px 110px rgba(0,0,0,.65),0 0 0 1px rgba(216,181,107,.12),0 0 70px rgba(216,181,107,.08)}
+.creator .creator-frame>*{position:relative;z-index:3}
+/* gold frame */
+.creator .cf-frame{position:absolute;inset:0;z-index:4;border-radius:28px;padding:3px;pointer-events:none;background:linear-gradient(120deg,#fbe7ad 0%,#b88a3a 22%,#f6db93 40%,#7b571d 62%,#e9c978 82%,#a97a31 100%);background-size:260% 260%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:cfShimmer 11s ease-in-out infinite}
+.creator .cf-frame:before{content:"";position:absolute;inset:9px;border-radius:20px;border:1px solid rgba(216,181,107,.38)}
+.creator .cf-sweep{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:28px;background:linear-gradient(105deg,transparent 40%,rgba(255,226,160,.07) 50%,transparent 60%);background-size:250% 100%;animation:cfSweep 12s ease-in-out infinite}
+/* art layers */
+.creator .cf-art{position:absolute;z-index:1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.creator .cf-bust{left:0;top:15%;height:60%;aspect-ratio:195/608;background-image:url(/assets/founder-art/bust.webp?v=2);opacity:.95}
+.creator .cf-column{right:3.5%;top:13%;height:58%;aspect-ratio:159/592;background-image:url(/assets/founder-art/column.webp?v=1);opacity:.9}
+.creator .cf-pyr{left:50%;bottom:0;width:min(96%,720px);aspect-ratio:541/148;transform:translateX(-50%);background-image:url(/assets/founder-art/pyramids.webp?v=1)}
+.creator .cf-sun{position:absolute;z-index:1;left:50%;bottom:6%;width:70%;height:32%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at 50% 80%,rgba(255,196,96,.34),rgba(255,150,40,.1) 45%,transparent 70%);mix-blend-mode:screen;animation:cfSun 8s ease-in-out infinite}
+/* scarabs in the top corners */
+.creator .creator-frame:before,.creator .creator-frame:after{content:"\131A3";position:absolute;top:22px;z-index:5;font-size:34px;line-height:1;background:linear-gradient(180deg,#fbe7ad,#b88a3a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(216,181,107,.5))}
+.creator .creator-frame:before{right:26px;left:auto}.creator .creator-frame:after{left:26px;right:auto}
+/* text */
+.creator .creator-eyebrow{font-size:clamp(9px,2.4vw,12px);letter-spacing:clamp(2px,.9vw,6px);color:#5be0d4;text-shadow:0 0 14px rgba(70,220,205,.35);max-width:78%;margin:0 auto}
+.creator .creator-symbol{font-size:clamp(54px,11vw,86px);line-height:1.5;padding-top:.1em;margin:clamp(2px,1vw,8px) 0 0;background:linear-gradient(180deg,#fff0c4,#e0b865 50%,#a8782c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(240,190,90,.55));animation:cfEye 5.5s ease-in-out infinite}
+.creator .creator-label{font-size:clamp(13px,3.3vw,17px);color:#e6edf3;text-shadow:0 2px 10px #000}
+.creator .creator-frame h2{font-size:clamp(38px,9vw,66px);line-height:1.15;margin:6px 0 0;background:linear-gradient(100deg,#c79a46 0%,#fbe7ad 30%,#e2bd68 50%,#fff0c4 62%,#b88a3a 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 14px rgba(0,0,0,.6));animation:cfName 9s ease-in-out infinite}
+.creator .creator-en{font-size:clamp(15px,4.2vw,26px);letter-spacing:clamp(4px,1.6vw,10px);color:#f1f4f7;margin-top:6px;text-shadow:0 2px 10px #000}
+.creator .creator-archaeology-title{display:flex;flex-direction:column;align-items:center;gap:6px;margin:clamp(14px,3vw,22px) auto 0;font-size:inherit}
+.creator .creator-archaeology-title span[lang=ar]{font-size:clamp(14px,3.6vw,19px);color:#e9eef3;text-shadow:0 2px 10px #000}
+.creator .creator-archaeology-title span[lang=en]{font-size:clamp(13px,3.4vw,20px);color:#4fe0d2;letter-spacing:.5px;text-shadow:0 0 14px rgba(70,220,205,.25),0 2px 8px #000}
+.creator .creator-rule{position:relative;width:min(70%,420px);height:1px;margin:clamp(20px,4vw,32px) auto;background:linear-gradient(90deg,transparent,#d8b56b 30%,#d8b56b 70%,transparent)}
+.creator .creator-rule:after{content:"";position:absolute;left:50%;top:50%;width:26px;height:22px;transform:translate(-50%,-50%);background:#030c1b;clip-path:none;border:0;
+  background:radial-gradient(circle,#030c1b 55%,transparent 56%)}
+.creator .creator-rule:before{content:"\25B3";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);z-index:1;font-size:22px;line-height:1;color:#e4c06f;text-shadow:0 0 10px rgba(216,181,107,.6)}
+.creator .creator-frame p{font-size:clamp(16px,4.2vw,26px);line-height:1.7;color:#f2f5f8;margin:8px auto;max-width:640px;text-shadow:0 2px 12px #000}
+.creator .creator-frame p bdi{display:block;letter-spacing:2px;margin-top:2px}
+.creator .creator-frame p.creator-note{font-size:clamp(13px,3.3vw,18px)!important;line-height:1.85;color:#cfd8e0!important;max-width:560px!important;margin-top:14px}
+.creator .creator-credit{margin-top:clamp(24px,5vw,38px);font-size:clamp(9px,2.5vw,13px);letter-spacing:clamp(2px,1vw,6px);color:#c8d1da;text-shadow:0 2px 8px #000}
+.creator .creator-credit strong{color:#f0cd7a}
+/* small screens: art sits behind the text, softer */
+@media(max-width:640px){.creator{padding:34px 12px 80px}.creator .cf-bust{left:-9%;top:17%;height:46%;opacity:.5}.creator .cf-column{right:2%;top:14%;height:46%;opacity:.5}.creator .creator-eyebrow{max-width:70%}.creator .creator-frame:before,.creator .creator-frame:after{font-size:26px;top:18px}}
+@media(min-width:1100px){.creator .creator-frame{max-width:960px}.creator .cf-bust{height:64%}}
+@keyframes cfShimmer{0%,100%{background-position:0 0}50%{background-position:100% 100%}}
+@keyframes cfSweep{0%,35%{background-position:130% 0}70%,100%{background-position:-60% 0}}
+@keyframes cfSun{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes cfEye{0%,100%{filter:drop-shadow(0 0 14px rgba(240,190,90,.4))}50%{filter:drop-shadow(0 0 26px rgba(255,214,120,.8))}}
+@keyframes cfName{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.creator .cf-frame,.creator .cf-sweep,.creator .cf-sun,.creator .creator-symbol,.creator .creator-frame h2{animation:none}}

@@ -1,7 +1,7 @@
 /* Per Ankh: one layered banner per member title. Static hand-written SVG, no user input inside. */
 (function () {
-  var ORDER = ['حارس بيت الحياة', 'كبير الكتبة', 'لوحة الكاتب', 'ريشة ماعت', 'الجعران الذهبي', 'وردة اللوتس'];
-  var KEY = { 'حارس بيت الحياة': 'guard', 'كبير الكتبة': 'chief', 'لوحة الكاتب': 'palette', 'ريشة ماعت': 'maat', 'الجعران الذهبي': 'scarab', 'وردة اللوتس': 'lotus' };
+  var ORDER = ['المؤسس', 'حارس بيت الحياة', 'كبير الكتبة', 'لوحة الكاتب', 'ريشة ماعت', 'الجعران الذهبي', 'وردة اللوتس'];
+  var KEY = { 'المؤسس': 'founder', 'حارس بيت الحياة': 'guard', 'كبير الكتبة': 'chief', 'لوحة الكاتب': 'palette', 'ريشة ماعت': 'maat', 'الجعران الذهبي': 'scarab', 'وردة اللوتس': 'lotus' };
   var G = '#e0bd73', G2 = '#f6dd9a', GD = '#8f6a28';
   // shared gold gradients (ids are unique per banner via the suffix s)
   function defs(s) {
@@ -19,6 +19,19 @@
     return o + '<path d="M-24 4q24 13 48 0" stroke="#5a3f12" stroke-opacity=".5" fill="none" stroke-width="1.5"/></g>';
   }
   var ART = {
+    founder: function (s) {
+      var bg = '<defs><linearGradient id="bf' + s + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050f"/><stop offset=".55" stop-color="#1b1446"/><stop offset="1" stop-color="#7a3d6a"/></linearGradient><radialGradient id="nb' + s + '"><stop offset="0" stop-color="#7fe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fe0ff" stop-opacity="0"/></radialGradient></defs><rect width="600" height="120" fill="url(#bf' + s + ')"/>' +
+        '<ellipse class="tb-aurora" cx="160" cy="30" rx="190" ry="34" fill="url(#nb' + s + ')"/><ellipse class="tb-aurora tb-aurora2" cx="450" cy="46" rx="170" ry="30" fill="#c79bff" opacity=".13"/>';
+      var mid = '<g class="tb-skydrift">';
+      for (var i = 0; i < 46; i++) { var x = (i * 97) % 640 - 20, y = (i * 53) % 116 + 2, r = (i % 4 === 0) ? 1.9 : 1.1; mid += '<circle class="tb-tw tb-tw' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff6d8"/><circle class="tb-tw tb-tw' + ((i + 1) % 3) + '" cx="' + (x + 640) + '" cy="' + y + '" r="' + r + '" fill="#fff6d8"/>'; }
+      mid += '</g><g fill="none" stroke="' + G2 + '" stroke-opacity=".35" stroke-width="1"><ellipse cx="300" cy="64" rx="150" ry="40"/><ellipse cx="300" cy="64" rx="96" ry="26"/></g>' +
+        '<path class="tb-shoot" d="M0 0L-46 18" stroke="#fff6d8" stroke-width="2" stroke-linecap="round"/><path class="tb-shoot tb-shoot2" d="M0 0L-38 14" stroke="#bfe9ff" stroke-width="1.6" stroke-linecap="round"/>';
+      var emb = defs(s) + '<circle cx="300" cy="64" r="72" fill="url(#glow' + s + ')" opacity=".4" class="tb-pulse"/>' +
+        '<g class="tb-orbit" style="transform-origin:300px 64px"><g fill="' + G2 + '"><path d="M450 64l7 -9l7 9l-7 9z"/><path d="M150 64l6 -8l6 8l-6 8z"/></g><circle cx="300" cy="24" r="4.5" fill="#7fe0ff"/></g>' +
+        '<g class="tb-orbit tb-orbit2" style="transform-origin:300px 64px"><circle cx="396" cy="64" r="3.6" fill="#ffd1f0"/><path d="M204 64l5 -7l5 7l-5 7z" fill="#bfe9ff"/></g>' +
+        '<g transform="translate(300 64)"><circle r="30" fill="#0a1230" stroke="url(#gold' + s + ')" stroke-width="3.2"/><g fill="none" stroke="url(#gold' + s + ')" stroke-width="4" stroke-linecap="round"><ellipse cx="0" cy="-10" rx="8" ry="10"/><path d="M0 0v22M-12 9h24"/></g></g>';
+      return [bg, mid, emb];
+    },
     lotus: function (s) {
       var bg = '<defs><linearGradient id="bl' + s + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a44"/><stop offset=".6" stop-color="#0a4a58"/><stop offset="1" stop-color="#0b6a68"/></linearGradient></defs><rect width="600" height="120" fill="url(#bl' + s + ')"/><circle cx="300" cy="50" r="90" fill="#9be7d6" fill-opacity=".1"/>';
       var mid = '<g class="tb-drift" fill="none" stroke="' + G2 + '" stroke-width="1.6">';
@@ -89,8 +102,53 @@
   }
   var uid = 0;
   function svgWrap(inner) { return '<svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
+  // Founder's own cover image (his design, shown as-is). Animated overlay is a preview variant: add ?fx=1 to the URL, or set COVER_FX = true.
+  var COVER = '/assets/founder-cover.jpg?v=2', COVER_FX = true;
+  function coverBanner(fx) {
+    var d = document.createElement('div');
+    d.className = 'tb tb-cover' + (fx ? ' tb-cover-fx' : '');
+    d.setAttribute('aria-hidden', 'true');
+        var st = document.createElement('div'); st.className = 'tbc-stage';
+    var im = document.createElement('img'); im.className = 'tbc-img'; im.src = COVER; im.alt = ''; 
+    st.append(im);
+    if (fx) st.insertAdjacentHTML('beforeend', '<div class="tbc-fx"><i class="tbc-glow"></i><u class="tbc-st" style="left:8%;top:10%;animation-delay:-0.0s;animation-duration:5.0s"></u><u class="tbc-st" style="left:22%;top:6%;animation-delay:-1.7s;animation-duration:6.0s"></u><u class="tbc-st" style="left:33%;top:22%;animation-delay:-3.4s;animation-duration:7.0s"></u><u class="tbc-st" style="left:44%;top:5%;animation-delay:-5.1s;animation-duration:8.0s"></u><u class="tbc-st" style="left:58%;top:9%;animation-delay:-6.8s;animation-duration:5.0s"></u><u class="tbc-st" style="left:70%;top:6%;animation-delay:-1.5s;animation-duration:6.0s"></u><u class="tbc-st" style="left:81%;top:16%;animation-delay:-3.2s;animation-duration:7.0s"></u><u class="tbc-st" style="left:92%;top:8%;animation-delay:-4.9s;animation-duration:8.0s"></u><u class="tbc-st" style="left:14%;top:34%;animation-delay:-6.6s;animation-duration:5.0s"></u><u class="tbc-st" style="left:90%;top:38%;animation-delay:-1.3s;animation-duration:6.0s"></u><u class="tbc-st" style="left:26%;top:50%;animation-delay:-3.0s;animation-duration:7.0s"></u><u class="tbc-st" style="left:76%;top:48%;animation-delay:-4.7s;animation-duration:8.0s"></u></div>');
+    d.append(st);
+    return d;
+  }
+  // Put the member's uploaded photo inside the cover's golden medallion (position measured on the image, in % so it holds at every width).
+  window.paCoverPhoto = function (banner, url) {
+    if (!banner || !banner.classList || !banner.classList.contains('tb-cover')) return;
+    var st = banner.querySelector('.tbc-stage'); if (!st) return;
+    var old = st.querySelector('.tbc-photo'); if (old) old.remove();
+    if (!url || typeof url !== 'string' || (window.paAv && window.paAv.isBuiltin(url)) || !/^(https?:|\/)/.test(url)) return;
+    var w = document.createElement('div'); w.className = 'tbc-photo';
+    var im = document.createElement('img'); im.alt = ''; im.src = url;
+    im.onerror = function () { w.remove(); };
+    w.append(im); st.append(w);
+  };
+  // Live display name on the black marble plate (the image itself has no name). Auto-fits the plate width.
+  function fitName(box) {
+    var sp = box.firstChild; if (!sp) return;
+    box.style.setProperty('--fit', 1);
+    var w = sp.scrollWidth, bw = box.clientWidth;
+    if (w > bw && w > 0) box.style.setProperty('--fit', Math.max(0.28, bw / w * 0.98).toFixed(3));
+  }
+  window.paCoverName = function (banner, name) {
+    if (!banner || !banner.classList || !banner.classList.contains('tb-cover')) return;
+    var st = banner.querySelector('.tbc-stage'); if (!st) return;
+    var box = st.querySelector('.tbc-name');
+    name = (name || '').toString().trim().slice(0, 60);
+    if (!name) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.className = 'tbc-name'; box.append(document.createElement('span')); st.append(box); }
+    box.firstChild.textContent = name; box.classList.toggle('tbc-ar', /[\u0600-\u06FF]/.test(name)); box.setAttribute('role', 'img'); box.setAttribute('aria-label', name);
+    fitName(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitName(box); });
+    window.addEventListener('load', function () { fitName(box); }, { once: true });
+  };
+  window.paSetCoverNames = function (name) { document.querySelectorAll('.tb-cover').forEach(function (b) { window.paCoverName(b, name); }); };
   window.paBanner = function (titles, mini) {
     var t = top(titles), k = t ? KEY[t] : 'none', s = 'x' + (++uid);
+    if (k === 'founder' && !mini) return coverBanner(COVER_FX || /[?&]fx=1/.test(location.search));
     var parts = t ? ART[k](s) : plainArt(s);
     var d = document.createElement('div');
     d.className = 'tb tb-' + k + (mini ? ' tb-mini' : '');
@@ -116,6 +174,17 @@
     card.addEventListener('pointerleave', leave);
     card.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') leave(); });
     card.addEventListener('pointercancel', leave);
+  };
+  // founder-only moving halo around a photo ring: orbiting stars and drifting shapes
+  window.paFx = function (ring, titles) {
+    if (!ring) return;
+    var old = ring.querySelector('.fx-orbits'); if (old) old.remove();
+    ring.classList.remove('fx-on');
+    if (!titles || titles.indexOf('المؤسس') < 0) return;
+    ring.classList.add('fx-on');
+    var w = document.createElement('span'); w.className = 'fx-orbits'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<i class="fx-o fx-o1"><b></b></i><i class="fx-o fx-o2"><b></b></i><i class="fx-o fx-o3"><b></b></i><u class="fx-d fx-d1"></u><u class="fx-d fx-d2"></u><u class="fx-d fx-d3"></u>';
+    ring.append(w);
   };
   window.paTopTitle = top;
 })();

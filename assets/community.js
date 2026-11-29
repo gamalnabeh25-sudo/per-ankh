@@ -458,8 +458,8 @@
         sb.from('member_badges').select('badge,awarded_at').eq('member_id', id)
           .then(function (br) {
             if (br.data && br.data.length) {
-              mTitles = br.data.map(function (b) { return b.badge; }); mset();
-              if (window.paBanner && mBan) { var nb2 = window.paBanner(mTitles); mBan.replaceWith(nb2); mBan = nb2; }
+              mTitles = br.data.map(function (b) { return b.badge; }); mset(); if (window.paFx) window.paFx(mring, mTitles);
+              if (window.paBanner && mBan) { var nb2 = window.paBanner(mTitles); mBan.replaceWith(nb2); mBan = nb2; if (window.paCoverPhoto) window.paCoverPhoto(nb2, m.avatar_url); if (window.paCoverName) window.paCoverName(nb2, m.display_name); }
               var bs = el('div', 'co-meta co-badges');
               br.data.forEach(function (b) { bs.append(el('span', 'co-chip co-badge', b.badge)); });
               after.append(bs);
@@ -545,11 +545,16 @@
     var meBan = window.paBanner ? window.paBanner([]) : null;
     if (meBan) head.prepend(meBan);
     head.append(ident, body);
+    var gear = el('button', 'me-gear'); gear.type = 'button'; gear.setAttribute('aria-label', 'إعدادات حسابي'); gear.setAttribute('aria-expanded', 'false');
+    gear.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+    gear.addEventListener('click', function (e) { e.stopPropagation(); var o = head.classList.toggle('me-open'); gear.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('click', function (e) { if (head.classList.contains('me-open') && !acts.contains(e.target)) { head.classList.remove('me-open'); gear.setAttribute('aria-expanded', 'false'); } });
+    head.append(gear);
     host.replaceChildren(head);
     if (window.paTilt) window.paTilt(head);
     sb.from('profiles').select('avatar_url,is_public').eq('id', uid).maybeSingle().then(function (r) {
       if (r.data) {
-        meAvUrl = r.data.avatar_url || null; setAv();
+        meAvUrl = r.data.avatar_url || null; setAv(); if (window.paCoverPhoto && meBan) window.paCoverPhoto(meBan, meAvUrl);
         swIn.checked = r.data.is_public !== false; swIn.disabled = false; paintPriv();
       }
     }).catch(function () {});
@@ -559,8 +564,8 @@
     }).catch(function () {});
     sb.from('member_badges').select('badge').eq('member_id', uid).then(function (r) {
       (r.data || []).forEach(function (b) { stats.append(el('span', 'me-stat me-badge', b.badge)); });
-      meTitles = (r.data || []).map(function (b) { return b.badge; }); setAv();
-      if (window.paBanner && r.data && r.data.length) { var nb = window.paBanner(r.data.map(function (b) { return b.badge; })); if (meBan && meBan.parentNode) meBan.replaceWith(nb); meBan = nb; }
+      meTitles = (r.data || []).map(function (b) { return b.badge; }); setAv(); if (window.paFx) window.paFx(ring, meTitles);
+      if (window.paBanner && r.data && r.data.length) { var nb = window.paBanner(r.data.map(function (b) { return b.badge; })); if (meBan && meBan.parentNode) meBan.replaceWith(nb); meBan = nb; if (window.paCoverPhoto) window.paCoverPhoto(nb, meAvUrl); if (window.paCoverName) window.paCoverName(nb, currentName); }
     }).catch(function () {});
 
     function fill(dst, rows, empty, make) {

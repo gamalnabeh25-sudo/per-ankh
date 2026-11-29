@@ -11,6 +11,7 @@
   ];
   var BYTITLE = {}, BYKEY = {};
   TIERS.forEach(function (t) { BYTITLE[t.title] = t.key; BYKEY[t.key] = t; });
+  BYTITLE['المؤسس'] = 'guard';
   var V = '1';
   function file(tier, n) {
     var t = BYKEY[tier] || BYKEY.lotus;
@@ -18,7 +19,7 @@
     return '/assets/avatars/' + t.key + '-' + n + '.webp?v=' + V;
   }
   function top(titles) {
-    var ord = ['حارس بيت الحياة', 'كبير الكتبة', 'لوحة الكاتب', 'ريشة ماعت', 'الجعران الذهبي', 'وردة اللوتس'];
+    var ord = ['المؤسس', 'حارس بيت الحياة', 'كبير الكتبة', 'لوحة الكاتب', 'ريشة ماعت', 'الجعران الذهبي', 'وردة اللوتس'];
     for (var i = 0; i < ord.length; i++) if (titles && titles.indexOf(ord[i]) > -1) return ord[i];
     return null;
   }

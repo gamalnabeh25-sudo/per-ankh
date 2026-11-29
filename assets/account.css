@@ -205,3 +205,131 @@ body[data-cpage="leaderboard"] .co-points{font-size:15px;padding:5px 12px;border
 .acc-photo,.acc-av{object-fit:cover}
 .su-av-g{grid-template-columns:repeat(3,72px)!important;justify-content:center;gap:12px!important}
 .avg-grid{grid-template-columns:repeat(3,minmax(0,78px))!important;justify-content:center;gap:12px!important}
+
+/* ---------- founder (single account): moving sky + orbiting halo ---------- */
+.tb-aurora{animation:tbAur 9s ease-in-out infinite alternate}.tb-aurora2{animation-duration:13s}
+@keyframes tbAur{from{transform:translateX(-40px);opacity:.5}to{transform:translateX(60px);opacity:1}}
+.tb-skydrift{animation:tbSky 40s linear infinite}
+@keyframes tbSky{to{transform:translateX(-640px)}}
+.tb-orbit{animation:tbSpin 14s linear infinite}.tb-orbit2{animation-duration:22s;animation-direction:reverse}
+.tb-shoot{transform:translate(700px,-10px);animation:tbShoot 7s ease-in infinite}.tb-shoot2{animation-delay:3.4s;animation-duration:9s}
+@keyframes tbShoot{0%{transform:translate(640px,0);opacity:0}6%{opacity:1}22%{transform:translate(260px,88px);opacity:0}100%{transform:translate(260px,88px);opacity:0}}
+.acc-ring.fx-on,.tb-ring.fx-on{overflow:visible;box-shadow:0 0 0 4px rgba(10,18,48,.9),0 0 26px rgba(127,224,255,.5),0 0 48px rgba(246,221,154,.35)}
+.fx-orbits{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fx-o{position:absolute;inset:-16px;border-radius:50%;animation:tbSpin 9s linear infinite;border:1px dashed rgba(246,221,154,.35)}
+.fx-o b{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;background:#fff0bf;border-radius:50%;box-shadow:0 0 10px 3px rgba(255,226,140,.9)}
+.fx-o2{inset:-28px;animation-duration:15s;animation-direction:reverse;border-color:rgba(127,224,255,.3)}
+.fx-o2 b{background:#7fe0ff;box-shadow:0 0 10px 3px rgba(127,224,255,.9);width:7px;height:7px}
+.fx-o3{inset:-40px;animation-duration:24s;border-color:rgba(255,209,240,.25)}
+.fx-o3 b{background:#ffd1f0;box-shadow:0 0 9px 3px rgba(255,209,240,.8);width:6px;height:6px;border-radius:1px;transform:rotate(45deg)}
+.fx-d{position:absolute;width:8px;height:8px;background:#f6dd9a;transform:rotate(45deg);opacity:0;animation:fxDrift 6s ease-in-out infinite}
+.fx-d1{left:-30px;top:60%}.fx-d2{right:-34px;top:25%;animation-delay:-2s;background:#7fe0ff}.fx-d3{left:50%;bottom:-40px;animation-delay:-4s;background:#ffd1f0}
+@keyframes fxDrift{0%{opacity:0;translate:0 10px}40%{opacity:.95}100%{opacity:0;translate:10px -34px}}
+.acc-hero.has-tb{padding-top:150px;overflow:hidden;border-radius:16px;margin:-4px -4px 0}
+.acc-hero.has-tb .tb{height:150px}
+.acc-hero.has-tb>*:not(.tb){position:relative;z-index:1}
+.acc-hero.has-tb .acc-ring{margin-top:-50px;box-shadow:0 0 0 5px #0b1c32,0 10px 28px rgba(0,0,0,.55)}
+.acc-hero.has-tb .acc-name{text-shadow:0 2px 10px #000}
+.acc-hero.has-tb.founder{overflow:visible}.acc-hero.has-tb.founder .tb{border-radius:16px 16px 0 0}
+@media (prefers-reduced-motion:reduce){.fx-o,.fx-d,.tb-orbit,.tb-skydrift,.tb-aurora,.tb-shoot{animation:none!important}}
+.acc-hero.has-tb .tb-l3{translate:0 -22%}
+
+/* ---------- founder cover image (his own design, shown whole; image never cropped) ---------- */
+.tb.tb-cover{position:relative;inset:auto;height:auto;overflow:hidden;display:block;background:#06091a}
+.tb.tb-cover::after{display:none}
+.tbc-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.65) saturate(1.2)}
+.tbc-stage{position:relative;margin:0 auto;width:min(100%,820px);aspect-ratio:1301/883;overflow:hidden}
+.tbc-img{display:block;width:100%;height:100%;object-fit:cover}
+.tbh:has(.tb-cover){--bh:auto}
+.tbh:has(.tb-cover) .tb-ident{height:auto;margin-top:-58px;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0 16px 16px;background:none;text-align:center}
+.tbh:has(.tb-cover) .tb-ring{width:96px;height:96px}
+.tbh:has(.tb-cover) .tb-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.tbh:has(.tb-cover) .tb-label{display:none}
+.acc-hero.has-tb:has(.tb-cover){padding-top:0}
+.acc-hero.has-tb:has(.tb-cover) .acc-ring{margin-top:-52px}
+.acc-hero.has-tb:has(.tb-cover) .tb{height:auto}
+.acc-hero.has-tb:has(.tb-cover) .tb-l3{translate:none}
+@media(max-width:600px){.tbh:has(.tb-cover){--bh:auto}.tbh:has(.tb-cover) .tb-ring{width:84px;height:84px}.tbh:has(.tb-cover) .tb-ident{margin-top:-48px}}
+/* optional animated overlay: slow star twinkle + soft glow behind the medallion only */
+.tbc-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tbc-fx i,.tbc-fx u{position:absolute;display:block}
+.tbc-glow{left:50%;top:37%;width:56%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.30) 0%,rgba(190,130,255,.16) 38%,transparent 68%);mix-blend-mode:screen;animation:tbcGlow 7s ease-in-out infinite}
+@keyframes tbcGlow{0%,100%{opacity:.25}50%{opacity:.9}}
+.tbc-st{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,246,216,.9) 30%,transparent 70%);box-shadow:0 0 7px 2px rgba(255,240,190,.55);opacity:0;animation:tbcSt 6s ease-in-out infinite}
+@keyframes tbcSt{0%,100%{opacity:0;scale:.6}50%{opacity:.95;scale:1.15}}
+@media (prefers-reduced-motion:reduce){.tbc-fx *{animation:none!important}.tbc-glow{opacity:.45}.tbc-st{opacity:0}}
+.tbc-stage{translate:calc(var(--px,0)*-6px) calc(var(--py,0)*-3px);scale:1.02;transition:translate .25s ease-out}
+.tbc-bg{translate:calc(var(--px,0)*8px) calc(var(--py,0)*5px)}
+
+/* photo sits just under the cover (small overlap on water only); no orbit rings for the cover version */
+.tbh:has(.tb-cover) .tb-ident{margin-top:-14px}
+.tbh:has(.tb-cover) .tb-ring.fx-on .fx-orbits,.acc-hero:has(.tb-cover) .acc-ring.fx-on .fx-orbits{display:none}
+.tbh:has(.tb-cover) .tb-ring.fx-on,.acc-hero:has(.tb-cover) .acc-ring.fx-on{box-shadow:0 0 0 3px #0a1b30,0 0 22px rgba(246,221,154,.45)}
+.acc-hero.has-tb:has(.tb-cover) .acc-ring{margin-top:-14px}
+@media(max-width:600px){.tbh:has(.tb-cover) .tb-ident{margin-top:-12px}}
+
+/* ---- cover v2: full image at full card width, no side fill, no crop, compact below ---- */
+.tbc-bg{display:none}
+.tb.tb-cover{background:none}
+.tbc-stage{width:100%;translate:none!important;scale:none!important;transition:none}
+.tbh:has(.tb-cover) .tb-ident{margin-top:-48px;align-items:flex-start;justify-content:flex-start;flex-direction:row;padding:0 4.5%;gap:0}
+.tbh:has(.tb-cover) .tb-ring{width:96px;height:96px}
+.tbh:has(.tb-cover) .tb-after{padding:10px 24px 18px!important}
+.tbh:has(.tb-cover) .me-sub{display:none}
+.tbh:has(.tb-cover) .me-stats{margin:0 0 8px}
+.acc-hero.has-tb:has(.tb-cover){padding-bottom:0}
+.acc-hero.has-tb:has(.tb-cover) .acc-ring{margin:-40px 4.5% 0 auto;width:80px;height:80px;position:relative;z-index:3}
+.acc-hero.has-tb:has(.tb-cover) .acc-name,.acc-hero.has-tb:has(.tb-cover) .acc-mail{display:none}
+.acc-hero.has-tb:has(.tb-cover) .acc-hint{margin-top:-30px;padding:0 4.5% 0 100px;text-align:start}
+@media(max-width:600px){
+ .tbh:has(.tb-cover) .tb-ring{width:68px;height:68px}
+ .tbh:has(.tb-cover) .tb-ident{margin-top:-34px;padding:0 4%}
+ .tbh:has(.tb-cover) .tb-after{padding:6px 14px 14px!important}
+ .acc-hero.has-tb:has(.tb-cover) .acc-ring{width:64px;height:64px;margin-top:-32px}
+}
+
+/* ---- cover v3: member photo inside the medallion; no separate avatar ---- */
+.tbc-photo{position:absolute;left:37.45%;top:22.17%;width:25.2%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1a0f3a}
+.tbc-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.tbc-photo::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 14px 4px rgba(25,8,50,.55),inset 0 0 0 1px rgba(255,220,140,.35)}
+.tbh:has(.tb-cover) .tb-ident{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0}
+.tbh:has(.tb-cover) .tb-after{padding:12px 20px 16px!important}
+.acc-hero.has-tb:has(.tb-cover) .acc-ring{position:absolute;inset-inline-end:8px;top:8px;margin:0;width:40px;height:40px;padding:0;background:none;box-shadow:none}
+.acc-hero.has-tb:has(.tb-cover) .acc-ring .acc-photo{display:none}
+.acc-hero.has-tb:has(.tb-cover) .acc-cam{inset-inline-end:0;bottom:auto;top:0}
+.acc-hero.has-tb:has(.tb-cover) .acc-hint{margin:6px 0 0;padding:0 10px;text-align:center}
+@media(max-width:600px){.acc-hero.has-tb:has(.tb-cover) .acc-ring{width:40px;height:40px;margin:0}.tbh:has(.tb-cover) .tb-after{padding:10px 14px 14px!important}}
+
+/* ---- cover v4: points + badges as gold glass pills inside the image (profile page) ---- */
+.me-card.tbh:has(.tb-cover){container-type:inline-size;position:relative}
+.me-card.tbh:has(.tb-cover) .tb-after{padding:0!important}
+.me-card.tbh:has(.tb-cover) .me-stats{position:absolute;left:4%;right:4%;bottom:2.4%;margin:0;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:1.1cqw;z-index:4}
+.me-card.tbh:has(.tb-cover) .me-stat{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;margin:0;font-size:clamp(8px,1.55cqw,16px);line-height:1.1;padding:.5em 1.1em;border-radius:99px;color:#fff3cf;font-weight:700;background:linear-gradient(180deg,rgba(40,28,80,.62),rgba(12,10,36,.72));border:1px solid rgba(240,205,120,.75);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.me-card.tbh:has(.tb-cover) .me-stat b{font-size:1.12em;color:#ffe08a}
+.me-card.tbh:has(.tb-cover) .me-sub{display:none}
+.me-card.tbh:has(.tb-cover) .me-actions{position:relative;z-index:4;margin:0;padding:10px 4%}
+@media(max-width:600px){.me-card.tbh:has(.tb-cover) .me-stats{gap:1.4cqw;bottom:2%}.me-card.tbh:has(.tb-cover) .me-stat{font-size:clamp(7px,2.7cqw,12px);padding:.4em .8em}}
+
+/* ---- cover v5: live display name on the marble plate ---- */
+@font-face{font-family:'PAKufi';src:url(/assets/fonts/noto-kufi-xb.woff) format('woff');font-weight:800;font-display:swap}
+.tbc-stage{container-type:inline-size}
+.tbc-name{position:absolute;left:34.2%;width:31.8%;top:62%;height:15%;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:2;pointer-events:none;--fit:1}
+.tbc-name span{display:block;white-space:nowrap;font-family:PAKufi,'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:calc(5.1cqw*var(--fit));line-height:1.5;padding:0 .1em;background:linear-gradient(180deg,#fff6cf 0%,#f3d37a 38%,#c9962f 70%,#8f6420 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .06em .05em rgba(0,0,0,.85)) drop-shadow(0 0 .22em rgba(255,200,90,.35))}
+
+/* name font: Aref Ruqaa (Arabic calligraphy, OFL) + Cinzel (Latin capitals, OFL) under one family */
+@font-face{font-family:'PAName';src:url(/assets/fonts/aref-ruqaa-bold.woff) format('woff');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'PAName';src:url(/assets/fonts/cinzel-bold.woff) format('woff');font-weight:700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF}
+.tbc-name span{font-family:PAName,'Noto Kufi Arabic',serif;font-weight:700;font-size:calc(6.2cqw*var(--fit));letter-spacing:.01em}
+.tbc-name.tbc-ar span{font-size:calc(9cqw*var(--fit))}
+.tb.tb-cover{width:100%;justify-self:stretch}
+.me-card.tbh:has(.tb-cover){justify-items:stretch!important}
+
+/* gear + settings popover (cover mode only) */
+.me-gear{display:none}
+.tbh:has(.tb-cover){position:relative}
+.tbh:has(.tb-cover) .me-gear{display:grid;place-items:center;position:absolute;top:12px;inset-inline-end:12px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,215,130,.55);background:rgba(18,12,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6d98b;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .35s ease,background .3s}
+.tbh:has(.tb-cover) .me-gear svg{width:20px;height:20px}
+.tbh:has(.tb-cover) .me-gear:hover,.tbh.me-open .me-gear{background:rgba(40,28,60,.8);transform:rotate(45deg)}
+.me-card.tbh:has(.tb-cover) .me-actions{display:none;padding:12px;position:absolute;top:58px;inset-inline-end:12px;z-index:6;flex-direction:column;align-items:stretch;gap:8px;min-width:200px;padding:12px;border-radius:14px;border:1px solid rgba(255,215,130,.4);background:rgba(14,10,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.me-card.tbh.me-open:has(.tb-cover) .me-actions{display:flex}
+.me-card.tbh:has(.tb-cover) .tb-after{position:static;z-index:auto}

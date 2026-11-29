@@ -116,7 +116,7 @@
     return d;
   }
   // Cover for every member except the founder: original night-sky art, golden medallion (member photo) and plaque (member name). Swap MEMBER_COVER for new art with the same layout.
-  var MEMBER_COVER = '/assets/member-cover/cover.svg?v=1';
+  var MEMBER_COVER = '/assets/member-cover/cover.webp?v=2';
   function memberCover(title) {
     var d = document.createElement('div');
     d.className = 'tb tb-cover tb-cover-member';

@@ -333,3 +333,8 @@ body[data-cpage="leaderboard"] .co-points{font-size:15px;padding:5px 12px;border
 .me-card.tbh:has(.tb-cover) .me-actions{display:none;padding:12px;position:absolute;top:58px;inset-inline-end:12px;z-index:6;flex-direction:column;align-items:stretch;gap:8px;min-width:200px;padding:12px;border-radius:14px;border:1px solid rgba(255,215,130,.4);background:rgba(14,10,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .me-card.tbh.me-open:has(.tb-cover) .me-actions{display:flex}
 .me-card.tbh:has(.tb-cover) .tb-after{position:static;z-index:auto}
+
+/* ---- member cover (every member except the founder) ---- */
+.tb-cover-member .tbc-img{object-fit:cover}
+.tbc-title{position:absolute;left:34.2%;width:31.8%;top:79.5%;text-align:center;z-index:2;pointer-events:none;font-family:PAName,'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;font-weight:700;font-size:clamp(7px,1.7cqw,15px);letter-spacing:.03em;color:#ffe9a8;text-shadow:0 1px 6px #000,0 0 12px rgba(255,200,100,.35);white-space:nowrap}
+.tb-cover-member .tbc-photo{background:#150a34}

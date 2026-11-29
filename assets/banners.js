@@ -115,12 +115,27 @@
     d.append(st);
     return d;
   }
+  // Cover for every member except the founder: original night-sky art, golden medallion (member photo) and plaque (member name). Swap MEMBER_COVER for new art with the same layout.
+  var MEMBER_COVER = '/assets/member-cover/cover.svg?v=1';
+  function memberCover(title) {
+    var d = document.createElement('div');
+    d.className = 'tb tb-cover tb-cover-member';
+    d.setAttribute('aria-hidden', 'true');
+    var st = document.createElement('div'); st.className = 'tbc-stage';
+    var im = document.createElement('img'); im.className = 'tbc-img'; im.src = MEMBER_COVER; im.alt = '';
+    st.append(im);
+    if (title) { var tt = document.createElement('div'); tt.className = 'tbc-title'; tt.textContent = title; st.append(tt); }
+    d.append(st);
+    return d;
+  }
   // Put the member's uploaded photo inside the cover's golden medallion (position measured on the image, in % so it holds at every width).
   window.paCoverPhoto = function (banner, url) {
     if (!banner || !banner.classList || !banner.classList.contains('tb-cover')) return;
     var st = banner.querySelector('.tbc-stage'); if (!st) return;
     var old = st.querySelector('.tbc-photo'); if (old) old.remove();
-    if (!url || typeof url !== 'string' || (window.paAv && window.paAv.isBuiltin(url)) || !/^(https?:|\/)/.test(url)) return;
+    if (banner.classList.contains('tb-cover-member') && window.paAv) url = window.paAv.src(url, []);
+    else if (!url || typeof url !== 'string' || (window.paAv && window.paAv.isBuiltin(url)) || !/^(https?:|\/)/.test(url)) return;
+    if (!url) return;
     var w = document.createElement('div'); w.className = 'tbc-photo';
     var im = document.createElement('img'); im.alt = ''; im.src = url;
     im.onerror = function () { w.remove(); };
@@ -144,11 +159,14 @@
     fitName(box);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitName(box); });
     window.addEventListener('load', function () { fitName(box); }, { once: true });
+    [300, 900, 2200].forEach(function (ms) { setTimeout(function () { if (box.isConnected) fitName(box); }, ms); });
+    if (window.ResizeObserver && !box._ro) { box._ro = new ResizeObserver(function () { fitName(box); }); box._ro.observe(box); }
   };
   window.paSetCoverNames = function (name) { document.querySelectorAll('.tb-cover').forEach(function (b) { window.paCoverName(b, name); }); };
   window.paBanner = function (titles, mini) {
     var t = top(titles), k = t ? KEY[t] : 'none', s = 'x' + (++uid);
     if (k === 'founder' && !mini) return coverBanner(COVER_FX || /[?&]fx=1/.test(location.search));
+    if (!mini) return memberCover(t);
     var parts = t ? ART[k](s) : plainArt(s);
     var d = document.createElement('div');
     d.className = 'tb tb-' + k + (mini ? ' tb-mini' : '');

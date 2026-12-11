@@ -28,9 +28,10 @@ fetch('assets/gallery/'+SLUG+'.json').then(r=>r.json()).then(d=>{D=d;
  document.getElementById('cnt').textContent=d.items.length+' صورة';
  const g=document.getElementById('grid');
  g.innerHTML=d.items.map((it,k)=>'<button class="cell" data-k="'+k+'" aria-label="صورة '+(k+1)+' من '+d.items.length+'" style="aspect-ratio:'+it.w+'/'+it.h+'"><img src="'+it.thumb+'" width="'+it.w+'" height="'+it.h+'" loading="'+(k<6?'eager':'lazy')+'" decoding="async" alt=""></button>').join('');
- document.getElementById('srcs').innerHTML=d.items.map(it=>'<li><b>'+esc(it.title.replace(/^File:/,''))+'</b> — '+esc(it.artist||'غير مذكور')+' — '+esc(it.lic)+' — <a href="'+esc(it.source)+'" target="_blank" rel="noopener">صفحة الملف</a></li>').join('');
+ document.getElementById('srcs').innerHTML=d.items.map((it,k)=>'<li><b>صورة '+(k+1)+'</b> — '+esc(it.artist||'غير مذكور')+' — '+esc(it.lic)+' — <a href="'+esc(it.source)+'" target="_blank" rel="noopener">صفحة الملف</a></li>').join('');
  const tb=d.items.reduce((a,b)=>a+b.kb_thumb,0),fb=d.items.reduce((a,b)=>a+b.kb,0);
  document.getElementById('wt').textContent='الوزن: '+fb+' كيلوبايت للصور الكاملة، '+tb+' كيلوبايت للمصغرات.';
  g.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>open(+c.dataset.k)));
- const h=location.hash.match(/i=(\d+)/)||(Q.get('i')?[0,Q.get('i')]:null);if(h){open(+h[1]-1);if(/rec=1/.test(location.hash)||Q.get('rec')==='1')rec.classList.add('on');}
+ const iP=Q.get('i')||((location.hash.match(/i=(\d+)/)||[])[1]);
+ if(iP){open(+iP-1);if(Q.get('rec')==='1'||/rec=1/.test(location.hash))rec.classList.add('on');}
 }).catch(()=>{document.getElementById('ttl').textContent='لم يتم تحميل المعرض';});

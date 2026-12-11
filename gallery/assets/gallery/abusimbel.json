@@ -17,31 +17,13 @@
    "title": "File:Abu Simbel Temple 2022.jpg",
    "desc": "واجهة معبد أبو سمبل، أسوان، مصر",
    "date": "2022-11-07",
-   "desc_ar": "واجهة المعبد الكبير.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_Temple_2022.jpg"
+   "desc_ar": "واجهة المعبد الكبير بتماثيله الأربعة الجالسة، وأحدها منهار منذ زلزال قديم.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   },
   {
    "id": "abusimbel-02",
    "file": "assets/gallery/img/abusimbel-02.webp",
    "thumb": "assets/gallery/img/abusimbel-02-480.webp",
-   "w": 1280,
-   "h": 960,
-   "kb": 169,
-   "kb_thumb": 23,
-   "lic": "CC BY-SA 4.0",
-   "artist": "Hatem Moushir",
-   "credit": "Own work",
-   "source": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_temples_,_photo_by_Hatem_Moushir_16.jpg",
-   "title": "File:Abu Simbel temples , photo by Hatem Moushir 16.jpg",
-   "desc": "This is a photo of a monument in Egypt identified by the ID",
-   "date": "2017-01-31 15:01:47",
-   "desc_ar": "المعبد الكبير.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_temples_,_photo_by_Hatem_Moushir_16.jpg"
-  },
-  {
-   "id": "abusimbel-03",
-   "file": "assets/gallery/img/abusimbel-03.webp",
-   "thumb": "assets/gallery/img/abusimbel-03-480.webp",
    "w": 1280,
    "h": 731,
    "kb": 123,
@@ -53,13 +35,13 @@
    "title": "File:Abu Simbel great temple 02.jpg",
    "desc": "Great Temple of Abu Simbel",
    "date": "2010-03-09",
-   "desc_ar": "المعبد الكبير من أمام الواجهة.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_great_temple_02.jpg"
+   "desc_ar": "جانب الواجهة المنحوتة في الصخر.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   },
   {
-   "id": "abusimbel-04",
-   "file": "assets/gallery/img/abusimbel-04.webp",
-   "thumb": "assets/gallery/img/abusimbel-04-480.webp",
+   "id": "abusimbel-03",
+   "file": "assets/gallery/img/abusimbel-03.webp",
+   "thumb": "assets/gallery/img/abusimbel-03-480.webp",
    "w": 1280,
    "h": 960,
    "kb": 217,
@@ -71,13 +53,13 @@
    "title": "File:Abu Simbel 21.jpg",
    "desc": "Complexo arqueológico de Abu Simbel, com dois templos construídos por ordem do faraó Ramsés II no século XIII a.C. durante a XIX dinastia: um maior, dedicado ao faraó Ramsés II e aos deuses Rá (Ra-Harakhty), Ptah e Amun, e um menor, dedicado à deusa Hathor, personificada por Nefertari, a mais amada ",
    "date": "2018-01-07 04:15:35",
-   "desc_ar": "المعبد الصغير، معبد نفرتاري.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_21.jpg"
+   "desc_ar": "المعبد الصغير المكرس لحتحور وللملكة نفرتاري، وعلى واجهته تماثيلها الضخمة.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   },
   {
-   "id": "abusimbel-05",
-   "file": "assets/gallery/img/abusimbel-05.webp",
-   "thumb": "assets/gallery/img/abusimbel-05-480.webp",
+   "id": "abusimbel-04",
+   "file": "assets/gallery/img/abusimbel-04.webp",
+   "thumb": "assets/gallery/img/abusimbel-04-480.webp",
    "w": 1280,
    "h": 1067,
    "kb": 198,
@@ -89,13 +71,13 @@
    "title": "File:1964 bis 1968 wurde der große Tempel von Abu Simbel in mehr als tausend Blöcke zerlegt und 65 Meter höher wieder aufgebaut. 03.jpg",
    "desc": "Interior of the Great Temple of Abu Simbel.",
    "date": "12.-27.2025",
-   "desc_ar": "من داخل المعبد الكبير.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:1964_bis_1968_wurde_der_gro%C3%9Fe_Tempel_von_Abu_Simbel_in_mehr_als_tausend_Bl%C3%B6cke_zerlegt_und_65_Meter_h%C3%B6her_wieder_aufgebaut._03.jpg"
+   "desc_ar": "تماثيل الملك على جانبي الصالة الرئيسية المؤدية إلى قدس الأقداس.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   },
   {
-   "id": "abusimbel-06",
-   "file": "assets/gallery/img/abusimbel-06.webp",
-   "thumb": "assets/gallery/img/abusimbel-06-480.webp",
+   "id": "abusimbel-05",
+   "file": "assets/gallery/img/abusimbel-05.webp",
+   "thumb": "assets/gallery/img/abusimbel-05-480.webp",
    "w": 1280,
    "h": 961,
    "kb": 128,
@@ -107,13 +89,13 @@
    "title": "File:Großer Tempel (Abu Simbel) Kleine Pfeilerhalle 01.jpg",
    "desc": "Blick nach Westen zum Allerheiligsten aus der kleinen Pfeilerhalle im großen Tempel von Abu Simbel, Ägypten",
    "date": "2019-10-25",
-   "desc_ar": "القاعة الصغرى ذات الأعمدة داخل المعبد الكبير.",
+   "desc_ar": "من داخل المعبد الكبير.",
    "desc_src": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Tempel_(Abu_Simbel)_Kleine_Pfeilerhalle_01.jpg"
   },
   {
-   "id": "abusimbel-07",
-   "file": "assets/gallery/img/abusimbel-07.webp",
-   "thumb": "assets/gallery/img/abusimbel-07-480.webp",
+   "id": "abusimbel-06",
+   "file": "assets/gallery/img/abusimbel-06.webp",
+   "thumb": "assets/gallery/img/abusimbel-06-480.webp",
    "w": 1280,
    "h": 854,
    "kb": 250,
@@ -125,13 +107,13 @@
    "title": "File:1964 bis 1968 wurde der große Tempel von Abu Simbel in mehr als tausend Blöcke zerlegt und 65 Meter höher wieder aufgebaut. 33.jpg",
    "desc": "Interior of the Great Temple of Abu Simbel.",
    "date": "12.-27.2025",
-   "desc_ar": "من داخل المعبد الكبير.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:1964_bis_1968_wurde_der_gro%C3%9Fe_Tempel_von_Abu_Simbel_in_mehr_als_tausend_Bl%C3%B6cke_zerlegt_und_65_Meter_h%C3%B6her_wieder_aufgebaut._33.jpg"
+   "desc_ar": "قدس الأقداس حيث تجلس أربعة معبودات: آمون رع، ورع حورآختي، وبتاح، ورمسيس الثاني.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   },
   {
-   "id": "abusimbel-08",
-   "file": "assets/gallery/img/abusimbel-08.webp",
-   "thumb": "assets/gallery/img/abusimbel-08-480.webp",
+   "id": "abusimbel-07",
+   "file": "assets/gallery/img/abusimbel-07.webp",
+   "thumb": "assets/gallery/img/abusimbel-07-480.webp",
    "w": 1280,
    "h": 962,
    "kb": 158,
@@ -143,8 +125,8 @@
    "title": "File:Abu Simbel Tempel 01.jpg",
    "desc": "Tempel von Abu Simbel vom Nassersee, Ägypten",
    "date": "2019-10-24",
-   "desc_ar": "المعبد الكبير من جهة بحيرة ناصر.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_Tempel_01.jpg"
+   "desc_ar": "المعبد الكبير من جهة بحيرة ناصر؛ نُقل المعبدان من موقعهما عام 1968 بعد بناء السد العالي.",
+   "desc_src": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel"
   }
  ]
 }

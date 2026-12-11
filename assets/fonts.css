@@ -1,0 +1,24 @@
+/* Per Ankh — the faces the site declares, served by the site. */
+@font-face{
+  font-family:"Noto Naskh Arabic";
+  src:url("/assets/fonts/noto-naskh-var.woff2") format("woff2-variations"),
+      url("/assets/fonts/noto-naskh-var.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Per Ankh Translit";
+  src:url("/assets/fonts/gentium-translit.woff2") format("woff2");
+  unicode-range:U+02BE-02BF,U+1E0F,U+1E25,U+1E2B,U+1E6F,U+1E96,U+A722-A725;
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:Amiri;
+  src:url("/assets/fonts/amiri-700.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}

@@ -227,7 +227,11 @@ def main(argv):
             problems.append('home page has a king the list does not: %s' % hp_base[key])
         for key in sorted(set(idx_base) - set(hp_base)):
             problems.append('the list has a king the home page does not: %s' % idx_base[key])
-        notes = ['name differs only in brackets: home page «%s», list «%s»'
+        # A king's own page carries the full name with the prenomen in
+        # brackets; a list of a hundred and fifty names uses the short form,
+        # because the brackets repeat on every line and stop being
+        # information. The difference is deliberate: do not "fix" it.
+        notes = ['name differs only in brackets, on purpose: home page «%s», list «%s»'
                  % (hp_base[k], idx_base[k])
                  for k in sorted(set(hp_base) & set(idx_base)) if hp_base[k] != idx_base[k]]
 

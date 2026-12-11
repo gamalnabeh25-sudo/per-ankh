@@ -1,0 +1,63 @@
+{
+ "funerary": {
+  "file": "assets/museum/funerary.webp",
+  "subject_ar": "أوانٍ كانوبية من الحجر الجيري",
+  "commons_title": "File:Ancient Egypt Alabaster Canopic Jars (27799088613).jpg",
+  "author": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAncient_Egypt_Alabaster_Canopic_Jars_%2827799088613%29.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "relief": {
+  "file": "assets/museum/relief.webp",
+  "subject_ar": "نقش بارز من الحجر الجيري",
+  "commons_title": "File:Ancient Egypt Limestone Bas-Relief (28144640210).jpg",
+  "author": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AAncient_Egypt_Limestone_Bas-Relief_%2828144640210%29.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "architecture": {
+  "file": "assets/museum/architecture.webp",
+  "subject_ar": "تيجان أعمدة في الكرنك",
+  "commons_title": "File:Column Remnants, Precinct of Amun-Ra, Karnak Temple, Luxor, LG, EGY (48009506688).jpg",
+  "author": "Warren LeMay from Chicago, IL, United States",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AColumn_Remnants%2C_Precinct_of_Amun-Ra%2C_Karnak_Temple%2C_Luxor%2C_LG%2C_EGY_%2848009506688%29.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "psmask": {
+  "file": "assets/museum/psmask.webp",
+  "subject_ar": "قناع بسوسنيس الأول الذهبي",
+  "commons_title": "File:Cairo Egyptian Museum Funerary mask of Psusennes I.jpg",
+  "author": "unknown",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACairo_Egyptian_Museum_Funerary_mask_of_Psusennes_I.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "pscoffin": {
+  "file": "assets/museum/pscoffin.webp",
+  "subject_ar": "تابوت بسوسنيس الأول الفضي",
+  "commons_title": "File:Silver Sarcophagus of Psusennes I.jpg",
+  "author": "DrMoschi",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASilver_Sarcophagus_of_Psusennes_I.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "_rejected": {
+  "royal": "colossus photographed inside a museum hall, cases and glass in frame",
+  "gods": "visitors visible behind the statue",
+  "khafre": "two visitors standing in the frame",
+  "rahotep": "shot through a display case, reflections and frame edges"
+ }
+}

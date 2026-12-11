@@ -57,6 +57,18 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-credits table{width:100%;border-collapse:collapse;font-size:14px}
 .pa-credits th,.pa-credits td{text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);color:var(--text-2)}
 .pa-credits a{color:var(--teal-500)}
+.pa-mapcard{margin:18px 0;background:var(--ink-800);border:1px solid var(--line-gold);border-radius:14px;padding:16px 18px}
+.pa-mapcard h2{margin:0 0 10px;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.1rem,1rem+.5vw,1.45rem);color:var(--gold-100)}
+.pa-mapcard ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pa-mapcard li{border-top:1px solid var(--line-soft);padding-top:12px}
+.pa-mapcard li:first-child{border-top:0;padding-top:0}
+.pa-mapcard .mc-site{font-weight:700;color:var(--gold-300);font-size:16.5px}
+.pa-mapcard .mc-mon{color:var(--text-1);font-size:15.5px;margin-top:4px}
+.pa-mapcard .mc-note{color:var(--text-3);font-size:14px;margin-top:4px}
+.pa-mapcard .mc-co{margin-top:8px;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.pa-mapcard a{color:var(--teal-500);text-decoration:none}
+.pa-mapcard .mc-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-500);color:var(--gold-100);font:inherit;font-size:15px}
+.pa-mapcard .mc-btn:hover{background:rgba(198,161,91,.12)}
 .pa-info{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-gold);background:transparent;color:var(--gold-300);opacity:.45;cursor:pointer;font-size:14px}
 .pa-info:hover,.pa-info:focus{opacity:1}
 @media(min-width:768px){.pa-hero{grid-template-columns:minmax(280px,44%) 1fr;padding:32px}.pa-hero-art img{max-width:480px}}
@@ -96,6 +108,50 @@ def render_section(n, sec, orig_blocks, audio_dir):
     return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
             '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
+
+
+def fmt_deg(v, hemi):
+    return ('%.5f' % abs(v)).rstrip('0').rstrip('.') + '° ' + hemi
+
+def map_card(slug, data):
+    """Map card for a king page. Explicit map.site_id / map.monument_id in the
+    king file wins; otherwise fall back to data/sites/kings-map.json. No entry
+    means no card at all."""
+    km_path = os.path.join(ROOT, 'data/sites/kings-map.json')
+    if not os.path.exists(km_path):
+        return ''
+    km = json.load(open(km_path, encoding='utf-8')).get('kings', {})
+    explicit = data.get('map') or {}
+    if explicit.get('site_id') or explicit.get('monument_id'):
+        entries = [explicit]
+    else:
+        entries = km.get(slug) or []
+    if not entries:
+        return ''
+    rows = []
+    for e in entries[:4]:
+        sid = e.get('site_id') or ''
+        site = html.escape(e.get('site_name_ar') or '')
+        if site and sid and os.path.isdir(os.path.join(ROOT, 'sites', sid)):
+            site = '<a href="../sites/%s/">%s</a>' % (html.escape(sid), site)
+        mon = e.get('monument_name_ar') or ''
+        mon_html = '<div class="mc-mon">%s</div>' % html.escape(mon) if mon else ''
+        note = e.get('note_ar') or ''
+        note_html = '<div class="mc-note">%s</div>' % html.escape(note) if note else ''
+        lat = e.get('monument_lat'); lng = e.get('monument_lng')
+        rec = e.get('monument_record_url') or e.get('coords_record_url') or ''
+        if lat is None:
+            c = e.get('coords') or {}
+            lat, lng = c.get('lat'), c.get('lng')
+            rec = rec or e.get('coords_record_url') or ''
+        co = ''
+        if lat is not None and lng is not None:
+            co = '<div class="mc-co"><span dir="ltr">%s</span> شمالًا، <span dir="ltr">%s</span> شرقًا%s</div>' % (
+                '%.5f°' % abs(lat), '%.5f°' % abs(lng),
+                (' · <a href="%s" rel="noopener" target="_blank">سجل الإحداثيات</a>' % html.escape(rec)) if rec else '')
+        btn = ('<a class="mc-btn" href="../map/?site=%s">افتح في الأطلس الأثري</a>' % html.escape(sid)) if sid else ''
+        rows.append('<li><div class="mc-site">%s</div>%s%s%s%s</li>' % (site, mon_html, note_html, co, btn))
+    return ('<section class="pa-mapcard" id="map"><h2>الموقع على الخريطة</h2><ul>%s</ul></section>' % ''.join(rows))
 
 def main(slug):
     data = json.load(open(os.path.join(ROOT, 'data/kings/%s.json' % slug), encoding='utf-8'))
@@ -149,7 +205,8 @@ def main(slug):
     tools = ('<div class="pa-tools"><button id="all" type="button">فتح الكل</button>'
             '<button id="none" type="button">إغلاق الكل</button></div>'
             )
-    article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + refs_block + '</div>' + credits + '</article>'
+    mcard = map_card(slug, data)
+    article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + mcard + refs_block + '</div>' + credits + '</article>'
     out = src[:a] + article + src[b:]
     if 'id="pa-standard"' in out:
         out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)

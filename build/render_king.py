@@ -65,7 +65,12 @@ def badge_class(b):
 
 def refs_sup(refs):
     if not refs: return ''
-    return '<sup>' + ''.join('<a href="#r%s">[%s]</a>' % (r, r) for r in refs) + '</sup>'
+    out = ''
+    for r in refs:
+        rid = str(r)
+        label = rid[1:] if rid.startswith('r') else rid
+        out += '<a href="#%s">[%s]</a>' % (rid, label)
+    return '<sup>' + out + '</sup>'
 
 def render_section(n, sec, orig_blocks, audio_dir):
     sid = sec['id']
@@ -82,7 +87,7 @@ def render_section(n, sec, orig_blocks, audio_dir):
     if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
-    return ('<details class="acc pa-sec" id="%s"><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
+    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
             '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
 
@@ -118,7 +123,7 @@ def main(slug):
             + '</div></header>')
 
     secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir) for i, s in enumerate(data['sections']))
-    refs = ''.join('<li id="r%s">%s%s</li>' % (r['id'], html.escape(r.get('citation','')),
+    refs = ''.join('<li id="%s">%s%s</li>' % (r['id'], html.escape(r.get('citation','')),
                     (' <a href="%s" rel="noopener">%s</a>' % (r['url'], html.escape(r['url']))) if r.get('url') else '')
                    for r in data.get('references', []))
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs

@@ -118,7 +118,7 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
                          '<a class="pa-photo-i" href="#image-credits" aria-label="sources">i</a></figure>'
                          % (f, html.escape(alt), ent.get('width') or 1400, ent.get('height') or 933))
     if sec.get('embed_src'):
-        body = ('<figure class="pa-embed" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
+        body = ('<figure class="pa-embed" data-pm="stage" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
                 % (sec.get('embed_ratio', '4 / 3'), html.escape(sec['embed_src']), html.escape(sec.get('embed_title', '')))) + body
     body = photo + body
     listen = ''

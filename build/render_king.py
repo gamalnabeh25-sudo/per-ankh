@@ -123,7 +123,24 @@ def map_card(slug, data):
     km = json.load(open(km_path, encoding='utf-8')).get('kings', {})
     explicit = data.get('map') or {}
     if explicit.get('site_id') or explicit.get('monument_id'):
-        entries = [explicit]
+        e = dict(explicit)
+        # fill names and sourced coordinates from the atlas so a king file only
+        # has to name the site or monument, never repeat numbers
+        sp = os.path.join(ROOT, 'data/sites/sites.json')
+        if os.path.exists(sp):
+            sites = json.load(open(sp, encoding='utf-8')).get('sites', [])
+            site = next((x for x in sites if x.get('id') == e.get('site_id')), None)
+            if site:
+                e.setdefault('site_name_ar', site.get('name_ar'))
+                e.setdefault('site_page', site.get('page'))
+                for m in site.get('monuments', []):
+                    if m.get('id') == e.get('monument_id'):
+                        e.setdefault('monument_name_ar', m.get('name_ar'))
+                        e.setdefault('monument_lat', m.get('lat'))
+                        e.setdefault('monument_lng', m.get('lng'))
+                        e.setdefault('monument_record_url', m.get('record_url'))
+                        break
+        entries = [e]
     else:
         entries = km.get(slug) or []
     if not entries:

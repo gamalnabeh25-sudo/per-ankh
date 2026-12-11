@@ -1,0 +1,130 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عارض 360°</title>
+<style>
+:root{--bg:#071321;--gold:#d8b56b;--gold2:#f0d79d;--teal:#55c4b5;--muted:#a9b7c5}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:#f5f1e8;
+font-family:'Noto Kufi Arabic',Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:20px;color:var(--gold2);margin:0 0 12px}
+.viewer{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(216,181,107,.22);
+background:radial-gradient(120% 90% at 60% 0%,#0f2a41,#081826 60%,#061220);aspect-ratio:2/1}
+@media(max-width:700px){.viewer{aspect-ratio:4/5}}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:10px;background:radial-gradient(120% 100% at 50% 20%,#12314a 0%,#0a1e31 55%,#061220 100%);cursor:pointer;transition:opacity .3s}
+.poster.hide{opacity:0;pointer-events:none}
+.poster b{color:var(--gold2);font-size:15px}
+.poster span{font-size:11.5px;color:var(--muted)}
+.play{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;
+justify-content:center;color:var(--gold2);font-size:22px;background:rgba(216,181,107,.10)}
+.bar{position:absolute;inset-inline:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px;
+background:linear-gradient(0deg,rgba(4,12,20,.75),transparent)}
+button{font:inherit;font-size:11.5px;color:var(--gold2);background:rgba(8,24,38,.75);
+border:1px solid rgba(216,181,107,.35);border-radius:999px;padding:7px 13px;cursor:pointer}
+button:hover{background:rgba(216,181,107,.16)}
+.miss{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;
+padding:24px;font-size:12.5px;color:var(--muted);line-height:1.9}
+.miss.on{display:flex}
+.sources{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.9}
+.sources h2{font-size:11.5px;color:var(--teal);margin:0 0 4px;font-weight:400}
+.sources a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(216,181,107,.35)}
+.sources li{margin:0 0 2px}
+</style></head><body><div class="wrap">
+<h1 id="ttl">عارض 360°</h1>
+<div class="viewer" id="v">
+  <canvas id="gl"></canvas>
+  <div class="poster" id="poster"><div class="play">▶</div><b>ابدأ الجولة</b><span>اسحب لتدوير المكان · لا شيء يدور من نفسه</span></div>
+  <div class="miss" id="miss">لا توجد صورة بانورامية معتمدة لهذا الموقع بعد. تظهر الخانة بحالتها الفارغة بدل صورة مؤقتة.</div>
+  <div class="bar" id="bar"><button id="reset">إعادة الضبط</button><button id="zoomIn">تقريب</button><button id="zoomOut">تبعيد</button></div>
+</div>
+<div class="sources" id="srcbox"></div>
+</div>
+<script src="../assets/vendor/three-3d.min.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var SITE   = q.get('site') || '';    /* atlas deep link: ?site=<id> */
+  var DIRECT = q.get('src')  || '';    /* direct file, for local testing only */
+
+  var host   = document.getElementById('v'), canvas = document.getElementById('gl');
+  var poster = document.getElementById('poster'), miss = document.getElementById('miss');
+  var bar    = document.getElementById('bar'), ttl = document.getElementById('ttl');
+  var srcbox = document.getElementById('srcbox');
+
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  else if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+
+  var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(72, 1, 0.1, 1100);
+  var lon = 0, lat = 0, fov = 72, started = false, dragging = false, last = {x:0, y:0}, mesh = null;
+
+  function resize(){ var w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = fov; camera.updateProjectionMatrix(); }
+  function apply(){ lat = Math.max(-85, Math.min(85, lat));
+    var phi = THREE.MathUtils.degToRad(90-lat), theta = THREE.MathUtils.degToRad(lon);
+    camera.lookAt(1000*Math.sin(phi)*Math.cos(theta), 1000*Math.cos(phi), 1000*Math.sin(phi)*Math.sin(theta)); }
+  window.addEventListener('resize', resize);
+
+  function empty(){ poster.style.display = 'none'; miss.classList.add('on'); bar.style.display = 'none'; }
+
+  function sources(meta){
+    var rows = [];
+    if (meta.photographer) rows.push('المصوّر: ' + esc(meta.photographer));
+    if (meta.licence)      rows.push('الترخيص: ' + esc(meta.licence));
+    if (meta.source_page)  rows.push('المصدر: <a href="' + esc(meta.source_page) + '" target="_blank" rel="noopener">' +
+                                      esc(meta.source_label || 'صفحة الصورة') + '</a>');
+    if (!rows.length) return;
+    srcbox.innerHTML = '<h2>المصادر</h2><ul><li>' + rows.join('</li><li>') + '</li></ul>';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function mount(src, meta){
+    var loader = new THREE.TextureLoader();
+    loader.load(src, function(t){
+      t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+      if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+      else if ('encoding' in t) t.encoding = THREE.sRGBEncoding;
+      var g = new THREE.SphereGeometry(500, 64, 40); g.scale(-1, 1, 1);
+      mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({map:t}));
+      scene.add(mesh);
+      if (meta && meta.title){ ttl.textContent = meta.title; document.title = meta.title + ' · عارض 360°'; }
+      if (meta) sources(meta);
+      resize(); apply(); renderer.render(scene, camera);
+    }, undefined, empty);
+  }
+
+  /* no site and no file: honest empty state, nothing else rendered */
+  if (!SITE && !DIRECT){ empty(); return; }
+  if (DIRECT){ mount(DIRECT, null); return; }
+
+  fetch('panoramas.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var s = (d && d.sites) ? d.sites[SITE] : null;
+    if (s && s.title){ ttl.textContent = s.title; document.title = s.title + ' · عارض 360°'; }
+    if (s && s.src) mount(s.src, s); else empty();
+  }).catch(empty);
+
+  poster.addEventListener('click', function(){ if (!mesh) return; started = true; poster.classList.add('hide'); });
+  canvas.addEventListener('pointerdown', function(e){ if (!started) return; dragging = true;
+    canvas.classList.add('drag'); last = {x:e.clientX, y:e.clientY};
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', function(e){ if (!dragging) return;
+    lon -= (e.clientX - last.x) * (fov / host.clientWidth);          /* direct, no easing */
+    lat += (e.clientY - last.y) * (fov / host.clientHeight);
+    last = {x:e.clientX, y:e.clientY}; apply(); });
+  window.addEventListener('pointerup', function(){ dragging = false; canvas.classList.remove('drag'); });
+  canvas.addEventListener('wheel', function(e){ e.preventDefault();
+    fov = Math.max(35, Math.min(95, fov + Math.sign(e.deltaY)*3)); camera.fov = fov; camera.updateProjectionMatrix(); },
+    {passive:false});
+  document.getElementById('reset').onclick   = function(){ lon = 0; lat = 0; fov = 72; camera.fov = fov; camera.updateProjectionMatrix(); apply(); };
+  document.getElementById('zoomIn').onclick  = function(){ fov = Math.max(35, fov-8); camera.fov = fov; camera.updateProjectionMatrix(); };
+  document.getElementById('zoomOut').onclick = function(){ fov = Math.min(95, fov+8); camera.fov = fov; camera.updateProjectionMatrix(); };
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') lon -= 4; if (e.key === 'ArrowRight') lon += 4;
+    if (e.key === 'ArrowUp') lat += 3;   if (e.key === 'ArrowDown') lat -= 3; apply(); });
+  (function loop(){ requestAnimationFrame(loop); if (mesh) renderer.render(scene, camera); })();
+})();
+</script></body></html>

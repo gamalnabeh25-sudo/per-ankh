@@ -21,15 +21,28 @@ INDEX = os.path.join(ROOT, 'data', 'kings', 'index.json')
 KINGS = os.path.join(ROOT, 'kings')
 
 
+REDIRECT = 'http-equiv="refresh"'
+
+
 def page_slugs():
-    """Every directory under kings/ that holds an index.html."""
-    out = set()
+    """Every directory under kings/ that holds a real page.
+
+    A directory holding a redirect stub is not a page: it is a 755-byte
+    noindex redirect to the king's real page, and it has no business in the
+    king list. Those are returned separately so the caller can report them
+    without failing on them.
+    """
+    pages, redirects = set(), set()
     if not os.path.isdir(KINGS):
-        return out
+        return pages, redirects
     for name in sorted(os.listdir(KINGS)):
-        if os.path.isfile(os.path.join(KINGS, name, 'index.html')):
-            out.add(name)
-    return out
+        index = os.path.join(KINGS, name, 'index.html')
+        if not os.path.isfile(index):
+            continue
+        with open(index, encoding='utf-8', errors='replace') as fh:
+            head = fh.read(2048)
+        (redirects if REDIRECT in head else pages).add(name)
+    return pages, redirects
 
 
 def load_index():
@@ -68,12 +81,24 @@ def main(argv):
             if not slug.startswith(want):
                 problems.append('slug does not carry its number: %s says %d' % (slug, num))
 
-    pages = page_slugs()
+    orders = {}
+    for slug, entry in slugs.items():
+        order = entry.get('order')
+        if not isinstance(order, int):
+            problems.append('index entry has no order key: %s' % slug)
+            continue
+        if order in orders:
+            problems.append('duplicate order %d: %s and %s' % (order, orders[order], slug))
+        orders[order] = slug
+
+    pages, redirects = page_slugs()
 
     for slug in sorted(pages - set(slugs)):
         problems.append('page with no index entry: kings/%s/' % slug)
-    for slug in sorted(set(slugs) - pages):
+    for slug in sorted(set(slugs) - pages - redirects):
         problems.append('index entry with no page: kings/%s/' % slug)
+    for slug in sorted(set(slugs) & redirects):
+        problems.append('index entry points at a redirect stub: kings/%s/' % slug)
 
     if problems:
         for p in problems:
@@ -83,8 +108,9 @@ def main(argv):
         return 1
 
     if not quiet:
-        print('OK  %d pages, %d index entries, same slugs both ways'
-              % (len(pages), len(slugs)))
+        print('OK  %d pages, %d index entries, same slugs both ways, %d unique order keys%s'
+              % (len(pages), len(slugs), len(orders),
+                 '' if not redirects else ' (%d redirect stub(s) skipped)' % len(redirects)))
     return 0
 
 

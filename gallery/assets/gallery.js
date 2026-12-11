@@ -7,6 +7,7 @@ function show(k){i=(k+D.items.length)%D.items.length;const it=D.items[i];
  im.src=it.file;im.alt=it.desc_ar||'';ct.textContent=(i+1)+' / '+D.items.length;
  let h='<h3>'+(it.desc_ar?((it.lvl==='site'?'وصف الموقع: ':'')+esc(it.desc_ar)):esc(D.ar))+'</h3>';
  if(it.desc_ar)h+='<div><a href="'+esc(it.desc_src)+'" target="_blank" rel="noopener">مصدر الوصف</a></div>';
+ if(it.note_ar)h+='<div style="opacity:.8;font-size:13px">'+esc(it.note_ar)+'</div>';
  h+='<div><span class="k">المؤلف:</span> '+esc(it.artist||'غير مذكور')+'</div>';
  h+='<div><span class="k">الرخصة:</span> '+esc(it.lic)+' · <a href="'+esc(it.source)+'" target="_blank" rel="noopener">صفحة الملف</a></div>';
  rec.innerHTML=h;}

@@ -4,7 +4,7 @@
 - gallery/index.html : صفحة واحدة تقرأ المعرض من الرابط، مثال gallery/?m=karnak و gallery/?m=karnak&i=3 لفتح صورة بعينها
 - gallery/assets/gallery.css , gallery/assets/gallery.js
 - gallery/assets/gallery/<slug>.json : سجل كل صورة (العنوان، الوصف العربي ومصدره، المؤلف، الرخصة، صفحة الملف، الأبعاد، الوزن)
-- gallery/assets/gallery/img/<slug>-NN.webp بعرض 1280 و <slug>-NN-480.webp للمصغّر
+- gallery/assets/gallery/img/<slug>-NN.webp بعرض 1200 و <slug>-NN-480.webp للمصغّر
 - coverage-live-28.csv : عدد الصور المتاحة برخصة لكل موقع من مواقع الأطلس الحالية
 
 ## التوصيل
@@ -18,7 +18,7 @@
 - الوصف العربي لا يُترجم آليًا من نص كومنز. الصور التي لا يسندها مصدر تُترك بلا desc_ar.
 - التراخيص المقبولة: CC0، ملكية عامة، CC BY، CC BY-SA. مرفوض: NC، ND، غير حر، GFDL وحده.
 - الصور المشتقة (webp بعد التصغير) تبقى على رخصة الأصل، وبالأخص CC BY-SA تبقى CC BY-SA.
-- الأحجام: 1280px للمعروض، 480px للمصغّر، webp بجودة 76 و72.
+- الأحجام: 1200px للمعروض، 480px للمصغّر، webp بجودة 72 و68.
 
 ## فحوص بعد التوصيل
 - ?m= و ?m=&i= يعملان، والرابط المباشر يفتح الصورة المطلوبة.

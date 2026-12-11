@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيّنة حركة 03 — الأسطح الباقية | بر عنخ</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--muted:#a9b7c5;--white:#f5f1e8;--teal:#83d6ce;--line:rgba(216,181,107,.25)}
+</style>
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">عيّنة حركة · 03</div>
+    <h1>الأسطح الباقية</h1>
+    <p class="lede">شريط القسم، وأقسام صفحة الملك، وشبكة البطاقات عند أول رسم، وسطحا الخريطة والمجسّم. نفس الرموز، نفس الميزانية، نفس عقد تقليل الحركة.</p>
+  </header>
+
+  <div class="dev">
+    <b>شريط عرض</b>
+    <button id="replay" type="button">أعد التشغيل</button>
+    <button id="toend" type="button">إلى النهاية</button>
+    <button id="rm" type="button" aria-pressed="false">تقليل الحركة</button>
+  </div>
+
+  <section class="band" id="band" data-pa-scene="band" aria-label="شريط القسم">
+    <div class="band-k">القسم · العمارة والفنون</div>
+    <div class="band-t">من اللبن إلى الحجر</div>
+    <div class="band-c"><span id="band-n">0</span> مقطعًا موثّقًا</div>
+    <div class="band-r" id="band-r"></div>
+  </section>
+
+  <section class="card" id="ksec" data-pa-scene="ksec" style="margin-top:18px" aria-label="أقسام صفحة الملك">
+    <h2>أقسام صفحة الملك</h2>
+    <p class="note" style="margin:0 0 12px">خمسة أقسام تظهر بتتابع 90ms، وكل قسم يرتفع 6 بكسل. فتح القسم 180ms، والسهم يدور بنفس المدة.</p>
+    <div id="ksec-list"></div>
+  </section>
+
+  <section class="card" id="cg" data-pa-scene="cg" aria-label="شبكة البطاقات">
+    <h2>شبكة البطاقات عند أول رسم</h2>
+    <p class="note" style="margin:0 0 12px">24 بطاقة: أول ثمانٍ بتتابع 40ms، والباقي يظهر معًا عند 320ms. آخر بطاقة لا تتأخر عن 900ms مهما كان العدد.</p>
+    <div class="cg" id="cg-grid"></div>
+  </section>
+
+  <section class="card" id="map" data-pa-scene="map" aria-label="سطح الخريطة">
+    <h2>سطح الخريطة</h2>
+    <p class="note" style="margin:0 0 12px">العلامات تظهر بتتابع 120ms، مرة واحدة. لا نبض ولا دوران. الإحداثيات والطبقة الجغرافية من وكيل الخرائط؛ هنا بنية الحركة فقط.</p>
+    <div class="mapf" id="mapf"><div class="grid"></div></div>
+  </section>
+
+  <section class="card" id="stage-sec" data-pa-scene="stage" aria-label="سطح المجسّم">
+    <h2>سطح المجسّم</h2>
+    <p class="note" style="margin:0 0 12px">الملصق يبقى حتى يبدأ العرض، ثم يظهر إطار المشهد في 400ms. لا دوران تلقائي: الدوران فعل المستخدم لا زينة.</p>
+    <div class="stage" id="stage">
+      <div class="poster">ملصق ثابت حتى بدء العرض</div>
+      <div class="frame" id="stage-frame"></div>
+    </div>
+  </section>
+</div>
+
+<div class="pa-perf" id="pa-perf"></div>
+<script src="../motion.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PA = window.PA;
+
+  /* 1. section band */
+  var bandN = document.getElementById('band-n'), bandR = document.getElementById('band-r');
+  var bandK = document.querySelector('.band-k'), bandT = document.querySelector('.band-t'), bandC = document.querySelector('.band-c');
+  var band = PA.scene({
+    el: document.getElementById('band'), total: 1600, onTime: function (t) {
+      bandK.style.opacity = String(PA.ease.out(PA.prog(t, 150, 600)));
+      var p = PA.ease.out(PA.prog(t, 300, 800));
+      bandT.style.opacity = String(p);
+      bandT.style.transform = 'translateY(' + (6 * (1 - p)).toFixed(2) + 'px)';
+      bandC.style.opacity = String(PA.ease.out(PA.prog(t, 700, 500)));
+      bandR.style.transform = 'scaleX(' + PA.ease.out(PA.prog(t, 900, 600)).toFixed(4) + ')';
+      bandN.textContent = String(Math.round(146 * PA.ease.out(PA.prog(t, 800, 800))));
+    }
+  });
+  band.seek(0);
+
+  /* 2. king-page sections */
+  var SECS = [
+    ['من هو؟', 'نص توضيحي لبنية الحركة فقط، لا يحمل معلومة تاريخية.'],
+    ['الاسم واللقب', 'خمسة أقسام تكفي لإظهار التتابع بلا إبطاء.'],
+    ['آثار باسمه', 'كل قسم يرتفع 6 بكسل في 320ms.'],
+    ['آراء العلماء', 'التتابع 90ms بين الأقسام.'],
+    ['المصادر', 'الفتح 180ms والسهم يدور بنفس المدة.']
+  ];
+  var list = document.getElementById('ksec-list'), secs = [];
+  SECS.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'ksec';
+    d.innerHTML = '<button class="ksec-h" type="button"><span class="ksec-n">' + (i + 1) + '</span>' +
+      '<span class="ksec-t">' + s[0] + '</span><span class="ksec-c"></span></button>' +
+      '<div class="ksec-b"><div><p>' + s[1] + '</p></div></div>';
+    d.querySelector('.ksec-h').addEventListener('click', function () { d.classList.toggle('is-open'); });
+    list.appendChild(d);
+    secs.push(d);
+  });
+  var ksec = PA.scene({
+    el: document.getElementById('ksec'), total: 1500, onTime: function (t) {
+      secs.forEach(function (d, i) {
+        var p = PA.ease.out(PA.prog(t, i * 90, 320));
+        d.style.opacity = String(p);
+        d.style.transform = 'translateY(' + (6 * (1 - p)).toFixed(2) + 'px)';
+      });
+      if (t > 900) secs[0].classList.add('is-open'); else secs[0].classList.remove('is-open');
+    }
+  });
+  ksec.seek(0);
+
+  /* 3. card grid first paint */
+  var grid = document.getElementById('cg-grid'), cards = [];
+  for (var i = 1; i <= 24; i++) {
+    var c = document.createElement('div');
+    c.className = 'cg-card pa-surface';
+    c.innerHTML = '<div class="cg-art"></div><div class="cg-n">بطاقة ' + (i < 10 ? '0' + i : i) + '</div>';
+    grid.appendChild(c); cards.push(c);
+  }
+  var STAG = 40, STAG_CAP = 8;
+  var cg = PA.scene({
+    el: document.getElementById('cg'), total: 1600, onTime: function (t) {
+      for (var i = 0; i < cards.length; i++) {
+        var delay = i < STAG_CAP ? i * STAG : STAG_CAP * STAG;
+        var p = PA.ease.out(PA.clamp((t - delay) / 320, 0, 1));
+        cards[i].style.opacity = String(p);
+        cards[i].style.transform = 'translateY(' + (6 * (1 - p)).toFixed(2) + 'px)';
+      }
+    }
+  });
+  cg.seek(0);
+
+  /* 4. map markers: motion only, no coordinates claimed */
+  var mapf = document.getElementById('mapf'), marks = [];
+  [[22, 30], [46, 58], [68, 26], [34, 72], [58, 84]].forEach(function (pos, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mk';
+    b.style.right = pos[0] + '%';
+    b.style.top = pos[1] + '%';
+    b.innerHTML = '<i></i><span>علامة ' + (i + 1) + '</span>';
+    b.addEventListener('click', function () {
+      marks.forEach(function (m) { m.el.classList.remove('sel'); });
+      b.classList.add('sel');
+    });
+    mapf.appendChild(b); marks.push({ el: b, at: i * 120 });
+  });
+  var map = PA.scene({
+    el: document.getElementById('map'), total: 1400, onTime: function (t) {
+      marks.forEach(function (m) {
+        m.el.style.opacity = String(PA.ease.out(PA.clamp((t - m.at) / 200, 0, 1)));
+      });
+    }
+  });
+  map.seek(0);
+
+  /* 5. 3D stage */
+  var poster = document.querySelector('.poster'), frame = document.getElementById('stage-frame');
+  var stage = PA.scene({
+    el: document.getElementById('stage-sec'), total: 1200, onTime: function (t) {
+      poster.style.opacity = String(1 - PA.ease.out(PA.prog(t, 300, 400)));
+      var p = PA.ease.out(PA.prog(t, 400, 800));
+      frame.style.opacity = String(p);
+      frame.style.transform = 'scale(' + (0.985 + 0.015 * p).toFixed(4) + ')';
+    }
+  });
+  stage.seek(0);
+
+  /* controls */
+  var all = [band, ksec, cg, map, stage];
+  document.getElementById('replay').addEventListener('click', function () { all.forEach(function (s) { s.reset().play(); }); });
+  document.getElementById('toend').addEventListener('click', function () { all.forEach(function (s) { s.seek(s.total); }); });
+  var rmBtn = document.getElementById('rm');
+  rmBtn.addEventListener('click', function () {
+    var on = rmBtn.getAttribute('aria-pressed') !== 'true';
+    rmBtn.setAttribute('aria-pressed', String(on));
+    document.documentElement.setAttribute('data-pa-reduce', on ? '1' : '0');
+    if (on) all.forEach(function (s) { s.seek(s.total); }); else all.forEach(function (s) { s.reset().play(); });
+  });
+})();
+</script>
+</body>
+</html>

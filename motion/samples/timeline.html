@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيّنة حركة 01 — خط زمني يرسم نفسه | بر عنخ</title>
+<style>
+/* site palette — same tokens as the live pages; motion.css expects these */
+:root{color-scheme:dark;--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--muted:#a9b7c5;--white:#f5f1e8;--teal:#83d6ce;--line:rgba(216,181,107,.25)}
+</style>
+<link rel="stylesheet" href="../motion.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">عيّنة حركة · 01</div>
+    <h1>خط زمني يرسم نفسه</h1>
+    <p class="lede">الأسر كما هي في صفحاتها على الموقع، من 3100 إلى 30 قبل الميلاد. الخط يرسم نفسه بالترتيب الزمني، والرقم يستقر، والأسر المتعاصرة تجري في مسارات منفصلة، والخلاف يظهر مدى لا رقمًا واحدًا.</p>
+  </header>
+
+  <div class="dev">
+    <b>شريط عرض</b>
+    <button id="replay" type="button">أعد التشغيل</button>
+    <button id="toend" type="button">إلى النهاية</button>
+    <button id="rm" type="button" aria-pressed="false">تقليل الحركة</button>
+  </div>
+
+  <section class="card tl" id="tl" data-pa-scene="tl" aria-label="خط زمني للأسر المصرية">
+    <div class="tl-eras" id="tl-eras"></div>
+    <div class="tl-field" id="tl-field"><div class="tl-head" id="tl-head"></div></div>
+    <div class="tl-axis" id="tl-axis"></div>
+    <div class="tl-readout">
+      <div class="tl-year"><span id="tl-year">3100</span><small>ق.م.</small></div>
+      <div class="tl-what"><b id="tl-name">—</b><span id="tl-period">…</span></div>
+    </div>
+    <div class="tl-sum">
+      <div><b id="sum-dyn">0</b>أسرة على الموقع</div>
+      <div><b id="sum-years">0</b>سنة يغطيها الخط</div>
+      <div><b id="sum-eras">0</b>عصر</div>
+    </div>
+    <div class="tl-legend">
+      <span><i></i>أسرة</span>
+      <span><i class="h"></i>مدة الأسرة نفسها موضع شك</span>
+      <span><i class="g"></i>فترة بلا أسر على الموقع</span>
+    </div>
+    <div class="tl-detail" id="tl-detail">
+      <b>اضغط أي أسرة على الخط</b>
+      <p>تظهر فترتها كما هي مكتوبة في صفحتها، وعدد ملوكها على الموقع، ورابط الصفحة.</p>
+    </div>
+  </section>
+
+  <section class="card" id="rl" data-pa-scene="rl" aria-label="مقارنة مدد الحكم">
+    <h2>مدد الحكم كما في صفحات الملوك</h2>
+    <p class="note" style="margin:0 0 10px">كل رقم بمرجعه. حين تختلف المصادر، يظهر المدى بين الرقمين ولا يُحسم واحد منهما.</p>
+    <div class="rl" id="rl-rows"></div>
+    <div class="rl-legend">
+      <span><i></i>مدة يحكمها مصدر واحد</span>
+      <span><i class="t"></i>مدى بين مصدرين مختلفين</span>
+    </div>
+  </section>
+
+  <p class="note" style="margin-top:16px">
+    البيانات مقروءة من صفحات الأسر وصفحات الملوك في المستودع نفسه، والنصوص منقولة كما هي.
+    الحركة لا تحمل معلومة لا نص لها: الخط يرسم الترتيب، والمسار الثاني يرسم التعاصر، والمدى يرسم الخلاف.
+  </p>
+</div>
+
+<div class="pa-perf" id="pa-perf"></div>
+<script src="../motion.js"></script>
+<script src="timeline-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PA = window.PA, D = window.PA_TIMELINE;
+  var Y0 = D.window.from, Y1 = D.window.to;               /* 3100 .. 30 BC */
+  var DRAW = 1600, SETTLE = 900, TAIL = 400, TOTAL = DRAW + SETTLE + TAIL;
+  var pct = function (y) { return (Y0 - y) / (Y0 - Y1); }; /* 0 at 3100 BC, 1 at 30 BC */
+
+  var erasEl = document.getElementById('tl-eras');
+  var fieldEl = document.getElementById('tl-field');
+  var axisEl = document.getElementById('tl-axis');
+  var headEl = document.getElementById('tl-head');
+  var yearEl = document.getElementById('tl-year');
+  var nameEl = document.getElementById('tl-name');
+  var periodEl = document.getElementById('tl-period');
+  var sumDyn = document.getElementById('sum-dyn');
+  var sumYears = document.getElementById('sum-years');
+  var sumEras = document.getElementById('sum-eras');
+  var detailEl = document.getElementById('tl-detail');
+
+  /* ---- era rail: a segmentation, no labels (names are read in the readout) ---- */
+  D.eras.forEach(function (e, i) {
+    var d = document.createElement('div');
+    d.className = 'tl-era';
+    d.style.right = (pct(e.from) * 100) + '%';
+    d.style.width = ((pct(e.to) - pct(e.from)) * 100) + '%';
+    d.style.opacity = (i % 2 ? '.62' : '1');
+    d.title = e.name;
+    erasEl.appendChild(d);
+  });
+
+  /* ---- lanes: a dynasty that overlaps another runs in a second lane ---- */
+  var placed = [], maxLane = 0;
+  D.dynasties.forEach(function (d) {
+    d.p0 = pct(d.from); d.p1 = pct(d.to);
+    var lane = 0;
+    for (;;) {
+      var busy = placed.some(function (q) { return q.lane === lane && !(d.p1 < q.p0 - 0.004 || d.p0 > q.p1 + 0.004); });
+      if (!busy) break;
+      lane++;
+    }
+    placed.push({ lane: lane, p0: d.p0, p1: d.p1 });
+    d.lane = lane; maxLane = Math.max(maxLane, lane);
+  });
+  fieldEl.style.height = (20 * (maxLane + 1) + 4) + 'px';
+  for (var l = 0; l <= maxLane; l++) {
+    var ln = document.createElement('div');
+    ln.className = 'tl-lane';
+    ln.style.top = (l * 20 + 12) + 'px';
+    fieldEl.appendChild(ln);
+  }
+
+  /* ---- ticks ---- */
+  var ticks = [];
+  D.dynasties.forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-tick' + (d.lane ? ' tl-tick-2' : '');
+    b.style.right = (d.p0 * 100) + '%';
+    b.style.width = Math.max(0.6, (d.p1 - d.p0) * 100) + '%';
+    b.style.top = (d.lane * 20 + 4) + 'px';
+    if (d.doubt) b.setAttribute('data-doubt', '1');
+    b.setAttribute('aria-label', 'الأسرة ' + d.name + ' — ' + d.period);
+    b.addEventListener('click', function () { show(d); });
+    fieldEl.appendChild(b);
+    ticks.push({ el: b, at: DRAW * d.p0, d: d });
+  });
+  if (D.gap) {
+    var g = document.createElement('button');
+    g.type = 'button';
+    g.className = 'tl-tick tl-tick-2';
+    g.setAttribute('data-gap', '1');
+    g.style.right = (pct(D.gap.from) * 100) + '%';
+    g.style.width = ((pct(D.gap.to) - pct(D.gap.from)) * 100) + '%';
+    g.style.top = '4px';
+    g.setAttribute('aria-label', 'فترة بلا أسر على الموقع');
+    g.addEventListener('click', showGap);
+    fieldEl.appendChild(g);
+    ticks.push({ el: g, at: DRAW * pct(D.gap.from), d: null, gap: true });
+  }
+  ticks.sort(function (a, b) { return a.at - b.at; });
+
+  /* ---- year axis ---- */
+  var axis = [];
+  [3100, 2500, 2000, 1500, 1000, 500, 30].forEach(function (y) {
+    var b = document.createElement('b');
+    var p = pct(y);
+    b.textContent = String(y);
+    b.style.right = (p * 100) + '%';
+    if (p === 0) b.style.transform = 'translateX(0)';
+    if (p === 1) b.style.transform = 'translateX(100%)';
+    axisEl.appendChild(b);
+    axis.push({ el: b, at: DRAW * p });
+  });
+
+  function show(d) {
+    detailEl.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = 'الأسرة ' + d.name;
+    var p = document.createElement('p');
+    p.textContent = d.period + (d.kings ? ' · ' + d.kings + ' ملوك على الموقع' : ' · لا صفحات ملوك بعد');
+    var a = document.createElement('a');
+    a.href = '/dynasties/' + d.slug + '/';
+    a.textContent = 'صفحة الأسرة ←';
+    detailEl.appendChild(b); detailEl.appendChild(p); detailEl.appendChild(a);
+  }
+  function showGap() {
+    detailEl.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = 'فترة بلا أسر على الموقع';
+    var p = document.createElement('p');
+    p.textContent = 'من ' + D.gap.from + ' إلى ' + D.gap.to + ' قبل الميلاد لا توجد صفحة أسرة على الموقع. الفراغ ظاهر على الخط، لا مخفي.';
+    detailEl.appendChild(b); detailEl.appendChild(p);
+  }
+
+  function eraOf(y) {
+    for (var i = 0; i < D.eras.length; i++) {
+      if (y <= D.eras[i].from && y > D.eras[i].to) return D.eras[i].name;
+    }
+    return null;
+  }
+
+  var W = 0, lastKey = '';
+  function measure() { W = fieldEl.clientWidth || 1; }
+  measure();
+  window.addEventListener('resize', function () { measure(); tl.seek(tl.t); });
+
+  function onTime(t) {
+    var p = PA.clamp(t / DRAW, 0, 1);
+    var year = Math.round(Y0 - (Y0 - Y1) * p);
+    yearEl.textContent = String(year);
+
+    headEl.style.opacity = t < 90 ? String(t / 90) : (t <= DRAW ? '1' : String(Math.max(0, 1 - (t - DRAW) / 260)));
+    headEl.style.transform = 'translateX(' + (-p * W) + 'px)';
+
+    for (var i = 0; i < ticks.length; i++) {
+      var o = ticks[i];
+      var e = PA.ease.out(PA.clamp((t - o.at) / 240, 0, 1));
+      o.el.style.opacity = String(e);
+      o.el.style.transform = 'translateY(' + (2 * (1 - e)).toFixed(2) + 'px)';
+    }
+    for (var k = 0; k < axis.length; k++) {
+      axis[k].el.style.opacity = String(PA.ease.out(PA.clamp((t - axis[k].at) / 300, 0, 1)) * 0.9);
+    }
+
+    /* readout: one write per change, not per frame */
+    var name, period, onIdx = -1;
+    if (t >= DRAW + SETTLE) {
+      name = 'الخط الزمني كامل';
+      period = D.dynasties.length + ' أسرة · ' + D.eras.length + ' عصور · ' + (Y0 - Y1) + ' سنة، والفترة من ' + D.gap.from + ' إلى ' + D.gap.to + ' قبل الميلاد بلا صفحة أسرة على الموقع';
+    } else {
+      for (var j = 0; j < ticks.length; j++) if (ticks[j].at <= t + 1) onIdx = j;
+      var cur = onIdx >= 0 ? ticks[onIdx] : null;
+      if (!cur) { name = 'بداية الخط'; period = Y0 + ' قبل الميلاد'; }
+      else if (cur.gap) { name = 'فترة بلا أسر على الموقع'; period = D.gap.from + '–' + D.gap.to + ' ق.م.'; }
+      else {
+        name = 'الأسرة ' + cur.d.name;
+        var er = eraOf((cur.d.from + cur.d.to) / 2);
+        period = cur.d.period + (er ? ' · ' + er : '');
+      }
+    }
+    document.getElementById('tl').classList.toggle('is-final', t >= DRAW + SETTLE);
+    var key = name + '|' + period + '|' + onIdx;
+    if (key !== lastKey) {
+      lastKey = key;
+      nameEl.textContent = name;
+      periodEl.textContent = period;
+      for (var m = 0; m < ticks.length; m++) ticks[m].el.classList.toggle('is-on', m === onIdx);
+    }
+
+    var sp = PA.ease.out(PA.clamp((t - DRAW) / SETTLE, 0, 1));
+    sumDyn.textContent = String(Math.round(D.dynasties.length * sp));
+    sumYears.textContent = String(Math.round((Y0 - Y1) * sp));
+    sumEras.textContent = String(Math.round(D.eras.length * sp));
+  }
+
+  var tl = PA.scene({ el: document.getElementById('tl'), total: TOTAL, onTime: onTime });
+  tl.seek(0);
+
+  /* ---- reign lengths ---- */
+  var MAX = 51;
+  var ROWS = [
+    { n: 'منتوحتب الثاني', s: 'الأسرة 11', v: 51, src: 'سليم حسن، موسوعة مصر القديمة ج3: 51 سنة' },
+    { n: 'إنتف الثاني', s: 'الأسرة 11 · بردية تورين', v: 49, src: 'سليم حسن، موسوعة مصر القديمة ج3: 49 سنة' },
+    { n: 'سنوسرت الأول', s: 'الأسرة 12', v: 40, src: 'سليم حسن، موسوعة مصر القديمة ج3: 40 سنة' },
+    { n: 'أمنمحات الثاني', s: 'الأسرة 12', v: 35, src: 'سليم حسن، موسوعة مصر القديمة ج3: 35 سنة' },
+    { n: 'أمنمحات الأول', s: 'الأسرة 12', v: 30, src: 'سليم حسن، موسوعة مصر القديمة ج3: 30 سنة' },
+    { n: 'إنتف الأول', s: 'الأسرة 11', v: 3, src: 'سليم حسن، موسوعة مصر القديمة ج3: 3 سنوات' },
+    { n: 'إنتف الثالث', s: 'الأسرة 11 · محل خلاف', a: 3, b: 8, src: 'سليم حسن ج3: 3 سنوات · عبد الحليم نور الدين ج1: 8 سنوات' },
+    { n: 'زوسر', s: 'الأسرة 3 · محل خلاف', a: 19, b: 29, src: 'سليم حسن ج1 ص217-220: 19 سنة · زاهي حواس ص31-32: 29 سنة' }
+  ];
+  var rowsEl = document.getElementById('rl-rows');
+  var rowRefs = [];
+  ROWS.forEach(function (r, i) {
+    var row = document.createElement('div');
+    row.className = 'rl-row' + (r.a ? ' dispute' : '');
+    var nm = document.createElement('div');
+    nm.className = 'rl-name';
+    nm.innerHTML = r.n + '<em>' + r.s + '</em>';
+    var track = document.createElement('div');
+    track.className = 'rl-track';
+    var val = document.createElement('div');
+    val.className = 'rl-val';
+    var src = document.createElement('div');
+    src.className = 'rl-src';
+    src.textContent = r.src;
+
+    if (r.a) {
+      var seg = document.createElement('div');
+      seg.className = 'rl-range-bar';
+      seg.style.insetInlineStart = (r.a / MAX * 100) + '%';
+      seg.style.width = ((r.b - r.a) / MAX * 100) + '%';
+      track.appendChild(seg);
+      val.innerHTML = '<span class="v">0–0</span> <small>سنة</small>';
+      rowRefs.push({ seg: seg, val: val.querySelector('.v'), a: r.a, b: r.b, at: i * 70 });
+    } else {
+      var bar = document.createElement('div');
+      bar.className = 'rl-bar';
+      bar.style.width = (r.v / MAX * 100) + '%';
+      track.appendChild(bar);
+      val.innerHTML = '<span class="v">0</span> <small>سنة</small>';
+      rowRefs.push({ bar: bar, val: val.querySelector('.v'), v: r.v, at: i * 70 });
+    }
+    row.appendChild(nm); row.appendChild(track); row.appendChild(val); row.appendChild(src);
+    rowsEl.appendChild(row);
+  });
+
+  function barsTime(t) {
+    rowRefs.forEach(function (r) {
+      var p = PA.ease.out(PA.clamp((t - r.at) / 800, 0, 1));
+      if (r.seg) {
+        r.seg.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        r.val.textContent = Math.round(r.a * p) + '–' + Math.round(r.b * p);
+      } else {
+        r.bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        r.val.textContent = String(Math.round(r.v * p));
+      }
+    });
+  }
+  var rl = PA.scene({ el: document.getElementById('rl'), total: ROWS.length * 70 + 1000, onTime: barsTime });
+  rl.seek(0);
+
+  /* ---- demo controls ---- */
+  document.getElementById('replay').addEventListener('click', function () { tl.reset().play(); rl.reset().play(); });
+  document.getElementById('toend').addEventListener('click', function () { tl.seek(tl.total); rl.seek(rl.total); });
+  var rmBtn = document.getElementById('rm');
+  rmBtn.addEventListener('click', function () {
+    var on = rmBtn.getAttribute('aria-pressed') !== 'true';
+    rmBtn.setAttribute('aria-pressed', String(on));
+    document.documentElement.setAttribute('data-pa-reduce', on ? '1' : '0');
+    if (on) { tl.seek(tl.total); rl.seek(rl.total); } else { tl.reset().play(); rl.reset().play(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -64,5 +64,38 @@
   "width": 2482,
   "height": 770,
   "caption": "Redrawing of Inscription of Statue base Inscription of JE 49889.\nShows name and titles of Imhotep, and Name of Pharao Netjerichet (Djoser). Damaged areas are marked in gray"
+ },
+ "s03": {
+  "file": "kings/014-zwsr/photos/s03.jpg",
+  "commons_title": "File:Step Pyramid of Djoser, ca. 2700 BCE; Saqqara (1).jpg",
+  "author": "Richard Mortel",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AStep_Pyramid_of_Djoser%2C_ca._2700_BCE%3B_Saqqara_%281%29.jpg",
+  "width": 4000,
+  "height": 3000,
+  "caption": "Step Pyramid Complex of Djoser"
+ },
+ "s05": {
+  "file": "kings/014-zwsr/photos/s05.jpg",
+  "commons_title": "File:Wall tiles from the funerary apartments of king Djoser MET DT258569.jpg",
+  "author": "",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AWall_tiles_from_the_funerary_apartments_of_king_Djoser_MET_DT258569.jpg",
+  "width": 2493,
+  "height": 3722,
+  "caption": "Tile, apartments of King Djoser"
+ },
+ "s08": {
+  "file": "kings/014-zwsr/photos/s08.jpg",
+  "commons_title": "File:Saqqara - Step Pyramid and Great South Court panorama.jpg",
+  "author": "Daniel Mayer",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASaqqara_-_Step_Pyramid_and_Great_South_Court_panorama.jpg",
+  "width": 4453,
+  "height": 1054,
+  "caption": "Saqqara - Step Pyramid and Great South Court panorama"
  }
 }

@@ -44,3 +44,43 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   `content/kings-data`, 94 occurrences, 86 of them in our own voice, sitting in `sections[n].narration`
   and `sections[n].paragraphs[m].text`, which `build/render_king.py` reads. They must be corrected
   before those king pages are rendered; no rendered page carries them today.
+
+## 4. Museum photographs that cannot go on the homepage cards as they stand
+
+Twelve graded photographs exist for the museum grid. Six can ship. Six cannot, for two
+reasons, and the reasons are in the image manifest `data/museum-images.json`, which records
+the Commons title, author and licence for every file.
+
+**Wrong object on the card (3).** Each is a real photograph of a real object, just not the
+object the card is about:
+
+| card | card says | the photograph is | manifest entry |
+| --- | --- | --- | --- |
+| `mentu2` | تمثال الملك منتوحتب الثاني | `Seated Figure of Nefer-hotep`, Walters Art Museum 22214 | `mentu2.webp` |
+| `amen3` | تمثال الملك أمنمحات الثالث الجالس | `Middle Kingdom Statue, Cairo Museum` — a generic Middle Kingdom statue, not this king | `amen3.webp` |
+| `tanis` | أبو الهول التانيسي للملك أمنمحات (JE 1520-13, Cairo) | `Great Sphinx of Tanis, Paris` — the Louvre's sphinx | `tanis.webp` |
+
+What unblocks them: a photograph of the actual object, from the Egyptian Museum where the
+object is, not from a search for the object's name.
+
+**Licence needs visible attribution the homepage cannot give (3).** All three are CC BY-SA
+4.0, which requires the author named where the image is shown. The homepage rule is that no
+caption or credit ever appears under an image, so they cannot ship until a credits block
+exists on that section.
+
+| card | file | author | licence |
+| --- | --- | --- | --- |
+| `rosetta` | `rosetta.webp` | Awikimate | CC BY-SA 4.0 |
+| `sen1` | `sen1.webp` | tobeytravels | CC BY-SA 4.0 |
+| `geese` | `geese.webp` | Djehouty | CC BY-SA 4.0 |
+
+What unblocks them: the credits block, not another image search.
+
+**Can ship (6):** `narmer` (public domain), `psmask` (public domain), `funerary`, `relief`,
+`architecture`, `pscoffin` (all CC0). One check on `pscoffin`: the card is about the lid of
+the silver sarcophagus and the photograph is titled `Silver Sarcophagus of Psusennes I`; same
+object, worth a look before it ships.
+
+The arithmetic, so nobody has to re-derive it: twelve files, six ship, three wrong object,
+three licensing. The publisher's count of nine left over does not match this list, and three
+of the twelve are unaccounted for if it is nine.

@@ -8,6 +8,7 @@
 :root{color-scheme:dark;--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--muted:#a9b7c5;--white:#f5f1e8;--teal:#83d6ce;--line:rgba(216,181,107,.25)}
 </style>
 <link rel="stylesheet" href="../motion.css">
+<link rel="stylesheet" href="sample.css">
 </head>
 <body>
 <div class="wrap">
@@ -25,7 +26,7 @@
     <button id="rm" type="button" aria-pressed="false">تقليل الحركة</button>
   </div>
 
-  <section class="band" id="band" data-pa-scene="band" aria-label="شريط القسم">
+  <section class="pa-band" id="band" data-pa-scene="band" aria-label="شريط القسم">
     <div class="band-k">القسم · العمارة والفنون</div>
     <div class="band-t">من اللبن إلى الحجر</div>
     <div class="band-c"><span id="band-n">0</span> مقطعًا موثّقًا</div>
@@ -53,7 +54,7 @@
   <section class="card" id="stage-sec" data-pa-scene="stage" aria-label="سطح المجسّم">
     <h2>سطح المجسّم</h2>
     <p class="note" style="margin:0 0 12px">الملصق يبقى حتى يبدأ العرض، ثم يظهر إطار المشهد في 400ms. لا دوران تلقائي: الدوران فعل المستخدم لا زينة.</p>
-    <div class="stage" id="stage">
+    <div class="pa-stage" id="stage">
       <div class="poster">ملصق ثابت حتى بدء العرض</div>
       <div class="frame" id="stage-frame"></div>
     </div>

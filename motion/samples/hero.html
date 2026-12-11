@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيّنة حركة 02 — حركة الواجهة البطيئة والتفاعلات الصغيرة | بر عنخ</title>
+<style>
+/* site palette — same tokens as the live pages; motion.css expects these */
+:root{color-scheme:dark;--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--muted:#a9b7c5;--white:#f5f1e8;--teal:#83d6ce;--line:rgba(216,181,107,.25)}
+</style>
+<link rel="stylesheet" href="../motion.css">
+<link rel="stylesheet" href="sample.css">
+<style>
+  .hero-frame{position:absolute;inset:0;border:1px solid rgba(216,181,107,.38);border-radius:3px;opacity:0;pointer-events:none}
+  .hero-plate::after{display:none}
+  .mi-wrap{margin-top:20px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--pa-font-ui);font-size:11px;color:var(--gold2);background:rgba(216,181,107,.1);border:1px solid rgba(216,181,107,.35);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .chip sup{font-size:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">عيّنة حركة · 02</div>
+    <h1>حركة واحدة هادئة، وتفاعلات صغيرة</h1>
+    <p class="lede">الواجهة تتحرك مرة واحدة عند الدخول: خط يُرسم، اسم يرتفع 6 بكسلات، ضوء واحد يمر. بعد 2.4 ثانية لا يتحرك شيء. التفاعلات الصغيرة تردّ في 120–180 مللي ثانية، بلا ارتداد.</p>
+  </header>
+
+  <div class="dev">
+    <b>شريط عرض</b>
+    <button id="replay" type="button">أعد التشغيل</button>
+    <button id="toend" type="button">إلى النهاية</button>
+    <button id="rm" type="button" aria-pressed="false">تقليل الحركة</button>
+    <button id="hover1" type="button">حالة مرور</button>
+    <button id="press1" type="button">حالة ضغط</button>
+    <button id="open1" type="button">افتح البطاقة</button>
+  </div>
+
+  <section class="pa-hero" id="hero" data-pa-scene="hero" aria-label="واجهة بر عنخ">
+    <div class="hero-glow" id="h-glow"></div>
+    <div class="hero-sweep" id="h-sweep"></div>
+    <div class="hero-plate">
+      <div class="hero-frame" id="h-frame"></div>
+      <div class="hero-kicker" id="h-kicker">بيت الحياة · HOUSE OF LIFE</div>
+      <div class="hero-name" id="h-name">بر عنخ</div>
+      <div class="hero-latin" id="h-latin">PER ANKH</div>
+      <div class="hero-line" id="h-line"></div>
+      <div class="hero-sub" id="h-sub">موسوعة رقمية للحضارة المصرية القديمة</div>
+    </div>
+    <div class="hero-cue" id="h-cue">انزل<i></i></div>
+  </section>
+
+  <section class="card mi-wrap" aria-label="التفاعلات الصغيرة">
+    <h2>التفاعلات الصغيرة</h2>
+    <p class="note" style="margin:0 0 12px">مرور: إطار ذهبي يظهر في 180 مللي ثانية وارتفاع 1 بكسل. ضغط: تصغير 2% في 120 مللي ثانية. البطاقة تفتح شريطًا من الأسفل في 180 مللي ثانية.</p>
+
+    <div class="mi-grid">
+      <button class="mi-card pa-surface" id="card1" type="button">
+        <span class="mi-art" aria-hidden="true"></span>
+        <span class="mi-t"><b>المتحف الافتراضي</b><span>35 سجل قطعة · 6 مداخل تعليمية</span></span>
+        <span class="mi-ch" aria-hidden="true"></span>
+      </button>
+      <button class="mi-card pa-surface" type="button">
+        <span class="mi-art" aria-hidden="true"></span>
+        <span class="mi-t"><b>العمارة والفنون</b><span>12 قسمًا · 146 مقطعًا</span></span>
+        <span class="mi-ch" aria-hidden="true"></span>
+      </button>
+      <button class="mi-card pa-surface" type="button">
+        <span class="mi-art" aria-hidden="true"></span>
+        <span class="mi-t"><b>الأطلس الأثري</b><span>مواقع بإحداثيات موثّقة</span></span>
+        <span class="mi-ch" aria-hidden="true"></span>
+      </button>
+      <button class="mi-card pa-surface" type="button">
+        <span class="mi-art" aria-hidden="true"></span>
+        <span class="mi-t"><b>موسوعة الملوك</b><span>بطاقة لكل ملك بنمط عصره</span></span>
+        <span class="mi-ch" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <p class="note" style="margin:14px 0 0">
+      المراجع تُفتح بضغطة على الرقم:
+      <span class="chip" id="chip1" role="button" tabindex="0">سليم حسن، ج1 ص217<sup>1</sup></span>
+    </p>
+  </section>
+
+  <p class="note">
+    شريط العرض وأزرار الحالات لا تُشحن مع الصفحات. الحركة الحقيقية هي ما يحدث تلقائيًا عند الدخول وعند اللمس.
+  </p>
+</div>
+
+<div class="mi-scrim" id="scrim"></div>
+<div class="mi-sheet" id="sheet" role="dialog" aria-modal="false" aria-label="مرجع">
+  <b>سليم حسن، موسوعة مصر القديمة، ج1، ص217-220</b>
+  <p>المرجع كما هو مسجَّل في صفحة الملك. الشريط يفتح في 180 مللي ثانية ويُغلق بنفس المدة، والمحتوى يظل مقروءًا بلا حركة.</p>
+</div>
+
+<div class="pa-perf" id="pa-perf"></div>
+<script src="../motion.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PA = window.PA;
+  var TOTAL = 2400;
+  var glow = document.getElementById('h-glow');
+  var frame = document.getElementById('h-frame');
+  var kicker = document.getElementById('h-kicker');
+  var name = document.getElementById('h-name');
+  var latin = document.getElementById('h-latin');
+  var sub = document.getElementById('h-sub');
+  var line = document.getElementById('h-line');
+  var sweep = document.getElementById('h-sweep');
+  var cue = document.getElementById('h-cue');
+
+  function onTime(t) {
+    var e = PA.ease.out;
+    glow.style.opacity = String(0.9 * e(PA.prog(t, 150, 1500)));
+    frame.style.opacity = String(e(PA.prog(t, 1000, 800)));
+    kicker.style.opacity = String(e(PA.prog(t, 200, 600)));
+    var np = e(PA.prog(t, 380, 800));
+    name.style.opacity = String(np);
+    name.style.transform = 'translateY(' + (6 * (1 - np)).toFixed(2) + 'px)';
+    latin.style.opacity = String(e(PA.prog(t, 620, 700)));
+    sub.style.opacity = String(e(PA.prog(t, 820, 700)));
+    line.style.transform = 'scaleX(' + e(PA.prog(t, 900, 900)).toFixed(4) + ')';
+
+    var inP = PA.prog(t, 1250, 400), outP = PA.prog(t, 1650, 700);
+    sweep.style.opacity = String(inP * (1 - outP) * 1);
+    var sp = PA.prog(t, 1250, 1100);
+    sweep.style.transform = 'translateX(' + (60 - 120 * PA.ease.inOut(sp)).toFixed(2) + '%)';
+    cue.style.opacity = String(e(PA.prog(t, 1900, 500)));
+  }
+
+  var hero = PA.scene({ el: document.getElementById('hero'), total: TOTAL, onTime: onTime });
+  hero.seek(0);
+
+  /* ---- micro-interactions ---- */
+  var scrim = document.getElementById('scrim'), sheet = document.getElementById('sheet'), card1 = document.getElementById('card1');
+  function openSheet() { sheet.classList.add('is-open'); scrim.classList.add('is-open'); card1.classList.add('is-open'); }
+  function closeSheet() { sheet.classList.remove('is-open'); scrim.classList.remove('is-open'); card1.classList.remove('is-open'); }
+  document.getElementById('chip1').addEventListener('click', openSheet);
+  document.getElementById('chip1').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSheet(); } });
+  card1.addEventListener('click', function () { card1.classList.contains('is-open') ? closeSheet() : openSheet(); });
+  scrim.addEventListener('click', closeSheet);
+
+  document.getElementById('replay').addEventListener('click', function () { hero.reset().play(); });
+  document.getElementById('toend').addEventListener('click', function () { hero.seek(hero.total); });
+  document.getElementById('hover1').addEventListener('click', function () { card1.classList.toggle('is-hover'); });
+  document.getElementById('press1').addEventListener('click', function () {
+    card1.classList.add('is-press');
+    setTimeout(function () { card1.classList.remove('is-press'); }, 240);
+  });
+  document.getElementById('open1').addEventListener('click', function () {
+    card1.classList.contains('is-open') ? closeSheet() : openSheet();
+  });
+  var rmBtn = document.getElementById('rm');
+  rmBtn.addEventListener('click', function () {
+    var on = rmBtn.getAttribute('aria-pressed') !== 'true';
+    rmBtn.setAttribute('aria-pressed', String(on));
+    document.documentElement.setAttribute('data-pa-reduce', on ? '1' : '0');
+    if (on) hero.seek(hero.total); else hero.reset().play();
+  });
+})();
+</script>
+</body>
+</html>

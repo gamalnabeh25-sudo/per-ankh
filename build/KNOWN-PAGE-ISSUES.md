@@ -26,3 +26,21 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why not fixed:** the image is supplied by the imagery side, not by this build; the aside on the
   page already says imagery is a placeholder until the art arrives.
 - **What a fix would touch:** the hero image file and its `plates/cover.jpg` slot only.
+
+## 3. «الإلهي / الإلهية» is not a breach of the gods-naming rule — decided, do not re-open
+
+- **Where:** 19 occurrences in 7 pages of the live tree (`beliefs/*/index.html`, `library/index.html`,
+  `index.html`), all in our own voice, none inside a quotation.
+- **What:** the owner's rule is about what we call the gods: «المعبودات», never «الآلهة», and never
+  «الإله» as a name for one. `إلهي` / `إلهية` is the adjective — «ولادة إلهية» describes a birth,
+  «المحكمة الإلهية» describes a court, «الطفل الإلهي» describes a child. None of them names a god.
+- **Decision, 2026-12-11:** the adjective stays. Rewriting it would make the Arabic worse to satisfy
+  a rule that was never about it. If the owner ever rules otherwise it is a one-line change per page,
+  but nobody asks him about an adjective.
+- **Audit that produced this, so it is not re-run from scratch:** in the live tree the noun forms
+  appear 18 times in 8 files — «الإله» 16 times, all inside «…» quotations, and «الآلهة» twice inside
+  the book title «الآلهة الكونية وفكرة الخلق». «فرعون», «الفرعون» and «للإله» appear nowhere on the
+  live site. The breach is in the new king prose: 16 new `data/kings/*.json` files on
+  `content/kings-data`, 94 occurrences, 86 of them in our own voice, sitting in `sections[n].narration`
+  and `sections[n].paragraphs[m].text`, which `build/render_king.py` reads. They must be corrected
+  before those king pages are rendered; no rendered page carries them today.

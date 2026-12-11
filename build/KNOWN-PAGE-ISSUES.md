@@ -26,3 +26,16 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why not fixed:** the image is supplied by the imagery side, not by this build; the aside on the
   page already says imagery is a placeholder until the art arrives.
 - **What a fix would touch:** the hero image file and its `plates/cover.jpg` slot only.
+
+## 3. The hero `h1` asks for weight 800; the Arabic face tops out at 700
+
+- **Where:** `index.html`, the `h1` rule (`font-weight:800`), painted by `assets/fonts/noto-naskh-var.woff2`.
+- **What:** that file's `wght` axis runs 400 to 700 with a default of 400 (read from its `fvar` table).
+  A request for 800 clamps to 700, so the heading renders lighter than the CSS claims. Measured in the
+  page at 390: the heading line is 333.47px wide at its default rendering and at a forced `wght` 700,
+  and 319.41px at a forced `wght` 400, which is how we know it is painting the top of the axis and not
+  something in between.
+- **Why not fixed:** rewriting the rule to 700 would make the declaration honest and change nothing
+  visually, and getting a real 800 means a different font asset. Neither is a tag fix, and the weight
+  the heading should have is an editorial call.
+- **What a fix would touch:** the `h1` rule in `index.html`, or the font asset if an 800 is wanted.

@@ -14,6 +14,7 @@ line. Add --quiet to print only the failures.
 
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +23,91 @@ KINGS = os.path.join(ROOT, 'kings')
 
 
 REDIRECT = 'http-equiv="refresh"'
+DYNASTIES = os.path.join(ROOT, 'dynasties')
+DYNASTY_INDEX = os.path.join(DYNASTIES, 'index.html')
+BADGE_CLAIM = 'من قائمة الملوك'
+UNCERTAIN_MARKERS = ('غير محسوم', 'تحفظ')
+LABEL2PAGE = {
+    'الأسرة الأولى': '01-alasrh-alawla', 'الأسرة الثانية': '02-alasrh-althanyh',
+    'الأسرة الثالثة': '03-alasrh-althalthh', 'الأسرة الرابعة': '04-alasrh-alraabh',
+    'الأسرة الخامسة': '05-alasrh-alkhamsh', 'الأسرة السادسة': '06-alasrh-alsadsh',
+    'الأسرة الحادية عشرة': '11-alasrh-alhadyh-ashrh',
+    'الأسرة الثانية عشرة': '12-alasrh-althanyh-ashrh',
+    'الأسرة الثالثة عشرة': '13-alasrh-althalthh-ashrh',
+    'الأسرة السادسة عشرة': '16-alasrh-alsadsh-ashrh',
+    'الأسرة السابعة عشرة': '17-alasrh-alsabgh-ashrh',
+    'الأسرة الثامنة عشرة': '18-alasrh-althamn-ashrh',
+    'الأسرة التاسعة عشرة': '19-alasrh-altasgh-ashrh',
+    'الأسرة العشرون': '20-alasrh-alashrun',
+    'الأسرة الحادية والعشرون': '21-alasrh-alhadyh-walashrun',
+    'الأسرة الثانية والعشرون': '22-alasrh-althanyh-walashrun',
+    'الأسرة الثالثة والعشرون': '23-alasrh-althalthh-walashrun',
+    'الأسرة الخامسة والعشرون': '25-alasrh-alkhamsh-walashrun',
+    'الأسرة السادسة والعشرون': '26-alasrh-alsadsh-walashrun',
+    'الأسرة الثامنة والعشرون': '28-alasrh-althamn-walashrun',
+    'الأسرة التاسعة والعشرون': '29-alasrh-altasgh-walashrun',
+    'الأسرة الثلاثون': '30-alasrh-althalathun',
+}
+
+
+def is_uncertain(entry):
+    return any(m in (entry.get('dynasty') or '') for m in UNCERTAIN_MARKERS)
+
+
+def kings_panel(path):
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding='utf-8') as fh:
+        html = fh.read()
+    m = re.search(r'<section class="panel" id="kings">.*?</section>', html, re.S)
+    return m.group(0) if m else None
+
+
+def panel_slugs(block):
+    return {u.rstrip('/').split('/')[-1]
+            for u in re.findall(r'href="(/kings/[^"]+)"', block)}
+
+
+def check_dynasty_pages(entries, problems):
+    want = {}
+    for e in entries:
+        if is_uncertain(e):
+            continue
+        page = LABEL2PAGE.get(e['dynasty'])
+        if page:
+            want.setdefault(page, set()).add(e['slug'])
+
+    for page, slugs in sorted(want.items()):
+        block = kings_panel(os.path.join(DYNASTIES, page, 'index.html'))
+        if block is None:
+            problems.append('dynasty page has no kings panel: dynasties/%s/' % page)
+            continue
+        if BADGE_CLAIM in block:
+            problems.append('dynasty panel still claims the list as its source: '
+                            'dynasties/%s/' % page)
+        have = panel_slugs(block)
+        for slug in sorted(have - slugs):
+            problems.append('dynasty page lists a king the list does not give it: '
+                            'dynasties/%s/ -> %s' % (page, slug))
+        for slug in sorted(slugs - have):
+            problems.append('dynasty page is missing a king: dynasties/%s/ -> %s'
+                            % (page, slug))
+
+    unsettled = {e['slug'] for e in entries if is_uncertain(e)}
+    if os.path.isfile(DYNASTY_INDEX):
+        with open(DYNASTY_INDEX, encoding='utf-8') as fh:
+            html = fh.read()
+        m = re.search(r'<section class="panel" id="unsettled">.*?</section>', html, re.S)
+        if m:
+            have = panel_slugs(m.group(0))
+            for slug in sorted(have - unsettled):
+                problems.append('unsettled block lists a settled king: %s' % slug)
+            for slug in sorted(unsettled - have):
+                problems.append('unsettled block is missing a king: %s' % slug)
+        elif unsettled:
+            problems.append('dynasty index has no unsettled block for %d king(s)'
+                            % len(unsettled))
+
 
 
 def page_slugs():
@@ -95,6 +181,8 @@ def main(argv):
 
     for slug in sorted(pages - set(slugs)):
         problems.append('page with no index entry: kings/%s/' % slug)
+    check_dynasty_pages(entries, problems)
+
     for slug in sorted(set(slugs) - pages - redirects):
         problems.append('index entry with no page: kings/%s/' % slug)
     for slug in sorted(set(slugs) & redirects):

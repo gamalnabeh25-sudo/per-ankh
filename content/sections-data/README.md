@@ -49,3 +49,13 @@ Files here are content only. Layout, styling and imagery treatment belong to the
 - Where Selim Hassan's reading is his own inference, the text says so and the badge is `d` or the sentence is flagged in place.
 - No Wikipedia anywhere.
 - Spelling of names follows the source text (ودمو، حم كا، نترخت، أبو صري).
+
+## 07-virtual-museum.json
+
+Not long-form text like the architecture file. Shape: `halls[]` (id, title, intro, record keys) and `records[]` (one per card), plus `upgrade_queue`.
+
+- `records[]` keeps every field the live cards already carry: `title`, `subtitle`, `room`, `registry`, `hall`, `material`, `date`, `origin`, `location`, `dimensions`, `description`, `source`, `secondary_source`.
+- `is_object_record` is false for the topic entries (التماثيل الملكية، تماثيل المعبودات، الأثاث الجنائزي…) that carry no museum number; keep them labelled as teaching entries, not as objects.
+- `provenance` says which source the card rests on. `global_egyptian_museum` means the card currently rests on an English database and is queued in `upgrade_queue` (29 records) to be replaced with an Egyptian Museum or Ministry record.
+- `verification: cross_checked` with a `ministry_cross_check` block means the Ministry page for the same object was read and agrees on the listed points. Only خفرع and نعرمر are cross-checked so far.
+- `halls[].intro` is one sentence on what the hall holds, written from the records themselves; it makes no claim that is not in a record.

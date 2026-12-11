@@ -342,6 +342,17 @@
      "record_title": "Imagery location of Mastabet el-Fara'un",
      "record_url": "https://pleiades.stoa.org/places/945930914/location-of-mastabet-el-faraun",
      "record_kind": "location"
+    },
+    {
+     "id": "amny-qmaw",
+     "name_ar": "هرم أمني قماو",
+     "name_en": "Pyramid of Ameny Qemau",
+     "lat": 29.78184,
+     "lng": 31.22163,
+     "record_title": "Imagery Location: Pyramid of Ameny Qemau",
+     "record_url": "https://pleiades.stoa.org/places/245762763/imagery-location-pyramid-of-ameny-qemau",
+     "record_kind": "location",
+     "note_ar": "سجل بلياديس يسمّي الهرم باسم الملك."
     }
    ],
    "check": {
@@ -541,6 +552,17 @@
      "record_title": "Umm el-Qa'ab",
      "record_url": "https://www.openstreetmap.org/way/90456103",
      "record_kind": "osm"
+    },
+    {
+     "id": "ahms-pyramid",
+     "name_ar": "هرم أحمس الأول",
+     "name_en": "Pyramid of Ahmose",
+     "lat": 26.175,
+     "lng": 31.93778,
+     "record_title": "OpenStreetMap node 4884010059 (name=Pyramid of Ahmose)",
+     "record_url": "https://www.openstreetmap.org/node/4884010059",
+     "record_kind": "osm",
+     "note_ar": "كائن OpenStreetMap يحمل الاسم صريحًا؛ يقع جنوب أم الجعاب في أبيدوس."
     }
    ],
    "check": {
@@ -1268,7 +1290,30 @@
     "record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis",
     "record_kind": "location"
    },
-   "monuments": [],
+   "monuments": [
+    {
+     "id": "tanis-necropolis",
+     "name_ar": "المقبرة الملكية في تانيس",
+     "name_en": "Tanis Royal Necropolis",
+     "lat": 30.97711,
+     "lng": 31.88047,
+     "record_title": "OpenStreetMap way 1583996257 (name=Tanis Royal Necropolis)",
+     "record_url": "https://www.openstreetmap.org/way/1583996257",
+     "record_kind": "osm",
+     "note_ar": "المقبرة الملكية داخل نطاق معبد آمون بتانيس؛ لا تُسمّى فيها مقبرة ملك بعينه."
+    },
+    {
+     "id": "nrt3",
+     "name_ar": "المقبرة NRT III",
+     "name_en": "NRT III",
+     "lat": 30.97711,
+     "lng": 31.88055,
+     "record_title": "OpenStreetMap way 1577050063 (name=NRT III)",
+     "record_url": "https://www.openstreetmap.org/way/1577050063",
+     "record_kind": "osm",
+     "note_ar": "رقم المقبرة من اسم الكائن؛ لم تُنسب في السجل إلى ملك بعينه."
+    }
+   ],
    "check": {
     "lat": 30.97817,
     "lng": 31.88136,

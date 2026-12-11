@@ -1257,9 +1257,13 @@
     "site_id": "15-tanys",
     "site_name_ar": "تانيس",
     "site_page": "sites/15-tanys/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفوني تانيس",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
     "coords": {
      "lat": 30.97349,
      "lng": 31.885
@@ -1272,9 +1276,13 @@
     "site_id": "15-tanys",
     "site_name_ar": "تانيس",
     "site_page": "sites/15-tanys/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفوني تانيس",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
     "coords": {
      "lat": 30.97349,
      "lng": 31.885
@@ -1287,9 +1295,13 @@
     "site_id": "15-tanys",
     "site_name_ar": "تانيس",
     "site_page": "sites/15-tanys/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفوني تانيس",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
     "coords": {
      "lat": 30.97349,
      "lng": 31.885
@@ -1631,6 +1643,93 @@
      "lng": 32.60163
     },
     "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "055-ahms-alawl": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "ahms-pyramid",
+    "relation": "monument",
+    "note_ar": "هرمه في أبيدوس، جنوب أم الجعاب",
+    "monument_name_ar": "هرم أحمس الأول",
+    "monument_record_url": "https://www.openstreetmap.org/node/4884010059",
+    "monument_lat": 26.175,
+    "monument_lng": 31.93778,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "084-smnds": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "site_page": "sites/15-tanys/",
+    "monument_id": "tanis-necropolis",
+    "relation": "site",
+    "note_ar": "من ملوك تانيس؛ موضع مقبرته لم يُحدَّد بعد، فالنقطة للمقبرة الملكية لا لقبره",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
+    "coords": {
+     "lat": 30.97349,
+     "lng": 31.885
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
+   }
+  ],
+  "054-kams": [
+   {
+    "site_id": "m-dra",
+    "site_name_ar": "الدراع أبو النجا",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "الهرم المنسوب إليه في الدراع أبو النجا (حفائر المعهد الألماني بالقاهرة)؛ لا سجل نقطة للمقبرة نفسها",
+    "coords": {
+     "lat": 25.7368,
+     "lng": 32.62144
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/318069073/osm-location-of-dra-abu-el-naga"
+   }
+  ],
+  "053-sqnn-ra-taw": [
+   {
+    "site_id": "m-dra",
+    "site_name_ar": "الدراع أبو النجا",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "موضع مقبرته غير محدد؛ جثمانه عُثر عليه في خبيئة الدير البحري، والنقطة للموقع لا لقبر",
+    "coords": {
+     "lat": 25.7368,
+     "lng": 32.62144
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/318069073/osm-location-of-dra-abu-el-naga"
+   }
+  ],
+  "110-amny-qmaw": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "amny-qmaw",
+    "relation": "monument",
+    "note_ar": "هرمه في دهشور",
+    "monument_name_ar": "هرم أمني قماو",
+    "monument_record_url": "https://pleiades.stoa.org/places/245762763/imagery-location-pyramid-of-ameny-qemau",
+    "monument_lat": 29.78184,
+    "monument_lng": 31.22163,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
    }
   ]
  },

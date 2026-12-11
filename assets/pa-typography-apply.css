@@ -1,0 +1,12 @@
+/* Per Ankh — apply the type system to existing templates (layer 2).
+   Maps the site's current elements onto the approved faces and scale.
+   Loaded after type-system.css; additive, no template structure change. */
+body{font-family:var(--pa-reading);font-synthesis:none;letter-spacing:0}
+h1,h2,.hero h1,.pa-display{font-family:var(--pa-display);font-weight:700;letter-spacing:0}
+h1{font-size:var(--pa-fs-display);line-height:var(--pa-lh-display)}
+h2{font-size:var(--pa-fs-title-2);line-height:var(--pa-lh-title)}
+h3{font-family:var(--pa-reading);font-weight:700;font-size:var(--pa-fs-title-3);line-height:var(--pa-lh-title-3)}
+p,li{font-size:var(--pa-fs-body);line-height:var(--pa-lh-body)}
+button,.btn,.pa-btn,label,th,.badge,.bdg{font-family:var(--pa-ui);font-weight:600;letter-spacing:0}
+small,.meta,caption,figcaption,.pc-date,.pc-hint{font-family:var(--pa-ui);font-size:var(--pa-fs-meta);line-height:var(--pa-lh-meta)}
+.num,.stat b,.stat span{font-family:var(--pa-ui);font-variant-numeric:lining-nums tabular-nums}

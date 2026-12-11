@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Per Ankh — Arabic type system, v1 (December 2026)
+   Display: Amiri 700 · Reading: Noto Naskh Arabic 400–700 · UI/data: IBM Plex Sans Arabic 400/600
+   All three SIL Open Font License 1.1, self-hosted woff2, Arabic/Latin split.
+   Drop-in layer: defines tokens and classes, edits no template.
+   ========================================================================== */
+
+/* --- 1. Faces ------------------------------------------------------------ */
+@font-face{font-family:"PA Display";src:url("fonts/sub-amiri-700-ar.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2015,U+2018-201D,U+2026,U+0660-0669,U+FD3E,U+FD3F}
+@font-face{font-family:"PA Display";src:url("fonts/sub-amiri-700-lat.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"PA Reading";src:url("fonts/sub-naskh-ar.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2015,U+2018-201D,U+2026,U+0660-0669,U+FD3E,U+FD3F}
+@font-face{font-family:"PA Reading";src:url("fonts/sub-naskh-lat.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"PA UI";src:url("fonts/sub-plex-400-ar.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2015,U+2018-201D,U+2026,U+0660-0669,U+FD3E,U+FD3F}
+@font-face{font-family:"PA UI";src:url("fonts/sub-plex-400-lat.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"PA UI";src:url("fonts/sub-plex-600-ar.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2015,U+2018-201D,U+2026,U+0660-0669,U+FD3E,U+FD3F}
+@font-face{font-family:"PA UI";src:url("fonts/sub-plex-600-lat.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+
+/* --- 2. Tokens ----------------------------------------------------------- */
+:root{
+  --pa-display:"PA Display","Amiri","Noto Naskh Arabic",Georgia,serif;
+  --pa-reading:"PA Reading","Noto Naskh Arabic","Segoe UI",Tahoma,serif;
+  --pa-ui:"PA UI","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+
+  /* fluid scale, 390px → 1440px, ratio ≈ 1.25 */
+  --pa-fs-display:clamp(2.5rem,1.9rem + 3vw,4.25rem);        /* 40 → 68 */
+  --pa-fs-title-1:clamp(1.875rem,1.55rem + 1.6vw,2.75rem);   /* 30 → 44 */
+  --pa-fs-title-2:clamp(1.5rem,1.3rem + 1vw,2rem);           /* 24 → 32 */
+  --pa-fs-title-3:clamp(1.1875rem,1.12rem + .35vw,1.375rem); /* 19 → 22 */
+  --pa-fs-lede:clamp(1.125rem,1.05rem + .4vw,1.3125rem);     /* 18 → 21 */
+  --pa-fs-body:clamp(1.0625rem,1rem + .28vw,1.1875rem);      /* 17 → 19 */
+  --pa-fs-body-s:.9375rem;                                   /* 15 */
+  --pa-fs-label:.8125rem;                                    /* 13 */
+  --pa-fs-meta:.75rem;                                       /* 12 — Arabic floor */
+  --pa-fs-micro:.6875rem;                                    /* 11 — Latin/digits only */
+
+  --pa-lh-display:1.18;
+  --pa-lh-title:1.28;
+  --pa-lh-title-3:1.4;
+  --pa-lh-body:1.85;
+  --pa-lh-body-s:1.8;
+  --pa-lh-label:1.55;
+  --pa-lh-meta:1.5;
+  --pa-lh-vocalized:1.95;
+
+  --pa-measure:30em;        /* ≈ 58–70 Arabic characters at body size */
+  --pa-measure-lede:29em;
+  --pa-measure-title:20em;
+
+  --pa-space-1:4px; --pa-space-2:8px; --pa-space-3:12px; --pa-space-4:16px;
+  --pa-space-5:24px; --pa-space-6:32px; --pa-space-7:48px; --pa-space-8:64px;
+  --pa-space-9:96px;
+
+  --pa-ink:#dce4e9;
+  --pa-ink-soft:#a9b8c4;
+  --pa-ink-faint:#7f909d;
+  --pa-gold:#b9975c;
+  --pa-gold-2:#d8b56b;
+  --pa-gold-3:#f0d79d;
+  --pa-surface:#0b2031;
+  --pa-line:rgba(185,151,92,.28);
+  --pa-teal:#55c4b5;
+  --pa-amber:#f2c14e;
+}
+
+/* --- 3. Base ------------------------------------------------------------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--pa-reading);
+  font-size:var(--pa-fs-body);
+  line-height:var(--pa-lh-body);
+  font-weight:400;
+  font-synthesis:none;      /* no faux bold, no faux italic, ever */
+  letter-spacing:0;         /* neutralise inherited tracking */
+  word-spacing:normal;
+  text-align:start;
+  color:var(--pa-ink);
+  background:#071827;
+  -webkit-font-smoothing:antialiased;
+}
+p,li,blockquote,figcaption,td,th{
+  hyphens:none;
+  text-align:start;
+  letter-spacing:0;
+  word-spacing:normal;
+}
+
+/* --- 4. Roles ------------------------------------------------------------ */
+.pa-display{font-family:var(--pa-display);font-weight:700;font-size:var(--pa-fs-display);
+  line-height:var(--pa-lh-display);letter-spacing:0;margin:0 0 .18em;color:var(--pa-gold-3);
+  text-wrap:balance;max-width:var(--pa-measure-title)}
+.pa-display--gold{background:linear-gradient(180deg,#fff0c4,#e2c07a 55%,#b88a3a);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.pa-title-1{font-family:var(--pa-display);font-weight:700;font-size:var(--pa-fs-title-1);
+  line-height:var(--pa-lh-title);margin:2.1em 0 .55em;color:var(--pa-gold-3);
+  text-wrap:balance;max-width:var(--pa-measure-title)}
+.pa-title-2{font-family:var(--pa-display);font-weight:700;font-size:var(--pa-fs-title-2);
+  line-height:var(--pa-lh-title);margin:1.8em 0 .5em;color:var(--pa-gold-2);
+  text-wrap:balance;max-width:var(--pa-measure-title)}
+.pa-title-3{font-family:var(--pa-reading);font-weight:700;font-size:var(--pa-fs-title-3);
+  line-height:var(--pa-lh-title-3);margin:1.6em 0 .4em;color:var(--pa-gold-3);
+  max-width:var(--pa-measure-title)}
+.pa-lede{font-family:var(--pa-reading);font-weight:400;font-size:var(--pa-fs-lede);
+  line-height:var(--pa-lh-body);color:var(--pa-ink-soft);max-width:var(--pa-measure-lede);
+  margin:0 0 var(--pa-space-5);text-wrap:pretty}
+.pa-prose p{font-size:var(--pa-fs-body);line-height:var(--pa-lh-body);
+  max-width:var(--pa-measure);margin:0 0 .85em;text-wrap:pretty}
+.pa-prose p:last-child{margin-bottom:0}
+.pa-prose strong{font-weight:700;color:var(--pa-gold-3)}
+.pa-prose em{font-style:normal;color:var(--pa-gold-2)}   /* Arabic has no italic; use colour */
+.pa-body-s{font-size:var(--pa-fs-body-s);line-height:var(--pa-lh-body-s);max-width:var(--pa-measure)}
+
+/* --- 5. Interface -------------------------------------------------------- */
+.pa-label{font-family:var(--pa-ui);font-weight:600;font-size:var(--pa-fs-label);
+  line-height:var(--pa-lh-label);letter-spacing:0;color:var(--pa-gold-2)}
+.pa-meta{font-family:var(--pa-ui);font-weight:400;font-size:var(--pa-fs-meta);
+  line-height:var(--pa-lh-meta);color:var(--pa-ink-soft)}
+.pa-eyebrow{font-family:var(--pa-ui);font-weight:600;font-size:var(--pa-fs-label);
+  line-height:1.4;letter-spacing:0;color:var(--pa-teal);text-transform:none}
+.pa-latin-label{font-family:var(--pa-ui);font-weight:600;font-size:var(--pa-fs-micro);
+  letter-spacing:.09em;text-transform:uppercase;color:var(--pa-gold-2)}
+.pa-btn{font-family:var(--pa-ui);font-weight:600;font-size:var(--pa-fs-label);
+  line-height:1.2;letter-spacing:0;border:1px solid var(--pa-line);border-radius:10px;
+  padding:11px 18px;background:rgba(16,38,59,.9);color:var(--pa-gold-3);cursor:pointer}
+.pa-btn--gold{background:linear-gradient(180deg,#e2c07a,#b9975c);color:#12212f;border-color:transparent}
+
+/* --- 6. Data and numerals ------------------------------------------------ */
+/* Western digits site-wide. Tabular, lining, isolated from Arabic bidi. */
+.num{font-family:var(--pa-ui);font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;direction:ltr;unicode-bidi:isolate;
+  letter-spacing:0;white-space:nowrap}
+.stat{display:flex;flex-direction:column;gap:2px;padding:14px 18px;
+  border-inline-start:1px solid var(--pa-line)}
+.stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat b{font-family:var(--pa-ui);font-weight:600;font-variant-numeric:lining-nums tabular-nums;
+  font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.05;color:var(--pa-gold-2);
+  direction:ltr;unicode-bidi:isolate;display:block}
+.stat span{font-family:var(--pa-ui);font-size:var(--pa-fs-meta);line-height:1.5;color:var(--pa-ink-soft)}
+table.pa-table{border-collapse:collapse;font-family:var(--pa-ui);font-size:var(--pa-fs-label);
+  line-height:1.6;width:100%}
+.pa-table th{font-weight:600;color:var(--pa-gold-2);text-align:start;padding:10px 12px;
+  border-bottom:1px solid var(--pa-line)}
+.pa-table td{padding:10px 12px;border-bottom:1px solid rgba(185,151,92,.14);color:var(--pa-ink)}
+.pa-table td .num{font-variant-numeric:lining-nums tabular-nums}
+
+/* --- 7. Vocalised text --------------------------------------------------- */
+/* Page text is unvocalised; where marks appear (quotes, audio scripts, terms)
+   they get Amiri, a wider line, and no tracking. */
+.vocalized{font-family:var(--pa-reading);font-weight:500;line-height:var(--pa-lh-vocalized);
+  letter-spacing:0;color:var(--pa-gold-3)}
+
+/* --- 8. Structure -------------------------------------------------------- */
+.pa-section{padding-block:var(--pa-space-7);border-top:1px solid var(--pa-line)}
+.pa-section:first-of-type{border-top:0}
+.pa-prose ul,.pa-prose ol{max-width:var(--pa-measure);margin:0 0 .9em;padding-inline-start:1.2em}
+.pa-prose li{margin-bottom:.4em}
+.pa-quote{font-family:var(--pa-reading);font-weight:500;font-size:var(--pa-fs-lede);
+  line-height:1.75;color:var(--pa-gold-3);border-inline-start:2px solid var(--pa-gold);
+  padding-inline-start:var(--pa-space-4);margin:var(--pa-space-5) 0;max-width:var(--pa-measure-lede)}
+.pa-cite{font-family:var(--pa-ui);font-size:.62em;font-weight:600;line-height:0;
+  vertical-align:super;color:var(--pa-gold-2);padding:0 .12em;text-decoration:none}
+.pa-refs{font-size:var(--pa-fs-body-s);line-height:var(--pa-lh-body-s);max-width:var(--pa-measure);
+  padding:0;list-style:none;margin:0}
+.pa-refs li{display:grid;grid-template-columns:2.2em 1fr;gap:.4em;margin-bottom:.55em;color:var(--pa-ink-soft)}
+.pa-refs .n{font-family:var(--pa-ui);font-size:var(--pa-fs-meta);font-weight:600;color:var(--pa-gold-2);
+  direction:ltr;unicode-bidi:isolate;padding-top:.15em}
+
+/* --- 9. Bidi helpers ----------------------------------------------------- */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.plaintext{unicode-bidi:plaintext}

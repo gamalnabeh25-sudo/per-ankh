@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الهرم الأكبر · الجيزة — نموذج تفاعلي</title>
+<style>
+@font-face{font-family:'PAKufi';src:url('noto-kufi-xb.woff') format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'Cinzel';src:url('cinzel-bold.woff') format('woff');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#071321; --bg2:#0b1d30; --panel:#10263b;
+  --lapis:#173f68; --lapis-deep:#081a2c; --malachite:#237d70; --carnelian:#a84d36;
+  --gold:#d8b56b; --gold2:#f0d79d; --gold-bright:#f4dda5; --gold-deep:#9e773b;
+  --teal:#55c4b5; --papyrus:#e8d8b5; --muted:#a9b7c5; --white:#f5f1e8;
+  --line:rgba(216,181,107,.20); --ornament:rgba(218,184,112,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--white)}
+body{
+  font-family:'PAKufi','Noto Kufi Arabic',Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 700px at 70% -10%, #123049 0%, rgba(18,48,73,0) 62%),
+    radial-gradient(900px 600px at 15% 110%, #0c2237 0%, rgba(12,34,55,0) 60%),
+    var(--bg);
+  min-height:100vh;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 34px}
+
+/* ---------- header ---------- */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font-size:11.5px;letter-spacing:.06em;color:var(--gold);opacity:.9}
+.brand b{color:var(--gold2);font-weight:800}
+.brand span{color:var(--gold-deep);margin:0 6px}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.25;margin:6px 0 4px;color:var(--gold-bright);font-weight:800}
+.latin{font-family:'Cinzel',Georgia,serif;font-size:10.5px;letter-spacing:.32em;color:var(--teal);opacity:.85;direction:ltr;text-align:right}
+.hd-rule{height:1px;background:linear-gradient(90deg,transparent,var(--ornament) 20%,var(--ornament) 80%,transparent);margin:14px 0 18px}
+
+/* ---------- stage ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 60% 0%, #0f2a41 0%, #081826 55%, #061220 100%);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(244,221,165,.06);
+  aspect-ratio:16/9.8}
+@media(max-width:900px){.stage{aspect-ratio:1/1}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage-vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 45%, transparent 45%, rgba(4,10,18,.55) 100%)}
+.stage-tag{position:absolute;top:12px;inset-inline-start:14px;font-size:10.5px;letter-spacing:.04em;
+  color:var(--gold2);background:rgba(8,24,38,.72);border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;backdrop-filter:blur(6px)}
+.stage-count{position:absolute;top:12px;inset-inline-end:14px;font-size:10.5px;color:var(--muted);
+  background:rgba(8,24,38,.72);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.stage-count b{color:var(--gold2)}
+
+/* 3D-anchored labels */
+.lbl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+  font-size:10.5px;color:var(--gold2);background:rgba(6,18,30,.78);border:1px solid rgba(216,181,107,.34);
+  border-radius:6px;padding:3px 8px;transition:opacity .25s;backdrop-filter:blur(4px)}
+.lbl.dim{color:var(--papyrus);background:rgba(6,18,30,.62);border-color:rgba(232,216,181,.22)}
+.lbl i{font-style:normal;color:var(--teal)}
+.ruler{position:absolute;transform:translate(-50%,0);pointer-events:none;width:1px;
+  background:linear-gradient(180deg,var(--gold2),rgba(216,181,107,.15));opacity:.65}
+.ruler::before,.ruler::after{content:'';position:absolute;inset-inline-start:-4px;width:9px;height:1px;background:var(--gold2)}
+
+/* ---------- panel ---------- */
+.panel{background:linear-gradient(150deg,#122b41,#0a1a29 70%);border:1px solid var(--line);
+  border-radius:14px;padding:16px 16px 14px;box-shadow:inset 0 1px 0 rgba(244,221,165,.05)}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.badge{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid rgba(85,196,181,.45);
+  color:#8fe3d6;background:rgba(85,196,181,.10);letter-spacing:.02em}
+.badge.flag{color:#f0b48a;border-color:rgba(168,77,54,.55);background:rgba(168,77,54,.14)}
+.badge.plan{color:var(--gold2);border-color:rgba(216,181,107,.45);background:rgba(216,181,107,.10)}
+.p-code{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;color:var(--teal);opacity:.8;direction:ltr}
+.panel h2{font-size:18px;margin:2px 0 2px;color:var(--gold-bright);font-weight:800}
+.p-form{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+table.dims{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 10px}
+table.dims th,table.dims td{text-align:right;padding:6px 0;border-bottom:1px solid rgba(216,181,107,.12);vertical-align:top}
+table.dims th{color:#c3d0da;font-weight:400;width:44%}
+table.dims td{color:var(--gold2);font-weight:800}
+.p-note{font-size:11.5px;line-height:1.85;color:#a9b7c5;margin:0 0 8px}
+.p-ref{font-size:10.5px;line-height:1.7;color:#7f93a1;margin:0;border-top:1px dashed rgba(216,181,107,.16);padding-top:8px}
+.p-ref b{color:#a9b7c5;font-weight:400}
+
+/* plan strip */
+.plan{margin-top:12px;border-top:1px solid rgba(216,181,107,.14);padding-top:10px}
+.plan-h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.plan-h b{color:var(--gold2);font-weight:400}
+.plan svg{display:block;width:100%;height:auto}
+
+/* ---------- controls ---------- */
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button.chip{font:inherit;font-size:11.5px;color:var(--gold2);background:rgba(216,181,107,.07);
+  border:1px solid rgba(216,181,107,.32);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.18s}
+button.chip:hover{background:rgba(216,181,107,.16)}
+button.chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#071321;font-weight:800;border-color:var(--gold2)}
+button.chip.ghost{border-style:dashed}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+button.step{font:inherit;font-size:11px;color:#b9c6d1;background:rgba(8,24,38,.6);border:1px solid rgba(216,181,107,.18);
+  border-radius:9px;padding:8px 10px;cursor:pointer;text-align:center;min-width:74px;transition:.18s}
+button.step b{display:block;font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.16em;color:var(--teal);margin-bottom:2px;font-weight:700}
+button.step:hover{border-color:rgba(216,181,107,.45)}
+button.step.on{background:rgba(216,181,107,.14);border-color:var(--gold);color:var(--gold-bright)}
+button.step.on b{color:var(--gold2)}
+
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;
+  font-size:10.5px;color:#7f93a1;line-height:1.7}
+.foot .keys{display:flex;gap:12px;flex-wrap:wrap}
+.foot kbd{font-family:'Cinzel',serif;font-size:9px;border:1px solid rgba(216,181,107,.28);border-radius:4px;
+  padding:1px 5px;color:var(--gold2);letter-spacing:.08em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.legend .solid{background:linear-gradient(180deg,#e6d3a6,#b39a68)}
+.legend .dashed{background:none;border:1px dashed var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hd">
+    <div>
+      <div class="brand"><b>بر عنخ</b><span>·</span>مختبر الآثار الرقمية</div>
+      <h1>الهرم الأكبر · الجيزة</h1>
+      <div class="latin">KHUFU · GREAT PYRAMID · GIZA</div>
+    </div>
+    <div class="stage-count">الحالة <b id="cNow">2</b> من <b>2</b></div>
+  </div>
+  <div class="hd-rule"></div>
+
+  <div class="grid">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="gl"></canvas>
+        <div class="stage-vig"></div>
+        <div class="stage-tag">نموذج بأبعاد موثّقة · توزيع الدرجات والنسيج تخطيطيان</div>
+        <div id="overlay"></div>
+      </div>
+      <div class="legend">
+        <span><i class="solid"></i>ما بُني فعلًا</span>
+        <span><i class="dashed"></i>تصميم هُجر أو موضع خلاف</span>
+        <span>الأبعاد من المصادر المذكورة · التحويل إلى الأمتار بالذراع الملكي 0.5237 م (تحويل مقارن)</span>
+      </div>
+      <div class="ctl">
+        <button class="chip" id="btnPlay">▶ قارن: كما بُني / اليوم</button>
+        <button class="chip" id="btnSpin">دوران تلقائي</button>
+        <button class="chip ghost" id="btnDispute" hidden>الارتفاع عند حواس · 43 م</button>
+        <button class="chip" id="btnReset">إعادة الضبط</button>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="foot">
+        <div class="keys"><span><kbd>DRAG</kbd> تدوير</span><span><kbd>SCROLL</kbd> تقريب</span><span><kbd>←</kbd><kbd>→</kbd> المراحل</span></div>
+        <div id="hint">اسحب النموذج لتدويره</div>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel">
+      <div class="p-top"><span class="badge" id="pBadge">موثّق</span><span class="p-code" id="pCode">P2</span></div>
+      <h2 id="pName">المرحلة النهائية</h2>
+      <p class="p-form" id="pForm">ست درجات</p>
+      <table class="dims"><tbody id="pDims"></tbody></table>
+      <p class="p-note" id="pNote"></p>
+      <p class="p-ref" id="pRef"></p>
+      <div class="plan">
+        <div class="plan-h"><b>المسقط من أعلى · إلى مقياس واحد</b><span>121 م = أوسع مسقط</span></div>
+        <svg id="plan" viewBox="0 0 260 186" role="img" aria-label="مساقط المراحل من أعلى"></svg>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="app_khufu.js"></script>
+</body>
+</html>

@@ -18,16 +18,20 @@ CSS = """
 --badge-ok:#6FA97B;--badge-disputed:#C9A24B;--badge-unverified:#8A8F98;
 --fs-h1:clamp(32px,4.4vw,64px);--fs-h2:clamp(24px,2.6vw,34px);--fs-body:17px;--gap:24px}
 .pa-main{background:var(--ink-900);color:var(--text-1)}
-main.wrap.pa-main{max-width:none;padding:0}
+main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
+.pa-hero,.pa-tools,.pa-article-wrap,.pa-credits{max-width:100%;box-sizing:border-box}
+.pa-hero-art img{max-width:100%;height:auto}
+.pa-hero-txt h1{max-width:100%;overflow-wrap:anywhere}
 .pa-tools{display:flex;gap:10px;justify-content:flex-end;max-width:1320px;margin:0 auto;padding:0 20px 8px}
 .pa-tools button{background:none;border:1px solid var(--line-gold);color:var(--text-2);border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;cursor:pointer}
 .pa-legend{max-width:1320px;margin:0 auto 8px;padding:0 20px;color:var(--text-3);font-size:13.5px}
 .pa-article-wrap{margin:0 auto;padding:0 20px}
-.pa-hero{display:grid;gap:var(--gap);align-items:start;margin:0 auto;max-width:1320px;padding:24px 20px}
+.pa-hero{display:grid;grid-template-columns:1fr;gap:var(--gap);align-items:center;margin:0 auto;max-width:1320px;padding:24px 20px}
+.pa-hero-txt{min-width:0}
 .pa-hero-art{margin:0}
-.pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:14px;border:1px solid var(--line-gold)}
+.pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:14px;border:1px solid var(--gold-500);box-shadow:0 0 0 6px rgba(198,161,91,.10),0 18px 40px rgba(0,0,0,.45)}
 .pa-eyebrow{margin:0 0 8px;color:var(--gold-300);font-size:15px;letter-spacing:.04em}
-.pa-hero-txt h1{margin:0 0 12px;font-size:var(--fs-h1);line-height:1.25;color:var(--gold-100)}
+.pa-hero-txt h1{margin:0 0 12px;font-family:var(--pa-display,"PA Display",Amiri,serif);font-weight:700;font-size:clamp(2.6rem,1.8rem+3.2vw,4.4rem);line-height:1.15;color:var(--gold-100)}
 .pa-lede{margin:0 0 16px;color:var(--text-2);font-size:var(--fs-body);line-height:1.75}
 .pa-stats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pa-stats li{display:flex;gap:12px;border-top:1px solid var(--line-soft);padding:8px 0;font-size:15px}
@@ -37,7 +41,7 @@ main.wrap.pa-main{max-width:none;padding:0}
 .pa-sec-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
 .pa-sec-head::-webkit-details-marker{display:none}
 .pa-sec-n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:13px}
-.pa-sec-t{flex:1;font-size:19px;font-weight:700;line-height:1.35}
+.pa-sec-t{flex:1;min-width:0;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.15rem,1rem+.6vw,1.6rem);font-weight:700;line-height:1.35}
 .pa-sec-ch{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold-300)}
 .pa-sec-body{padding:4px 16px 18px}
 .pa-sec-body p{margin:0 0 14px;font-size:var(--fs-body);line-height:1.75;color:var(--text-1)}
@@ -83,6 +87,8 @@ def render_section(n, sec, orig_blocks, audio_dir):
             body += '<p>%s%s%s</p>' % (badge, html.escape(p['text']), refs_sup(p.get('refs')))
     else:
         body = orig_blocks.get(sid, '')
+        body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', body)
+        body = re.sub(r'<img[^>]*src="banners/[^"]*"[^>]*>', '', body)
     listen = ''
     if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
@@ -142,9 +148,7 @@ def main(slug):
 
     tools = ('<div class="pa-tools"><button id="all" type="button">فتح الكل</button>'
             '<button id="none" type="button">إغلاق الكل</button></div>'
-            '<p class="pa-legend">شارة <span class="pa-badge v">موثّق</span> لما تسنده المصادر، '
-            '<span class="pa-badge d">محل خلاف</span> لما تختلف فيه، '
-            '<span class="pa-badge u">لم يُتحقق منه</span> لما لم يثبت.</p>')
+            )
     article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + refs_block + '</div>' + credits + '</article>'
     out = src[:a] + article + src[b:]
     if 'id="pa-standard"' in out:

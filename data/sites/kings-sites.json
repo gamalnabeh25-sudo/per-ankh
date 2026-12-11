@@ -1,0 +1,601 @@
+{
+ "schema": "per-ankh-kings-sites/1",
+ "generated": "2026-12-11",
+ "about": "ربط صفحات الملوك بمواقعها، مأخوذ من شبكة «من يخصّه من الملوك» في صفحات المواقع نفسها، لا من تخمين.",
+ "rule": "صفحة الملك تعرض بطاقة الخريطة من أول موقع مسجّل هنا؛ الملك غير المسجّل لا يعرض بطاقة خريطة أصلًا.",
+ "kings": {
+  "001-narmr": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الأولى",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "002-hwr-aha": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الأولى",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "003-gr": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الأولى",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "004-gt": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الأولى",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "005-dn": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الأولى",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "009-htb-skhmwy": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الثانية",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "013-kha-skhmwy": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "note": "الأسرة الثانية",
+    "site_page": "sites/06-abydws/",
+    "has_map_entry": true
+   }
+  ],
+  "014-zwsr": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة الثالثة · الهرم المدرج",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   }
+  ],
+  "015-skhm-kht": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة الثالثة · الهرم الدفين",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   }
+  ],
+  "016-kha-ba": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة الثالثة · هرم زاوية العريان",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   }
+  ],
+  "017-hwny": [
+   {
+    "site_id": "05-mydwm",
+    "site_name_ar": "ميدوم",
+    "note": "الأسرة الثالثة · باني هرم ميدوم",
+    "site_page": "sites/05-mydwm/",
+    "has_map_entry": true
+   }
+  ],
+  "018-snfrw": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة · أهرامه في دهشور وميدوم",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "note": "الأسرة الرابعة · الهرم المنحني والهرم الأحمر",
+    "site_page": "sites/03-dhshwr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "05-mydwm",
+    "site_name_ar": "ميدوم",
+    "note": "الأسرة الرابعة · أتمّ هرم أبيه",
+    "site_page": "sites/05-mydwm/",
+    "has_map_entry": true
+   }
+  ],
+  "019-khwfw": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة · الهرم الأكبر",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   }
+  ],
+  "020-gdf-ra": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   }
+  ],
+  "021-khfra": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة · الهرم الثاني وأبو الهول",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   }
+  ],
+  "022-mnkawra": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة · الهرم الثالث",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   }
+  ],
+  "023-shbskaf": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "note": "الأسرة الرابعة",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "has_map_entry": true
+   }
+  ],
+  "025-sahw-ra": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "026-nfr-er-ka-ra-kakay": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "027-nfr-ef-ra": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "028-nywsr-ra-eny": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "029-gd-ka-ra-esyzy": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "030-wnys": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة الخامسة · نصوص الأهرام",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "note": "الأسرة 5",
+    "site_page": "sites/04-abw-syr/",
+    "has_map_entry": true
+   }
+  ],
+  "031-tyty": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة السادسة",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   }
+  ],
+  "032-awsr-ka-ra": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "note": "الأسرة السادسة",
+    "site_page": "sites/02-sqarh/",
+    "has_map_entry": true
+   }
+  ],
+  "041-mntwhtb-althany": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 11 · وحّد البلاد",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "وحّد البلاد وجعلها عاصمة",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "note": "الأسرة 11 · معبده الجنائزي",
+    "site_page": "sites/10-aldyr-albhry/",
+    "has_map_entry": true
+   }
+  ],
+  "042-mntwhtb-althalth": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 11",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "043-mntwhtb-alraba": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 11",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "044-amnmhat-alawl": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "note": "الأسرة الثانية عشرة",
+    "site_page": "sites/03-dhshwr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "045-snwsrt-alawl": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "الأسرة 12",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   }
+  ],
+  "046-amnmhat-althany": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "047-snwsrt-althany": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "048-snwsrt-althalth": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "note": "الأسرة الثانية عشرة",
+    "site_page": "sites/03-dhshwr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "049-amnmhat-althalth": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "note": "الأسرة الثانية عشرة",
+    "site_page": "sites/03-dhshwr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "note": "الأسرة 12",
+    "site_page": "sites/07-bny-hsn/",
+    "has_map_entry": true
+   }
+  ],
+  "056-amnhtb-alawl": [
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "note": "الأسرة 18",
+    "site_page": "sites/09-alkrnk/",
+    "has_map_entry": true
+   }
+  ],
+  "057-thtms-alawl": [
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "note": "الأسرة 18 · والدة حتشبسوت",
+    "site_page": "sites/10-aldyr-albhry/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 18",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   }
+  ],
+  "059-htshbswt": [
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "الأسرة 18",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "note": "الأسرة 18",
+    "site_page": "sites/09-alkrnk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "note": "الأسرة 18 · بانية المعبد",
+    "site_page": "sites/10-aldyr-albhry/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 18",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   }
+  ],
+  "060-thtms-althalth": [
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "الأسرة 18",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "note": "الأسرة 18",
+    "site_page": "sites/09-alkrnk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "note": "الأسرة 18",
+    "site_page": "sites/10-aldyr-albhry/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 18",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   }
+  ],
+  "064-akhnatwn": [
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "الأسرة 18",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "note": "الأسرة 18 · مؤسس العاصمة",
+    "site_page": "sites/12-tl-alamarnh/",
+    "has_map_entry": true
+   }
+  ],
+  "065-smnkh-ka-ra": [
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "note": "الأسرة 18",
+    "site_page": "sites/12-tl-alamarnh/",
+    "has_map_entry": true
+   }
+  ],
+  "066-twt-ankh-amwn": [
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "note": "الأسرة 18",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 18",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "note": "الأسرة 18",
+    "site_page": "sites/12-tl-alamarnh/",
+    "has_map_entry": true
+   }
+  ],
+  "067-ay": [
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "note": "الأسرة 18",
+    "site_page": "sites/12-tl-alamarnh/",
+    "has_map_entry": true
+   }
+  ],
+  "070-syty-alawl": [
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "note": "الأسرة 19",
+    "site_page": "sites/09-alkrnk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 19",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   }
+  ],
+  "071-rmsys-althany": [
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "note": "الأسرة 19",
+    "site_page": "sites/09-alkrnk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 19",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "13-abw-smbl",
+    "site_name_ar": "أبو سمبل",
+    "note": "الأسرة 19 · بانٍ المعبد",
+    "site_page": "sites/13-abw-smbl/",
+    "has_map_entry": true
+   }
+  ],
+  "078-rmsys-althalth": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "note": "الأسرة 20",
+    "site_page": "sites/11-wady-almlwk/",
+    "has_map_entry": true
+   },
+   {
+    "site_id": "14-mdynh-habw",
+    "site_name_ar": "مدينة هابو",
+    "note": "الأسرة 20 · بانٍ المعبد",
+    "site_page": "sites/14-mdynh-habw/",
+    "has_map_entry": true
+   }
+  ],
+  "085-bswsns-alawl": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "note": "الأسرة 21",
+    "site_page": "sites/15-tanys/",
+    "has_map_entry": true
+   }
+  ],
+  "086-shwshnq-alawl": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "note": "الأسرة 22",
+    "site_page": "sites/15-tanys/",
+    "has_map_entry": true
+   }
+  ],
+  "087-awsrkwn-althany": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "note": "الأسرة 22",
+    "site_page": "sites/15-tanys/",
+    "has_map_entry": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+/* Per Ankh — the king card: framed image with the name beside it.
+   Applies to king pages without changing their markup. */
+article > .hero{display:block}
+.hero-img{margin:0 0 18px}
+.hero-img img{
+  border:1px solid var(--gold-500,#C6A15B);
+  border-radius:14px;
+  box-shadow:0 0 0 6px rgba(198,161,91,.10), 0 18px 40px rgba(0,0,0,.45);
+  background:#08131F;
+}
+.hero-txt h1{
+  font-family:var(--pa-display,"PA Display",Amiri,serif);
+  font-weight:700;
+  letter-spacing:0;
+  font-size:clamp(2.6rem,1.8rem + 3.2vw,4.4rem);
+  line-height:1.15;
+}
+@media (min-width:768px){
+  article > .hero{
+    display:grid;
+    grid-template-columns:minmax(240px,40%) minmax(0,1fr);
+    gap:clamp(20px,3vw,44px);
+    align-items:center;
+    text-align:start;
+  }
+  article > .hero .hero-img{margin:0;order:0}
+  article > .hero .hero-txt{order:1}
+  article > .hero .hero-img img{width:100%;height:auto}
+}
+@media (min-width:1024px){
+  article > .hero{grid-template-columns:minmax(300px,38%) minmax(0,1fr)}
+}
+
+/* Portrait hero variant (king pages that use .hero.tall) */
+@media (min-width:768px){
+  article > .hero.tall{
+    display:grid!important;
+    grid-template-columns:minmax(240px,40%) minmax(0,1fr);
+    gap:clamp(20px,3vw,44px);
+    align-items:center;
+  }
+  article > .hero.tall .hero-img{
+    display:block!important;
+    max-width:none!important;
+    width:100%!important;
+    margin:0!important;
+    order:0;
+  }
+  article > .hero.tall .hero-txt{margin:0!important;text-align:start}
+}

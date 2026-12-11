@@ -58,6 +58,86 @@
   "royal": "colossus photographed inside a museum hall, cases and glass in frame",
   "gods": "visitors visible behind the statue",
   "khafre": "two visitors standing in the frame",
-  "rahotep": "shot through a display case, reflections and frame edges"
+  "rahotep": "shot through a display case, reflections and frame edges",
+  "hatshepsut": "a visitor in a blue jacket is visible behind the statue",
+  "thut3": "the crop cuts the statue at the neck"
+ },
+ "narmer": {
+  "file": "assets/museum/narmer.webp",
+  "subject_ar": "لوحة الملك نعرمر (الوجه الأول)",
+  "commons_title": "File:Narmer palette (obverse).jpg",
+  "author": "anonymous",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3ANarmer_palette_%28obverse%29.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "rosetta": {
+  "file": "assets/museum/rosetta.webp",
+  "subject_ar": "حجر رشيد",
+  "commons_title": "File:Rosetta Stone - front face - corrected image.jpg",
+  "author": "Awikimate",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ARosetta_Stone_-_front_face_-_corrected_image.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "mentu2": {
+  "file": "assets/museum/mentu2.webp",
+  "subject_ar": "تمثال منتوحتب الثاني جالسا",
+  "commons_title": "File:Egyptian - Seated Figure of Nefer-hotep - Walters 22214 - Three Quarter.jpg",
+  "author": "Anonymous (Egypt)Unknown author",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3AEgyptian_-_Seated_Figure_of_Nefer-hotep_-_Walters_22214_-_Three_Quarter.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "amen3": {
+  "file": "assets/museum/amen3.webp",
+  "subject_ar": "رأس تمثال أمنمحات الثالث",
+  "commons_title": "File:Middle Kingdom Statue, Cairo Museum.jpg",
+  "author": "Capart, Jean, 1877-1947",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3AMiddle_Kingdom_Statue%2C_Cairo_Museum.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "tanis": {
+  "file": "assets/museum/tanis.webp",
+  "subject_ar": "أبو الهول التانيسي",
+  "commons_title": "File:Great Sphinx of Tanis, Paris.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File%3AGreat_Sphinx_of_Tanis%2C_Paris.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "sen1": {
+  "file": "assets/museum/sen1.webp",
+  "subject_ar": "تمثال سنوسرت الأول",
+  "commons_title": "File:Senwosret (Senusret) I Statuette, Painted Cedar with Gesso, Dynasty 12, Lisht, JE 44951, Egyptian Museum, Cairo (2).jpg",
+  "author": "tobeytravels",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASenwosret_%28Senusret%29_I_Statuette%2C_Painted_Cedar_with_Gesso%2C_Dynasty_12%2C_Lisht%2C_JE_44951%2C_Egyptian_Museum%2C_Cairo_%282%29.jpg",
+  "width": 1100,
+  "height": 733
+ },
+ "geese": {
+  "file": "assets/museum/geese.webp",
+  "subject_ar": "لوحة إوز ميدوم",
+  "commons_title": "File:Ägyptisches Museum Kairo 2016-03-29 Gänse von Meidum 01.jpg",
+  "author": "Djehouty",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3A%C3%84gyptisches_Museum_Kairo_2016-03-29_G%C3%A4nse_von_Meidum_01.jpg",
+  "width": 1100,
+  "height": 733,
+  "note": "لوحة مصورة (نسخة فنية) لإوز ميدوم؛ الأصل في المتحف المصري"
  }
 }

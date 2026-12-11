@@ -1,0 +1,52 @@
+{
+ "palette": {
+  "file": "kings/001-narmr/photos/palette.jpg",
+  "commons_title": "File:The Narmer Palette, early First Dynasty, ca. 3000 BCE; Egyptian Museum, Cairo (1).jpg",
+  "author": "Richard Mortel",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AThe_Narmer_Palette%2C_early_First_Dynasty%2C_ca._3000_BCE%3B_Egyptian_Museum%2C_Cairo_%281%29.jpg",
+  "width": 2777,
+  "height": 3765,
+  "caption": "Collections of the Egyptian Museum, Cairo"
+ },
+ "macehead-detail": {
+  "file": "kings/001-narmr/photos/macehead-detail.jpg",
+  "commons_title": "File:Detail from Narmer mace-head.jpg",
+  "author": "Heidi  Kontkanen",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ADetail_from_Narmer_mace-head.jpg",
+  "width": 2592,
+  "height": 3872,
+  "caption": "Detail from Narmer mace-head\nThe mace-head of Narmer was also found from the `Main Deposit´ at Hierakonpolis. \nIn this photo, there is a beardless figure, faceing the king. And over the figure is a simple enclosure in wh"
+ },
+ "serekh-abydos": {
+  "file": "kings/001-narmr/photos/serekh-abydos.jpg",
+  "commons_title": "File:Fragment of Narmer serekh from Abydos.jpg",
+  "author": "Petrie 1901 RT II pl. 2.6",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3AFragment_of_Narmer_serekh_from_Abydos.jpg",
+  "width": 2938,
+  "height": 2891,
+  "caption": "Petrie 1901, RT II pl.2.6"
+ },
+ "serekh-tarkhan": {
+  "file": "kings/001-narmr/photos/serekh-tarkhan.jpg",
+  "commons_title": "File:Fragment of Narmer serekh from Tarkhan, photograph.jpg",
+  "author": "Petrie",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File%3AFragment_of_Narmer_serekh_from_Tarkhan%2C_photograph.jpg",
+  "width": 1200,
+  "height": 1264,
+  "caption": "Petrie, 1914, RT II pl.4"
+ },
+ "rejected": {
+  "macehead": "Quibell 1900 plate: photograph and line drawing side by side, two subjects in one frame",
+  "baboon": "archive card with two photos and a museum label, not a usable single subject",
+  "macehead-detail": "too dark and flat after the grade; unreadable as a banner",
+  "serekh-abydos": "blown-out white stone fragment; subject unreadable at banner size"
+ }
+}

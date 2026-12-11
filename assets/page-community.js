@@ -48,6 +48,7 @@
           '<textarea id="pcBody" maxlength="1000" required placeholder="شارك رأيك أو سؤالك عن هذه الصفحة..."></textarea>' +
           '<button type="submit" class="pc-submit">إرسال للمراجعة</button>' +
           '<div class="pc-hint">يظهر تعليقك بعد مراجعة إدارة الموقع. الروابط غير مسموحة في التعليقات.</div>' +
+          '<div class="pc-invite">عندك سؤال عن الصفحة دي؟ اكتبه هنا وهنرد عليك.</div>' +
           '<div class="pc-msg" id="pcMsg" aria-live="polite"></div>' +
         '</form>' +
         '<div class="pc-list" id="pcList"></div>' +
@@ -241,9 +242,11 @@
             list.appendChild(d);
             return;
           }
+          var byId = {};
           r.data.forEach(function (c) {
             var entry = document.createElement('div');
             entry.className = 'pc-entry';
+            byId[String(c.id)] = entry;
             var head = document.createElement('div');
             head.className = 'pc-entry-head';
             var name = document.createElement('span');
@@ -279,6 +282,45 @@
             p.textContent = esc(c.body);
             entry.append(head, p);
             list.appendChild(entry);
+          });
+          loadAnswers(byId);
+        })
+        .catch(function () {});
+    }
+
+    /* Answers written by the site administration under a member's comment.
+       Fails silently when the support layer is absent, so the page behaves
+       exactly as it does today on an older database. */
+    function loadAnswers(byId) {
+      var ids = Object.keys(byId);
+      if (!ids.length) return;
+      sb.from('page_comments')
+        .select('id,parent_id,body,created_at,is_official')
+        .in('parent_id', ids).eq('status', 'approved').eq('is_official', true)
+        .order('created_at', { ascending: true }).limit(20)
+        .then(function (r) {
+          if (r.error || !r.data || !r.data.length) return;
+          r.data.forEach(function (a) {
+            var host = byId[String(a.parent_id)];
+            if (!host) return;
+            var box = document.createElement('div');
+            box.className = 'pc-answer';
+            var head = document.createElement('div');
+            head.className = 'pc-answer-head';
+            var who = document.createElement('span');
+            who.className = 'pc-answer-who';
+            who.textContent = 'إدارة بر عنخ';
+            var chip = document.createElement('span');
+            chip.className = 'pc-answer-chip';
+            chip.textContent = 'رد رسمي';
+            var date = document.createElement('span');
+            date.className = 'pc-date';
+            try { date.textContent = new Date(a.created_at).toLocaleDateString('ar-EG'); } catch (e) {}
+            head.append(who, chip, date);
+            var body = document.createElement('p');
+            body.textContent = esc(a.body);
+            box.append(head, body);
+            host.appendChild(box);
           });
         })
         .catch(function () {});

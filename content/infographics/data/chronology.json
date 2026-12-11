@@ -1,0 +1,21 @@
+{
+  "id": "chronology",
+  "title": "خط زمني: العصور والأسرات",
+  "span": { "from": 4400, "to": 343 },
+  "note": "المدى الزمني والحدود الفاصلة بين العصور هي التواريخ المعتمدة في الموقع، وهي تقريبية ومختلف فيها بين المراجع.",
+  "eras": [
+    { "name": "ما قبل الأسرات", "from": 4400, "to": 3100, "label": "4400–3100", "dynasties": "قبل ظهور الأسرات", "kind": "stable", "approx": true },
+    { "name": "العصر العتيق", "from": 3100, "to": 2686, "label": "3100–2686", "dynasties": "الأسرات 1–2", "kind": "stable", "approx": true },
+    { "name": "الدولة القديمة", "from": 2686, "to": 2181, "label": "2686–2181", "dynasties": "الأسرات 3–6", "kind": "stable", "approx": true },
+    { "name": "العصر الانتقالي الأول", "from": 2181, "to": 2055, "label": "2181–2055", "dynasties": "الأسرات 7–10 وجزء من 11", "kind": "transition", "approx": true },
+    { "name": "الدولة الوسطى", "from": 2055, "to": 1650, "label": "2055–1650", "dynasties": "الأسرات 11–12", "kind": "stable", "approx": true, "boundary_note": "اختلاف في التقسيم" },
+    { "name": "العصر الانتقالي الثاني", "from": 1650, "to": 1550, "label": "1650–1550", "dynasties": "الأسرات 13–17", "kind": "transition", "approx": true },
+    { "name": "الدولة الحديثة", "from": 1550, "to": 1069, "label": "1550–1069", "dynasties": "الأسرات 18–20", "kind": "stable", "approx": true },
+    { "name": "العصر الانتقالي الثالث", "from": 1069, "to": 664, "label": "1069–664", "dynasties": "الأسرات 21–25", "kind": "transition", "approx": true },
+    { "name": "العصر المتأخر", "from": 664, "to": 343, "label": "664–343", "dynasties": "الأسرات 26–30", "kind": "stable", "approx": true }
+  ],
+  "sources": [
+    { "n": 1, "text": "عبد العزيز صالح، الشرق الأدنى القديم، ج1", "url": "archive.org/details/20210510_20210510_0037" },
+    { "n": 2, "text": "عبد الحليم نور الدين، آثار وحضارة مصر القديمة، ج1", "url": "archive.org/details/AAlexandrina-117303" }
+  ]
+}

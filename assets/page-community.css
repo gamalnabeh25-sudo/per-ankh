@@ -60,3 +60,11 @@
 .pa-dlg .pa-dlg-row { display: flex; gap: 10px; justify-content: flex-start; }
 .pa-dlg button { font: inherit; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 1px solid rgba(231,199,120,.6); background: transparent; color: #f4d99d; }
 .pa-dlg button.pa-dlg-ok { background: #f4d99d; color: #0b1a2a; font-weight: 700; }
+
+/* Member support: the quiet invite and official answers. */
+#pageCommunity .pc-invite{color:var(--pc-muted);font-size:13px;margin-top:6px}
+#pageCommunity .pc-answer{margin:10px 0 0;padding:10px 12px;border-right:2px solid var(--pc-gold);background:rgba(216,181,107,.06);border-radius:8px}
+#pageCommunity .pc-answer-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#pageCommunity .pc-answer-who{color:var(--pc-gold);font-weight:800;font-size:14.5px}
+#pageCommunity .pc-answer-chip{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid rgba(216,181,107,.45);color:var(--pc-gold)}
+#pageCommunity .pc-answer p{margin:0;font-size:14.5px;line-height:1.85;word-break:break-word}

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Render a king page article from its content data file.
+
+Structure only: tokens, grid, data-driven sections, references and the
+image-credits block. No art polish, no baked text.
+
+  python3 build/render_king.py 001-narmr
+"""
+import json, os, re, sys, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+CSS = """
+:root{--ink-900:#050C14;--ink-800:#08131F;--ink-700:#0C1B29;--ink-600:#12283A;
+--gold-100:#F2E0B4;--gold-300:#D9BC80;--gold-500:#C6A15B;--gold-700:#8A6B32;--gold-900:#4A3A1B;
+--text-1:#F4EFE4;--text-2:#B9B2A3;--text-3:#7E8794;--teal-500:#5FB3A8;--teal-700:#2F6E68;
+--line-gold:rgba(198,161,91,.22);--line-soft:rgba(255,255,255,.08);--surface:rgba(12,27,41,.72);
+--badge-ok:#6FA97B;--badge-disputed:#C9A24B;--badge-unverified:#8A8F98;
+--fs-h1:clamp(32px,4.4vw,64px);--fs-h2:clamp(24px,2.6vw,34px);--fs-body:17px;--gap:24px}
+.pa-main{background:var(--ink-900);color:var(--text-1)}
+.pa-hero{display:grid;gap:var(--gap);align-items:start;margin:0 auto;max-width:1320px;padding:24px 20px}
+.pa-hero-art{margin:0}
+.pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:14px;border:1px solid var(--line-gold)}
+.pa-eyebrow{margin:0 0 8px;color:var(--gold-300);font-size:15px;letter-spacing:.04em}
+.pa-hero-txt h1{margin:0 0 12px;font-size:var(--fs-h1);line-height:1.25;color:var(--gold-100)}
+.pa-lede{margin:0 0 16px;color:var(--text-2);font-size:var(--fs-body);line-height:1.75}
+.pa-stats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pa-stats li{display:flex;gap:12px;border-top:1px solid var(--line-soft);padding:8px 0;font-size:15px}
+.pa-stats b{flex:0 0 112px;color:var(--gold-300);font-weight:700}
+.pa-sec{background:var(--ink-800);border:1px solid var(--line-gold);border-radius:14px;margin:12px 0;overflow:hidden}
+.pa-sec[open]{border-color:rgba(198,161,91,.5)}
+.pa-sec-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
+.pa-sec-head::-webkit-details-marker{display:none}
+.pa-sec-n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:13px}
+.pa-sec-t{flex:1;font-size:19px;font-weight:700;line-height:1.35}
+.pa-sec-ch{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold-300)}
+.pa-sec-body{padding:4px 16px 18px}
+.pa-sec-body p{margin:0 0 14px;font-size:var(--fs-body);line-height:1.75;color:var(--text-1)}
+.pa-badge{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:999px;font-size:12.5px;border:1px solid currentColor}
+.pa-badge.v{color:var(--badge-ok)}.pa-badge.d{color:var(--badge-disputed)}.pa-badge.u{color:var(--badge-unverified)}
+.pa-sec-body sup a{color:var(--teal-500);text-decoration:none;font-size:12px}
+.pa-plate{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 10px}
+.pa-refs{margin:24px auto;max-width:760px;padding:0 20px}
+.pa-refs h2{font-size:var(--fs-h2);color:var(--gold-100);margin:0 0 12px}
+.pa-refs li{font-size:15px;color:var(--text-2);margin-bottom:10px;line-height:1.7}
+.pa-credits{margin:32px auto;max-width:1320px;padding:0 20px}
+.pa-credits h2{font-size:var(--fs-h2);color:var(--gold-100);margin:0 0 12px}
+.pa-credits table{width:100%;border-collapse:collapse;font-size:14px}
+.pa-credits th,.pa-credits td{text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);color:var(--text-2)}
+.pa-credits a{color:var(--teal-500)}
+.pa-info{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-gold);background:transparent;color:var(--gold-300);opacity:.45;cursor:pointer;font-size:14px}
+.pa-info:hover,.pa-info:focus{opacity:1}
+@media(min-width:768px){.pa-hero{grid-template-columns:minmax(280px,44%) 1fr;padding:32px}.pa-hero-art img{max-width:480px}}
+@media(min-width:1024px){.pa-main{display:grid;grid-template-columns:1fr minmax(0,1080px) 1fr}.pa-hero,.pa-credits{grid-column:1/-1}.pa-article-wrap{grid-column:2;max-width:760px}}
+@media(min-width:1280px){.pa-hero,.pa-credits{padding-inline:40px}}
+"""
+
+def badge_class(b):
+    return {'موثّق':'v','محل خلاف':'d','لم يُتحقق منه':'u'}.get(b or '','')
+
+def refs_sup(refs):
+    if not refs: return ''
+    return '<sup>' + ''.join('<a href="#r%s">[%s]</a>' % (r, r) for r in refs) + '</sup>'
+
+def render_section(n, sec, orig_blocks, audio_dir):
+    sid = sec['id']
+    body = ''
+    paras = sec.get('paragraphs') or []
+    if paras:
+        for p in paras:
+            b = badge_class(p.get('badge'))
+            badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+            body += '<p>%s%s%s</p>' % (badge, html.escape(p['text']), refs_sup(p.get('refs')))
+    else:
+        body = orig_blocks.get(sid, '')
+    listen = ''
+    if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
+        listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
+                  '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
+    return ('<details class="acc pa-sec" id="%s"><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
+            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
+
+def main(slug):
+    data = json.load(open(os.path.join(ROOT, 'data/kings/%s.json' % slug), encoding='utf-8'))
+    page = os.path.join(ROOT, 'kings', slug, 'index.html')
+    src = open(page, encoding='utf-8').read()
+
+    a, b = src.index('<article>'), src.index('</article>') + len('</article>')
+    orig = src[a:b]
+    orig_blocks = {}
+    for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
+        orig_blocks[m.group(1)] = m.group(2)
+
+    audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
+    cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')
+    cover_rel = 'plates/cover.jpg' if os.path.exists(cover) else ''
+
+    stats = data.get('stats') or []
+    stats_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (html.escape(s['label']), html.escape(s['value'])) for s in stats)
+    hero = ('<header class="pa-hero">'
+            + ('<figure class="pa-hero-art"><img src="%s" width="900" height="1200" alt="%s" fetchpriority="high"></figure>' % (cover_rel, html.escape(data['name_ar'])) if cover_rel else '')
+            + '<div class="pa-hero-txt"><p class="pa-eyebrow">%s · %s</p><h1>%s</h1><p class="pa-lede">%s</p>' % (
+                html.escape(data.get('era','')), html.escape(data.get('dynasty','')), html.escape(data['name_ar']),
+                html.escape(data.get('meta_description','')[:220]))
+            + ('<ul class="pa-stats">%s</ul>' % stats_html if stats_html else '')
+            + '</div></header>')
+
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir) for i, s in enumerate(data['sections']))
+    refs = ''.join('<li id="r%s">%s%s</li>' % (r['id'], html.escape(r.get('citation','')),
+                    (' <a href="%s" rel="noopener">%s</a>' % (r['url'], html.escape(r['url']))) if r.get('url') else '')
+                   for r in data.get('references', []))
+    refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
+
+    man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
+    credits = ''
+    if os.path.exists(man_path):
+        man = json.load(open(man_path, encoding='utf-8'))
+        rows = ''
+        for k, v in man.items():
+            if k.startswith('_'): continue
+            rows += ('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="noopener">المصدر</a></td></tr>'
+                     % (html.escape(v.get('subject_ar') or v.get('caption') or k), html.escape(v.get('author') or '—'),
+                        html.escape(v.get('license') or '—'), v.get('source','#')))
+        credits = '<section class="pa-credits" id="image-credits"><h2>مصادر الصور</h2><table><thead><tr><th>الموضوع</th><th>المؤلف</th><th>الرخصة</th><th>المصدر</th></tr></thead><tbody>%s</tbody></table></section>' % rows
+
+    article = hero + '<div class="pa-article-wrap">' + secs + refs_block + '</div>' + credits
+    out = src[:a] + article + src[b:]
+    if 'id="pa-standard"' in out:
+        out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)
+    else:
+        out = out.replace('</head>', '<style id="pa-standard">%s</style></head>' % CSS, 1)
+    open(page, 'w', encoding='utf-8').write(out)
+    print('rendered', slug, 'sections', len(data['sections']), 'refs', len(data.get('references',[])), 'bytes', len(out))
+
+if __name__ == '__main__':
+    main(sys.argv[1])

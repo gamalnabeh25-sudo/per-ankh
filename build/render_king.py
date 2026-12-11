@@ -51,11 +51,12 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-plate{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 10px}
 .pa-refs{margin:24px auto;max-width:760px;padding:0 20px}
 .pa-refs h2{font-size:var(--fs-h2);color:var(--gold-100);margin:0 0 12px}
-.pa-refs li{font-size:15px;color:var(--text-2);margin-bottom:10px;line-height:1.7}
+.pa-refs li{display:block;font-size:15px;color:var(--text-2);margin-bottom:10px;line-height:1.7}
+.pa-refs li a{word-break:break-all}
 .pa-credits{margin:32px auto;max-width:1320px;padding:0 20px}
 .pa-credits h2{font-size:var(--fs-h2);color:var(--gold-100);margin:0 0 12px}
 .pa-credits table{width:100%;border-collapse:collapse;font-size:14px}
-.pa-credits th,.pa-credits td{text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);color:var(--text-2)}
+.pa-credits th,.pa-credits td{text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);color:var(--text-2);overflow-wrap:anywhere;word-break:break-word}
 .pa-credits a{color:var(--teal-500)}
 .pa-mapcard{margin:18px 0;background:var(--ink-800);border:1px solid var(--line-gold);border-radius:14px;padding:16px 18px}
 .pa-mapcard h2{margin:0 0 10px;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.1rem,1rem+.5vw,1.45rem);color:var(--gold-100)}
@@ -224,9 +225,21 @@ def main(slug):
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
     secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug) for i, s in enumerate(data['sections']))
-    refs = ''.join('<li id="%s">%s%s</li>' % (r['id'], html.escape(r.get('citation','')),
-                    (' <a href="%s" rel="noopener">%s</a>' % (r['url'], html.escape(r['url']))) if r.get('url') else '')
-                   for r in data.get('references', []))
+    def _ref_li(r):
+        cit = html.escape(r.get('citation', ''))
+        url = (r.get('url') or '').strip()
+        if not url:
+            return '<li id="%s">%s</li>' % (r['id'], cit)
+        esc = html.escape(url)
+        # most records already end the citation with the URL, with or without its scheme:
+        # keep one copy, as the link itself
+        bare = re.sub(r'^https?://', '', url)
+        for cand in (esc, html.escape(bare)):
+            if cand and cit.rstrip().endswith(cand):
+                cit = cit.rstrip()[:-len(cand)].rstrip()
+                break
+        return '<li id="%s">%s <a href="%s" rel="noopener">%s</a></li>' % (r['id'], cit, url, esc)
+    refs = ''.join(_ref_li(r) for r in data.get('references', []))
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
 
     credits = ''

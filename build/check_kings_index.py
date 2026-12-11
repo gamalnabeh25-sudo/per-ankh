@@ -26,6 +26,7 @@ REDIRECT = 'http-equiv="refresh"'
 DYNASTIES = os.path.join(ROOT, 'dynasties')
 DYNASTY_INDEX = os.path.join(DYNASTIES, 'index.html')
 BADGE_CLAIM = 'من قائمة الملوك'
+HOMEPAGE = os.path.join(ROOT, 'index.html')
 UNCERTAIN_MARKERS = ('غير محسوم', 'تحفظ')
 LABEL2PAGE = {
     'الأسرة الأولى': '01-alasrh-alawla', 'الأسرة الثانية': '02-alasrh-althanyh',
@@ -136,6 +137,24 @@ def load_index():
         return json.load(fh)
 
 
+def homepage_kings(problems):
+    """The king array embedded in the home page, which drives its count."""
+    if not os.path.isfile(HOMEPAGE):
+        return None
+    with open(HOMEPAGE, encoding='utf-8') as fh:
+        html = fh.read()
+    i = html.find('DATA=')
+    if i < 0:
+        problems.append('home page has no DATA block, so its king count cannot be derived')
+        return None
+    try:
+        data, _ = json.JSONDecoder().raw_decode(html[i + 5:])
+    except ValueError:
+        problems.append('home page DATA block is not valid JSON')
+        return None
+    return data.get('kings')
+
+
 def main(argv):
     quiet = '--quiet' in argv
     problems = []
@@ -188,6 +207,30 @@ def main(argv):
         problems.append('page with no index entry: kings/%s/' % slug)
     check_dynasty_pages(entries, problems)
 
+    real = [e for e in entries if not e.get('alias_of')]
+    notes = []
+    hp = homepage_kings(problems)
+    if hp is not None:
+        if len(hp) != len(real):
+            problems.append('home page king count is %d, the list has %d kings'
+                            % (len(hp), len(real)))
+        def base(name):
+            # a display-name variant in brackets is the same king; anything
+            # else is a different king
+            return re.sub(r'\s*\([^)]*\)\s*', ' ', name or '').strip()
+
+        hp_names = {k.get('name', '') for k in hp}
+        idx_names = {e.get('name', '') for e in real}
+        hp_base = {base(n): n for n in hp_names}
+        idx_base = {base(n): n for n in idx_names}
+        for key in sorted(set(hp_base) - set(idx_base)):
+            problems.append('home page has a king the list does not: %s' % hp_base[key])
+        for key in sorted(set(idx_base) - set(hp_base)):
+            problems.append('the list has a king the home page does not: %s' % idx_base[key])
+        notes = ['name differs only in brackets: home page «%s», list «%s»'
+                 % (hp_base[k], idx_base[k])
+                 for k in sorted(set(hp_base) & set(idx_base)) if hp_base[k] != idx_base[k]]
+
     for slug in sorted(set(slugs) - pages - redirects):
         problems.append('index entry with no page: kings/%s/' % slug)
     for slug in sorted(set(slugs) & redirects):
@@ -211,6 +254,8 @@ def main(argv):
         if aliases:
             extra += ' (%d alias entry: %s)' % (
                 len(aliases), ', '.join('%s -> %s' % kv for kv in sorted(aliases.items())))
+        for note in notes:
+            print('NOTE  ' + note)
         print('OK  %d directories (%d pages, %d redirect stub), %d index entries, '
               'same slugs both ways, %d unique order keys%s'
               % (len(pages) + len(redirects), len(pages), len(redirects),

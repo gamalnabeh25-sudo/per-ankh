@@ -637,7 +637,5 @@
   ],
   "licence_policy": "الملكية العامة وCC0 أولا، ثم CC BY، وCC BY-SA فقط لو الصورة أفضل بوضوح. لا رخص تمنع الاستخدام التجاري ولا No-Derivatives.",
   "manifest": "data/kings/014-zwsr.images.json"
- },
- "status": "hold-sourcing",
- "status_note": "أقل من ثلاثة مصادر علمية مستقلة. لا تُنشر حتى تُعمَّق المصادر."
+ }
 }

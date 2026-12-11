@@ -71,7 +71,7 @@ def panel_slugs(block):
 def check_dynasty_pages(entries, problems):
     want = {}
     for e in entries:
-        if is_uncertain(e):
+        if is_uncertain(e) or e.get('alias_of'):
             continue
         page = LABEL2PAGE.get(e['dynasty'])
         if page:
@@ -167,8 +167,13 @@ def main(argv):
             if not slug.startswith(want):
                 problems.append('slug does not carry its number: %s says %d' % (slug, num))
 
+    aliases = {slug: entry['alias_of'] for slug, entry in slugs.items()
+               if entry.get('alias_of')}
+
     orders = {}
     for slug, entry in slugs.items():
+        if slug in aliases:
+            continue
         order = entry.get('order')
         if not isinstance(order, int):
             problems.append('index entry has no order key: %s' % slug)
@@ -186,7 +191,13 @@ def main(argv):
     for slug in sorted(set(slugs) - pages - redirects):
         problems.append('index entry with no page: kings/%s/' % slug)
     for slug in sorted(set(slugs) & redirects):
-        problems.append('index entry points at a redirect stub: kings/%s/' % slug)
+        target = aliases.get(slug)
+        if not target:
+            problems.append('index entry points at a redirect stub and does not '
+                            'say what it is an alias of: kings/%s/' % slug)
+        elif target not in slugs:
+            problems.append('alias entry points at a king that is not in the list: '
+                            '%s -> %s' % (slug, target))
 
     if problems:
         for p in problems:
@@ -196,9 +207,14 @@ def main(argv):
         return 1
 
     if not quiet:
-        print('OK  %d pages, %d index entries, same slugs both ways, %d unique order keys%s'
-              % (len(pages), len(slugs), len(orders),
-                 '' if not redirects else ' (%d redirect stub(s) skipped)' % len(redirects)))
+        extra = ''
+        if aliases:
+            extra += ' (%d alias entry: %s)' % (
+                len(aliases), ', '.join('%s -> %s' % kv for kv in sorted(aliases.items())))
+        print('OK  %d directories (%d pages, %d redirect stub), %d index entries, '
+              'same slugs both ways, %d unique order keys%s'
+              % (len(pages) + len(redirects), len(pages), len(redirects),
+                 len(slugs), len(orders), extra))
     return 0
 
 

@@ -1,0 +1,602 @@
+{
+ "schema": "per-ankh.atlas/1",
+ "generated": "2026-12-11",
+ "section": {
+  "id": "13",
+  "slug": "atlas",
+  "route": "/#atlas-explorer",
+  "title": "الأطلس الأثري",
+  "title_en": "Archaeological Atlas"
+ },
+ "policy": "الإحداثيات لا تُكتب من الذاكرة. الأولوية لسجل التراث العالمي (اليونسكو) لأنه ينشر إحداثيات المكوّنات ومساحاتها، ثم لصفحات الوزارة. كل إحداثي يحمل مصدره ودقته: مركز مكوّن، أو مستوى ممتلك، أو موضع تقريبي من خدمة تحديد مواقع. وحيث يعطي المصدر ممتلكًا لا نقطة، يقال ذلك ولا يُقدَّم مركز الممتلك كنقطة للموقع.",
+ "counts": {
+  "sites": 17,
+  "sourced_component": 3,
+  "sourced_property": 1,
+  "approximate": 13,
+  "pending": 0,
+  "with_property_reference": 6
+ },
+ "sites": [
+  {
+   "slug": "01-hdbh-algyzh",
+   "name": "هضبة الجيزة",
+   "type": "أهرامات وجبانات",
+   "governorate": "الجيزة",
+   "summary": "هضبة الجيزة (GIZA PLATEAU): جبانة منف الملكية في عصر الأسرة الرابعة، وفيها الهرم الأكبر وهرما خفرع ومنكاورع وأبو الهول.",
+   "site_page": "/sites/01-hdbh-algyzh/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 29.9772962,
+    "lng": 31.1324955,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Al Haram, Giza Governorate 3512201, Egypt",
+    "note": "العلامة المعروضة تقريبية من خدمة تحديد المواقع. وإحداثي الممتلك المسجّل عند اليونسكو محفوظ في property_reference ولا يصلح علامة للموقع لأن الممتلك يمتد من الجيزة إلى دهشور. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "precision": "موضع تقريبي من خدمة تحديد مواقع، ووصفه يطابق محلية الموقع",
+    "source": {
+     "id": "86-002",
+     "name": "Pyramid fields from Giza to Dahshur",
+     "dms": "N29 58 33.744 E31 7 49.476",
+     "area": "16,203.36 ha",
+     "url": "https://whc.unesco.org/en/list/86/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "property_reference": {
+     "source": {
+      "id": "86-002",
+      "name": "Pyramid fields from Giza to Dahshur",
+      "dms": "N29 58 33.744 E31 7 49.476",
+      "area": "16,203.36 ha",
+      "url": "https://whc.unesco.org/en/list/86/maps/",
+      "retrieved": "2026-12-11",
+      "via": "unesco_whc_maps_table"
+     },
+     "precision": "إحداثيات الممتلك المسجّلة، والمكوّن أوسع من الموقع",
+     "note": "الموقع داخل الممتلك 86-002 (Pyramid fields from Giza to Dahshur) بمساحة 16,203.36 ha. الإحداثيات لمستوى الممتلك لا نقطة الموقع، فتُعرض بذلك الوصف."
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "02-sqarh",
+   "name": "سقارة",
+   "type": "جبانة ومعابد",
+   "governorate": "الجيزة",
+   "summary": "سقارة (SAQQARA): جبانة منف الكبرى، وفيها مجمع زوسر المدرج وأهرامات ونصوص أهرام ومقابر النبلاء وسراديب الحيوانات المقدسة.",
+   "site_page": "/sites/02-sqarh/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 29.8684624,
+    "lng": 31.2168246,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Badrshein, Giza Governorate 3352001, Egypt",
+    "note": "العلامة المعروضة تقريبية من خدمة تحديد المواقع. وإحداثي الممتلك المسجّل عند اليونسكو محفوظ في property_reference ولا يصلح علامة للموقع لأن الممتلك يمتد من الجيزة إلى دهشور. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "precision": "موضع تقريبي من خدمة تحديد مواقع، ووصفه يطابق محلية الموقع",
+    "source": {
+     "id": "86-002",
+     "name": "Pyramid fields from Giza to Dahshur",
+     "dms": "N29 58 33.744 E31 7 49.476",
+     "area": "16,203.36 ha",
+     "url": "https://whc.unesco.org/en/list/86/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "property_reference": {
+     "source": {
+      "id": "86-002",
+      "name": "Pyramid fields from Giza to Dahshur",
+      "dms": "N29 58 33.744 E31 7 49.476",
+      "area": "16,203.36 ha",
+      "url": "https://whc.unesco.org/en/list/86/maps/",
+      "retrieved": "2026-12-11",
+      "via": "unesco_whc_maps_table"
+     },
+     "precision": "إحداثيات الممتلك المسجّلة، والمكوّن أوسع من الموقع",
+     "note": "الموقع داخل الممتلك 86-002 (Pyramid fields from Giza to Dahshur) بمساحة 16,203.36 ha. الإحداثيات لمستوى الممتلك لا نقطة الموقع، فتُعرض بذلك الوصف."
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "03-dhshwr",
+   "name": "دهشور",
+   "type": "أهرامات",
+   "governorate": "الجيزة",
+   "summary": "دهشور (DAHSHUR): مجموعة أهرامات سنفرو، ثم أهرامات الدولة الوسطى الصغيرة المبنية بالطوب اللبن.",
+   "site_page": "/sites/03-dhshwr/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 29.7483657,
+    "lng": 31.2464869,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Dahshur, Dahshour, Badrshein, Giza Governorate 3360101, Egypt",
+    "note": "العلامة المعروضة تقريبية من خدمة تحديد المواقع. وإحداثي الممتلك المسجّل عند اليونسكو محفوظ في property_reference ولا يصلح علامة للموقع لأن الممتلك يمتد من الجيزة إلى دهشور. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "precision": "موضع تقريبي من خدمة تحديد مواقع، ووصفه يطابق محلية الموقع",
+    "source": {
+     "id": "86-002",
+     "name": "Pyramid fields from Giza to Dahshur",
+     "dms": "N29 58 33.744 E31 7 49.476",
+     "area": "16,203.36 ha",
+     "url": "https://whc.unesco.org/en/list/86/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "property_reference": {
+     "source": {
+      "id": "86-002",
+      "name": "Pyramid fields from Giza to Dahshur",
+      "dms": "N29 58 33.744 E31 7 49.476",
+      "area": "16,203.36 ha",
+      "url": "https://whc.unesco.org/en/list/86/maps/",
+      "retrieved": "2026-12-11",
+      "via": "unesco_whc_maps_table"
+     },
+     "precision": "إحداثيات الممتلك المسجّلة، والمكوّن أوسع من الموقع",
+     "note": "الموقع داخل الممتلك 86-002 (Pyramid fields from Giza to Dahshur) بمساحة 16,203.36 ha. الإحداثيات لمستوى الممتلك لا نقطة الموقع، فتُعرض بذلك الوصف."
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "04-abw-syr",
+   "name": "أبو صير",
+   "type": "أهرامات",
+   "governorate": "الجيزة",
+   "summary": "أبو صير (ABUSIR): جزء من جبانة منف القديمة شمال سقارة، وفيه أهرامات ملوك الأسرة الخامسة ومجموعاتها، وعلى مقربة منه معبدا شمس في أبو غراب.",
+   "site_page": "/sites/04-abw-syr/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 29.8917642,
+    "lng": 31.2196596,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Abusir, Badrshein, Giza Governorate, Egypt",
+    "note": "العلامة المعروضة تقريبية من خدمة تحديد المواقع. وإحداثي الممتلك المسجّل عند اليونسكو محفوظ في property_reference ولا يصلح علامة للموقع لأن الممتلك يمتد من الجيزة إلى دهشور. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "precision": "موضع تقريبي من خدمة تحديد مواقع، ووصفه يطابق محلية الموقع",
+    "source": {
+     "id": "86-002",
+     "name": "Pyramid fields from Giza to Dahshur",
+     "dms": "N29 58 33.744 E31 7 49.476",
+     "area": "16,203.36 ha",
+     "url": "https://whc.unesco.org/en/list/86/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "property_reference": {
+     "source": {
+      "id": "86-002",
+      "name": "Pyramid fields from Giza to Dahshur",
+      "dms": "N29 58 33.744 E31 7 49.476",
+      "area": "16,203.36 ha",
+      "url": "https://whc.unesco.org/en/list/86/maps/",
+      "retrieved": "2026-12-11",
+      "via": "unesco_whc_maps_table"
+     },
+     "precision": "إحداثيات الممتلك المسجّلة، والمكوّن أوسع من الموقع",
+     "note": "الموقع داخل الممتلك 86-002 (Pyramid fields from Giza to Dahshur) بمساحة 16,203.36 ha. الإحداثيات لمستوى الممتلك لا نقطة الموقع، فتُعرض بذلك الوصف."
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "05-mydwm",
+   "name": "ميدوم",
+   "type": "أهرامات",
+   "governorate": "بني سويف",
+   "summary": "ميدوم (MEIDUM): هرم حوني، آخر ملوك الأسرة الثالثة، وأقدم مجموعة هرمية تقليدية كاملة.",
+   "site_page": "/sites/05-mydwm/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 29.3881772,
+    "lng": 31.1581914,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "هرم ميدوم، El Wasta, Beni Suef Governorate 2753212, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "06-abydws",
+   "name": "أبيدوس",
+   "type": "جبانة ومعابد",
+   "governorate": "سوهاج",
+   "summary": "أبيدوس (ABYDOS): جبانة الملوك الأوائل عند مدينة ثني، ومركز عبادة أوزير في العصور التالية، وفيها قائمة أبيدوس الملكية.",
+   "site_page": "/sites/06-abydws/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 26.183444,
+    "lng": 31.9226391,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Abydos, El Balyana, Sohag Governorate, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "07-bny-hsn",
+   "name": "بني حسن",
+   "type": "مقابر",
+   "governorate": "المنيا",
+   "summary": "بني حسن (BENI HASAN): جبانتان على سفح الجبل: سفلى بأكثر من ثمانمائة مقبرة بئرية، وعلوية بتسع وثلاثين مقبرة منحوتة في الصخر، منها اثنتا عشرة بجدران مزخرفة.",
+   "site_page": "/sites/07-bny-hsn/",
+   "ministry": "https://egymonuments.gov.eg/ar/archaeological-sites/beni-hasan",
+   "coordinates": {
+    "lat": 27.931206,
+    "lng": 30.8756097,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "WVJG+F6Q, Abu Qirqas, Minya Governorate 2368743, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "url": "https://egymonuments.gov.eg/ar/archaeological-sites/beni-hasan",
+      "result": "الصفحة لا تنشر إحداثيات"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "08-tybh-alaqsr",
+   "name": "طيبة – الأقصر",
+   "type": "مدن ومناطق أثرية",
+   "governorate": "الأقصر",
+   "summary": "طيبة – الأقصر (THEBES / LUXOR): المدينة التي سمّاها المصريون «واست» والإغريق «ثيبس ذات المئة باب»، والعرب «الأقصر»: عاصمة في الدولة الوسطى والحديثة، ومقر آمون.",
+   "site_page": "/sites/08-tybh-alaqsr/",
+   "ministry": "https://egymonuments.gov.eg/ar/collections/thebes",
+   "coordinates": {
+    "lat": 25.6872431,
+    "lng": 32.6396357,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Luxor, Luxor City, Luxor, Luxor Governorate, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "url": "https://egymonuments.gov.eg/ar/collections/thebes",
+      "result": "الصفحة لا تنشر إحداثيات"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "09-alkrnk",
+   "name": "الكرنك",
+   "type": "معابد",
+   "governorate": "الأقصر",
+   "summary": "الكرنك (KARNAK): «إبت سوت» أي أكثر الأماكن تميزًا: مجمع معابد آمون وموت ومونتو، وأحد أعظم المعالم الدينية والسياسية في مصر القديمة.",
+   "site_page": "/sites/09-alkrnk/",
+   "ministry": "https://egymonuments.gov.eg/ar/archaeological-sites/karnak",
+   "coordinates": {
+    "lat": 25.71889,
+    "lng": 32.65725,
+    "status": "sourced_component",
+    "method": "unesco_whc",
+    "address_returned": "Karnak, Luxor, Luxor Governorate, Egypt",
+    "note": "إحداثيات المكوّن 87-001 من سجل التراث العالمي، بمساحة 69.86 ha (buffer 443.55 ha). مصدر رسمي، والدقة مركز المكوّن.",
+    "precision": "مركز مكوّن في سجل التراث العالمي",
+    "source": {
+     "id": "87-001",
+     "name": "Temple of Karnak",
+     "dms": "N25 43 08 E32 39 26.1",
+     "area": "69.86 ha (buffer 443.55 ha)",
+     "url": "https://whc.unesco.org/en/list/87/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    }
+   }
+  },
+  {
+   "slug": "10-aldyr-albhry",
+   "name": "الدير البحري",
+   "type": "معابد",
+   "governorate": "الأقصر",
+   "summary": "الدير البحري (DEIR EL-BAHARI): موقع المعبد الجنائزي لمنتوحتب الثاني والمعبد الجنائزي لحتشبسوت، أحدهما فوق الآخر في مسطح واحد منحوت في الجبل.",
+   "site_page": "/sites/10-aldyr-albhry/",
+   "ministry": "https://egymonuments.gov.eg/ar/monuments/hatshepsut-temple",
+   "coordinates": {
+    "lat": 25.7372608,
+    "lng": 32.6077347,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "PJP5+W35 Egyptian Environmental Affairs Agency، Al Qarnah, Al Qarna, Luxor Governorate 1340420, Egypt",
+    "note": "العلامة المعروضة تقريبية. والموقع داخل ممتلك «طيبـة القديمة وجبانتها» 87-003 بمساحة 7,315.55 هكتار، وإحداثيه محفوظ في property_reference. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "property_reference": {
+     "id": "87-003",
+     "name": "Ancient Thebes Necropolis",
+     "dms": "N25 43 53.2 E32 35 49.3",
+     "area": "7,315.55 ha",
+     "url": "https://whc.unesco.org/en/list/87/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "url": "https://egymonuments.gov.eg/ar/monuments/hatshepsut-temple",
+      "result": "الصفحة لا تنشر إحداثيات"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "11-wady-almlwk",
+   "name": "وادي الملوك",
+   "type": "مقابر",
+   "governorate": "الأقصر",
+   "summary": "وادي الملوك (VALLEY OF THE KINGS): واد جاف على الضفة الغربية لطيبة دُفن فيه معظم ملوك الأسرات 18 و19 و20، وفيه أكثر من ستين مقبرة وعشرون أخرى غير مكتملة.",
+   "site_page": "/sites/11-wady-almlwk/",
+   "ministry": "https://egymonuments.gov.eg/ar/archaeological-sites/valley-of-the-kings",
+   "coordinates": {
+    "lat": 25.73144,
+    "lng": 32.59703,
+    "status": "sourced_property",
+    "method": "unesco_whc",
+    "address_returned": "Luxor, Luxor Governorate 1340420, Egypt",
+    "note": "الموقع داخل الممتلك 87-003 (Ancient Thebes Necropolis) بمساحة 7,315.55 ha. الإحداثيات لمستوى الممتلك لا نقطة الموقع، فتُعرض بذلك الوصف.",
+    "precision": "إحداثيات الممتلك المسجّلة، والمكوّن أوسع من الموقع",
+    "source": {
+     "id": "87-003",
+     "name": "Ancient Thebes Necropolis",
+     "dms": "N25 43 53.2 E32 35 49.3",
+     "area": "7,315.55 ha",
+     "url": "https://whc.unesco.org/en/list/87/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    }
+   }
+  },
+  {
+   "slug": "12-tl-alamarnh",
+   "name": "تل العمارنة",
+   "type": "مدن ومناطق أثرية",
+   "governorate": "المنيا",
+   "summary": "تل العمارنة (AMARNA): عاصمة أخناتون التي أسسها باسم «آخت أتون» أي أفق أتون، على الضفة الشرقية للنيل، وفيها معبد أتون الكبير والقصر الملكي ومقابر كبار الدولة.",
+   "site_page": "/sites/12-tl-alamarnh/",
+   "ministry": "https://egymonuments.gov.eg/ar/collections/amarna",
+   "coordinates": {
+    "lat": 27.6403156,
+    "lng": 30.85173339999999,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Dayr Mawas, Nazlet Al Hasaybah, Deir Mawas, Minya Governorate, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "url": "https://egymonuments.gov.eg/ar/collections/amarna",
+      "result": "الصفحة لا تنشر إحداثيات"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "13-abw-smbl",
+   "name": "أبو سمبل",
+   "type": "معابد",
+   "governorate": "أسوان",
+   "summary": "أبو سمبل (ABU SIMBEL): معبدان منحوتان في الجبل: الكبير لرمسيس الثاني، والصغير لحتحور وللملكة نفرتاري، ونُقلا من موضعهما في 1968 لإنقاذهما من الغرق.",
+   "site_page": "/sites/13-abw-smbl/",
+   "ministry": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel",
+   "coordinates": {
+    "lat": 22.33722,
+    "lng": 31.62581,
+    "status": "sourced_component",
+    "method": "unesco_whc",
+    "address_returned": "Aswan, Aswan Governorate, Egypt",
+    "note": "إحداثيات المكوّن 88-001 من سجل التراث العالمي، بمساحة 41.7 ha. مصدر رسمي، والدقة مركز المكوّن.",
+    "precision": "مركز مكوّن في سجل التراث العالمي",
+    "source": {
+     "id": "88-001",
+     "name": "Abu Simbel",
+     "dms": "N22 20 14 E31 37 32.9",
+     "area": "41.7 ha",
+     "url": "https://whc.unesco.org/en/list/88/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    }
+   }
+  },
+  {
+   "slug": "14-mdynh-habw",
+   "name": "مدينة هابو",
+   "type": "معابد",
+   "governorate": "الأقصر",
+   "summary": "مدينة هابو (MEDINET HABU): المعبد الجنائزي لرمسيس الثالث، من أفضل معابد مصر حفظًا، داخل سور ضخم من الطوب اللبن ببوابة عظيمة.",
+   "site_page": "/sites/14-mdynh-habw/",
+   "ministry": "https://egymonuments.gov.eg/ar/monuments/the-temple-of-medinet-habu",
+   "coordinates": {
+    "lat": 25.7190883,
+    "lng": 32.6018985,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "PJ93+H35, Al Bairat, Al Qarna, Luxor Governorate 1340561, Egypt",
+    "note": "العلامة المعروضة تقريبية. والموقع داخل ممتلك «طيبـة القديمة وجبانتها» 87-003 بمساحة 7,315.55 هكتار، وإحداثيه محفوظ في property_reference. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "property_reference": {
+     "id": "87-003",
+     "name": "Ancient Thebes Necropolis",
+     "dms": "N25 43 53.2 E32 35 49.3",
+     "area": "7,315.55 ha",
+     "url": "https://whc.unesco.org/en/list/87/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    },
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "url": "https://egymonuments.gov.eg/ar/monuments/the-temple-of-medinet-habu",
+      "result": "الصفحة لا تنشر إحداثيات"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "15-tanys",
+   "name": "تانيس",
+   "type": "مدن ومناطق أثرية",
+   "governorate": "الشرقية",
+   "summary": "تانيس (TANIS): «صان الحجر» واسمها القديم «جعنت»: عاصمة مصر في الأسرة الحادية والعشرين، وفيها معابد آمون وموت وخونسو ومقابر ملكية.",
+   "site_page": "/sites/15-tanys/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 30.9736629,
+    "lng": 31.8728329,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Tanis, San Al Hagar Al Qebleyah, Tanis, Al-Sharqia Governorate, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "16-fylh",
+   "name": "فيلة",
+   "type": "معابد",
+   "governorate": "أسوان",
+   "summary": "فيلة (PHILAE): جزيرة معبد إيزيس: أكثر المعابد المصرية استمرارًا في العمل، وآخر نص هيروغليفي معروف نُقش على جدرانه.",
+   "site_page": "/sites/16-fylh/",
+   "ministry": "https://egymonuments.gov.eg/ar/archaeological-sites/philae",
+   "coordinates": {
+    "lat": 24.02518,
+    "lng": 32.88463,
+    "status": "sourced_component",
+    "method": "unesco_whc",
+    "address_returned": "Philae, Aswan 1, Aswan Governorate, Egypt",
+    "note": "إحداثيات المكوّن 88-005 من سجل التراث العالمي، بمساحة 3.08 ha. مصدر رسمي، والدقة مركز المكوّن.",
+    "precision": "مركز مكوّن في سجل التراث العالمي",
+    "source": {
+     "id": "88-005",
+     "name": "Philae (Island of Agilkia)",
+     "dms": "N24 01 30.64 E32 53 04.67",
+     "area": "3.08 ha",
+     "url": "https://whc.unesco.org/en/list/88/maps/",
+     "retrieved": "2026-12-11",
+     "via": "unesco_whc_maps_table"
+    }
+   }
+  },
+  {
+   "slug": "17-tl-qwsna",
+   "name": "تل قويسنا",
+   "type": "جبانة",
+   "governorate": "المنوفية",
+   "summary": "تل قويسنا (TELL QUESNA): جبانة أفراد في وسط الدلتا، كُشف عنها مصادفة أثناء نقل الرمال، وتضم مقبرة جماعية من العصر المتأخر–البطلمي ومقبرة رومانية ومنطقة صقور مقدسة.",
+   "site_page": "/sites/17-tl-qwsna/",
+   "ministry": null,
+   "coordinates": {
+    "lat": 30.5624891,
+    "lng": 31.15987629999999,
+    "status": "approximate",
+    "method": "geocoder",
+    "address_returned": "Quwaysna, Qewaisna Al Balad, Qewaisna, Menofia Governorate, Egypt",
+    "note": "موضع تقريبي من خدمة تحديد مواقع، لا من مصدر أثري. الصفحة المنشورة تنص أن العلامات تقريبية. لا إحداثيات منشورة. فُحصت صفحة الوزارة للموقع (حيث توجد) وجدول مكوّنات اليونسكو، ولم ينشر أي منهما إحداثيًا لهذا الموقع.",
+    "sources_checked": [
+     {
+      "source": "وزارة السياحة والآثار",
+      "result": "لا صفحة للموقع"
+     },
+     {
+      "source": "سجل التراث العالمي (اليونسكو)",
+      "result": "الموقع ليس مكوّنًا في ممتلك مسجّل"
+     }
+    ]
+   }
+  }
+ ],
+ "pin_kinds": {
+  "sourced_component": "إحداثي مكوّن منشور عند اليونسكو (مركز المكوّن) — يُعرض كعلامة موثقة.",
+  "sourced_property": "إحداثي ممتلك منشور عند اليونسكو، والمكوّن أوسع من الموقع — يُعرض بوصفه مستوى ممتلك لا نقطة.",
+  "approximate": "موضع تقريبي من خدمة تحديد مواقع، ووصفه يطابق محلية الموقع — يُعرض بوصفه تقريبيًا.",
+  "property_reference": "إحداثي ممتلك محفوظ إلى جانب علامة تقريبية، ولا يُستخدم علامة للموقع."
+ }
+}

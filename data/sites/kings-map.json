@@ -837,9 +837,34 @@
     "site_id": "11-wady-almlwk",
     "site_name_ar": "وادي الملوك",
     "site_page": "sites/11-wady-almlwk/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفونيه",
+    "monument_id": "kv38",
+    "relation": "monument",
+    "note_ar": "مقبرته الأصلية KV38",
+    "monument_name_ar": "مقبرة تحتمس الأول (KV38)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911995",
+    "monument_lat": 25.73899,
+    "monument_lng": 32.59958,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-38-thutmes-i",
+    "tomb_record_title": "Theban Mapping Project: KV 38 Thutmes I",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv20",
+    "relation": "monument",
+    "note_ar": "نُقل إلى KV20",
+    "monument_name_ar": "مقبرة تحتمس الأول وحتشبسوت (KV20)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048418309",
+    "monument_lat": 25.73817,
+    "monument_lng": 32.60355,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-20-thutmes-i-and-hatshepsut",
+    "tomb_record_title": "Theban Mapping Project: KV 20 Thutmes I and Hatshepsut",
     "coords": {
      "lat": 25.7398,
      "lng": 32.60163
@@ -879,6 +904,25 @@
     "coords_record_url": "https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari"
    },
    {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv20",
+    "relation": "monument",
+    "note_ar": "مقبرتها KV20",
+    "monument_name_ar": "مقبرة تحتمس الأول وحتشبسوت (KV20)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048418309",
+    "monument_lat": 25.73817,
+    "monument_lng": 32.60355,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-20-thutmes-i-and-hatshepsut",
+    "tomb_record_title": "Theban Mapping Project: KV 20 Thutmes I and Hatshepsut",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
     "site_id": "09-alkrnk",
     "site_name_ar": "الكرنك",
     "site_page": "sites/09-alkrnk/",
@@ -903,19 +947,6 @@
      "lng": 32.6393
     },
     "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
-   },
-   {
-    "site_id": "11-wady-almlwk",
-    "site_name_ar": "وادي الملوك",
-    "site_page": "sites/11-wady-almlwk/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفونيه",
-    "coords": {
-     "lat": 25.7398,
-     "lng": 32.60163
-    },
-    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
    }
   ],
   "060-thtms-althalth": [
@@ -1070,6 +1101,25 @@
   ],
   "067-ay": [
    {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "wv23",
+    "relation": "monument",
+    "note_ar": "مقبرته WV23 في الوادي الغربي",
+    "monument_name_ar": "مقبرة آي في الوادي الغربي (WV23)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048464164",
+    "monument_lat": 25.7416,
+    "monument_lng": 32.59188,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-23-ay",
+    "tomb_record_title": "Theban Mapping Project: KV 23 Ay",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
     "site_id": "12-tl-alamarnh",
     "site_name_ar": "تل العمارنة",
     "site_page": "sites/12-tl-alamarnh/",
@@ -1088,9 +1138,15 @@
     "site_id": "11-wady-almlwk",
     "site_name_ar": "وادي الملوك",
     "site_page": "sites/11-wady-almlwk/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفونيه",
+    "monument_id": "kv17",
+    "relation": "monument",
+    "note_ar": "مقبرته KV17",
+    "monument_name_ar": "مقبرة سيتي الأول (KV17)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912183",
+    "monument_lat": 25.73937,
+    "monument_lng": 32.60152,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-17-sety-i",
+    "tomb_record_title": "Theban Mapping Project: KV 17 Sety I",
     "coords": {
      "lat": 25.7398,
      "lng": 32.60163
@@ -1116,9 +1172,15 @@
     "site_id": "11-wady-almlwk",
     "site_name_ar": "وادي الملوك",
     "site_page": "sites/11-wady-almlwk/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفونيه",
+    "monument_id": "kv7",
+    "relation": "monument",
+    "note_ar": "مقبرته KV7",
+    "monument_name_ar": "مقبرة رمسيس الثاني (KV7)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912133",
+    "monument_lat": 25.74138,
+    "monument_lng": 32.60134,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-07-rameses-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 07 Rameses II",
     "coords": {
      "lat": 25.7398,
      "lng": 32.60163
@@ -1174,9 +1236,15 @@
     "site_id": "11-wady-almlwk",
     "site_name_ar": "وادي الملوك",
     "site_page": "sites/11-wady-almlwk/",
-    "monument_id": null,
-    "relation": "site",
-    "note_ar": "من مدفونيه",
+    "monument_id": "kv11",
+    "relation": "monument",
+    "note_ar": "مقبرته KV11",
+    "monument_name_ar": "مقبرة رمسيس الثالث (KV11)",
+    "monument_record_url": "https://www.openstreetmap.org/node/597394571",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.60109,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-11-rameses-iii",
+    "tomb_record_title": "Theban Mapping Project: KV 11 Rameses III",
     "coords": {
      "lat": 25.7398,
      "lng": 32.60163
@@ -1228,6 +1296,343 @@
     },
     "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
    }
+  ],
+  "061-amnhtb-althany": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv35",
+    "relation": "monument",
+    "note_ar": "مقبرته KV35",
+    "monument_name_ar": "مقبرة أمنحتب الثاني (KV35)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912017",
+    "monument_lat": 25.74004,
+    "monument_lng": 32.59982,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-35-amenhetep-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 35 Amenhetep II",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "062-thtms-alraba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv43",
+    "relation": "monument",
+    "note_ar": "مقبرته KV43",
+    "monument_name_ar": "مقبرة تحتمس الرابع (KV43)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983957",
+    "monument_lat": 25.73845,
+    "monument_lng": 32.60341,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-43-thutmes-iv",
+    "tomb_record_title": "Theban Mapping Project: KV 43 Thutmes IV",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "069-rmsys-alawl": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv16",
+    "relation": "monument",
+    "note_ar": "مقبرته KV16",
+    "monument_name_ar": "مقبرة رمسيس الأول (KV16)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911924",
+    "monument_lat": 25.73983,
+    "monument_lng": 32.60155,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-16-rameses-i",
+    "tomb_record_title": "Theban Mapping Project: KV 16 Rameses I",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "072-mrnbtah": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv8",
+    "relation": "monument",
+    "note_ar": "مقبرته KV8",
+    "monument_name_ar": "مقبرة مرنبتاح (KV8)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912086",
+    "monument_lat": 25.74098,
+    "monument_lng": 32.60007,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-08-merenptah",
+    "tomb_record_title": "Theban Mapping Project: KV 08 Merenptah",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "073-syty-althany": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv15",
+    "relation": "monument",
+    "note_ar": "مقبرته KV15",
+    "monument_name_ar": "مقبرة سيتي الثاني (KV15)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983999",
+    "monument_lat": 25.73838,
+    "monument_lng": 32.59937,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-15-sety-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 15 Sety II",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "074-amnmsh": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv10",
+    "relation": "monument",
+    "note_ar": "مقبرته KV10",
+    "monument_name_ar": "مقبرة أمنمسه (KV10)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912114",
+    "monument_lat": 25.73956,
+    "monument_lng": 32.60123,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-10-amenmeses",
+    "tomb_record_title": "Theban Mapping Project: KV 10 Amenmeses",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "075-sabtah": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv47",
+    "relation": "monument",
+    "note_ar": "مقبرته KV47",
+    "monument_name_ar": "مقبرة سابتاح (KV47)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911935",
+    "monument_lat": 25.73829,
+    "monument_lng": 32.60016,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-47-siptah",
+    "tomb_record_title": "Theban Mapping Project: KV 47 Siptah",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "076-tawsrt": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv14",
+    "relation": "monument",
+    "note_ar": "مقبرتها KV14",
+    "monument_name_ar": "مقبرة تاوسرت وست نخت (KV14)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048381835",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.5988,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-14-tausert-and-setnakht",
+    "tomb_record_title": "Theban Mapping Project: KV 14 Tausert and Setnakht",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "077-st-nkht": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv14",
+    "relation": "monument",
+    "note_ar": "مقبرته KV14",
+    "monument_name_ar": "مقبرة تاوسرت وست نخت (KV14)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048381835",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.5988,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-14-tausert-and-setnakht",
+    "tomb_record_title": "Theban Mapping Project: KV 14 Tausert and Setnakht",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "079-rmsys-alraba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv2",
+    "relation": "monument",
+    "note_ar": "مقبرته KV2",
+    "monument_name_ar": "مقبرة رمسيس الرابع (KV2)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912060",
+    "monument_lat": 25.74172,
+    "monument_lng": 32.60169,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-02-rameses-iv",
+    "tomb_record_title": "Theban Mapping Project: KV 02 Rameses IV",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "080-rmsys-alkhams": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv9",
+    "relation": "monument",
+    "note_ar": "مقبرته KV9",
+    "monument_name_ar": "مقبرة رمسيس الخامس والسادس (KV9)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912029",
+    "monument_lat": 25.74065,
+    "monument_lng": 32.6004,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-09-rameses-v-and-rameses-vi",
+    "tomb_record_title": "Theban Mapping Project: KV 09 Rameses V and Rameses VI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "081-rmsys-alsads": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv9",
+    "relation": "monument",
+    "note_ar": "مقبرته KV9",
+    "monument_name_ar": "مقبرة رمسيس الخامس والسادس (KV9)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912029",
+    "monument_lat": 25.74065,
+    "monument_lng": 32.6004,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-09-rameses-v-and-rameses-vi",
+    "tomb_record_title": "Theban Mapping Project: KV 09 Rameses V and Rameses VI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "082-rmsys-altasa": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv6",
+    "relation": "monument",
+    "note_ar": "مقبرته KV6",
+    "monument_name_ar": "مقبرة رمسيس التاسع (KV6)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983708",
+    "monument_lat": 25.74026,
+    "monument_lng": 32.60228,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-06-rameses-ix",
+    "tomb_record_title": "Theban Mapping Project: KV 06 Rameses IX",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "083-rmsys-alhady-ashr": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv4",
+    "relation": "monument",
+    "note_ar": "مقبرته KV4",
+    "monument_name_ar": "مقبرة رمسيس الحادي عشر (KV4)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047984082",
+    "monument_lat": 25.74101,
+    "monument_lng": 32.60368,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-04-rameses-xi",
+    "tomb_record_title": "Theban Mapping Project: KV 04 Rameses XI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "143-rmsys-alsaba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv1",
+    "relation": "monument",
+    "note_ar": "مقبرته KV1",
+    "monument_name_ar": "مقبرة رمسيس السابع (KV1)",
+    "monument_record_url": "https://www.openstreetmap.org/way/116646291",
+    "monument_lat": 25.74244,
+    "monument_lng": 32.60195,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-01-rameses-vii",
+    "tomb_record_title": "Theban Mapping Project: KV 01 Rameses VII",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "145-rmsys-alaashr": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv18",
+    "relation": "monument",
+    "note_ar": "مقبرته KV18",
+    "monument_name_ar": "مقبرة رمسيس العاشر (KV18)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912073",
+    "monument_lat": 25.73955,
+    "monument_lng": 32.60221,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-18-rameses-x",
+    "tomb_record_title": "Theban Mapping Project: KV 18 Rameses X",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
   ]
- }
+ },
+ "note_tombs": "مقابر وادي الملوك: النقطة من كائن OpenStreetMap يحمل رقم المقبرة في وسم ref، ومعه رابط سجل مشروع خرائط طيبة (ARCE) للتوثيق. المشروع ينشر Elevation/Northing/Easting لا خط عرض وطول، وشروطه تمنع إعادة نشر أرقامه، فلم تُنسخ أرقامه."
 }

@@ -69,6 +69,11 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-mapcard a{color:var(--teal-500);text-decoration:none}
 .pa-mapcard .mc-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold-500);color:var(--gold-100);font:inherit;font-size:15px}
 .pa-mapcard .mc-btn:hover{background:rgba(198,161,91,.12)}
+.pa-embed{margin:0 0 14px;border:1px solid var(--line-gold);border-radius:12px;overflow:hidden;background:var(--ink-700)}
+.pa-embed iframe{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4 / 3);border:0}
+.pa-photo{position:relative;margin:0 0 14px}
+.pa-photo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line-gold)}
+.pa-photo-i{position:absolute;inset-inline-end:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.72);border:1px solid var(--line-gold);color:var(--gold-300);font-size:13px;text-decoration:none}
 .pa-info{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-gold);background:transparent;color:var(--gold-300);opacity:.45;cursor:pointer;font-size:14px}
 .pa-info:hover,.pa-info:focus{opacity:1}
 @media(min-width:768px){.pa-hero{grid-template-columns:minmax(280px,44%) 1fr;padding:32px}.pa-hero-art img{max-width:480px}}
@@ -88,7 +93,7 @@ def refs_sup(refs):
         out += '<a href="#%s">[%s]</a>' % (rid, label)
     return '<sup>' + out + '</sup>'
 
-def render_section(n, sec, orig_blocks, audio_dir):
+def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
     sid = sec['id']
     body = ''
     paras = sec.get('paragraphs') or []
@@ -97,10 +102,25 @@ def render_section(n, sec, orig_blocks, audio_dir):
             b = badge_class(p.get('badge'))
             badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
             body += '<p>%s%s%s</p>' % (badge, html.escape(p['text']), refs_sup(p.get('refs')))
-    else:
+    if not paras:
         body = orig_blocks.get(sid, '')
         body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', body)
         body = re.sub(r'<img[^>]*src="banners/[^"]*"[^>]*>', '', body)
+    photo = ''
+    num = re.sub(r'\D', '', sid)
+    if num and images:
+        ent = images.get('s%02d' % int(num))
+        if ent and ent.get('file'):
+            f = os.path.basename(ent['file'])
+            if os.path.exists(os.path.join(ROOT, 'kings', slug, 'photos', f)):
+                alt = (sec.get('image_slot') or {}).get('alt') or ent.get('subject_ar') or ''
+                photo = ('<figure class="pa-photo"><img src="photos/%s" alt="%s" loading="lazy" decoding="async" width="%s" height="%s">'
+                         '<a class="pa-photo-i" href="#image-credits" aria-label="sources">i</a></figure>'
+                         % (f, html.escape(alt), ent.get('width') or 1400, ent.get('height') or 933))
+    if sec.get('embed_src'):
+        body = ('<figure class="pa-embed" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
+                % (sec.get('embed_ratio', '4 / 3'), html.escape(sec['embed_src']), html.escape(sec.get('embed_title', '')))) + body
+    body = photo + body
     listen = ''
     if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
@@ -201,16 +221,17 @@ def main(slug):
             + ('<ul class="pa-stats">%s</ul>' % stats_html if stats_html else '')
             + '</div></header>')
 
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir) for i, s in enumerate(data['sections']))
+    man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
+    images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug) for i, s in enumerate(data['sections']))
     refs = ''.join('<li id="%s">%s%s</li>' % (r['id'], html.escape(r.get('citation','')),
                     (' <a href="%s" rel="noopener">%s</a>' % (r['url'], html.escape(r['url']))) if r.get('url') else '')
                    for r in data.get('references', []))
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
 
-    man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     credits = ''
-    if os.path.exists(man_path):
-        man = json.load(open(man_path, encoding='utf-8'))
+    if images:
+        man = images
         rows = ''
         for k, v in man.items():
             if k.startswith('_') or k=='rejected': continue

@@ -18,6 +18,11 @@ CSS = """
 --badge-ok:#6FA97B;--badge-disputed:#C9A24B;--badge-unverified:#8A8F98;
 --fs-h1:clamp(32px,4.4vw,64px);--fs-h2:clamp(24px,2.6vw,34px);--fs-body:17px;--gap:24px}
 .pa-main{background:var(--ink-900);color:var(--text-1)}
+main.wrap.pa-main{max-width:none;padding:0}
+.pa-tools{display:flex;gap:10px;justify-content:flex-end;max-width:1320px;margin:0 auto;padding:0 20px 8px}
+.pa-tools button{background:none;border:1px solid var(--line-gold);color:var(--text-2);border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;cursor:pointer}
+.pa-legend{max-width:1320px;margin:0 auto 8px;padding:0 20px;color:var(--text-3);font-size:13.5px}
+.pa-article-wrap{margin:0 auto;padding:0 20px}
 .pa-hero{display:grid;gap:var(--gap);align-items:start;margin:0 auto;max-width:1320px;padding:24px 20px}
 .pa-hero-art{margin:0}
 .pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:14px;border:1px solid var(--line-gold)}
@@ -86,7 +91,13 @@ def main(slug):
     page = os.path.join(ROOT, 'kings', slug, 'index.html')
     src = open(page, encoding='utf-8').read()
 
-    a, b = src.index('<article>'), src.index('</article>') + len('</article>')
+    if '<article class="pa-article"' in src:
+        a = src.index('<article class="pa-article"')
+    elif '<article>' in src:
+        a = src.index('<article>')
+    else:
+        raise SystemExit('no article block found')
+    b = src.index('</article>', a) + len('</article>')
     orig = src[a:b]
     orig_blocks = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
@@ -118,13 +129,18 @@ def main(slug):
         man = json.load(open(man_path, encoding='utf-8'))
         rows = ''
         for k, v in man.items():
-            if k.startswith('_'): continue
+            if k.startswith('_') or k=='rejected': continue
             rows += ('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="noopener">المصدر</a></td></tr>'
                      % (html.escape(v.get('subject_ar') or v.get('caption') or k), html.escape(v.get('author') or '—'),
                         html.escape(v.get('license') or '—'), v.get('source','#')))
         credits = '<section class="pa-credits" id="image-credits"><h2>مصادر الصور</h2><table><thead><tr><th>الموضوع</th><th>المؤلف</th><th>الرخصة</th><th>المصدر</th></tr></thead><tbody>%s</tbody></table></section>' % rows
 
-    article = hero + '<div class="pa-article-wrap">' + secs + refs_block + '</div>' + credits
+    tools = ('<div class="pa-tools"><button id="all" type="button">فتح الكل</button>'
+            '<button id="none" type="button">إغلاق الكل</button></div>'
+            '<p class="pa-legend">شارة <span class="pa-badge v">موثّق</span> لما تسنده المصادر، '
+            '<span class="pa-badge d">محل خلاف</span> لما تختلف فيه، '
+            '<span class="pa-badge u">لم يُتحقق منه</span> لما لم يثبت.</p>')
+    article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + refs_block + '</div>' + credits + '</article>'
     out = src[:a] + article + src[b:]
     if 'id="pa-standard"' in out:
         out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)

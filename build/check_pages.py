@@ -51,7 +51,77 @@ def check_stats_blocks(path):
     return problems
 
 
+
+# ---------------------------------------------------------------- fonts guard
+#
+# The site declares "Noto Naskh Arabic" and "Amiri" in hundreds of places. If a
+# page loses its link to /assets/fonts.css, or carries it as a relative path, the
+# page silently falls back to whatever the device has and looks exactly like
+# nothing is wrong. This check is that failure, made visible:
+#
+#   python3 build/check_pages.py --fonts
+#
+# Checks, per HTML page:
+#   - the fonts.css link is present and its href is absolute (/assets/...)
+#   - the stylesheet it names exists in the tree
+#   - every url() in that stylesheet is absolute and every file it names exists
+#   - no page names a relative "assets/fonts.css" or "fonts.css"
+#   - every font-family that names Noto Naskh Arabic also names Per Ankh Translit
+
+FONTS_LINK = 'href="/assets/fonts.css'
+FONTS_CSS = os.path.join(ROOT, 'assets', 'fonts.css')
+
+
+def check_fonts():
+    problems = []
+    if not os.path.exists(FONTS_CSS):
+        return ['assets/fonts.css is missing from the tree']
+    css = open(FONTS_CSS, encoding='utf-8').read()
+    for m in re.finditer(r'url\("([^"]+)"\)', css):
+        u = m.group(1)
+        if not u.startswith('/'):
+            problems.append('fonts.css uses a relative url(): %s' % u)
+            continue
+        if not os.path.exists(os.path.join(ROOT, u.lstrip('/'))):
+            problems.append('fonts.css names a file that is not in the tree: %s' % u)
+    pages = sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True))
+    # google<token>.html is a Search Console verification file: no content, no styles
+    pages = [p for p in pages if not re.fullmatch(r'google[0-9a-f]+\.html', os.path.basename(p))]
+    linked = missing = relpath = stacks = stackbad = 0
+    for p in pages:
+        rel = os.path.relpath(p, ROOT)
+        h = open(p, encoding='utf-8').read()
+        if FONTS_LINK in h:
+            linked += 1
+        else:
+            missing += 1
+            problems.append('%s: no /assets/fonts.css link' % rel)
+        if re.search(r'href="(?!/)assets/fonts\.css', h) or re.search(r'href="(?!/)fonts\.css', h):
+            relpath += 1
+            problems.append('%s: relative path to fonts.css' % rel)
+        for m in re.finditer(r'font-family:[^;}]*Noto Naskh Arabic[^;}]*', h):
+            decl = m.group(0)
+            first = decl.split(':', 1)[1].split(',')[0].strip().strip('"').strip("'")
+            if first != 'Noto Naskh Arabic':
+                continue  # the display stack (Amiri first) does not need the translit face
+            stacks += 1
+            if 'Per Ankh Translit' not in decl:
+                stackbad += 1
+                problems.append('%s: body stack names Noto Naskh Arabic without Per Ankh Translit' % rel)
+    print('pages: %d | linked: %d | missing link: %d | relative path: %d' % (len(pages), linked, missing, relpath))
+    print('body stacks naming Noto Naskh Arabic: %d | without Per Ankh Translit: %d' % (stacks, stackbad))
+    return problems
+
+
 def main():
+    if '--fonts' in sys.argv:
+        problems = check_fonts()
+        for pr in problems[:40]:
+            print('FAIL', pr)
+        if len(problems) > 40:
+            print('... and %d more' % (len(problems) - 40))
+        print('FONTS GUARD: %s (%d problems)' % ('FAIL' if problems else 'PASS', len(problems)))
+        return 1 if problems else 0
     pages = sorted(glob.glob(os.path.join(ROOT, 'kings', '*', 'index.html')))
     bad = 0
     checked = 0

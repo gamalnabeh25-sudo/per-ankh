@@ -1,0 +1,17 @@
+#!/bin/sh
+# Per Ankh pre-push gate.
+#
+# Runs the same checks the publisher runs before a window, and refuses the push
+# when one fails, so a defect cannot reach main and Vercel cannot build it.
+# Install once per clone:
+#
+#     git config core.hooksPath build
+#     chmod +x build/pre-push
+#
+# Bypass with `git push --no-verify` only when you know why a check is red.
+echo "pre-push: running the gates"
+if ! python3 build/check_pages.py; then
+  echo "pre-push: a gate failed above; the push was stopped and nothing was published."
+  exit 1
+fi
+echo "pre-push: gates passed"

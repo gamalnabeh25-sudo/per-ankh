@@ -30,7 +30,10 @@ SKIP_DIRS = {'assets', 'audio', 'node_modules', '.git', 'supabase'}
 # فرعون and every form of it, including فراعنة and the adjective فرعوني/فرعونية
 FIROUN = re.compile(r'(?:ال)?فر(?:عون|اعن)[\u0621-\u0652]*')
 # bare إله / الإله / آلهة / الآلهة, but not إلهي / الإلهية / الألوهية
-ILAH = re.compile(r'(?<![\u0621-\u0652])(?:ال)?(?:إله|آلهة)(?![\u0621-\u0652])')
+# Arabic letters only: diacritics (U+064B-U+0652) and the kashida U+0640 are
+# not letters, so a tanween ending - إلهًا، إلهٌ، إلهٍ - is still the word.
+LETTER = '\u0621-\u063a\u0641-\u064a'
+ILAH = re.compile(r'(?<![%s])(?:ال)?(?:إله|آلهة)(?![%s])' % (LETTER, LETTER))
 
 # a title is introduced by one of these words just before its opening «
 TITLE_CUES = ('كتاب', 'مقال', 'مجلة', 'موسوعة', 'عنوان', 'بعنوان', 'دراسة',

@@ -1,0 +1,1737 @@
+{
+ "schema": "per-ankh-kings-map/1",
+ "generated": "2026-12-11",
+ "about": "لكل ملك مسجّل: الموقع الذي تفتح عليه بطاقة الخريطة في صفحته، والمعلم إن كان له سجل نقطة.",
+ "relations": {
+  "monument": "سجل النقطة نفسه يسمّي الملك أو أثره",
+  "necropolis": "جبانة ملكية دُفن فيها الملوك الأوائل",
+  "temple": "معبد بناه الملك أو معبد جنائزي له",
+  "site": "ارتباط بالموقع من شبكة صفحة الموقع، بلا ادعاء دفن"
+ },
+ "kings": {
+  "001-narmr": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "002-hwr-aha": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "003-gr": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "004-gt": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "005-dn": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "009-htb-skhmwy": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "013-kha-skhmwy": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "umm-el-qaab",
+    "relation": "necropolis",
+    "note_ar": "مقبرة الملوك الأوائل",
+    "monument_name_ar": "أم الجعاب (مقابر الملوك الأوائل)",
+    "monument_record_url": "https://www.openstreetmap.org/way/90456103",
+    "monument_lat": 26.17523,
+    "monument_lng": 31.908,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "014-zwsr": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "site_page": "sites/02-sqarh/",
+    "monument_id": "zwsr",
+    "relation": "monument",
+    "note_ar": "الهرم المدرج",
+    "monument_name_ar": "مجموعة هرم زوسر المدرج",
+    "monument_record_url": "https://pleiades.stoa.org/places/922537087/osm-location-of-djoser-pyramid-complex-in-sakkara",
+    "monument_lat": 29.86981,
+    "monument_lng": 31.21729,
+    "coords": {
+     "lat": 29.86238,
+     "lng": 31.21935
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/796289136"
+   }
+  ],
+  "015-skhm-kht": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "site_page": "sites/02-sqarh/",
+    "monument_id": "skhm-kht",
+    "relation": "monument",
+    "note_ar": "الهرم الدفين",
+    "monument_name_ar": "هرم سخم خت «الدفين»",
+    "monument_record_url": "https://pleiades.stoa.org/places/154462177/osm-location-of-sekhemkhets-step-pyramid",
+    "monument_lat": 29.86615,
+    "monument_lng": 31.21363,
+    "coords": {
+     "lat": 29.86238,
+     "lng": 31.21935
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/796289136"
+   }
+  ],
+  "016-kha-ba": [
+   {
+    "site_id": "m-zawyet",
+    "site_name_ar": "زاوية العريان",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "هرم زاوية العريان غير المكتمل؛ نسبة الهرم إليه لا يسمّيها سجل النقطة",
+    "coords": {
+     "lat": 29.94012,
+     "lng": 31.15156
+    },
+    "coords_record_url": "https://www.openstreetmap.org/node/4883938812"
+   }
+  ],
+  "017-hwny": [
+   {
+    "site_id": "05-mydwm",
+    "site_name_ar": "ميدوم",
+    "site_page": "sites/05-mydwm/",
+    "monument_id": "meidum-pyramid",
+    "relation": "site",
+    "note_ar": "نسبة هرم ميدوم إليه غير محسومة في نص الصفحة",
+    "monument_name_ar": "هرم ميدوم",
+    "monument_record_url": "https://pleiades.stoa.org/places/736958/location-of-meidum-pyramid",
+    "monument_lat": 29.38808,
+    "monument_lng": 31.15679,
+    "coords": {
+     "lat": 29.38808,
+     "lng": 31.15679
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/736958/location-of-meidum-pyramid"
+   }
+  ],
+  "018-snfrw": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "bent",
+    "relation": "monument",
+    "note_ar": "الهرم المنحني",
+    "monument_name_ar": "الهرم المنكسر",
+    "monument_record_url": "https://pleiades.stoa.org/places/412852518/osm-location-bent-pyramid",
+    "monument_lat": 29.79024,
+    "monument_lng": 31.20947,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "red",
+    "relation": "monument",
+    "note_ar": "الهرم الأحمر",
+    "monument_name_ar": "الهرم الأحمر",
+    "monument_record_url": "https://pleiades.stoa.org/places/412852520/osm-location-red-pyramid",
+    "monument_lat": 29.80855,
+    "monument_lng": 31.20624,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "05-mydwm",
+    "site_name_ar": "ميدوم",
+    "site_page": "sites/05-mydwm/",
+    "monument_id": "meidum-pyramid",
+    "relation": "site",
+    "note_ar": "أتمّ هرم ميدوم",
+    "monument_name_ar": "هرم ميدوم",
+    "monument_record_url": "https://pleiades.stoa.org/places/736958/location-of-meidum-pyramid",
+    "monument_lat": 29.38808,
+    "monument_lng": 31.15679,
+    "coords": {
+     "lat": 29.38808,
+     "lng": 31.15679
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/736958/location-of-meidum-pyramid"
+   }
+  ],
+  "019-khwfw": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "monument_id": "khwfw",
+    "relation": "monument",
+    "note_ar": "الهرم الأكبر",
+    "monument_name_ar": "الهرم الأكبر (خوفو)",
+    "monument_record_url": "https://pleiades.stoa.org/places/704360201/osm-location-of-great-pyramid-of-giza",
+    "monument_lat": 29.97916,
+    "monument_lng": 31.13422,
+    "coords": {
+     "lat": 29.97006,
+     "lng": 31.12668
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/442962448/osm-location-of-giza-pyramid-complex"
+   }
+  ],
+  "020-gdf-ra": [
+   {
+    "site_id": "m-aburawash",
+    "site_name_ar": "أبو رواش",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "monument",
+    "note_ar": "هرم جدف رع في أبو رواش",
+    "coords": {
+     "lat": 30.03272,
+     "lng": 31.07425
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/520285929/location-of-pyramid-of-djedefre"
+   }
+  ],
+  "021-khfra": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "monument_id": "khfra",
+    "relation": "monument",
+    "note_ar": "الهرم الثاني",
+    "monument_name_ar": "هرم خفرع",
+    "monument_record_url": "https://pleiades.stoa.org/places/866839043/pyramid-of-khafre",
+    "monument_lat": 29.97691,
+    "monument_lng": 31.12969,
+    "coords": {
+     "lat": 29.97006,
+     "lng": 31.12668
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/442962448/osm-location-of-giza-pyramid-complex"
+   }
+  ],
+  "022-mnkawra": [
+   {
+    "site_id": "01-hdbh-algyzh",
+    "site_name_ar": "هضبة الجيزة",
+    "site_page": "sites/01-hdbh-algyzh/",
+    "monument_id": "mnkawra",
+    "relation": "monument",
+    "note_ar": "الهرم الثالث",
+    "monument_name_ar": "هرم منكاورع",
+    "monument_record_url": "https://pleiades.stoa.org/places/599695861/pyramid-of-menkaure",
+    "monument_lat": 29.97295,
+    "monument_lng": 31.12876,
+    "coords": {
+     "lat": 29.97006,
+     "lng": 31.12668
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/442962448/osm-location-of-giza-pyramid-complex"
+   }
+  ],
+  "023-shbskaf": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "mastaba-faraun",
+    "relation": "monument",
+    "note_ar": "مصطبة فرعون",
+    "monument_name_ar": "مصطبة فرعون (شبسكاف)",
+    "monument_record_url": "https://pleiades.stoa.org/places/945930914/location-of-mastabet-el-faraun",
+    "monument_lat": 29.83516,
+    "monument_lng": 31.21542,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   }
+  ],
+  "025-sahw-ra": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": "sahw-ra",
+    "relation": "monument",
+    "note_ar": "هرم ساحو رع",
+    "monument_name_ar": "هرم ساحو رع",
+    "monument_record_url": "https://pleiades.stoa.org/places/108282409/osm-location-of-pyramid-of-sahure",
+    "monument_lat": 29.89754,
+    "monument_lng": 31.20339,
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "026-nfr-er-ka-ra-kakay": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": "nfr-er-ka-ra",
+    "relation": "monument",
+    "note_ar": "هرم نفر إر كا رع",
+    "monument_name_ar": "هرم نفر إر كا رع",
+    "monument_record_url": "https://pleiades.stoa.org/places/112501803/osm-location-of-pyramid-of-neferirkare",
+    "monument_lat": 29.89497,
+    "monument_lng": 31.20243,
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "027-nfr-ef-ra": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "هرمه غير المكتمل في أبو صير؛ لا سجل نقطة مستقل له",
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "028-nywsr-ra-eny": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": "sun-niuserre",
+    "relation": "temple",
+    "note_ar": "معبد الشمس؛ هرمه في أبو صير بلا سجل نقطة مستقل",
+    "monument_name_ar": "معبد شمس ني أوسر رع",
+    "monument_record_url": "https://pleiades.stoa.org/places/367202371/64563962862f-627644644627647-627644634645633",
+    "monument_lat": 29.90402,
+    "monument_lng": 31.19411,
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "029-gd-ka-ra-esyzy": [
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "هرمه في جنوب سقارة؛ الصفحة تربطه بأبي صير",
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "030-wnys": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "site_page": "sites/02-sqarh/",
+    "monument_id": "wnys",
+    "relation": "monument",
+    "note_ar": "هرم أوناس ونصوص الأهرام",
+    "monument_name_ar": "هرم أوناس",
+    "monument_record_url": "https://pleiades.stoa.org/places/577587624/osm-location-of-pyramid-of-unas",
+    "monument_lat": 29.8682,
+    "monument_lng": 31.21497,
+    "coords": {
+     "lat": 29.86238,
+     "lng": 31.21935
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/796289136"
+   },
+   {
+    "site_id": "04-abw-syr",
+    "site_name_ar": "أبو صير",
+    "site_page": "sites/04-abw-syr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة أبي صير",
+    "coords": {
+     "lat": 29.89612,
+     "lng": 31.20404
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/195443086"
+   }
+  ],
+  "031-tyty": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "site_page": "sites/02-sqarh/",
+    "monument_id": "tyty",
+    "relation": "monument",
+    "note_ar": "هرم تيتي",
+    "monument_name_ar": "هرم تيتي",
+    "monument_record_url": "https://pleiades.stoa.org/places/451238645/osm-location-of-pyramid-of-teti",
+    "monument_lat": 29.87516,
+    "monument_lng": 31.22176,
+    "coords": {
+     "lat": 29.86238,
+     "lng": 31.21935
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/796289136"
+   }
+  ],
+  "032-awsr-ka-ra": [
+   {
+    "site_id": "02-sqarh",
+    "site_name_ar": "سقارة",
+    "site_page": "sites/02-sqarh/",
+    "monument_id": "awsr-ka-ra",
+    "relation": "monument",
+    "note_ar": "هرم أوسركاف",
+    "monument_name_ar": "هرم أوسركاف",
+    "monument_record_url": "https://pleiades.stoa.org/places/393558281/location-of-pyramid-of-userkaf",
+    "monument_lat": 29.87367,
+    "monument_lng": 31.21862,
+    "coords": {
+     "lat": 29.86238,
+     "lng": 31.21935
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/796289136"
+   }
+  ],
+  "041-mntwhtb-althany": [
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "site_page": "sites/10-aldyr-albhry/",
+    "monument_id": "mntwhtb-2",
+    "relation": "monument",
+    "note_ar": "معبده الجنائزي",
+    "monument_name_ar": "معبد منتوحتب الثاني",
+    "monument_record_url": "https://pleiades.stoa.org/places/32160613/osm-location-of-temple-of-mentuhotep-ii",
+    "monument_lat": 25.73739,
+    "monument_lng": 32.60622,
+    "coords": {
+     "lat": 25.73755,
+     "lng": 32.6075
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "جعل طيبة عاصمة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "042-mntwhtb-althalth": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "043-mntwhtb-alraba": [
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "044-amnmhat-alawl": [
+   {
+    "site_id": "m-lisht",
+    "site_name_ar": "اللشت",
+    "site_page": null,
+    "monument_id": "amnmhat-1",
+    "relation": "monument",
+    "note_ar": "هرمه في اللشت",
+    "monument_name_ar": "هرم أمنمحات الأول",
+    "monument_record_url": "https://pleiades.stoa.org/places/203499429/osm-location-of-pyramid-of-amenemhet-i",
+    "monument_lat": 29.57484,
+    "monument_lng": 31.2253,
+    "coords": {
+     "lat": 29.57484,
+     "lng": 31.2253
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/203499429/osm-location-of-pyramid-of-amenemhet-i"
+   },
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة دهشور",
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "045-snwsrt-alawl": [
+   {
+    "site_id": "m-lisht",
+    "site_name_ar": "اللشت",
+    "site_page": null,
+    "monument_id": "snwsrt-1",
+    "relation": "monument",
+    "note_ar": "هرمه في اللشت",
+    "monument_name_ar": "هرم سنوسرت الأول",
+    "monument_record_url": "https://pleiades.stoa.org/places/149451361/osm-location-of-pyramid-senusret-i",
+    "monument_lat": 29.56018,
+    "monument_lng": 31.22116,
+    "coords": {
+     "lat": 29.57484,
+     "lng": 31.2253
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/203499429/osm-location-of-pyramid-of-amenemhet-i"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة طيبة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   }
+  ],
+  "046-amnmhat-althany": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "white",
+    "relation": "monument",
+    "note_ar": "الهرم الأبيض",
+    "monument_name_ar": "الهرم الأبيض (أمنمحات الثاني)",
+    "monument_record_url": "https://pleiades.stoa.org/places/853958465/location-of-white-pyramid",
+    "monument_lat": 29.80592,
+    "monument_lng": 31.22356,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "047-snwsrt-althany": [
+   {
+    "site_id": "m-lahun",
+    "site_name_ar": "اللاهون",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "monument",
+    "note_ar": "هرم اللاهون",
+    "coords": {
+     "lat": 29.23618,
+     "lng": 30.97074
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/539358755/pyramid-of-sesostris-ii"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "048-snwsrt-althalth": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "snwsrt-3",
+    "relation": "monument",
+    "note_ar": "مجمع هرمه في دهشور",
+    "monument_name_ar": "مجمع سنوسرت الثالث",
+    "monument_record_url": "https://pleiades.stoa.org/places/2367889/imagery-location-pyramid-complex-of-senusret-iii",
+    "monument_lat": 29.81857,
+    "monument_lng": 31.22571,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "049-amnmhat-althalth": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "black",
+    "relation": "monument",
+    "note_ar": "الهرم الأسود",
+    "monument_name_ar": "الهرم الأسود (أمنمحات الثالث)",
+    "monument_record_url": "https://pleiades.stoa.org/places/374122553/osm-location-of-black-pyramid",
+    "monument_lat": 29.79174,
+    "monument_lng": 31.22391,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   },
+   {
+    "site_id": "m-hawara",
+    "site_name_ar": "هوارة",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "monument",
+    "note_ar": "هرم هوارة",
+    "coords": {
+     "lat": 29.27385,
+     "lng": 30.89846
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/389338583/location-of-pyramid-of-amenemhat-iii"
+   },
+   {
+    "site_id": "07-bny-hsn",
+    "site_name_ar": "بني حسن",
+    "site_page": "sites/07-bny-hsn/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "ارتباط بالفترة",
+    "coords": {
+     "lat": 27.93138,
+     "lng": 30.87525
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/112509596"
+   }
+  ],
+  "056-amnhtb-alawl": [
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "site_page": "sites/09-alkrnk/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من بانِيه في الكرنك",
+    "coords": {
+     "lat": 25.71869,
+     "lng": 32.65917
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex"
+   }
+  ],
+  "057-thtms-alawl": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv38",
+    "relation": "monument",
+    "note_ar": "مقبرته الأصلية KV38",
+    "monument_name_ar": "مقبرة تحتمس الأول (KV38)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911995",
+    "monument_lat": 25.73899,
+    "monument_lng": 32.59958,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-38-thutmes-i",
+    "tomb_record_title": "Theban Mapping Project: KV 38 Thutmes I",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv20",
+    "relation": "monument",
+    "note_ar": "نُقل إلى KV20",
+    "monument_name_ar": "مقبرة تحتمس الأول وحتشبسوت (KV20)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048418309",
+    "monument_lat": 25.73817,
+    "monument_lng": 32.60355,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-20-thutmes-i-and-hatshepsut",
+    "tomb_record_title": "Theban Mapping Project: KV 20 Thutmes I and Hatshepsut",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "site_page": "sites/10-aldyr-albhry/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في الدير البحري",
+    "coords": {
+     "lat": 25.73755,
+     "lng": 32.6075
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari"
+   }
+  ],
+  "059-htshbswt": [
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "site_page": "sites/10-aldyr-albhry/",
+    "monument_id": "hatshepsut",
+    "relation": "monument",
+    "note_ar": "معبدها الجنائزي",
+    "monument_name_ar": "معبد حتشبسوت",
+    "monument_record_url": "https://pleiades.stoa.org/places/523889560/location-of-mortuary-temple-of-hatshepsut",
+    "monument_lat": 25.73828,
+    "monument_lng": 32.60769,
+    "coords": {
+     "lat": 25.73755,
+     "lng": 32.6075
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari"
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv20",
+    "relation": "monument",
+    "note_ar": "مقبرتها KV20",
+    "monument_name_ar": "مقبرة تحتمس الأول وحتشبسوت (KV20)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048418309",
+    "monument_lat": 25.73817,
+    "monument_lng": 32.60355,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-20-thutmes-i-and-hatshepsut",
+    "tomb_record_title": "Theban Mapping Project: KV 20 Thutmes I and Hatshepsut",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "site_page": "sites/09-alkrnk/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من بانِيه في الكرنك",
+    "coords": {
+     "lat": 25.71869,
+     "lng": 32.65917
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكورة في صفحة طيبة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   }
+  ],
+  "060-thtms-althalth": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv34",
+    "relation": "monument",
+    "note_ar": "مقبرته KV34",
+    "monument_name_ar": "مقبرة تحوتمس الثالث (KV34)",
+    "monument_record_url": "https://pleiades.stoa.org/places/750729612/tomb-of-thutmose-iii-kv-34",
+    "monument_lat": 25.73797,
+    "monument_lng": 32.60095,
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "10-aldyr-albhry",
+    "site_name_ar": "الدير البحري",
+    "site_page": "sites/10-aldyr-albhry/",
+    "monument_id": "thut3-temple",
+    "relation": "monument",
+    "note_ar": "معبده الجنائزي",
+    "monument_name_ar": "معبد تحوتمس الثالث",
+    "monument_record_url": "https://pleiades.stoa.org/places/326151648/osm-location-of-temple-of-thutmoses-iii",
+    "monument_lat": 25.73793,
+    "monument_lng": 32.60598,
+    "coords": {
+     "lat": 25.73755,
+     "lng": 32.6075
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari"
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "site_page": "sites/09-alkrnk/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من بانِيه في الكرنك",
+    "coords": {
+     "lat": 25.71869,
+     "lng": 32.65917
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة طيبة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   }
+  ],
+  "064-akhnatwn": [
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "site_page": "sites/12-tl-alamarnh/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مؤسس العاصمة",
+    "coords": {
+     "lat": 27.64596,
+     "lng": 30.89957
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/149576487/center-of-visible-remains-of-the-central-city-at-amarna"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة طيبة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   }
+  ],
+  "065-smnkh-ka-ra": [
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "site_page": "sites/12-tl-alamarnh/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من ملوك العمارنة",
+    "coords": {
+     "lat": 27.64596,
+     "lng": 30.89957
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/149576487/center-of-visible-remains-of-the-central-city-at-amarna"
+   }
+  ],
+  "066-twt-ankh-amwn": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv62",
+    "relation": "monument",
+    "note_ar": "مقبرته KV62",
+    "monument_name_ar": "مقبرة توت عنخ آمون (KV62)",
+    "monument_record_url": "https://pleiades.stoa.org/places/599287018/osm-location-of-kv62-tomb-of-tutankhamen",
+    "monument_lat": 25.74029,
+    "monument_lng": 32.6013,
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "site_page": "sites/12-tl-alamarnh/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة العمارنة",
+    "coords": {
+     "lat": 27.64596,
+     "lng": 30.89957
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/149576487/center-of-visible-remains-of-the-central-city-at-amarna"
+   },
+   {
+    "site_id": "08-tybh-alaqsr",
+    "site_name_ar": "طيبة – الأقصر",
+    "site_page": "sites/08-tybh-alaqsr/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "مذكور في صفحة طيبة",
+    "coords": {
+     "lat": 25.69963,
+     "lng": 32.6393
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple"
+   }
+  ],
+  "067-ay": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "wv23",
+    "relation": "monument",
+    "note_ar": "مقبرته WV23 في الوادي الغربي",
+    "monument_name_ar": "مقبرة آي في الوادي الغربي (WV23)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048464164",
+    "monument_lat": 25.7416,
+    "monument_lng": 32.59188,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-23-ay",
+    "tomb_record_title": "Theban Mapping Project: KV 23 Ay",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "12-tl-alamarnh",
+    "site_name_ar": "تل العمارنة",
+    "site_page": "sites/12-tl-alamarnh/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من ملوك العمارنة",
+    "coords": {
+     "lat": 27.64596,
+     "lng": 30.89957
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/149576487/center-of-visible-remains-of-the-central-city-at-amarna"
+   }
+  ],
+  "070-syty-alawl": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv17",
+    "relation": "monument",
+    "note_ar": "مقبرته KV17",
+    "monument_name_ar": "مقبرة سيتي الأول (KV17)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912183",
+    "monument_lat": 25.73937,
+    "monument_lng": 32.60152,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-17-sety-i",
+    "tomb_record_title": "Theban Mapping Project: KV 17 Sety I",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "site_page": "sites/09-alkrnk/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من بانِيه في الكرنك",
+    "coords": {
+     "lat": 25.71869,
+     "lng": 32.65917
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex"
+   }
+  ],
+  "071-rmsys-althany": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv7",
+    "relation": "monument",
+    "note_ar": "مقبرته KV7",
+    "monument_name_ar": "مقبرة رمسيس الثاني (KV7)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912133",
+    "monument_lat": 25.74138,
+    "monument_lng": 32.60134,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-07-rameses-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 07 Rameses II",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   },
+   {
+    "site_id": "09-alkrnk",
+    "site_name_ar": "الكرنك",
+    "site_page": "sites/09-alkrnk/",
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "من بانِيه في الكرنك",
+    "coords": {
+     "lat": 25.71869,
+     "lng": 32.65917
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex"
+   },
+   {
+    "site_id": "13-abw-smbl",
+    "site_name_ar": "أبو سمبل",
+    "site_page": "sites/13-abw-smbl/",
+    "monument_id": "great-temple",
+    "relation": "monument",
+    "note_ar": "بانٍ المعبد الكبير",
+    "monument_name_ar": "المعبد الكبير لرمسيس الثاني",
+    "monument_record_url": "https://pleiades.stoa.org/places/424487311/imagery-location-current",
+    "monument_lat": 22.33699,
+    "monument_lng": 31.62554,
+    "coords": {
+     "lat": 22.33723,
+     "lng": 31.62551
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/721417202"
+   }
+  ],
+  "078-rmsys-althalth": [
+   {
+    "site_id": "14-mdynh-habw",
+    "site_name_ar": "مدينة هابو",
+    "site_page": "sites/14-mdynh-habw/",
+    "monument_id": null,
+    "relation": "monument",
+    "note_ar": "معبده الجنائزي",
+    "coords": {
+     "lat": 25.71981,
+     "lng": 32.60078
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/321318358/osm-location-of-mortuary-temple-of-ramesses-iii"
+   },
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv11",
+    "relation": "monument",
+    "note_ar": "مقبرته KV11",
+    "monument_name_ar": "مقبرة رمسيس الثالث (KV11)",
+    "monument_record_url": "https://www.openstreetmap.org/node/597394571",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.60109,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-11-rameses-iii",
+    "tomb_record_title": "Theban Mapping Project: KV 11 Rameses III",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "085-bswsns-alawl": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "site_page": "sites/15-tanys/",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
+    "coords": {
+     "lat": 30.97349,
+     "lng": 31.885
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
+   }
+  ],
+  "086-shwshnq-alawl": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "site_page": "sites/15-tanys/",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
+    "coords": {
+     "lat": 30.97349,
+     "lng": 31.885
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
+   }
+  ],
+  "087-awsrkwn-althany": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "site_page": "sites/15-tanys/",
+    "monument_id": "tanis-necropolis",
+    "relation": "necropolis",
+    "note_ar": "من مدفوني المقبرة الملكية في تانيس",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
+    "coords": {
+     "lat": 30.97349,
+     "lng": 31.885
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
+   }
+  ],
+  "061-amnhtb-althany": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv35",
+    "relation": "monument",
+    "note_ar": "مقبرته KV35",
+    "monument_name_ar": "مقبرة أمنحتب الثاني (KV35)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912017",
+    "monument_lat": 25.74004,
+    "monument_lng": 32.59982,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-35-amenhetep-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 35 Amenhetep II",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "062-thtms-alraba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv43",
+    "relation": "monument",
+    "note_ar": "مقبرته KV43",
+    "monument_name_ar": "مقبرة تحتمس الرابع (KV43)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983957",
+    "monument_lat": 25.73845,
+    "monument_lng": 32.60341,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-43-thutmes-iv",
+    "tomb_record_title": "Theban Mapping Project: KV 43 Thutmes IV",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "069-rmsys-alawl": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv16",
+    "relation": "monument",
+    "note_ar": "مقبرته KV16",
+    "monument_name_ar": "مقبرة رمسيس الأول (KV16)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911924",
+    "monument_lat": 25.73983,
+    "monument_lng": 32.60155,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-16-rameses-i",
+    "tomb_record_title": "Theban Mapping Project: KV 16 Rameses I",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "072-mrnbtah": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv8",
+    "relation": "monument",
+    "note_ar": "مقبرته KV8",
+    "monument_name_ar": "مقبرة مرنبتاح (KV8)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912086",
+    "monument_lat": 25.74098,
+    "monument_lng": 32.60007,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-08-merenptah",
+    "tomb_record_title": "Theban Mapping Project: KV 08 Merenptah",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "073-syty-althany": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv15",
+    "relation": "monument",
+    "note_ar": "مقبرته KV15",
+    "monument_name_ar": "مقبرة سيتي الثاني (KV15)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983999",
+    "monument_lat": 25.73838,
+    "monument_lng": 32.59937,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-15-sety-ii",
+    "tomb_record_title": "Theban Mapping Project: KV 15 Sety II",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "074-amnmsh": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv10",
+    "relation": "monument",
+    "note_ar": "مقبرته KV10",
+    "monument_name_ar": "مقبرة أمنمسه (KV10)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912114",
+    "monument_lat": 25.73956,
+    "monument_lng": 32.60123,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-10-amenmeses",
+    "tomb_record_title": "Theban Mapping Project: KV 10 Amenmeses",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "075-sabtah": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv47",
+    "relation": "monument",
+    "note_ar": "مقبرته KV47",
+    "monument_name_ar": "مقبرة سابتاح (KV47)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047911935",
+    "monument_lat": 25.73829,
+    "monument_lng": 32.60016,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-47-siptah",
+    "tomb_record_title": "Theban Mapping Project: KV 47 Siptah",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "076-tawsrt": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv14",
+    "relation": "monument",
+    "note_ar": "مقبرتها KV14",
+    "monument_name_ar": "مقبرة تاوسرت وست نخت (KV14)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048381835",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.5988,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-14-tausert-and-setnakht",
+    "tomb_record_title": "Theban Mapping Project: KV 14 Tausert and Setnakht",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "077-st-nkht": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv14",
+    "relation": "monument",
+    "note_ar": "مقبرته KV14",
+    "monument_name_ar": "مقبرة تاوسرت وست نخت (KV14)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1048381835",
+    "monument_lat": 25.73907,
+    "monument_lng": 32.5988,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-14-tausert-and-setnakht",
+    "tomb_record_title": "Theban Mapping Project: KV 14 Tausert and Setnakht",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "079-rmsys-alraba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv2",
+    "relation": "monument",
+    "note_ar": "مقبرته KV2",
+    "monument_name_ar": "مقبرة رمسيس الرابع (KV2)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912060",
+    "monument_lat": 25.74172,
+    "monument_lng": 32.60169,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-02-rameses-iv",
+    "tomb_record_title": "Theban Mapping Project: KV 02 Rameses IV",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "080-rmsys-alkhams": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv9",
+    "relation": "monument",
+    "note_ar": "مقبرته KV9",
+    "monument_name_ar": "مقبرة رمسيس الخامس والسادس (KV9)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912029",
+    "monument_lat": 25.74065,
+    "monument_lng": 32.6004,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-09-rameses-v-and-rameses-vi",
+    "tomb_record_title": "Theban Mapping Project: KV 09 Rameses V and Rameses VI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "081-rmsys-alsads": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv9",
+    "relation": "monument",
+    "note_ar": "مقبرته KV9",
+    "monument_name_ar": "مقبرة رمسيس الخامس والسادس (KV9)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912029",
+    "monument_lat": 25.74065,
+    "monument_lng": 32.6004,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-09-rameses-v-and-rameses-vi",
+    "tomb_record_title": "Theban Mapping Project: KV 09 Rameses V and Rameses VI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "082-rmsys-altasa": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv6",
+    "relation": "monument",
+    "note_ar": "مقبرته KV6",
+    "monument_name_ar": "مقبرة رمسيس التاسع (KV6)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047983708",
+    "monument_lat": 25.74026,
+    "monument_lng": 32.60228,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-06-rameses-ix",
+    "tomb_record_title": "Theban Mapping Project: KV 06 Rameses IX",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "083-rmsys-alhady-ashr": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv4",
+    "relation": "monument",
+    "note_ar": "مقبرته KV4",
+    "monument_name_ar": "مقبرة رمسيس الحادي عشر (KV4)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047984082",
+    "monument_lat": 25.74101,
+    "monument_lng": 32.60368,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-04-rameses-xi",
+    "tomb_record_title": "Theban Mapping Project: KV 04 Rameses XI",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "143-rmsys-alsaba": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv1",
+    "relation": "monument",
+    "note_ar": "مقبرته KV1",
+    "monument_name_ar": "مقبرة رمسيس السابع (KV1)",
+    "monument_record_url": "https://www.openstreetmap.org/way/116646291",
+    "monument_lat": 25.74244,
+    "monument_lng": 32.60195,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-01-rameses-vii",
+    "tomb_record_title": "Theban Mapping Project: KV 01 Rameses VII",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "145-rmsys-alaashr": [
+   {
+    "site_id": "11-wady-almlwk",
+    "site_name_ar": "وادي الملوك",
+    "site_page": "sites/11-wady-almlwk/",
+    "monument_id": "kv18",
+    "relation": "monument",
+    "note_ar": "مقبرته KV18",
+    "monument_name_ar": "مقبرة رمسيس العاشر (KV18)",
+    "monument_record_url": "https://www.openstreetmap.org/node/1047912073",
+    "monument_lat": 25.73955,
+    "monument_lng": 32.60221,
+    "tomb_record_url": "https://thebanmappingproject.com/index.php/tombs/kv-18-rameses-x",
+    "tomb_record_title": "Theban Mapping Project: KV 18 Rameses X",
+    "coords": {
+     "lat": 25.7398,
+     "lng": 32.60163
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings"
+   }
+  ],
+  "055-ahms-alawl": [
+   {
+    "site_id": "06-abydws",
+    "site_name_ar": "أبيدوس",
+    "site_page": "sites/06-abydws/",
+    "monument_id": "ahms-pyramid",
+    "relation": "monument",
+    "note_ar": "هرمه في أبيدوس، جنوب أم الجعاب",
+    "monument_name_ar": "هرم أحمس الأول",
+    "monument_record_url": "https://www.openstreetmap.org/node/4884010059",
+    "monument_lat": 26.175,
+    "monument_lng": 31.93778,
+    "coords": {
+     "lat": 26.1851,
+     "lng": 31.91762
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/756512"
+   }
+  ],
+  "084-smnds": [
+   {
+    "site_id": "15-tanys",
+    "site_name_ar": "تانيس",
+    "site_page": "sites/15-tanys/",
+    "monument_id": "tanis-necropolis",
+    "relation": "site",
+    "note_ar": "من ملوك تانيس؛ موضع مقبرته لم يُحدَّد بعد، فالنقطة للمقبرة الملكية لا لقبره",
+    "monument_name_ar": "المقبرة الملكية في تانيس",
+    "monument_record_url": "https://www.openstreetmap.org/way/1583996257",
+    "monument_lat": 30.97711,
+    "monument_lng": 31.88047,
+    "coords": {
+     "lat": 30.97349,
+     "lng": 31.885
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/727236/osm-location-of-tanis"
+   }
+  ],
+  "054-kams": [
+   {
+    "site_id": "m-dra",
+    "site_name_ar": "الدراع أبو النجا",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "الهرم المنسوب إليه في الدراع أبو النجا (حفائر المعهد الألماني بالقاهرة)؛ لا سجل نقطة للمقبرة نفسها",
+    "coords": {
+     "lat": 25.7368,
+     "lng": 32.62144
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/318069073/osm-location-of-dra-abu-el-naga"
+   }
+  ],
+  "053-sqnn-ra-taw": [
+   {
+    "site_id": "m-dra",
+    "site_name_ar": "الدراع أبو النجا",
+    "site_page": null,
+    "monument_id": null,
+    "relation": "site",
+    "note_ar": "موضع مقبرته غير محدد؛ جثمانه عُثر عليه في خبيئة الدير البحري، والنقطة للموقع لا لقبر",
+    "coords": {
+     "lat": 25.7368,
+     "lng": 32.62144
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/318069073/osm-location-of-dra-abu-el-naga"
+   }
+  ],
+  "110-amny-qmaw": [
+   {
+    "site_id": "03-dhshwr",
+    "site_name_ar": "دهشور",
+    "site_page": "sites/03-dhshwr/",
+    "monument_id": "amny-qmaw",
+    "relation": "monument",
+    "note_ar": "هرمه في دهشور",
+    "monument_name_ar": "هرم أمني قماو",
+    "monument_record_url": "https://pleiades.stoa.org/places/245762763/imagery-location-pyramid-of-ameny-qemau",
+    "monument_lat": 29.78184,
+    "monument_lng": 31.22163,
+    "coords": {
+     "lat": 29.79986,
+     "lng": 31.2167
+    },
+    "coords_record_url": "https://pleiades.stoa.org/places/737063"
+   }
+  ]
+ },
+ "note_tombs": "مقابر وادي الملوك: النقطة من كائن OpenStreetMap يحمل رقم المقبرة في وسم ref، ومعه رابط سجل مشروع خرائط طيبة (ARCE) للتوثيق. المشروع ينشر Elevation/Northing/Easting لا خط عرض وطول، وشروطه تمنع إعادة نشر أرقامه، فلم تُنسخ أرقامه."
+}

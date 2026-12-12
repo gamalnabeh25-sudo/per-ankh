@@ -1,0 +1,35 @@
+﻿id,name_ar,name_en,governorate,lat,lng,pin_kind,source_title,source_url,record_kind,monuments,has_page,page
+01-hdbh-algyzh,هضبة الجيزة,Giza Plateau,الجيزة,29.97006,31.12668,approximate,OSM location of Giza Pyramid Complex,https://pleiades.stoa.org/places/442962448/osm-location-of-giza-pyramid-complex,location,6,نعم,sites/01-hdbh-algyzh/
+02-sqarh,سقارة,Saqqara,الجيزة,29.86238,31.21935,approximate,Saqqarah,https://pleiades.stoa.org/places/796289136,place,8,نعم,sites/02-sqarh/
+03-dhshwr,دهشور,Dahshur,الجيزة,29.79986,31.2167,approximate,Takyris,https://pleiades.stoa.org/places/737063,place,8,نعم,sites/03-dhshwr/
+04-abw-syr,أبو صير,Abusir,الجيزة,29.89612,31.20404,approximate,Abu Sir,https://pleiades.stoa.org/places/195443086,place,4,نعم,sites/04-abw-syr/
+05-mydwm,ميدوم,Meidum,بني سويف,29.38808,31.15679,approximate,OSM location of Meidum pyramid,https://pleiades.stoa.org/places/736958/location-of-meidum-pyramid,location,1,نعم,sites/05-mydwm/
+06-abydws,أبيدوس,Abydos,سوهاج,26.1851,31.91762,approximate,Abydos/Ebot,https://pleiades.stoa.org/places/756512,place,4,نعم,sites/06-abydws/
+07-bny-hsn,بني حسن,Beni Hasan,المنيا,27.93138,30.87525,approximate,Beni Hasan,https://pleiades.stoa.org/places/112509596,place,0,نعم,sites/07-bny-hsn/
+08-tybh-alaqsr,طيبة – الأقصر,Thebes / Luxor,الأقصر,25.69963,32.6393,approximate,OSM location: Luxor Temple,https://pleiades.stoa.org/places/71626430/osm-location-luxor-temple,location,2,نعم,sites/08-tybh-alaqsr/
+09-alkrnk,الكرنك,Karnak,الأقصر,25.71869,32.65917,sourced_component,OSM location of Karnak Temple Complex,https://pleiades.stoa.org/places/786050/osm-location-of-karnak-temple-complex,location,3,نعم,sites/09-alkrnk/
+10-aldyr-albhry,الدير البحري,Deir el-Bahari,الأقصر,25.73755,32.6075,approximate,OSM location of Deir el-Bahari,https://pleiades.stoa.org/places/512504673/osm-location-of-deir-el-bahari,location,3,نعم,sites/10-aldyr-albhry/
+11-wady-almlwk,وادي الملوك,Valley of the Kings,الأقصر,25.7398,32.60163,sourced_property,OSM location: Valley of the Kings,https://pleiades.stoa.org/places/384697574/osm-location-valley-of-the-kings,location,23,نعم,sites/11-wady-almlwk/
+12-tl-alamarnh,تل العمارنة,Amarna,المنيا,27.64596,30.89957,approximate,Center of Visible Remains of the Central City at Amarna,https://pleiades.stoa.org/places/149576487/center-of-visible-remains-of-the-central-city-at-amarna,location,0,نعم,sites/12-tl-alamarnh/
+13-abw-smbl,أبو سمبل,Abu Simbel,أسوان,22.33723,31.62551,sourced_component,Abu Simbel,https://pleiades.stoa.org/places/721417202,place,2,نعم,sites/13-abw-smbl/
+14-mdynh-habw,مدينة هابو,Medinet Habu,الأقصر,25.71981,32.60078,approximate,OSM location of Mortuary Temple of Ramesses III,https://pleiades.stoa.org/places/321318358/osm-location-of-mortuary-temple-of-ramesses-iii,location,0,نعم,sites/14-mdynh-habw/
+15-tanys,تانيس,Tanis,الشرقية,30.97349,31.885,approximate,OSM location of Tanis,https://pleiades.stoa.org/places/727236/osm-location-of-tanis,location,2,نعم,sites/15-tanys/
+16-fylh,فيلة,Philae,أسوان,24.02526,32.88414,sourced_component,Philae,https://pleiades.stoa.org/places/786089,place,0,نعم,sites/16-fylh/
+17-tl-qwsna,تل قويسنا,Tell Quesna,المنوفية,30.53167,31.17167,approximate,"Woodman, Ikram & Rowland 2022, BMC Ecology and Evolution 22:148 (site: 30°31′54″N, 31°10′18″E)",https://pmc.ncbi.nlm.nih.gov/articles/PMC9789621/,paper,0,نعم,sites/17-tl-qwsna/
+m-memphis,منف / ميت رهينة,Memphis,الجيزة,29.84949,31.25506,sourced_component,Memphis,https://pleiades.stoa.org/places/736963,place,0,لا,
+m-heliopolis,المطرية – مسلة سنوسرت الأول,Heliopolis (Matariya),القاهرة,30.1294,31.30748,sourced_component,OSM location of مسلة المطرية,https://pleiades.stoa.org/places/727117/645633644629-62764464563763164a629,location,0,لا,
+m-lisht,اللشت,El-Lisht,الجيزة,29.57484,31.2253,sourced_component,OSM location of Pyramid of Amenemhet I,https://pleiades.stoa.org/places/203499429/osm-location-of-pyramid-of-amenemhet-i,location,2,لا,
+m-lahun,اللاهون,El-Lahun,الفيوم,29.23618,30.97074,sourced_component,OSM location of Pyramid of Sesostris II,https://pleiades.stoa.org/places/539358755/pyramid-of-sesostris-ii,location,0,لا,
+m-hawara,هوارة,Hawara,الفيوم,29.27385,30.89846,sourced_component,OSM location of Pyramid of Amenemhat III,https://pleiades.stoa.org/places/389338583/location-of-pyramid-of-amenemhat-iii,location,0,لا,
+m-voq,وادي الملكات,Valley of the Queens,الأقصر,25.72781,32.59286,sourced_component,OSM location of Valley of the Queens,https://pleiades.stoa.org/places/373939545/osm-location-of-valley-of-the-queens,location,0,لا,
+m-dra,الدراع أبو النجا,Dra' Abu el-Naga',الأقصر,25.7368,32.62144,sourced_component,OSM location of Dra' Abu el-Naga',https://pleiades.stoa.org/places/318069073/osm-location-of-dra-abu-el-naga,location,0,لا,
+m-demedina,دير المدينة,Deir el-Medina,الأقصر,25.72852,32.60122,sourced_component,OSM location of Dayr al-Madīnah,https://pleiades.stoa.org/places/864388873/osm-location-of-dayr-al-mada-nah,location,0,لا,
+m-ramesseum,الرمسيوم,Ramesseum,الأقصر,25.72777,32.61024,sourced_component,Ramesseum Temple Complex,https://pleiades.stoa.org/places/963047542/ramesseum-temple-complex,location,0,لا,
+m-bubastis,تل بسطة,Bubastis (Tell Basta),الشرقية,30.57275,31.51014,sourced_component,OSM location of Bubastis,https://pleiades.stoa.org/places/727088/osm-location-of-bubastis,location,0,لا,
+m-avaris,أواريس (تل الضبعة),Avaris (Tell el-Dab'a),الشرقية,30.78601,31.82285,sourced_component,OSM location of Avaris/Ramesses,https://pleiades.stoa.org/places/727080/osm-location-of-avaris-ramesses,location,0,لا,
+m-edfu,إدفو,Edfu,أسوان,24.97793,32.87347,sourced_component,OSM location of Temple of Horus,https://pleiades.stoa.org/places/903328167/osm-way-275813773,location,0,لا,
+m-kombo,كوم أمبو,Kom Ombo,أسوان,24.45215,32.92841,sourced_component,OSM location of Temple of Kom Ombo,https://pleiades.stoa.org/places/786079/osm-location-of-temple-of-kom-ombo,location,0,لا,
+m-dendera,دندرة,Dendera,قنا,26.14332,32.67074,sourced_component,OSM location of Dendera Temple Complex,https://pleiades.stoa.org/places/786127/osm-location-of-dendera-temple-complex,location,0,لا,
+m-aburawash,أبو رواش,Abu Rawash,الجيزة,30.03272,31.07425,sourced_component,OSM location of Pyramid of Djedefre,https://pleiades.stoa.org/places/520285929/location-of-pyramid-of-djedefre,location,0,لا,
+m-zawyet,زاوية العريان,Zawyet el-Aryan,الجيزة,29.94012,31.15156,sourced_component,Unfinished Northern Pyramid of Zawyet El Aryan,https://www.openstreetmap.org/node/4883938812,osm,0,لا,
+m-memnon,تمثالا ممنون ومعبد أمنحتب الثالث,Colossi of Memnon / Temple of Amenhotep III,الأقصر,25.720498,32.610441,sourced_component,OSM location of Colossi of Memnon,https://pleiades.stoa.org/places/786066/osm-location-of-colossi-of-memnon,location,0,لا,

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأطلس الأثري — نموذج الخريطة التفاعلية | بر عنخ</title>
+<link rel="stylesheet" href="../assets/vendor/leaflet.css">
+<style>
+@font-face{font-family:'PAKufi';src:url(../assets/fonts/noto-kufi-xb.woff) format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'PACinzel';src:url(../assets/fonts/cinzel-bold.woff) format('woff');font-weight:700;font-display:swap}
+:root{
+  --bg:#071321; --panel:#10263b; --panel-2:#0b1d30; --lapis:#173f68;
+  --gold:#d8b56b; --gold-bright:#f4dda5; --gold-deep:#9e773b;
+  --teal:#55c4b5; --muted:#a9b7c5; --white:#eef3f8;
+  --line:rgba(216,181,107,.22); --papyrus:#e8d8b5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--white);
+  font-family:'Noto Sans Arabic','Noto Naskh Arabic',Tahoma,system-ui,sans-serif}
+body{background:
+  radial-gradient(1200px 600px at 80% -10%, rgba(23,63,104,.55), transparent 60%),
+  radial-gradient(900px 500px at 0% 0%, rgba(168,77,54,.16), transparent 55%),
+  var(--bg);min-height:100vh}
+a{color:var(--gold-bright);text-decoration:none}
+.wrap{max-width:1480px;margin:0 auto;padding:26px max(3vw,16px) 40px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.eyebrow{font-family:'PACinzel',serif;font-size:.72rem;letter-spacing:.22em;color:var(--gold-deep);margin:0 0 6px}
+h1{font-family:'PAKufi',sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.3rem);margin:0;color:var(--gold-bright);line-height:1.25}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem;max-width:60ch;line-height:1.7}
+.counts{display:flex;gap:10px;flex-wrap:wrap}
+.count{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px;text-align:center;min-width:96px}
+.count b{display:block;color:var(--gold);font-size:1.25rem;font-family:'PAKufi',sans-serif}
+.count small{color:var(--muted);font-size:.72rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.map-shell{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(244,221,165,.05);background:#0a1a2a}
+#map{height:min(70vh,640px);width:100%;background:#0a1a2a}
+@media(max-width:900px){#map{height:62vh}}
+.map-shell::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  box-shadow:inset 0 0 70px rgba(4,12,20,.75)}
+.tools{position:absolute;top:12px;right:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:500;pointer-events:none}
+.tools>*{pointer-events:auto}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;overflow:hidden;background:rgba(11,29,48,.97);
+  border:1px solid var(--line);border-radius:14px;padding:9px 12px;backdrop-filter:blur(6px)}
+.search input{flex:1;background:none;border:0;color:var(--white);font:inherit;font-size:.95rem;outline:none}
+.search input::placeholder{color:#7f93a5}
+.pend{display:block;color:#c9b489;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;color:var(--muted);font-size:.74rem;line-height:1.6}
+.legend i{display:inline-block;width:9px;height:9px;margin-inline-end:5px;background:#9fb0bf;vertical-align:middle}
+.legend .k-comp i{border-radius:50%}
+.legend .k-prop i{border-radius:1px}
+.legend .k-approx i{transform:rotate(45deg);border-radius:1px}
+.legend .k-ref i{background:none;border:1px dashed #9fb0bf}
+.legend .k-index i{background:none;border:1px dotted #c9b489}
+.kind-toggle{background:none;border:1px dashed rgba(216,181,107,.5);color:inherit;font:inherit;font-size:.74rem;border-radius:999px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.kind-toggle.on{border-style:solid;border-color:rgba(216,181,107,.9);color:var(--gold-bright)}
+.kind-toggle .tg{color:var(--gold-bright);text-decoration:underline}
+.legend b{color:var(--gold-bright);font-weight:600}
+.seg{display:flex;background:rgba(11,29,48,.92);border:1px solid var(--line);border-radius:14px;overflow:hidden;backdrop-filter:blur(6px)}
+.seg button{background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;padding:9px 12px;cursor:pointer}
+.seg button+button{border-right:1px solid var(--line)}
+.seg button.on{background:linear-gradient(180deg,rgba(216,181,107,.24),rgba(216,181,107,.1));color:var(--gold-bright)}
+.map-foot{position:relative;z-index:600;padding:9px 12px 10px;border-top:1px solid rgba(216,181,107,.14);
+  background:linear-gradient(180deg,rgba(7,19,33,.25),rgba(7,19,33,.75))}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(11,29,48,.9);border:1px solid var(--line);
+  color:var(--muted);border-radius:999px;padding:6px 11px;font-size:.78rem;cursor:pointer;backdrop-filter:blur(6px)}
+.seg-btn{background:rgba(11,29,48,.92);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.82rem;
+  padding:9px 13px;border-radius:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.seg-btn.on{color:var(--gold-bright);border-color:rgba(216,181,107,.7);background:transparent}
+.seg-btn.on::after{content:' ✓';font-size:.8em}
+.geo-name{color:#8ea3b8;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.8);font-weight:600}
+.chip.on{color:var(--gold-bright);border-color:rgba(216,181,107,.55);background:rgba(216,181,107,.12)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.pyramid{background:#f2c14e}.dot.temple{background:#2ec4b6}.dot.city{background:#5aa9e6}.dot.tomb{background:#d78be5}
+aside.side{display:grid;gap:12px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:20px;padding:16px}
+.panel h2{font-family:'PAKufi',sans-serif;font-size:1.02rem;margin:0 0 10px;color:var(--gold-bright)}
+.list{display:grid;gap:7px;max-height:min(46vh,420px);overflow:auto;padding-left:2px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:right;width:100%;
+  background:#0b1d30;border:1px solid rgba(216,181,107,.14);border-radius:12px;padding:9px 11px;color:var(--white);
+  font:inherit;cursor:pointer}
+.item:hover,.item.on{border-color:rgba(216,181,107,.6);background:#0e2438}
+.item b{font-weight:600;font-size:.92rem}
+.item small{display:block;color:var(--muted);font-size:.73rem;margin-top:2px}
+.item .tag{font-size:.68rem;color:var(--gold-deep);border:1px solid rgba(216,181,107,.3);border-radius:8px;padding:2px 6px;white-space:nowrap}
+.panel{position:relative}
+.sheet-x{display:grid;place-items:center;position:absolute;top:12px;left:12px;width:30px;height:30px;
+  background:rgba(11,29,48,.92);border:1px solid var(--line);border-radius:10px;color:var(--gold);
+  font-size:18px;line-height:1;cursor:pointer;padding:0}
+.sheet-x:hover{border-color:var(--gold);color:var(--gold-bright)}
+.card{display:grid;gap:10px}
+.card h3{font-family:'PAKufi',sans-serif;margin:0;font-size:1.2rem;color:var(--gold-bright)}
+.card .en{font-family:'PACinzel',serif;font-size:.72rem;letter-spacing:.14em;color:var(--gold-deep)}
+.card p{margin:0;color:#cfdae4;font-size:.9rem;line-height:1.85}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:.82rem;color:var(--muted)}
+.kv b{color:var(--white);font-weight:600}
+.mon{display:grid;gap:6px;margin-top:2px}
+.mon button{display:flex;justify-content:space-between;gap:8px;background:#0b1d30;border:1px solid rgba(85,196,181,.2);
+  color:var(--white);border-radius:10px;padding:7px 10px;font:inherit;font-size:.82rem;cursor:pointer;text-align:right}
+.mon button:hover{border-color:var(--teal)}
+.mon small{color:var(--teal);font-size:.72rem}
+.note{color:#8fa2b3;font-size:.75rem;line-height:1.8}
+.badge{display:inline-block;font-size:.68rem;border:1px solid rgba(85,196,181,.4);color:var(--teal);
+  border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+.badge.single{border-color:rgba(224,122,95,.5);color:#e07a5f}
+.leaflet-container{background:#0a1a2a;font-family:inherit}
+.attrib{font-size:.66rem;line-height:1.6;color:#93a6b7;margin-top:7px}
+.sheet-attrib{display:none}
+.attrib a{color:#c9b183}
+.leaflet-bar a{background:var(--panel)!important;color:var(--gold-bright)!important;border-color:var(--line)!important}
+.pin{position:relative;width:22px;height:22px;border:2px solid rgba(255,255,255,.92);border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(7,19,33,.55)}
+.pin.pyramid{background:#f2c14e}.pin.temple{background:#2ec4b6}.pin.city{background:#5aa9e6}.pin.tomb{background:#d78be5}
+.pin.sel{box-shadow:0 0 0 6px rgba(244,221,165,.22),0 4px 14px rgba(0,0,0,.6)}
+.lbl{position:absolute;top:-4px;right:26px;transform:none;white-space:nowrap;font-size:.76rem;color:#f6ecd6;
+  text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.9);background:rgba(7,19,33,.55);padding:1px 6px;border-radius:8px;
+  border:1px solid rgba(216,181,107,.18)}
+.lbl.hide{display:none}
+.mon-dot{width:11px;height:11px;border-radius:50%;background:var(--teal);border:2px solid #071321;
+  box-shadow:0 0 0 1px rgba(85,196,181,.6),0 2px 6px rgba(0,0,0,.6)}
+.cl{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#0a1a2a;font-weight:800;
+  font-size:.85rem;background:radial-gradient(circle at 35% 30%,#f4dda5,#9e773b);
+  border:1px solid rgba(244,221,165,.85);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tint{position:absolute;inset:0;pointer-events:none;z-index:350;background:rgba(7,19,33,.18);mix-blend-mode:multiply}
+#map[data-base="dark"] .leaflet-tile-pane{filter:grayscale(1) brightness(.34) contrast(1.22)}
+#map[data-base="sat"] .leaflet-tile-pane{filter:saturate(.9) brightness(.88)}
+#map[data-base="relief"] .leaflet-tile-pane{filter:saturate(.65) brightness(.8)}
+.tint.off{display:none}
+@media(max-width:640px){
+  .tools{gap:6px}
+  .seg{flex:0 0 auto}
+  .tools>.seg-btn{flex:0 0 auto;white-space:nowrap}
+  .search{flex:1 1 100%;padding:10px 12px}
+  .search input{font-size:16px}
+  .seg button{padding:9px 8px;font-size:.74rem;min-height:42px}
+  .seg-btn{padding:9px 10px;font-size:.74rem;min-height:42px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .map-foot{padding:9px 12px 10px}
+  .chip{flex:0 0 auto;font-size:.78rem;padding:9px 12px;min-height:36px}
+  .map-shell{padding-bottom:12px}
+  #map{height:min(64vh,470px)}
+  header.top{padding-bottom:10px;margin-bottom:12px}
+  .sub{font-size:.85rem;line-height:1.6}
+  .eyebrow{font-size:.62rem;letter-spacing:.16em}
+  .count{padding:6px 8px;min-width:0}
+  .count b{font-size:1.05rem}
+  .count small{font-size:.66rem}
+  .cl{width:30px;height:30px;font-size:.8rem}
+  h1{font-size:1.45rem}
+  .counts{width:100%}
+  .count{flex:1}
+  .item{padding:12px;min-height:44px}
+  .mon button{padding:11px 12px;font-size:.86rem;min-height:44px}
+  .card h3{font-size:1.15rem}
+  .card p{font-size:.95rem}
+  .kv{font-size:.86rem}
+  #cardPanel{scroll-margin-top:10px}
+  #cardPanel{position:fixed;left:0;right:0;bottom:0;z-index:900;max-height:46vh;overflow:auto;
+    border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -18px 50px rgba(0,0,0,.6);
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  #cardPanel .sheet-x{top:10px;left:10px;width:36px;height:36px;border-radius:12px;font-size:20px}
+  #cardPanel .sheet-attrib{display:block;font-size:.62rem;line-height:1.5;color:#93a6b7;margin:0 0 8px;padding-left:46px}
+  #cardPanel::before{content:"";display:block;width:44px;height:4px;border-radius:2px;
+    background:rgba(216,181,107,.45);margin:0 auto 10px}
+  body.sheet-open .tools{display:none}
+  body.sheet-open #map{height:40vh}
+}
+.leaflet-popup-content-wrapper{background:linear-gradient(180deg,#12293f,#0b1d30);color:var(--white);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:#0b1d30;border:1px solid var(--line)}
+.leaflet-popup-content{margin:12px 14px;font-size:.85rem;line-height:1.8}
+.leaflet-popup-content h4{margin:0 0 4px;font-family:'PAKufi',sans-serif;color:var(--gold-bright);font-size:1rem}
+.leaflet-popup-content small{color:var(--muted)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--gold)}
+footer.src{margin-top:16px;color:#7f93a5;font-size:.75rem;line-height:1.9;border-top:1px solid rgba(216,181,107,.12);padding-top:12px}
+
+.pin-canvas{position:absolute;inset:0;pointer-events:none;z-index:420}
+.natl-panel{margin-top:16px}
+.natl-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.natl-search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:rgba(11,29,48,.9);
+  border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.natl-search input{flex:1;background:none;border:0;color:var(--white);font:inherit;font-size:16px;outline:none}
+.natl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;max-height:300px;overflow:auto;margin-top:10px}
+.natl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  background:rgba(11,29,48,.75);border:1px solid rgba(216,181,107,.14);border-radius:11px;
+  padding:9px 11px;color:var(--white);font:inherit;font-size:.82rem;text-align:right;cursor:pointer;min-height:42px}
+.natl-row:hover{border-color:rgba(216,181,107,.45)}
+.natl-row b{font-weight:600}
+.natl-row small{color:#8fa2b3;font-size:.72rem;display:block}
+.natl-row .sci{color:#8fa2b3;font-style:italic;font-size:.72rem;direction:ltr;unicode-bidi:isolate}
+.sci-lbl{display:inline-block;color:var(--gold-deep);font-size:.68rem;letter-spacing:.04em;margin-inline-start:6px}
+</style>
+</head>
+<body class="dark">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">PART 05 · ARCHAEOLOGICAL ATLAS</p>
+      <h1>الأطلس الأثري لمصر</h1>
+      <p class="sub">لكل نقطة على الخريطة سجل مكتوب في بطاقتها: مصدرها المنشور، وما لم تكتمل مطابقته مكتوب أنه قيد الاستكمال. لا موقع مُخترع ولا نقطة بالتخمين.</p>
+    </div>
+    <div class="counts">
+      <div class="count"><b id="cSites">—</b><small>موقع</small></div>
+      <div class="count"><b id="cMon">—</b><small>معلم داخل المواقع</small></div>
+      <div class="count"><b id="cKings">—</b><small>ملك مربوط</small></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="map-shell">
+      <div id="map" role="application" aria-label="خريطة تفاعلية للمواقع الأثرية في مصر"></div><div class="tint" id="tint" aria-hidden="true"></div>
+      <div class="tools">
+        <label class="search"><input id="q" type="search" placeholder="⌕ ابحث عن موقع أو محافظة" aria-label="بحث في المواقع"></label>
+        <div class="seg" id="base" role="group" aria-label="طبقة الخريطة">
+          <button data-b="dark" class="on">داكن</button>
+          <button data-b="sat">أقمار صناعية</button>
+          <button data-b="relief">تضاريس</button>
+        </div>
+        <button class="seg-btn on" id="routeBtn" type="button" aria-pressed="true">رحلة النيل</button>
+      </div>
+      <div class="map-foot">
+        <div class="chips" id="chips" role="group" aria-label="تصفية النوع"></div>
+        <div class="attrib" id="attrib">صور © Esri, Maxar, Earthstar Geographics</div>
+        <p class="note" id="mapNote" style="margin:8px 0 0"></p>
+        <div class="legend" id="legend" aria-label="أنواع النقاط"></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel" id="cardPanel" hidden></div>
+      <div class="panel">
+        <h2>المواقع على الخريطة</h2>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="panel">
+        <h2>عن الطبقة</h2>
+        <p class="note">«رحلة النيل» خط تقريبي يصل المواقع من الجنوب إلى الشمال للاستدلال فقط، وليس مجرى النيل ولا طريقًا أثريًا.
+        أسماء المواقع بالعربية من سجل «بر عنخ» نفسه، والخريطة الأساسية صامتة بلا أسماء لاتينية حتى لا تزاحمها.</p>
+      </div>
+      <div class="panel">
+        <h2>كيف ترتبط صفحات الملوك بالخريطة</h2>
+        <p class="note">بطاقة الخريطة في صفحة الملك تفتح هذا الأطلس على موقع الملك نفسه، من جدول <code>data/sites/kings-sites.json</code> المأخوذ من شبكة «من يخصّه من الملوك» في صفحات المواقع:
+        <code>/map/?site=02-sqarh</code>. الملك غير المسجّل لا تظهر له بطاقة خريطة أصلًا، بدل تخمين موضع.</p>
+      </div>
+    </aside>
+  </div>
+
+
+  <section class="panel natl-panel" aria-label="كل المواقع في السجل الوطني">
+    <div class="natl-head">
+      <h2 style="margin:0">كل المواقع في السجل الوطني <small id="natCount" style="color:#8fa2b3;font-weight:400"></small></h2>
+      <label class="natl-search"><span aria-hidden="true">⌕</span><input id="nq" type="search" placeholder="ابحث بالاسم العربي أو العلمي أو المحافظة" aria-label="بحث في السجل الوطني"></label>
+    </div>
+    <p class="note" style="margin:8px 0 0">كل سطر هنا نقطة لها سجل مصدر على الخريطة. الموقع بلا اسم عربي يظهر باسمه العلمي تحت وسم «الاسم العلمي»، ولا نُعرّبه بتخمين.</p>
+    <div class="natl-list" id="natList"></div>
+    <button class="seg-btn" id="natMore" type="button" style="margin-top:10px">اعرض المزيد</button>
+  </section>
+
+  <footer class="src">
+    الإحداثيات من سجلات بلياديس (ISAW – جامعة نيويورك) ومن سجلات ويكيميديا ومن بيانات OpenStreetMap (ODbL) للمواقع المفصّلة. لكل نقطة سجلها في بطاقتها، وما لم يكتمل سجله مكتوب أنه قيد الاستكمال.
+    الخريطة الأساسية وصور الأقمار الصناعية والتضاريس © Esri وشركاؤه، وبيانات OpenStreetMap (ODbL).
+  </footer>
+</div>
+
+<script src="../assets/vendor/leaflet.js"></script>
+<script src="../assets/vendor/leaflet.markercluster.js"></script>
+<script>
+const TYPE_AR = {pyramid:'أهرامات وجبانات', temple:'معابد', city:'مدن ومناطق', tomb:'مقابر وجبانات'};
+const ERA_AR = {old:'الدولة القديمة', mid:'الدولة الوسطى', int:'عصور الانتقال', new:'الدولة الحديثة', late:'العصر المتأخر'};
+const REG_AR = {cairo:'القاهرة والجيزة', delta:'الدلتا', fayum:'الفيوم', middle:'مصر الوسطى', upper:'مصر العليا', nubia:'النوبة'};
+const ANCHORS = new Set(['01-hdbh-algyzh','06-abydws','08-tybh-alaqsr','12-tl-alamarnh','13-abw-smbl','16-fylh','15-tanys']);
+const LABEL_ZOOM = 8;
+
+let DATA = null, map, layers = {dark:null, sat:null, relief:null}, cluster = null;
+let markers = new Map(), monMarkers = [], selected = null, activeTypes = new Set(Object.keys(TYPE_AR));
+
+const $ = s => document.querySelector(s);
+const fmt = (v) => Number(v).toFixed(4);
+const co = (lat,lng) => '<span dir="ltr" style="unicode-bidi:isolate;font-variant-numeric:tabular-nums">'+fmt(lat)+', '+fmt(lng)+'</span>';
+
+fetch('../data/sites/sites.json').then(r => r.json()).then(d => { DATA = d; init(); })
+  .catch(() => { document.getElementById('list').innerHTML = '<p class="note">تعذر تحميل ملف البيانات data/sites/sites.json — شغّل الصفحة من جذر الموقع.</p>'; });
+
+function init(){
+  $('#cSites').textContent = DATA.sites.length;
+  $('#cMon').textContent = DATA.sites.reduce((a,s)=>a+s.monuments.length,0);
+  fetch('../data/sites/kings-map.json').then(r=>r.json()).then(k=>{ $('#cKings').textContent = Object.keys(k.kings).length; }).catch(()=>{});
+  buildChips();
+  buildMap();
+  render();
+  document.getElementById('routeBtn').onclick = (e)=>{
+    const on = !e.currentTarget.classList.contains('on');
+    e.currentTarget.classList.toggle('on', on);
+    e.currentTarget.setAttribute('aria-pressed', on ? 'true':'false');
+    toggleRoute(on);
+  };
+  toggleRoute(true);
+  const qs = new URLSearchParams(location.search);
+  const bb = qs.get('base');
+  if (bb) { const btn = document.querySelector('#base button[data-b="'+bb+'"]'); if (btn) btn.click(); }
+  const s = qs.get('site');
+  if (s) focusSite(s, true);
+}
+
+function buildChips(){
+  const box = $('#chips'); box.innerHTML = '';
+  const SHORT = {pyramid:'أهرامات', temple:'معابد', city:'مدن', tomb:'مقابر'};
+  const narrow = window.matchMedia('(max-width:640px)').matches;
+  Object.entries(TYPE_AR).forEach(([k,full])=>{
+    const label = narrow ? SHORT[k] : full;
+    const b = document.createElement('button');
+    b.className = 'chip on'; b.dataset.t = k;
+    b.innerHTML = '<i class="dot '+k+'"></i>'+label;
+    b.onclick = ()=>{ activeTypes.has(k) ? activeTypes.delete(k) : activeTypes.add(k); b.classList.toggle('on'); render(); };
+    box.appendChild(b);
+  });
+}
+
+function buildMap(){
+  const PHONE_FIT = window.matchMedia('(max-width:640px)').matches;
+  map = L.map('map', {zoomControl:false, scrollWheelZoom:true, attributionControl:false})
+        .fitBounds([[22.1,24.6],[31.75,36.95]],
+                   PHONE_FIT ? {paddingTopLeft:[8,96], paddingBottomRight:[8,18]} : {padding:[14,14]});
+  if (window.matchMedia('(min-width:641px)').matches) L.control.zoom({position:'bottomleft'}).addTo(map);
+
+  layers.dark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom:19, attribution:'صور © Esri, Maxar, Earthstar Geographics'});
+  layers.sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom:19, attribution:'© Esri, Maxar, Earthstar Geographics'});
+  layers.relief = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom:13, attribution:'© Esri'});
+  layers.dark.addTo(map);
+  map.getContainer().setAttribute('data-base','dark');
+
+  const PHONE = window.matchMedia('(max-width:640px)').matches;
+  const GEO_ALL = [
+    ['مصر', 26.6, 30.0, 15, 0], ['البحر المتوسط', 32.45, 29.4, 12, 1], ['البحر الأحمر', 24.6, 35.7, 12, 1],
+    ['نهر النيل', 26.4, 32.35, 11, 0], ['سيناء', 29.6, 33.9, 11, 0], ['الصحراء الغربية', 26.9, 27.6, 11, 0],
+    ['الصحراء الشرقية', 26.2, 33.2, 11, 0]
+  ];
+  // on a phone the country fills the frame with badges, so only the two seas (empty water) keep a name
+  const GEO = PHONE ? GEO_ALL.filter(g=>g[4]===1) : GEO_ALL;
+  const geoMarkers = GEO.map(([t,la,ln,fs])=>L.marker([la,ln], {interactive:false,
+    icon:L.divIcon({className:'', iconSize:[0,0], html:'<span class="geo-name" style="font-size:'+fs+'px">'+t+'</span>'})}));
+  window.geoLayer = L.layerGroup(geoMarkers);
+  window.geoLayer.addTo(map);
+  // a geography label that lands under the control strip or the footer reads as a stray glyph: hide it instead
+  const geoClip = ()=>{ const box = map.getContainer().getBoundingClientRect();
+    const tb = document.querySelector('.tools'), fb = document.querySelector('.map-foot');
+    const top = (tb ? tb.getBoundingClientRect().bottom - box.top : 66) + 8;
+    const bot = (fb ? fb.getBoundingClientRect().top - box.top : box.height - 56) - 8;
+    geoMarkers.forEach(m=>{ const el = m.getElement(); if(!el) return;
+      const y = map.latLngToContainerPoint(m.getLatLng()).y;
+      el.style.visibility = 'visible';
+      if (y < top || y > bot) { el.style.visibility = 'hidden'; return; }
+      const t = el.firstElementChild || el, r = t.getBoundingClientRect();
+      if (r.left < box.left + 10 || r.right > box.right - 10) { el.style.visibility = 'hidden'; return; }
+      const cb = pinLayer && pinLayer._boxes;
+      if (cb) { const p = map.latLngToContainerPoint(m.getLatLng());
+        for (const c of cb) { if (Math.abs(c.x-p.x) < c.r+34 && Math.abs(c.y-p.y) < c.r+11) { el.style.visibility = 'hidden'; return; } } } }); };
+  window.__geoClip = geoClip;
+  const geoVis = ()=>{ const on = map.getZoom() < 7;
+    if(on && !map.hasLayer(window.geoLayer)) window.geoLayer.addTo(map);
+    if(!on && map.hasLayer(window.geoLayer)) map.removeLayer(window.geoLayer);
+    if(on) geoClip(); };
+  map.on('zoomend', geoVis);
+  map.on('moveend', geoClip);
+  setTimeout(geoVis, 60); setTimeout(geoVis, 500); setTimeout(geoVis, 1600);
+  window.addEventListener('resize', geoVis);
+  const CR = PHONE ? 44 : 24, CS = PHONE ? 30 : 34;
+  cluster = L.markerClusterGroup({maxClusterRadius:CR, disableClusteringAtZoom:7, showCoverageOnHover:false,
+    iconCreateFunction: c => L.divIcon({className:'', html:'<div class="cl">'+c.getChildCount()+'</div>', iconSize:[CS,CS], iconAnchor:[CS/2,CS/2]})});
+  cluster.addTo(map);
+
+  const ATTRIB = {
+    dark: 'صور © Esri, Maxar, Earthstar Geographics',
+    sat: 'صور © Esri, Maxar, Earthstar Geographics',
+    relief: 'تضاريس © Esri'
+  };
+  window.setAttrib = k => { const t=ATTRIB[k]||ATTRIB.dark;
+    const el=document.getElementById('attrib'); if(el) el.textContent = t;
+    const e2=document.getElementById('attribSheet'); if(e2) e2.textContent = t; };
+  if (window.setAttrib) window.setAttrib('dark');
+  document.querySelectorAll('#base button').forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll('#base button').forEach(x=>x.classList.toggle('on', x===b));
+      Object.values(layers).forEach(l=>{ if(map.hasLayer(l)) map.removeLayer(l); });
+      layers[b.dataset.b].addTo(map);
+      if (b.dataset.b !== 'dark') layers[b.dataset.b].bringToBack();
+      document.getElementById('tint').classList.toggle('off', b.dataset.b !== 'dark');
+      map.getContainer().setAttribute('data-base', b.dataset.b);
+      if (window.setAttrib) window.setAttrib(b.dataset.b);
+    };
+  });
+
+  DATA.sites.forEach(s=>{
+    const icon = L.divIcon({className:'', iconSize:[22,22], iconAnchor:[11,22],
+      html:'<div class="pin '+s.type+'" data-id="'+s.id+'"></div><span class="lbl'+(ANCHORS.has(s.id)?'':' hide')+'" data-lbl="'+s.id+'">'+s.name_ar+'</span>'});
+    const m = L.marker([s.pin.lat, s.pin.lng], {icon, title:s.name_ar, riseOnHover:true});
+    m.on('add', ()=>{ const el=m.getElement(); if(!el) return;
+      el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+      el.setAttribute('aria-label', s.name_ar+' — '+(REG_AR[s.region]||''));
+      el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectSite(s.id,true); } });
+    });
+    m.on('click', ()=>selectSite(s.id, true));
+    m.on('mouseover', ()=>showLabel(s.id, true));
+    m.on('mouseout', ()=>{ if(selected!==s.id) showLabel(s.id, false); });
+    markers.set(s.id, m);
+  });
+
+  map.on('zoomend', ()=>{ labels(); drawMonuments(); });
+  labels();
+}
+
+function showLabel(id, on){
+  const el = document.querySelector('.lbl[data-lbl="'+id+'"]');
+  if (el) el.classList.toggle('hide', !on);
+}
+function labels(){
+  const narrow = window.matchMedia('(max-width:640px)').matches;
+  const big = map.getZoom() >= LABEL_ZOOM;
+  document.querySelectorAll('.lbl').forEach(el=>{
+    const id = el.dataset.lbl;
+    const show = narrow ? (selected===id) : (big || ANCHORS.has(id) || selected===id);
+    el.classList.toggle('hide', !show);
+  });
+}
+
+let routeLine = null;
+function toggleRoute(on){
+  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+  if (!on) return;
+  const pts = DATA.sites.slice().sort((a,b)=>b.pin.lat-a.pin.lat).map(s=>[s.pin.lat, s.pin.lng]);
+  routeLine = L.polyline(pts, {color:'#d8b56b', weight:2, opacity:.75, dashArray:'2 7', lineCap:'round'}).addTo(map);
+  routeLine.bringToBack();
+}
+
+function render(){
+  const q = ($('#q').value||'').trim();
+  const list = DATA.sites.filter(s=> activeTypes.has(s.type) &&
+      (!q || s.name_ar.includes(q) || s.name_en.toLowerCase().includes(q.toLowerCase())));
+  const box = $('#list'); box.innerHTML='';
+  list.forEach(s=>{
+    const b = document.createElement('button');
+    b.className = 'item'+(selected===s.id?' on':'');
+    b.innerHTML = '<span><b>'+s.name_ar+'</b><small>'+REG_AR[s.region]+' · '+s.monuments.length+' معلم</small></span>'+
+                  '<span class="tag">'+TYPE_AR[s.type].split(' ')[0]+'</span>';
+    b.onclick = ()=>focusSite(s.id, true);
+    box.appendChild(b);
+  });
+  if(!NATIONAL) DATA.sites.forEach(s=>{ const m = markers.get(s.id); if(!m) return;
+    if (activeTypes.has(s.type)) { if(!cluster.hasLayer(m)) cluster.addLayer(m); }
+    else if (cluster.hasLayer(m)) cluster.removeLayer(m);
+  });
+  if (selected) renderCard(DATA.sites.find(s=>s.id===selected));
+}
+
+function renderCard(s){
+  if(!s) return;
+  const p = $('#cardPanel'); p.hidden = false;
+  /* the badge speaks about the record set for the place, never about the point: the coordinate has its own
+     «نوع النقطة» row and its own record, and a second record can sit 900 m away without contradicting it. */
+  const badge = s.status === 'verified'
+    ? '<span class="badge">الموقع في سجلين مستقلين</span>'
+    : '<span class="badge single">سجل واحد</span>';
+  const eras = s.eras.map(e=>ERA_AR[e]||e).join(' · ');
+  const mon = s.monuments.map(m=>'<button data-mon="'+m.id+'"><span>'+m.name_ar+'</span><small>'+co(m.lat,m.lng)+'</small></button>').join('');
+  p.innerHTML = '<button class="sheet-x" aria-label="إغلاق البطاقة">×</button>'+
+    '<div class="sheet-attrib" id="attribSheet">'+((document.getElementById('attrib')||{}).textContent||'')+'</div><div class="card">'+
+    '<div><h3>'+s.name_ar+badge+'</h3><div class="en">'+s.name_en+'</div></div>'+
+    '<p>'+(s.summary_ar||'')+'</p>'+
+    '<div class="kv">'+
+      '<span>النوع</span><b>'+TYPE_AR[s.type]+'</b>'+
+      '<span>المنطقة</span><b>'+REG_AR[s.region]+'</b>'+'<span>المحافظة</span><b>'+s.governorate+'</b>'+
+      '<span>الفترة</span><b>'+eras+'</b>'+
+      '<span>الإحداثيات</span><b>'+co(s.pin.lat,s.pin.lng)+'</b>'+
+      '<span>نوع النقطة</span><b>'+kindText(s.pin_kind||'sourced_component')+'</b>'+
+      '<span>المصدر</span><b><a href="'+s.pin.record_url+'" target="_blank" rel="noopener">'+s.pin.record_title+'</a></b>'+
+      (s.check?'<span>سجل ثانٍ للموقع</span><b><a href="'+s.check.record_url+'" target="_blank" rel="noopener">'+s.check.record_title+'</a> <small style="color:#8fa2b3">(يختلف وصفه عن النقطة بـ '+s.check.delta_m+' م)</small></b>':'')+
+    '</div>'+
+    (s.check&&s.check.note_ar?'<p class="note" style="margin:6px 0 0">'+s.check.note_ar+'</p>':'')+
+    '<p class="note" id="monInfo" style="margin:2px 0 0">اختر معلمًا لتقترب منه على الخريطة.</p>'+
+    (mon?'<div><div class="en" style="margin:6px 0 4px">MONUMENTS</div><div class="mon">'+mon+'</div></div>':'')+
+    (s.page?'<p class="note">صفحة الموقع في «بر عنخ»: <a href="../'+s.page+'">'+s.name_ar+'</a></p>':'')+
+    '</div>';
+  document.body.classList.add('sheet-open');
+  const sx = p.querySelector('.sheet-x');
+  if (sx) sx.onclick = ()=>{ p.hidden = true; selected = null; document.body.classList.remove('sheet-open'); labels(); };
+  p.querySelectorAll('[data-mon]').forEach(b=>{
+    b.onclick = ()=>{ const m = s.monuments.find(x=>x.id===b.dataset.mon); if(!m) return;
+      map.setView([m.lat,m.lng], 15);
+      if (window.matchMedia('(max-width:640px)').matches) { document.getElementById('cardPanel').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      L.popup({maxWidth:260}).setLatLng([m.lat,m.lng])
+        .setContent('<h4>'+m.name_ar+'</h4><small>'+m.name_en+'</small><div style="margin-top:6px">'+fmt(m.lat)+'، '+fmt(m.lng)+'</div><small><a href="'+m.record_url+'" target="_blank" rel="noopener">سجل الإحداثيات</a></small>')
+        .openOn(map); };
+  });
+}
+
+function selectSite(id, pan){
+  selected = id;
+  const s = DATA.sites.find(x=>x.id===id);
+  markers.forEach((m,k)=>{ const el = m.getElement(); if(!el) return;
+    el.querySelector('.pin').classList.toggle('sel', k===id); });
+  if (pan) map.setView([s.pin.lat, s.pin.lng], Math.max(map.getZoom(), 10), {animate:false});
+  labels();
+  renderCard(s);
+  drawMonuments();
+  document.querySelectorAll('.item').forEach((el,i)=>{});
+  const idx = DATA.sites.filter(x=>activeTypes.has(x.type)).findIndex(x=>x.id===id);
+  const items = document.querySelectorAll('.item'); items.forEach((el,i)=>el.classList.toggle('on', i===idx));
+  history.replaceState(null,'','?site='+id);
+}
+
+function focusSite(id, pan){
+  if(!markers.has(id)) return;
+  selectSite(id, pan);
+}
+
+function drawMonuments(){
+  monMarkers.forEach(m=>map.removeLayer(m)); monMarkers = [];
+  if (map.getZoom() < 9) return;
+  DATA.sites.filter(s=> activeTypes.has(s.type)).forEach(s=>{
+    s.monuments.forEach(m=>{
+      const icon = L.divIcon({className:'', iconSize:[11,11], iconAnchor:[5,5], html:'<div class="mon-dot"></div>'});
+      const mk = L.marker([m.lat,m.lng], {icon, title:m.name_ar}).addTo(map);
+      mk.on('click', ()=>{ selectSite(s.id, false);
+        const mi = document.getElementById('monInfo');
+        if (mi) mi.innerHTML = '<b>'+m.name_ar+'</b> — '+co(m.lat,m.lng)+' · <a href="'+m.record_url+'" target="_blank" rel="noopener">سجل الإحداثيات</a>' + (m.tomb_record_url ? ' · <a href="'+m.tomb_record_url+'" target="_blank" rel="noopener">سجل المقبرة</a>' : '');
+      });
+      monMarkers.push(mk);
+    });
+  });
+}
+
+
+/* ---------- national inventory: one canvas pin layer, no node per site ---------- */
+let INV = [], invSel = null, natShown = 80, natQuery = '';
+const SRC_AR = {ref:'مرجع منشور', pl:'بليادس', wp:'ويكيبيديا العربية', eg:'المجلس الأعلى للآثار', wd:'ويكيبيديا البيانات'};
+
+const TYPE_COLOR = {pyramid:'#d8b56b', tomb:'#d8b56b', temple:'#55c4b5', necropolis:'#c98b5e',
+  town:'#7fa8c8', fort:'#9b8fb5', quarry:'#b5a37a', monastery:'#9fc4a8', church:'#9fc4a8',
+  tell:'#c9a86a', site:'#9fb0bf'};
+const TYPE_LABEL = {pyramid:'هرم', tomb:'مقبرة', temple:'معبد', necropolis:'جبانة', town:'مدينة أو تجمع',
+  fort:'حصن', quarry:'محجر', monastery:'دير', church:'كنيسة', tell:'تل', site:'موقع'};
+
+function distm(a,b,c,d){const dy=(c-a)*111320, dx=(d-b)*111320*Math.cos((a+c)/2*Math.PI/180);return Math.hypot(dx,dy);}
+
+const PinLayer = L.Layer.extend({
+  initialize(){ this._pts=[]; this._last=[]; },
+  onAdd(map){ this._map=map;
+    const NS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('class','pin-svg');
+    svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:450';
+    /* the pins repeat what the national list already states row by row in real HTML, so the layer is
+       decorative for assistive tech: hiding it avoids announcing 1,301 nameless shapes over the list */
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('focusable','false');
+    map.getContainer().appendChild(svg);
+    this._svg=svg; this._NS=NS;
+    map.on('move zoom', this._q, this);
+    map.on('zoomend moveend resize viewreset load', ()=>{ this._draw(); }, this);
+    map.on('click', this._click, this);
+    this._draw(); },
+  onRemove(map){ if(this._svg) this._svg.remove(); map.off('move zoom', this._q, this);
+    map.off('click', this._click, this); },
+  setPoints(p){ this._pts=p; this._draw(); },
+  setSelected(id){ this._sel=id; this._draw(); },
+  _q(){ if(this._raf) return; this._raf=setTimeout(()=>{this._raf=null; this._draw();}, 40); },
+  _click(e){ if(!this._last.length) return;
+    const p=this._map.latLngToContainerPoint(e.latlng);
+    let best=null, bd=16;
+    for(const it of this._last){ const d=Math.hypot(it.x-p.x, it.y-p.y); if(d<bd){bd=d; best=it;} }
+    if(best) (best.rich ? focusSite(best.id, true) : showInvSite(best.id)); },
+  _draw(){
+    const map=this._map, size=map.getSize(), svg=this._svg, NS=this._NS;
+    if(!svg) return;
+    svg.setAttribute('viewBox', '0 0 '+size.x+' '+size.y);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    const z=map.getZoom(), cell=z>=10?30:(z>=8?40:56), grid=new Map();
+    const narrow=window.matchMedia('(max-width:640px)').matches;
+    for(const s of this._pts){
+      const p=map.latLngToContainerPoint([s.lat,s.lng]);
+      if(p.x<-40||p.y<-40||p.x>size.x+40||p.y>size.y+40) continue;
+      const k=Math.floor(p.x/cell)+','+Math.floor(p.y/cell);
+      let cl=grid.get(k); if(!cl){cl={x:0,y:0,n:0,items:[]}; grid.set(k,cl);}
+      cl.x+=p.x; cl.y+=p.y; cl.n++; cl.items.push({x:p.x,y:p.y,id:s.site_id,s});
+    }
+    const T = narrow ? 42 : 34, TD = narrow ? 17 : 15;
+    let clusters=[], singles=[];
+    for(const cl of grid.values()){
+      const x=cl.x/cl.n, y=cl.y/cl.n;
+      if(cl.n>1) clusters.push({x,y,n:cl.n});
+      else singles.push(cl.items[0]);
+    }
+    /* a merge moves the badge, so one pass is not enough: repeat until no two badges can touch */
+    for(let pass=0; pass<10; pass++){
+      let merged=false; const out=[];
+      for(const c of clusters){
+        let host=null;
+        for(const o of out){ if(Math.hypot(o.x-c.x, o.y-c.y) < T){ host=o; break; } }
+        if(host){ const t=host.n+c.n; host.x=(host.x*host.n+c.x*c.n)/t; host.y=(host.y*host.n+c.y*c.n)/t; host.n=t; merged=true; }
+        else out.push({x:c.x,y:c.y,n:c.n});
+      }
+      clusters=out; if(!merged) break;
+    }
+    /* a lone dot under a badge is unreadable: fold it into that badge instead of drawing it */
+    singles = singles.filter(it=>{
+      for(const c of clusters){ if(Math.hypot(c.x-it.x, c.y-it.y) < TD){ c.n++; return false; } }
+      return true;
+    });
+    /* the pin kind is a claim about the point, so it gets its own shape: colour already carries the site type */
+    const shape=(k,x,y,r)=>{
+      const X=x.toFixed(1), Y=y.toFixed(1);
+      if(k==='sourced_property') return 'M'+(x-r)+' '+(y-r)+'h'+(2*r)+'v'+(2*r)+'h-'+(2*r)+'z';
+      if(k==='approximate') return 'M'+X+' '+(y-r)+'l'+r+' '+r+'l-'+r+' '+r+'l-'+r+' -'+r+'z';
+      return 'M'+X+' '+Y+'m-'+r+' 0a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 -'+(2*r)+' 0';
+    };
+    const dots=new Map();
+    for(const it of singles){
+      const col=TYPE_COLOR[it.s.type]||'#9fb0bf';
+      const r=it.id===this._sel?6:4.2;
+      const key=col+'|'+(it.s.pin_kind||'sourced_component');
+      dots.set(key, (dots.get(key)||'')+shape(it.s.pin_kind, it.x, it.y, r));
+    }
+    const mk=(t,a)=>{ const el=document.createElementNS(NS,t); for(const k in a) el.setAttribute(k,a[k]); svg.appendChild(el); return el; };
+    for(const [key,d] of dots){ const col=key.split('|')[0];
+      mk('path',{d, fill:col, stroke:'rgba(7,19,33,.85)', 'stroke-width':'1'}); }
+    for(const c of clusters){
+      const r=Math.min(13, 8.5+Math.log2(c.n)*2.0);
+      mk('circle',{cx:c.x, cy:c.y, r:r, fill:'rgba(23,63,104,.92)', stroke:'rgba(216,181,107,.8)', 'stroke-width':'1.4'});
+      const t=mk('text',{x:c.x, y:c.y+1, 'text-anchor':'middle', 'dominant-baseline':'middle',
+        fill:'#f4dda5', 'font-size':Math.round(r*0.95), 'font-weight':'600'});
+      t.textContent=c.n;
+    }
+    this._last = singles.map(it=>({x:it.x, y:it.y, id:it.id, rich:!!it.s.rich}));
+    this._boxes = clusters.map(c=>({x:c.x, y:c.y, r:Math.min(13, 8.5+Math.log2(c.n)*2.0)}))
+      .concat(singles.map(it=>({x:it.x, y:it.y, r:6})));
+    map.getContainer().setAttribute('data-pins',
+      String(clusters.reduce((a,c)=>a+c.n,0) + singles.length));
+    map.getContainer().setAttribute('data-badges', clusters.map(c=>c.n).sort((a,b)=>b-a).join(','));
+    if (window.__geoClip) window.__geoClip();
+    if(this._sel){
+      const it=singles.find(x=>x.id===this._sel);
+      if(it) mk('circle',{cx:it.x, cy:it.y, r:7.5, fill:'none', stroke:'#f4dda5', 'stroke-width':'2'});
+    }
+    if(!narrow || this._sel){
+      const placed=[]; const showAll = z>=9;
+      for(const it of singles){
+        if(it.id!==this._sel && !showAll) continue;
+        const name=it.s.name_ar; if(!name) continue;   /* map labels stay Arabic; Latin names live in the list under «الاسم العلمي» */
+        const w=Math.min(160, 7*name.length+12), h=15;
+        const box={x:it.x-w/2, y:it.y-24, w, h};
+        if(it.id!==this._sel && placed.some(b=>Math.abs(b.x-box.x)<(b.w+box.w)/2 && Math.abs(b.y-box.y)<16)) continue;
+        placed.push(box);
+        mk('rect',{x:box.x, y:box.y, width:w, height:h, rx:3, fill:'rgba(7,19,33,.85)'});
+        const t=mk('text',{x:it.x, y:box.y+11, 'text-anchor':'middle', fill:'#eef3f8',
+          'font-size':'11.5', 'font-weight':'600'});
+        t.textContent=name;
+      }
+    }
+  }
+});
+let pinLayer=null, NATIONAL=false;
+
+const PIN_KIND_AR = {
+  sourced_component:['k-comp','مكوّن منشور (دائرة): إحداثي مكوّن من سجل منشور (يونسكو أو بلياديس)'],
+  sourced_property:['k-prop','مستوى ممتلك (مربع): إحداثي ممتلك منشور، والمكوّن أوسع من الموقع'],
+  approximate:['k-approx','تقريبي (معيّن): موضع من خدمة تحديد مواقع ووصفه يطابق محلّة الموقع'],
+  property_reference:['k-ref','إحداثي ممتلك محفوظ (لا يُرسم): بجانب علامة تقريبية، ولا يُستخدم علامة للموقع'],
+  index_point:['k-index','إحداثي من فهرس (لا يُرسم افتراضيًا): لم يُسمَّ مصدره المنشور بعد']
+};
+let SHOW_INDEX = false, ALLPTS = [];
+function kindText(k){
+  /* the card and the legend must name the kind with the same word, or the shape and the sentence disagree */
+  return ((PIN_KIND_AR[k]||['',''])[1]||'');
+}
+function renderLegend(points){
+  const box=document.getElementById('legend'); if(!box) return;
+  ALLPTS = points;
+  const n={}; points.forEach(s=>{ const k=s.pin_kind||'sourced_component'; n[k]=(n[k]||0)+1; });
+  box.innerHTML=Object.keys(PIN_KIND_AR).map(k=>{
+    const [cls,txt]=PIN_KIND_AR[k]; const c=n[k]||0;
+    if(k==='index_point'){
+      /* a kind whose record has no named published source is not drawn unless the reader asks for it */
+      return '<button type="button" class="kind-toggle '+cls+(SHOW_INDEX?' on':'')+'" id="idxTog" aria-pressed="'+SHOW_INDEX+'">'+
+        '<i></i>'+txt+' <b>'+c+'</b> <span class="tg">'+(SHOW_INDEX?'مخفي':'أظهرها')+'</span></button>';
+    }
+    return '<span class="'+cls+'"'+(c?'':' style="opacity:.55"')+'><i></i>'+txt+' <b>'+c+'</b></span>';
+  }).join('');
+  const t=document.getElementById('idxTog');
+  if(t) t.onclick=()=>{ SHOW_INDEX=!SHOW_INDEX; redrawPoints(); renderLegend(ALLPTS); };
+}
+function redrawPoints(){
+  if(!pinLayer) return;
+  const idx = ALLPTS.filter(s=>(s.pin_kind||'')==='index_point').length;
+  const pts=ALLPTS.filter(s=>SHOW_INDEX || (s.pin_kind||'sourced_component')!=='index_point');
+  pinLayer.setPoints(pts.filter(s=>activeTypes.has(s.rich?s.type:natType(s.type))));
+  renderNat();
+  const note=document.getElementById('mapNote');
+  /* every number in this sentence is counted here, never typed: the record size, the drawn points and the
+     rows that ride a detailed site's own pin instead of getting one of their own. */
+  const total = window.__recordTotal || ALLPTS.length;
+  const merged = window.__mergedIntoRich || 0;
+  if(note) note.textContent = 'السجل فيه '+total+' موقعًا؛ على الخريطة الآن '+pts.length+' نقطة'+
+    (SHOW_INDEX ? ' (بعد إظهار نقاط الفهرس).' : '، و'+idx+' نقطة من فهرس لا تُرسم حتى تطلبها من المفتاح أسفل الخريطة.')+
+    (merged>0 ? ' '+merged+' سجلًا داخل 400 متر من موقع مفصّل لا تُرسم بنقطة منفصلة، لأن نقطة الموقع المفصّل تكفيها؛ وهي لذلك ليست في القائمة.' : '')+
+    ' كل موقع في هذه القائمة سطر يمكن الوصول إليه بلوحة المفاتيح، ونقاط الخريطة نفسها للعرض.';
+}
+
+function loadInventory(){
+  fetch('../data/sites/national-inventory.json').then(r=>r.json()).then(d=>{
+    const rich=DATA.sites.map(s=>[s.pin.lat,s.pin.lng]);
+    INV=d.sites.filter(s=>!rich.some(r=>distm(r[0],r[1],s.lat,s.lng)<400));
+    /* rows that ride a detailed site's own pin instead of getting one of their own; counted, never typed */
+    window.__mergedIntoRich = d.sites.length - INV.length;
+    window.__recordTotal = d.sites.length;
+    NATIONAL=true;
+    if(map.hasLayer(cluster)) map.removeLayer(cluster);   /* the pin layer carries every site, rich ones included */
+    $('#cSites').textContent=d.count;
+    if(!pinLayer){ pinLayer=new PinLayer(); pinLayer.addTo(map); }
+    const richPts=DATA.sites.map(s=>({site_id:s.id, name_ar:s.name_ar, lat:s.pin.lat, lng:s.pin.lng,
+      type:s.type, rich:true, pin_kind:s.pin_kind}));
+    renderLegend(INV.concat(richPts));
+    redrawPoints();
+    renderNat();
+    const qs=new URLSearchParams(location.search);
+    if(qs.get('idx')==='1'){ SHOW_INDEX=true; renderLegend(ALLPTS); redrawPoints(); }   /* deep link that shows the index-only points too */
+    const zz=parseFloat(qs.get('z')), la=parseFloat(qs.get('lat')), ln=parseFloat(qs.get('lng'));
+    if(zz && !isNaN(la) && !isNaN(ln)) map.setView([la,ln], zz);
+    const sid=qs.get('site');
+    if(sid && INV.some(x=>x.site_id===sid)) showInvSite(sid);
+  }).catch(()=>{});
+}
+
+/* one button from the view contract, or none: no dead or disabled buttons */
+function viewButton(v){
+  if(!v || typeof v!=='object') return '';
+  if(v.viewer==='3d' && v.href) return '<p class="note" style="margin:10px 0 0"><a class="seg-btn on" style="display:inline-block" href="../'+v.href+'">شوف الموقع مجسم</a></p>';
+  if(v.viewer==='pano' && v.site) return '<p class="note" style="margin:10px 0 0"><a class="seg-btn on" style="display:inline-block" href="../pano/?site='+encodeURIComponent(v.site)+'">جولة 360</a></p>';
+  return '';
+}
+
+function natType(t){ return ({pyramid:'pyramid',tomb:'tomb',necropolis:'tomb',temple:'temple',
+  town:'city',tell:'city',fort:'city',quarry:'city',monastery:'temple',church:'temple',site:'city'})[t]||'city'; }
+function natName(s){ return s.name_ar || s.name_latin || s.site_id; }
+function natRow(s){
+  const ar=s.name_ar, lat=s.name_latin;
+  const nm = ar ? '<b>'+ar+'</b>' : '<b class="sci" dir="ltr">'+(lat||s.site_id)+'</b><span class="sci-lbl">الاسم العلمي</span>';
+  return '<button class="natl-row" data-id="'+s.site_id+'"><span>'+nm+
+    '<small>'+(lat&&ar?'<span class="sci" dir="ltr">'+lat+'</span> · ':'')+(s.governorate_ar||GOV_AR[s.governorate]||s.governorate)+'</small></span>'+
+    '<span class="tag">'+(TYPE_LABEL[s.type]||s.type)+'</span></button>';
+}
+const GOV_AR={}; /* filled from inventory below */
+function renderNat(){
+  const q=natQuery.trim();
+  const rows=INV.filter(s=>{
+    if(!activeTypes.has(natType(s.type))) return false;
+    if(!q) return true;
+    const hay=((s.name_ar||'')+' '+(s.name_latin||'')+' '+(s.governorate||'')+' '+(s.site_id||'')).toLowerCase();
+    return hay.includes(q.toLowerCase());
+  });
+  const box=$('#natList');
+  box.innerHTML=rows.slice(0,natShown).map(natRow).join('');
+  $('#natCount').textContent='— '+rows.length+' موقع';
+  $('#natMore').style.display = rows.length>natShown ? '' : 'none';
+  box.querySelectorAll('[data-id]').forEach(b=>{ b.onclick=()=>showInvSite(b.dataset.id); });
+}
+function showInvSite(id){
+  const s=INV.find(x=>x.site_id===id); if(!s) return;
+  invSel=id; if(pinLayer) pinLayer.setSelected(id);
+  map.setView([s.lat,s.lng], Math.max(map.getZoom(),10));
+  const p=$('#cardPanel'); p.hidden=false; document.body.classList.add('sheet-open');
+  const nm = s.name_ar
+    ? '<h3>'+s.name_ar+'</h3><div class="en" dir="ltr">'+(s.name_latin||'')+'</div>'
+    : '<h3 dir="ltr" style="text-align:right">'+(s.name_latin||s.site_id)+'</h3><div class="sci-lbl">الاسم العلمي — لم يُسجَّل له اسم عربي بعد</div>';
+  p.innerHTML='<button class="sheet-x" aria-label="إغلاق البطاقة">×</button>'+
+    '<div class="sheet-attrib" id="attribSheet">'+((document.getElementById('attrib')||{}).textContent||'')+'</div><div class="card">'+
+    '<div>'+nm+'</div>'+
+    '<div class="kv">'+
+      '<span>النوع</span><b>'+(TYPE_LABEL[s.type]||s.type)+'</b>'+
+      '<span>المحافظة</span><b>'+(s.governorate_ar||GOV_AR[s.governorate]||s.governorate)+'</b>'+
+      '<span>الإحداثيات</span><b>'+co(s.lat,s.lng)+'</b>'+
+      '<span>الفترة</span><b>'+(s.period||'غير محددة')+'</b>'+
+      '<span>نوع النقطة</span><b>'+kindText(s.pin_kind||'sourced_component')+'</b>'+
+    '</div>'+
+    '<div class="en" style="margin:8px 0 4px">المصادر</div><div class="mon">'+
+      (s.sources.filter(x=>x.kind!=='wd').map(x=>'<a href="'+x.url+'" target="_blank" rel="noopener">'+(SRC_AR[x.kind]||x.kind)+' — '+(x.title||x.id)+'</a>').join('')
+       || '<span class="pend">السجل قيد الاستكمال — لم نُطابق بعد مرجعًا منشورًا لهذا الموقع، والنقطة محفوظة كما وردت في سجله.</span>')+
+    '</div>'+viewButton(s.view)+'</div>';
+  const sx=p.querySelector('.sheet-x'); if(sx) sx.onclick=()=>{p.hidden=true; invSel=null; if(pinLayer) pinLayer.setSelected(null); document.body.classList.remove('sheet-open');};
+  history.replaceState(null,'','?site='+id);
+}
+
+/* wire the new controls once the map exists */
+function wireNational(){
+  GOV_AR_LOAD();
+  $('#nq').addEventListener('input', e=>{ natQuery=e.target.value; natShown=80; renderNat(); });
+  $('#natMore').addEventListener('click', ()=>{ natShown+=120; renderNat(); });
+  loadInventory();
+}
+function GOV_AR_LOAD(){
+  fetch('../data/sites/national-inventory.json').then(r=>r.json()).then(d=>{
+    (d.governorates||[]).forEach(g=>{ GOV_AR[g.name_en]=g.name_ar; });
+    renderNat();
+  }).catch(()=>{});
+}
+
+$('#q').addEventListener('input', render);
+setTimeout(wireNational, 300);
+
+
+</script>
+</body>
+</html>

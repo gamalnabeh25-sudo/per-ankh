@@ -67,7 +67,15 @@ def main():
             for pr in problems:
                 print('FAIL %-38s %s' % (rel, pr))
     print('stats blocks checked on %d pages, %d with a structural defect' % (checked, bad))
-    return 1 if bad else 0
+
+    # the banned-word guard rides the same command, so a batch cannot ship
+    # with «فرعون» or with a bare «إله» in our own prose
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_words
+    words_code, words_lines = check_words.run()
+    print('\n'.join(words_lines))
+
+    return 1 if (bad or words_code) else 0
 
 
 if __name__ == '__main__':

@@ -581,6 +581,17 @@
   })();
 
   /* ---------- الأسماء ---------- */
+  /*
+    Label flags, do not normalise these colours:
+      m: true  a built part of the monument. Renders as a navy pill.
+      s: true  a schematic annotation, not architecture (bedrock, axis, levels).
+               Renders as class "sch", the same teal the page key uses for «تخطيطي».
+    The teal is deliberate: it means the same thing in the labels and in the key, so a
+    reader who learns it once has learned it for both. A whole-site consistency pass
+    will find one teal label among navy ones and try to make it navy. Do not.
+    Narrow screens (stage under 620px) show one label at a time by design; see
+    drawLabels(), which picks the nearest part on pointerdown.
+  */
   var LABELS = [
     { p: [3.6, 6], t: 'البئر المركزي', m: true, v: ['full'], beside: true, gap: 26, side: 1 },
     { p: [1.65, -20], t: 'الحجرة الملكية', m: true, v: ['full', 'chambers'], beside: true, gap: 26, side: 1 },

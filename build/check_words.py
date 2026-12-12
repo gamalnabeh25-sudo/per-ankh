@@ -29,11 +29,20 @@ SKIP_DIRS = {'assets', 'audio', 'node_modules', '.git', 'supabase'}
 
 # فرعون and every form of it, including فراعنة and the adjective فرعوني/فرعونية
 FIROUN = re.compile(r'(?:ال)?فر(?:عون|اعن)[\u0621-\u0652]*')
-# bare إله / الإله / آلهة / الآلهة, but not إلهي / الإلهية / الألوهية
+# bare إله / الإله / آلهة / الآلهة and every form built on them - إلهة، الإلهة،
+# إلههم، آلهتهم - but not the derived forms the owner kept: إلهي، إلهية، الإلهية،
+# الألوهية. The word is matched at word level: an optional suffix from the
+# pronoun and feminine set below, then a letter lookahead, so a form ending in
+# ة or هم is caught. The previous pattern required the word to end right after
+# إله, and since ة and ه are letters it never matched إلهة - a false negative on
+# exactly the form the rule is about.
 # Arabic letters only: diacritics (U+064B-U+0652) and the kashida U+0640 are
 # not letters, so a tanween ending - إلهًا، إلهٌ، إلهٍ - is still the word.
 LETTER = '\u0621-\u063a\u0641-\u064a'
-ILAH = re.compile(r'(?<![%s])(?:ال)?(?:إله|آلهة)(?![%s])' % (LETTER, LETTER))
+ILAH = re.compile(
+    r'(?<![%s])(?:ال)?(?:آلهة|إله|آله)'
+    r'(?:ة|ت)?(?:هم|هما|هن|ها|ه|نا|كم|كن|ك)?'
+    r'(?![%s])' % (LETTER, LETTER))
 
 # a title is introduced by one of these words just before its opening «
 TITLE_CUES = ('كتاب', 'مقال', 'مجلة', 'موسوعة', 'عنوان', 'بعنوان', 'دراسة',

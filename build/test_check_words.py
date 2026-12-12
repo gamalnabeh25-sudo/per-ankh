@@ -24,6 +24,14 @@ CASES = [
     ('قال إن إله الحرب غاضب', True),
     ('وكان إلهًا آخر في الصعيد', True),
     ('الملك فرعوني اللقب', True),
+    # the feminine and the suffixed forms: the first version of the guard let
+    # every one of these through, because the lookahead required the word to end
+    # right after إله and ة / ه / هم are letters
+    ('نوت إلهة السماء', True),
+    ('الإلهة نفتيس', True),
+    ('إلههم واحد', True),
+    ('آلهتهم كثيرة', True),
+    ('وكانت إلهةً للسماء', True),
     # forms he kept, and text that is not ours, must pass
     ('هذه الفكرة الإلهية قديمة', False),
     ('الألوهية في مصر القديمة', False),

@@ -22,7 +22,7 @@ const WIDTHS = [390, 1440];
   const pages = process.argv[3] ? process.argv[3].split(',') : DEFAULT_PAGES;
   fs.mkdirSync(outdir, { recursive: true });
   const browser = await puppeteer.launch({
-    executablePath: '/usr/bin/google-chrome', headless: 'new',
+    executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: 'new',
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--force-color-profile=srgb'],
   });
   for (const p of pages) for (const w of WIDTHS) {

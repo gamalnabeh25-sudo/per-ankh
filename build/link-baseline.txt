@@ -1,0 +1,20 @@
+# Known broken links, so the weekly job reports what is new instead of what is old.
+# Format: kind <TAB> target <TAB> reason
+# Remove a line once the link is fixed or the reference is dropped. The check prints a
+# note when a listed target stops failing, so this file cannot quietly go stale.
+#
+# Every line here is a content defect on a page whose subject is documentation, and each
+# needs the page owner to replace the source, not the checker to ignore it.
+external-malformed	https://mota.gov.eg (صفحة معبد دندرة)	references: the href carries a space and Arabic prose after the URL, so it never resolves
+external-dead	http://www.griffith.ox.ac.uk/gri/3tut.html	references: 404, the Griffith Institute moved its pages
+external-dead	https://archaeology.org/issues/july-august-2022/features/egypt-wadi-al-jarf/	home: 404, the magazine issue page is gone
+external-dead	https://journal.walycenter.org/index.php/twcj/article/view/68	library: 404
+external-dead	https://www.youm7.com/story/2021/11/18/5542338	references: 404
+external-dead	https://www2.regione.sicilia.it/bbccaa/salinas	references: 404, the Sicilian region moved its site
+#
+# Known and scheduled, not yet fixed. These three are the panorama slots on the home
+# page: the files have never existed, and the block is queued to come out with the
+# heading that promises it. Remove these three lines when that lands.
+asset	/assets/pano/karnak.webp	home: panorama slot, file never existed, block queued for removal
+asset	/assets/pano/luxor.webp	home: panorama slot, file never existed, block queued for removal
+asset	/assets/pano/giza.webp	home: panorama slot, file never existed, block queued for removal

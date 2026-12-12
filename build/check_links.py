@@ -63,10 +63,30 @@ def resolve(page, target):
     return full, frag
 
 
+BASELINE = os.path.join(ROOT, 'build', 'link-baseline.txt')
+
+
+def read_baseline():
+    """Lines of 'kind<TAB>target<TAB>reason'. A target listed here is known broken and
+    does not fail the check; it still appears in the output as a note. When a listed
+    target stops failing, that is printed too, so the baseline cannot quietly rot."""
+    known = {}
+    if os.path.isfile(BASELINE):
+        for line in open(BASELINE, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            parts = line.split('\t')
+            if len(parts) >= 2:
+                known[(parts[0].strip(), parts[1].strip())] = parts[2].strip() if len(parts) > 2 else ''
+    return known
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--external', action='store_true', help='also probe external URLs (slow)')
     ap.add_argument('--external-limit', type=int, default=0, help='probe at most N external URLs, 0 = all')
+    ap.add_argument('--notes', action='store_true', help='also list every bot-blocked or unverifiable external URL')
     args = ap.parse_args()
 
     all_pages = pages()
@@ -134,6 +154,9 @@ def main():
             for m in ATTR.finditer(h):
                 u = m.group(3).strip()
                 if u.startswith(('http://', 'https://')) and 'per-ankh-egypt.vercel.app' not in u:
+                    if re.search(r'\s', u):
+                        problems.append((page, 'external-malformed', u[:80], 'href contains a space or prose after the URL'))
+                        continue
                     external.setdefault(u, page)
         urls = sorted(external)
         if args.external_limit:
@@ -159,7 +182,12 @@ def main():
                     blocked += 1
                     warnings.append((external[u], 'external-blocked', u, str(status)))
                     continue
-                problems.append((external[u], 'external', u, str(status)))
+                if isinstance(status, int) and status in (404, 410):
+                    problems.append((external[u], 'external-dead', u, str(status)))
+                    continue
+                # anything else (5xx, TLS, DNS, timeout) is "could not verify from here",
+                # which is not evidence that the page is gone
+                warnings.append((external[u], 'external-unverified', u, str(status)))
         print(f'external urls probed {len(urls)}, {blocked} answered with a bot block (401/403/429) and are not counted as broken')
 
     # king cards on the homepage are built by JS from inline data; each needs its pair
@@ -201,8 +229,34 @@ def main():
     print(f'pages {len(all_pages)}  links {checked_links}  anchors {checked_anchors}  assets {checked_assets}  sitemap urls {len(sm_urls)}')
     for page, kind, target, why in problems:
         print(f'  {page}\t{kind}\t{target}\t{why}')
+    known = read_baseline()
+    remaining = []
+    seen = set()
+    kinds_checked = set(k for _, k, _, _ in problems) | set(k for _, k, _, _ in warnings)
+    if args.external:
+        kinds_checked |= {'external-dead', 'external-malformed'}
+    for page, kind, target, why in problems:
+        key = (kind, target)
+        seen.add(key)
+        if key in known:
+            warnings.append((page, kind + '-known', target, known[key] or 'known broken'))
+            continue
+        remaining.append((page, kind, target, why))
+    for kind, target in sorted(known):
+        if kind not in kinds_checked:
+            continue
+        if (kind, target) not in seen:
+            warnings.append(('-', kind + '-fixed?', target, 'listed in the baseline but no longer failing, remove the line if it is really fixed'))
+    problems = remaining
+
+    quiet = {}
     for page, kind, target, why in warnings:
+        if kind in ('external-blocked', 'external-unverified') and not args.notes:
+            quiet[kind] = quiet.get(kind, 0) + 1
+            continue
         print(f'  note {page}\t{kind}\t{target}\t{why}')
+    for kind, n in sorted(quiet.items()):
+        print(f'  note {n} external url(s) {kind}, run with --notes to list them')
     print(f'{len(problems)} problem(s), {len(warnings)} note(s)')
     return 1 if problems else 0
 

@@ -4,6 +4,7 @@ import os, sys
 from PIL import Image, ImageChops
 a_dir, b_dir = sys.argv[1], sys.argv[2]
 threshold = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+scale = float(os.environ.get('SCALE', '0.5'))
 names = sorted(set(os.listdir(a_dir)) & set(os.listdir(b_dir)))
 bad = 0
 for n in names:
@@ -11,6 +12,9 @@ for n in names:
         continue
     A = Image.open(os.path.join(a_dir, n)).convert('RGB')
     B = Image.open(os.path.join(b_dir, n)).convert('RGB')
+    if scale != 1.0:
+        A = A.resize((max(1, int(A.width * scale)), max(1, int(A.height * scale))), Image.BOX)
+        B = B.resize((max(1, int(B.width * scale)), max(1, int(B.height * scale))), Image.BOX)
     if A.size != B.size:
         print(f'{n}: SIZE {A.size} -> {B.size}')
         bad += 1

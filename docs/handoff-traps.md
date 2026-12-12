@@ -115,3 +115,12 @@ The general lesson from all four: the page, the drawing and the evidence file ar
 3. **Bebib.** Also a named entry, and a different cemetery position, which tests whether the page shape survives a tomb whose publication is a single monograph rather than an article.
 
 The inventory of what P&M lists is in `giza/giza-inventory.md`, with the 259 entries captured so far and the note that the volume claims 1590.
+
+## The renderer here is the copy that produced the shipped G 7510 page
+
+`render_tomb.py` in this folder is the giza agent's copy of 10:26 on 2026-12-13. Two behaviours in it matter when a page is rebuilt:
+
+- It does not render the `image_slots` gallery, so a record carrying twelve wanted photographs does not print twelve empty boxes. The list stays in the record because it is the wanted-photo list.
+- It linkifies a bracket number only when that number is a real source in the record, so a quotation's own entry number cannot become a footnote link. That fault put two dead anchors on the G 7837 page and was fixed here rather than on the page.
+
+Rebuilding a page from this pair reproduces it byte for byte, checked on G 7510 at 10:26: renderer output 17,649 characters against the delivered page 17,649. The only additions made after rendering are the two head lines the renderer does not emit, `meta name="description"` and `rel="canonical"`, so a regeneration must add them back before the page ships.

@@ -25,5 +25,6 @@
       "destination": "/community/member/?id=f43d4acc-0abb-46c9-8860-a9a0fac48113",
       "permanent": false
     }
-  ]
+  ],
+  "ignoreCommand": "python3 build/check_pages.py && exit 1 || exit 0"
 }

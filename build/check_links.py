@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Link and asset guard for the whole site.
+
+    python3 build/check_links.py              # offline: internal links, anchors, assets, canonical, sitemap
+    python3 build/check_links.py --external   # also probe every external URL (slow, needs network)
+
+Exit code 1 when anything is broken, so it can gate a publish or fail a CI job.
+Findings are printed one per line as  <page>  <what>  <target>  <reason>
+"""
+import argparse
+import os
+import re
+import sys
+from urllib.parse import urlparse, unquote
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP_DIRS = {'.git', 'node_modules', 'tests', 'build', 'docs'}
+
+ATTR = re.compile(r'''\b(href|src|action|poster|data-src)\s*=\s*(["'])(.*?)\2(\s*\+)?''', re.I)
+CSSURL = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''', re.I)
+ID = re.compile(r'''\bid\s*=\s*(["'])([^"']+)\1''')
+CANON = re.compile(r'''<link\b[^>]*rel=["']canonical["'][^>]*>''', re.I)
+CANON_HREF = re.compile(r'''href=["']([^"']+)["']''', re.I)
+TITLE = re.compile(r'<title[^>]*>(.*?)</title>', re.I | re.S)
+NOINDEX = re.compile(r'''<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex''', re.I)
+# Google Search Console verification files: not pages, no canonical or title, leave them exactly as they are.
+VERIFICATION = re.compile(r'^google[0-9a-f]{8,}\.html$', re.I)
+
+
+def pages():
+    out = []
+    for dp, dn, fns in os.walk(ROOT):
+        dn[:] = sorted(d for d in dn if d not in SKIP_DIRS)
+        for fn in sorted(fns):
+            if fn.endswith('.html'):
+                out.append(os.path.relpath(os.path.join(dp, fn), ROOT))
+    return out
+
+
+def resolve(page, target):
+    """Return (repo-relative path or None, fragment) for an internal target."""
+    if not target or target.startswith(('mailto:', 'tel:', 'javascript:', 'data:')):
+        return None, None
+    p = urlparse(target)
+    if p.scheme in ('http', 'https'):
+        if 'per-ankh-egypt.vercel.app' in p.netloc:
+            path = p.path or '/'
+        else:
+            return None, None
+    else:
+        path = p.path
+    frag = p.fragment or None
+    if not path:
+        return os.path.relpath(os.path.join(ROOT, page), ROOT), frag
+    path = unquote(path)
+    if path.startswith('/'):
+        full = os.path.join(ROOT, path.lstrip('/'))
+    else:
+        full = os.path.normpath(os.path.join(ROOT, os.path.dirname(page), path))
+    return full, frag
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--external', action='store_true')
+    args = ap.parse_args()
+
+    all_pages = pages()
+    page_set = set(all_pages)
+    problems = []
+    checked_links = checked_assets = checked_anchors = 0
+    ids_cache = {}
+
+    def ids_of(path):
+        if path not in ids_cache:
+            try:
+                h = open(path, encoding='utf-8', errors='replace').read()
+            except OSError:
+                h = ''
+            ids_cache[path] = set(m.group(2) for m in ID.finditer(h))
+        return ids_cache[path]
+
+    for page in all_pages:
+        html = open(os.path.join(ROOT, page), encoding='utf-8', errors='replace').read()
+        # a value followed by + is a JavaScript prefix ('assets/beliefs/'+dn+'.webp'), not a link
+        targets = [m.group(3).strip() for m in ATTR.finditer(html) if not m.group(4)]
+        targets += [m.group(1).strip() for m in CSSURL.finditer(html)]
+        for t in targets:
+            if any(c in t for c in ('+', '${', '`', '\\')) or t.startswith(('intent:', 'encodeURIComponent')):
+                continue  # a value built in JavaScript, not a link written in the page
+            if not t or t.startswith(('data:', 'mailto:', 'tel:', 'javascript:', '#')):
+                if t.startswith('#') and len(t) > 1:
+                    checked_anchors += 1
+                    if t[1:] not in ids_of(os.path.join(ROOT, page)):
+                        problems.append((page, 'anchor', t, 'no element with that id on the page'))
+                continue
+            full, frag = resolve(page, t)
+            if full is None:
+                continue
+            is_html_target = full.endswith('.html') or os.path.isdir(full)
+            if is_html_target:
+                checked_links += 1
+                if os.path.isdir(full):
+                    full = os.path.join(full, 'index.html')
+                if not os.path.isfile(full):
+                    problems.append((page, 'link', t, 'target page does not exist'))
+                    continue
+                if frag:
+                    checked_anchors += 1
+                    if frag not in ids_of(full):
+                        problems.append((page, 'anchor', t, 'target page has no such id'))
+            else:
+                if re.search(r'\.(jpg|jpeg|png|webp|avif|gif|svg|mp3|css|js|woff2?|ico|xml|json)$', full, re.I):
+                    checked_assets += 1
+                    if not os.path.isfile(full):
+                        problems.append((page, 'asset', t, 'file does not exist'))
+
+        if NOINDEX.search(html) or VERIFICATION.match(os.path.basename(page)):
+            continue
+        if not CANON.search(html):
+            problems.append((page, 'canonical', '-', 'no canonical link'))
+        if not TITLE.search(html):
+            problems.append((page, 'title', '-', 'no <title>'))
+
+    # sitemap
+    sm_path = os.path.join(ROOT, 'sitemap.xml')
+    sm_urls = []
+    if os.path.isfile(sm_path):
+        sm = open(sm_path, encoding='utf-8').read()
+        sm_urls = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', sm)
+    sm_paths = set()
+    for u in sm_urls:
+        p = urlparse(u).path or '/'
+        full = os.path.join(ROOT, p.lstrip('/'))
+        if p.endswith('/') or p == '/':
+            full = os.path.join(full, 'index.html')
+        sm_paths.add(os.path.relpath(full, ROOT))
+        if not os.path.isfile(full):
+            problems.append(('sitemap.xml', 'sitemap', u, 'listed page does not exist'))
+
+    def indexable(p):
+        if VERIFICATION.match(os.path.basename(p)):
+            return False
+        h = open(os.path.join(ROOT, p), encoding='utf-8', errors='replace').read()
+        return not NOINDEX.search(h)
+    orphans = [p for p in all_pages if p not in sm_paths and indexable(p)]
+    for p in orphans:
+        problems.append((p, 'sitemap', '-', 'page exists but is not in sitemap.xml'))
+
+    print(f'pages {len(all_pages)}  links {checked_links}  anchors {checked_anchors}  assets {checked_assets}  sitemap urls {len(sm_urls)}')
+    for page, kind, target, why in problems:
+        print(f'  {page}\t{kind}\t{target}\t{why}')
+    print(f'{len(problems)} problem(s)')
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

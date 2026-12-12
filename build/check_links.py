@@ -8,9 +8,12 @@ Exit code 1 when anything is broken, so it can gate a publish or fail a CI job.
 Findings are printed one per line as  <page>  <what>  <target>  <reason>
 """
 import argparse
+import concurrent.futures
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 from urllib.parse import urlparse, unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,12 +65,14 @@ def resolve(page, target):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--external', action='store_true')
+    ap.add_argument('--external', action='store_true', help='also probe external URLs (slow)')
+    ap.add_argument('--external-limit', type=int, default=0, help='probe at most N external URLs, 0 = all')
     args = ap.parse_args()
 
     all_pages = pages()
     page_set = set(all_pages)
     problems = []
+    warnings = []
     checked_links = checked_assets = checked_anchors = 0
     ids_cache = {}
 
@@ -122,6 +127,41 @@ def main():
         if not TITLE.search(html):
             problems.append((page, 'title', '-', 'no <title>'))
 
+    external = {}
+    if args.external:
+        for page in all_pages:
+            h = open(os.path.join(ROOT, page), encoding='utf-8', errors='replace').read()
+            for m in ATTR.finditer(h):
+                u = m.group(3).strip()
+                if u.startswith(('http://', 'https://')) and 'per-ankh-egypt.vercel.app' not in u:
+                    external.setdefault(u, page)
+        urls = sorted(external)
+        if args.external_limit:
+            urls = urls[:args.external_limit]
+
+        def probe(u):
+            req = urllib.request.Request(u, method='GET', headers={'User-Agent': 'per-ankh-link-check/1.0'})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    return u, r.status
+            except urllib.error.HTTPError as e:
+                return u, e.code
+            except Exception as e:
+                return u, str(e)[:60]
+
+        blocked = 0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            for u, status in ex.map(probe, urls):
+                if isinstance(status, int) and status < 400:
+                    continue
+                if isinstance(status, int) and status in (401, 403, 429):
+                    # bot protection, not proof the page is gone: report, do not fail
+                    blocked += 1
+                    warnings.append((external[u], 'external-blocked', u, str(status)))
+                    continue
+                problems.append((external[u], 'external', u, str(status)))
+        print(f'external urls probed {len(urls)}, {blocked} answered with a bot block (401/403/429) and are not counted as broken')
+
     # king cards on the homepage are built by JS from inline data; each needs its pair
     home = os.path.join(ROOT, 'index.html')
     if os.path.isfile(home):
@@ -161,7 +201,9 @@ def main():
     print(f'pages {len(all_pages)}  links {checked_links}  anchors {checked_anchors}  assets {checked_assets}  sitemap urls {len(sm_urls)}')
     for page, kind, target, why in problems:
         print(f'  {page}\t{kind}\t{target}\t{why}')
-    print(f'{len(problems)} problem(s)')
+    for page, kind, target, why in warnings:
+        print(f'  note {page}\t{kind}\t{target}\t{why}')
+    print(f'{len(problems)} problem(s), {len(warnings)} note(s)')
     return 1 if problems else 0
 
 

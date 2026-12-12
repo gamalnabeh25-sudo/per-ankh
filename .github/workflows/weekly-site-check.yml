@@ -1,0 +1,66 @@
+name: weekly-site-check
+
+# One scheduled job, the only one that earns its place: it looks for the things that
+# rot on their own without anyone touching the repo - a dead external link, a file
+# deleted by a later window, an anchor renamed on a page that other pages point at.
+#
+# Where a failure lands, in order of who notices:
+#   1. the run goes red, and GitHub mails the repository owner about a failed
+#      scheduled run by default;
+#   2. a GitHub issue labelled site-check is opened, or commented on if one is already
+#      open, with the full report attached to the run as an artifact.
+# It cannot block a deploy. Vercel publishes on push to main, so this job runs days
+# after the fact by design; the gate for a push is the pre-push hook, not this.
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'   # Monday 04:17 UTC = 06:17 in Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: check every page, asset, anchor, canonical, sitemap entry and external link
+        id: check
+        continue-on-error: true
+        run: |
+          python3 build/check_links.py --external > report.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          tail -c 20000 report.txt
+
+      - name: keep the full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: report.txt
+
+      - name: open or update the issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp report.txt body.md
+          num=$(gh issue list --label site-check --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file body.md
+          else
+            gh issue create --label site-check --title "فحص أسبوعي: لينكات أو أصول مكسورة" --body-file body.md
+          fi
+
+      - name: fail the run so it is visible
+        if: steps.check.outputs.status != '0'
+        run: |
+          echo "the site has broken links or missing assets; see the issue and the artifact"
+          exit 1

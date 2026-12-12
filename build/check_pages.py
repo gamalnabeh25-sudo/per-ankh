@@ -59,7 +59,8 @@ def check_stats_blocks(path):
 # page silently falls back to whatever the device has and looks exactly like
 # nothing is wrong. This check is that failure, made visible:
 #
-#   python3 build/check_pages.py --fonts
+#   python3 build/check_pages.py            (runs by default)
+#   python3 build/check_pages.py --no-fonts  (skip it, for a quick stats-only run)
 #
 # Checks, per HTML page:
 #   - the fonts.css link is present and its href is absolute (/assets/...)
@@ -114,14 +115,21 @@ def check_fonts():
 
 
 def main():
-    if '--fonts' in sys.argv:
+    # The fonts guard runs on every invocation, not behind a flag. A guard that
+    # only runs when somebody remembers to ask for it protects nothing: the
+    # pre-push hook and the Vercel build both call this file with no arguments.
+    rc = 0
+    if '--no-fonts' in sys.argv:
+        print('FONTS GUARD: skipped (--no-fonts)')
+    else:
         problems = check_fonts()
         for pr in problems[:40]:
             print('FAIL', pr)
         if len(problems) > 40:
             print('... and %d more' % (len(problems) - 40))
         print('FONTS GUARD: %s (%d problems)' % ('FAIL' if problems else 'PASS', len(problems)))
-        return 1 if problems else 0
+        if problems:
+            rc = 1
     pages = sorted(glob.glob(os.path.join(ROOT, 'kings', '*', 'index.html')))
     bad = 0
     checked = 0
@@ -137,7 +145,9 @@ def main():
             for pr in problems:
                 print('FAIL %-38s %s' % (rel, pr))
     print('stats blocks checked on %d pages, %d with a structural defect' % (checked, bad))
-    return 1 if bad else 0
+    if bad:
+        rc = 1
+    return rc
 
 
 if __name__ == '__main__':

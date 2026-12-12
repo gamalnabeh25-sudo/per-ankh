@@ -122,6 +122,17 @@ def main():
         if not TITLE.search(html):
             problems.append((page, 'title', '-', 'no <title>'))
 
+    # king cards on the homepage are built by JS from inline data; each needs its pair
+    home = os.path.join(ROOT, 'index.html')
+    if os.path.isfile(home):
+        h = open(home, encoding='utf-8').read()
+        for src in re.findall(r'"cardImage"\s*:\s*"([^"]+)"', h):
+            for w in (720, 900):
+                stem, _ = os.path.splitext(src.lstrip('/'))
+                want = f'{stem}.{w}.webp'
+                if not os.path.isfile(os.path.join(ROOT, want)):
+                    problems.append(('index.html', 'card-image', want, 'card derivative is missing'))
+
     # sitemap
     sm_path = os.path.join(ROOT, 'sitemap.xml')
     sm_urls = []

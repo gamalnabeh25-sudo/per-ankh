@@ -105,6 +105,38 @@ def make_derivative(abspath, width, outpath, quality=78):
     return len(data), True
 
 
+CARD_REF = re.compile(r'"cardImage"\s*:\s*"([^"]+)"')
+CARD_WIDTHS = (720, 900)
+
+
+def convert_cards(rel, dry_run):
+    """King cards on the homepage are built by JS from an inline DATA blob, so they
+    are not <img> tags. Their files get a fixed pair of derivatives whose names the
+    renderer can construct without asking the filesystem."""
+    abspath = os.path.join(ROOT, rel)
+    html = open(abspath, encoding='utf-8').read()
+    stats = {'cards': 0, 'files': 0, 'bytes_before': 0, 'bytes_after': 0, 'missing': 0}
+    for m in CARD_REF.finditer(html):
+        src = m.group(1)
+        fspath = os.path.join(ROOT, src.lstrip('/'))
+        if not os.path.isfile(fspath):
+            stats['missing'] += 1
+            continue
+        stats['cards'] += 1
+        biggest = 0
+        for w in CARD_WIDTHS:
+            out_abs = os.path.join(ROOT, derivative_name(src.lstrip('/'), w))
+            if dry_run:
+                continue
+            size, wrote = make_derivative(fspath, w, out_abs)
+            if wrote:
+                stats['files'] += 1
+            biggest = max(biggest, size)
+        stats['bytes_before'] += os.path.getsize(fspath)
+        stats['bytes_after'] += biggest
+    return stats
+
+
 def page_files(only):
     out = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -203,13 +235,19 @@ def main():
 
     total = {'pages': 0, 'changed': 0, 'imgs': 0, 'converted': 0, 'files': 0,
              'bytes_before': 0, 'bytes_after': 0, 'skipped_guard': 0, 'skipped_small': 0,
-             'missing': 0}
+             'missing': 0, 'cards': 0}
     unconverted = []
     pages = page_files(args.only)
     if args.shard:
         i, n = (int(x) for x in args.shard.split('/'))
         pages = [p for k, p in enumerate(pages) if k % n == i]
     for rel in pages:
+        cards = convert_cards(rel, args.dry_run or args.check)
+        total['cards'] = total.get('cards', 0) + cards['cards']
+        total['files'] += cards['files']
+        total['bytes_before'] += cards['bytes_before']
+        total['bytes_after'] += cards['bytes_after']
+        total['missing'] += cards['missing']
         html, stats = convert_page(rel, args.dry_run or args.check)
         total['pages'] += 1
         for k in ('imgs', 'converted', 'files', 'bytes_before', 'bytes_after',

@@ -85,6 +85,22 @@ ROMAN = {'III': 'الثالث', 'XIV': 'الرابع عشر', 'XXI': 'الحاد
 # editor talking about his own work, and an earlier version of this pattern deleted
 # that whole sentence and left 084-smnds s4c with nothing to say.
 EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
+# The page talking about its own widgets: «اضغط على أي رقم»، «اختر وجه اللوحة»،
+# «الأرقام تقريبية الموضع»، «المعاينة المباشرة»، «هذا القسم مضاف». A listener is
+# not clicking anything, and a sentence about the interface is not narration.
+WIDGET = re.compile(r'[^.؟!]*(?:اضغط|اختر|لترى ما تقوله|الأرقام تقريبية|المعاينة المباشرة|'
+                    r'هذا القسم|هذه الصفحة|وكل شرح مأخوذ|الشرح مأخوذ)[^.؟!]*[.؟!]')
+# Labels that are headings on the page and apparatus in the ear.
+LABEL = re.compile(r'[^.؟!:]{0,45}(?:ما تقوله المصادر عن حدوده|خلاصة قراءة الصفحة|تنبيه|'
+                   r'ما لا نعرفه|يستند إلى|المصدر|رأيه)\s*:\s*')
+# The same labels standing at the start of a sentence, where the pattern above would
+# have to eat the sentence before them. Strip the label, keep what it introduces.
+LABEL_HEAD = re.compile(r'(?:^|[.،؛!؟]\s*)(?:و?تنبيه(?:\s+في\s+الاسم)?|ما تقوله المصادر عن حدوده|'
+                        r'خلاصة قراءة الصفحة|قراءة الصفحة|ما لا نعرفه)\s*:\s*')
+# The verification badge, as a label with apparatus after it, and as a quoted name.
+BADGE_LABEL = re.compile(r'لم\s*يُ?تحقق\s*منه\s*:\s*[^.؟!]*[.؟!]?')
+BADGE_QUOTED = re.compile(r'«\s*لم\s*يُ?تحقق\s*منه\s*»')
+UNVERIFIED = re.compile(r'\(\s*لم\s*يُ?تحقق\s*منه\s*\)')
 HEADING = re.compile(r'[^.؟!]{0,40}(?:يستند إلى|ما تقوله المصادر|ما لا نعرفه|المصدر|رأيه)\s*:\s*')
 # A bracketed reference is apparatus however it is written: a page number (ص24), a
 # volume (ج1), a papyrus column and fragment (العمود 7، الشظية 79-80), an English
@@ -173,8 +189,14 @@ def spoken(text):
     t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
     t = CITATION.sub(' ', t)
     t = strip_latin_spans(t)
+    t = BADGE_LABEL.sub(' ', t)
+    t = BADGE_QUOTED.sub(' ', t)
+    t = LABEL_HEAD.sub(' ', t)
+    t = LABEL.sub(' ', t)
     t = HEADING.sub(' ', t)
     t = EDITOR.sub(' ', t)
+    t = WIDGET.sub(' ', t)
+    t = UNVERIFIED.sub(' ', t)
     t = CODES.sub(' ', t)
     t = CODE.sub(' ', t)
     for pat, ar in ENGLISH:

@@ -211,6 +211,12 @@ def check_fonts():
         if not os.path.exists(os.path.join(ROOT, u.lstrip('/'))):
             problems.append('fonts.css names a file that is not in the tree: %s' % u)
 
+    # The brandmark span takes no stack from the page: it is styled by the rule
+    # this site ships in fonts.css. A page's own stacks never show it, so the
+    # guard states it here instead of leaving it to be assumed.
+    if '.pa-mark span' not in css:
+        problems.append('fonts.css has no rule giving the .pa-mark span a font family')
+
     records = _coverage()
     if records is None:
         records = []

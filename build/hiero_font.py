@@ -57,6 +57,13 @@ FACE_CSS = """
   font-display:swap;
 }
 """ % FONT_FILE
+MARK_RULE = """
+/* The brandmark sign in the shell header. Every page links this sheet, and the
+   community pages set no stack of their own for that span, so it was inheriting
+   the browser default (Times New Roman) and drawing a box. Naming the face on the
+   span itself does not depend on what the surrounding page happens to set. */
+.pa-mark span,.pa-mark>span{font-family:"PAHiero","Noto Naskh Arabic",serif}
+"""
 
 
 def pages():
@@ -105,9 +112,14 @@ def face_declared():
 
 def write_face():
     css = open(FONTS_CSS, encoding='utf-8').read()
-    if 'PAHiero' in css:
+    add = ''
+    if 'PAHiero' not in css:
+        add += FACE_CSS
+    if '.pa-mark span' not in css:
+        add += MARK_RULE
+    if not add:
         return False
-    open(FONTS_CSS, 'w', encoding='utf-8').write(css.rstrip('\n') + '\n' + FACE_CSS)
+    open(FONTS_CSS, 'w', encoding='utf-8').write(css.rstrip('\n') + '\n' + add)
     return True
 
 

@@ -405,7 +405,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
 function setL(l){var en=l==='en';h.setAttribute('dir',en?'ltr':'rtl');document.getElementById('paCrumb').setAttribute('dir',en?'ltr':'rtl');lb.textContent=en?'AR':'EN';
 document.querySelectorAll('#pash [data-ar],#paCrumb [data-ar]').forEach(function(a){a.textContent=en?a.dataset.en:a.dataset.ar});note.hidden=!en;
 mb.setAttribute('aria-label',en?'Open site sections menu':'فتح قائمة أقسام الموقع');}
-var cur='ar';try{cur=localStorage.getItem(K)==='en'?'en':'ar'}catch(e){}
+var hasEn=document.documentElement.getAttribute('data-en')==='1';if(!hasEn){lb.hidden=true;note.hidden=true;}var cur='ar';if(hasEn){try{cur=localStorage.getItem(K)==='en'?'en':'ar'}catch(e){}}
 setL(cur);
 lb.addEventListener('click',function(){cur=cur==='ar'?'en':'ar';try{localStorage.setItem(K,cur)}catch(e){}setL(cur)});
 })();</script>

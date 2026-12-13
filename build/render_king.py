@@ -331,9 +331,20 @@ def main(slug):
         if m_hero:
             page_hero = m_hero.group(0)
             if stats_html_old:
-                m_st = re.search(r'<div class="stats">.*?</div>\s*</div>', page_hero, re.S)
-                if m_st:
-                    page_hero = page_hero[:m_st.start()] + stats_html_old + page_hero[m_st.end():]
+                # the data supplies the block, so the page's own copy is removed
+                # rather than kept beside it: two stats blocks is one too many
+                i0 = page_hero.find('<div class="stats">')
+                if i0 >= 0:
+                    depth, j = 0, i0
+                    while j < len(page_hero):
+                        if page_hero.startswith('<div', j):
+                            depth += 1; j += 4
+                        elif page_hero.startswith('</div>', j):
+                            depth -= 1; j += 6
+                            if depth == 0: break
+                        else:
+                            j += 1
+                    page_hero = page_hero[:i0] + stats_html_old + page_hero[j:]
                 else:
                     page_hero = page_hero.replace('</header>', stats_html_old + '</header>', 1)
             hero = page_hero
@@ -387,6 +398,11 @@ def main(slug):
                  if (r.get('url') or '').strip() else ''))
             for r in data.get('references') or [])
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
+    if old_template:
+        # one list, in the position the page gives it: the old one goes
+        secs = re.sub(r'(<details class="acc[^"]*" id="refs"[^>]*>.*?)(<ol[^>]*>.*?</ol>)',
+                      lambda m: m.group(1) + '<ol style="list-style:none;padding:0">' + refs + '</ol>',
+                      secs, count=1, flags=re.S)
 
     credits = ''
     if images:

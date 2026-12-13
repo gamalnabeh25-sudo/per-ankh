@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Fail a spoken sentence that cannot be read aloud, before anyone records it.
+
+Counting sentences was not enough: on 2026-12-13 the count held while the sentences
+stopped being sentences. The owner read the nine 001-narmr texts and every one of
+them carried a broken sentence -- «وتصفه الموسوعة البريطانية بـ.», «موقع موقع»,
+«ثم.» alone, «.:» with nothing in front of it, «يذكر أن» with the name removed, and
+sentences about the work instead of the subject.
+
+The rules live in build/sentence_rules.py, shared with the generator, which drops a
+sentence that fails them.
+
+  python3 build/check_sentence_complete.py                 # the whole spoken layer
+  python3 build/check_sentence_complete.py --csv FILE      # every text cell of a CSV
+  python3 build/check_sentence_complete.py --dir PATH      # spoken JSON files in PATH
+"""
+import csv, glob, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from sentence_rules import problems, split_sentences  # noqa: E402
+
+SPOKEN = os.path.join(ROOT, 'data/narration/spoken')
+
+
+def check_text(label, text, bad):
+    for sentence in split_sentences(text):
+        for why in problems(sentence):
+            bad.append((label, why, sentence))
+            break
+
+
+def main(argv):
+    bad, checked = [], 0
+    if '--csv' in argv:
+        path = argv[argv.index('--csv') + 1]
+        rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
+        for r in rows:
+            checked += 1
+            check_text(r.get('clip_file') or '?', r.get('text') or '', bad)
+        what = '%d text(s) in %s' % (checked, os.path.basename(path))
+    else:
+        folder = argv[argv.index('--dir') + 1] if '--dir' in argv else SPOKEN
+        for path in sorted(glob.glob(os.path.join(folder, '*.json'))):
+            slug = os.path.basename(path)[:-5]
+            d = json.load(open(path, encoding='utf-8'))
+            for s in d.get('sections') or []:
+                checked += 1
+                check_text('%s/%s' % (slug, s.get('id')), s.get('spoken') or '', bad)
+        what = '%d section(s) in %s' % (checked, os.path.relpath(folder, ROOT))
+    for label, why, sentence in bad:
+        print('FAIL %-26s %-46s %s' % (label, why, sentence[:90]))
+    print('%s, %d sentence(s) unfit to record' % (what, len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

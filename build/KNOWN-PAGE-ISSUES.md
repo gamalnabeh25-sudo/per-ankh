@@ -54,3 +54,17 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why it is written here and not in a script:** the decision needs a reader who knows what the claim
   was. A script can print the two lists; it cannot decide whether a missing source lost a claim.
 - **What a fix would touch:** nothing by itself. It gates `python3 build/render_king.py <slug>`.
+
+## A key nothing reads is not storage, it is a trap
+
+- **Where:** every file under `data/kings/`.
+- **What:** six files (045, 146, 147, 148, 149, 150) carried a `narration` key inside each paragraph, 88
+  keys in all. `PARA_KEYS` in `build/validate_data.py` does not know the key, every reader takes narration
+  at section level, and `build/render_king.py` emits one listen button per section. So those 88 keys were
+  read by nothing: dead data inside a schema that rejected them. A schema that accepts a key no reader
+  reads is worse than one that refuses it, because the next writer will put text there and expect it to be
+  heard.
+- **The rule:** a new key is added only after something is shown to read it. Until then it is refused, not
+  stored. Narration is now section-level only, and `build/check_narration.py` warns rather than fails: the
+  section text is written for the ear, so it is no longer required to match the paragraphs word for word.
+- **What a fix would touch:** `build/validate_data.py` if a key is ever genuinely added; nothing otherwise.

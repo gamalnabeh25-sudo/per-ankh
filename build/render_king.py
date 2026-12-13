@@ -141,6 +141,16 @@ def _author_key(citation):
     if not words: return ''
     return ' '.join(words[-2:]) if len(words) >= 2 else words[-1]
 
+
+def _linkify(esc):
+    """Turn [label](target) into an anchor. Only site-relative or http targets."""
+    def rep(m):
+        label, url = m.group(1), m.group(2)
+        if not re.match(r'^(https?://|/|\.\.?/|[A-Za-z0-9_-]+/)', url):
+            return m.group(0)
+        return '<a href="%s">%s</a>' % (url, label)
+    return re.sub(r'\[([^\]\[]+)\]\(([^()\s]+)\)', rep, esc)
+
 def para_text(text, refs, refs_meta=None):
     """The paragraph with each marker after the sentence that cites its work.
 
@@ -149,7 +159,7 @@ def para_text(text, refs, refs_meta=None):
     marker whose author no sentence names stays at the end. Whitespace is never touched:
     the marker goes in at the sentence's final punctuation and nothing else moves.
     """
-    esc = html.escape(text)
+    esc = _linkify(html.escape(text))
     if not refs: return esc
     if not refs_meta or len(refs) < 2: return esc + refs_sup(refs)
     stops = [m.start() for m in re.finditer(r'(?<=[.\u061F!])\s+', esc)]

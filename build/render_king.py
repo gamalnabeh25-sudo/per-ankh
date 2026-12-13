@@ -135,7 +135,13 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', lazy=Fa
     if num:
         for cand in ('banners/b%02d.jpg' % int(num), 'banners/b%d.jpg' % int(num)):
             if os.path.exists(os.path.join(ROOT, 'kings', slug, cand)):
-                banner = '<img class="pa-plate" src="%s" alt="" width="1000" height="667">' % cand
+                # loading="lazy" is not decoration: the live pages carry it on
+                # the same banners and the renderer was dropping it, so five
+                # section plates 2000 px down the page were fetched before the
+                # reader had seen the title. 270 KB of the 598 KB this page
+                # transfers was below the fold and eager.
+                banner = ('<img class="pa-plate" src="%s" alt="" width="1000" height="667" '
+                          'loading="lazy" decoding="async">' % cand)
                 break
     if num and images:
         ent = images.get('s%02d' % int(num))

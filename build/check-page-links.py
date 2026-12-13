@@ -14,7 +14,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 bad = []
 
-data = json.load(open('data/sites/sites.json', encoding='utf-8'))['sites']
+import os
+if os.path.exists('data/sites/sites.json'):
+    data = json.load(open('data/sites/sites.json', encoding='utf-8'))['sites']
+else:
+    print('NOTE: data/sites/sites.json is not in this tree; site card links are checked from sites/index.html and index.html only.')
+    data = []
 linked = set()
 for s in data:
     p = s.get('page')

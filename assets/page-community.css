@@ -60,3 +60,31 @@
 .pa-dlg .pa-dlg-row { display: flex; gap: 10px; justify-content: flex-start; }
 .pa-dlg button { font: inherit; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 1px solid rgba(231,199,120,.6); background: transparent; color: #f4d99d; }
 .pa-dlg button.pa-dlg-ok { background: #f4d99d; color: #0b1a2a; font-weight: 700; }
+
+/* Light panels inside a dark page: the opinion cards (.vw), the mizan al-adilla
+   boxes (.wt), the red-flag note (.flag), the palette viewer (.pal) and the
+   schematic map (.egmap). Each of them is cream, and the page's dark-theme ink
+   and teal links land on cream at about 1.1:1 and 1.35:1. So each panel carries
+   its own ink and its own link colour. Badges (.wc) and box titles keep theirs.
+   The doubled class raises these above the section-body paragraph rule, which
+   would otherwise repaint every paragraph inside the panel. */
+.vw.vw:not(.wc),
+.vw.vw p,
+.vw.vw .vh b,
+.wt.wt p,
+.wt.wt li,
+.wt.wt span:not(.wc),
+.flag.flag,
+.flag.flag *,
+.pal.pal p,
+.pal.pal .card,
+.pal.pal .card *,
+.egmap.egmap p,
+.egmap.egmap li,
+.egmap.egmap span:not(.wc) { color: #2b2113; }
+.egmap.egmap svg text { color: #2b2113; fill: #2b2113; }
+.vw.vw a,
+.wt.wt a,
+.flag.flag a,
+.pal.pal a,
+.egmap.egmap a { color: #6b4400; }

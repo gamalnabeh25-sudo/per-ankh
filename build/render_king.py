@@ -312,13 +312,15 @@ def main(slug):
     orig_banners = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
         orig_blocks[m.group(1)] = m.group(2)
+    # The banners are read from both shapes: the old pages put one in the body,
+    # the pages already rendered put one in the summary. A page that is read back
+    # in only one shape loses every picture it has.
+    for m in re.finditer(r'<details class="acc[^"]*"[^>]*id="([^"]+)"[^>]*>(.*?)</details>', orig, re.S):
         bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
-        if bm:
-            orig_banners[m.group(1)] = bm.group(0)
-        else:
+        if not bm:
             bm = re.search(r'<img[^>]*src="banners/[^"]*"[^>]*>', m.group(2))
-            if bm:
-                orig_banners[m.group(1)] = bm.group(0)
+        if bm and m.group(1) not in orig_banners:
+            orig_banners[m.group(1)] = bm.group(0)
 
     audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
     cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')

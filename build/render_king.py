@@ -312,6 +312,14 @@ def main(slug):
     orig_banners = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
         orig_blocks[m.group(1)] = m.group(2)
+    # A page already rendered keeps its body inside a div, not after a summary.
+    # Read that body too: it is the page, and the page is what must survive.
+    for m in re.finditer(r'<details class="acc[^"]*"[^>]*id="([^"]+)"[^>]*>(.*?)</details>', orig, re.S):
+        if m.group(1) in orig_blocks:
+            continue
+        b2 = re.search(r'<div class="pa-sec-body">(.*)</div>\s*$', m.group(2), re.S)
+        if b2:
+            orig_blocks[m.group(1)] = b2.group(1)
     # The banners are read from both shapes: the old pages put one in the body,
     # the pages already rendered put one in the summary. A page that is read back
     # in only one shape loses every picture it has.

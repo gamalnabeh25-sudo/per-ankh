@@ -1,7 +1,7 @@
 /* بر عنخ — شل الصفحات الموحد (مستخرج من صفحة نارمر) */
 :root{color-scheme:dark;--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--muted:#a9b7c5;--white:#f5f1e8;--teal:#83d6ce;--line:rgba(216,181,107,.25)}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--white);font-family:"Noto Naskh Arabic",PAHiero,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;overflow-x:hidden}
 .wrap{max-width:760px;margin:auto;padding:16px 16px 60px}
 html{font-size:112%}
 :root{--bg:#07142a;--panel:#0e2340;--gold:#e0bd73;--gold2:#f6e2ad;--teal:#4fc9bd;--terra:#d9805f;--line:rgba(224,189,115,.26);--white:#f7f2e6;--muted:#aebdd0}
@@ -13,7 +13,7 @@ html{scroll-behavior:auto}
 html{background:#071321}
 body{background:radial-gradient(900px 500px at 85% -120px,#1d4a7a 0,transparent 70%),radial-gradient(700px 400px at 0 300px,rgba(79,201,189,.10),transparent 70%),#071321!important}
 .pa-topline{height:3px;background:linear-gradient(90deg,transparent,var(--pa-gold),var(--pa-teal),var(--pa-gold),transparent);position:relative;z-index:61}
-#pash{position:sticky;top:0;z-index:65;background:rgba(7,19,33,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--pa-line);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+#pash{position:sticky;top:0;z-index:65;background:rgba(7,19,33,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--pa-line);font-family:"Noto Naskh Arabic",PAHiero,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
 #pash a{text-decoration:none}
 .pa-nav{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .pa-brand{display:flex;align-items:center;gap:12px;color:inherit}

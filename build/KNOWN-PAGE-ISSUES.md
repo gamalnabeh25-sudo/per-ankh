@@ -68,3 +68,13 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   stored. Narration is now section-level only, and `build/check_narration.py` warns rather than fails: the
   section text is written for the ear, so it is no longer required to match the paragraphs word for word.
 - **What a fix would touch:** `build/validate_data.py` if a key is ever genuinely added; nothing otherwise.
+
+## A citation is read from its sentence, not from its page
+
+- **Where:** any block of page-number corrections for a source whose pages carry more than one work.
+- **What:** one page of ج4 carries «صالح ص189» and «كتاب الميت ص31» and «حواس ص61». A block built by
+  collecting every page number on a page and attributing it to a single source attributes numbers to
+  whoever did not say them. The number belongs to the work its own sentence names.
+- **The rule:** before a citation block is applied, each line is read from its sentence in the source, not
+  from the page it sits on. A line that changes a number without naming the entry it comes from is not
+  applied.

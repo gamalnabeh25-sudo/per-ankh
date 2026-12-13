@@ -1,0 +1,168 @@
+{
+ "schema": "per-ankh-king-content/1",
+ "number": 102,
+ "slug": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+ "name_ar": "سوبك حتب الثالث",
+ "name_en": "Sobekhotep III (Sekhemre-sewadjtawy)",
+ "page_title": "سوبك حتب الثالث — ملك بنى في الكاب وألفنتين وميدامود",
+ "meta_description": "سوبك حتب الثالث (سخم رع سوا دج تاوي)، ملك من الأسرة الثالثة عشرة، وتذكر آثاره في الكاب وألفنتين وميدامود.",
+ "era": "العصر الانتقالي الثاني",
+ "dynasty": "الأسرة الثالثة عشرة",
+ "stats": [
+  {
+   "label": "اسمه",
+   "value": "سوبك حتب الثالث",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "اسم التتويج",
+   "value": "سخم رع سوا دج تاوي (بترجمة عن الإنجليزية: قوية عدالة رع، التي تجعل الأرضين تعيش)",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "أسرته",
+   "value": "الأسرة الثالثة عشرة",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "تأريخه عند UCL",
+   "value": "نحو ١٧٥٠ق.م",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "تأريخه عند Britannica",
+   "value": "نحو ١٧٢٥–١٧٢٢ق.م",
+   "refs": [
+    "2"
+   ]
+  },
+  {
+   "label": "مقبرته",
+   "value": "غير معروفة",
+   "refs": [
+    "1"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "title": "من هو؟",
+   "banner_slot": {
+    "subject": "خرطوش ملكي",
+    "text": "من هو؟"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "سوبك حتب الثالث ملك من الأسرة الثالثة عشرة، يذكر UCL أن اسم تتويجه سخم رع سوا دج تاوي، وأن حكمه وقع في نحو ١٧٥٠ق.م."
+    },
+    {
+     "badge": "موثّق",
+     "refs": [
+      "2"
+     ],
+     "text": "وتعطيه Britannica نحو ١٧٢٥–١٧٢٢ق.م، فالمصدران يختلفان في الموضع بنحو خمس وعشرين سنة."
+    }
+   ],
+   "narration": "سوبك حتب الثالث ملك من الأسرة الثالثة عشرة، يذكر UCL أن اسم تتويجه سخم رع سوا دج تاوي، وأن حكمه وقع في نحو ١٧٥٠ق.م. وتعطيه Britannica نحو ١٧٢٥–١٧٢٢ق.م، فالمصدران يختلفان في الموضع بنحو خمس وعشرين سنة."
+  },
+  {
+   "id": "s2",
+   "title": "آثاره",
+   "banner_slot": {
+    "subject": "نقش",
+    "text": "آثاره"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "ويعدد UCL آثاره: مقصورة في المعبد الرئيسي بالكاب، ومذبح وجد في سهل، وكتل في معبد خنوم بألفنتين، وكتل في ميدامود، وكرات ذهبية مجوفة وخرزة في متحف بتري."
+    }
+   ],
+   "narration": "ويعدد UCL آثاره: مقصورة في المعبد الرئيسي بالكاب، ومذبح وجد في سهل، وكتل في معبد خنوم بألفنتين، وكتل في ميدامود، وكرات ذهبية مجوفة وخرزة في متحف بتري."
+  },
+  {
+   "id": "s3",
+   "title": "ما لا نعرفه",
+   "banner_slot": {
+    "subject": "حجر خال",
+    "text": "ما لا نعرفه"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "لا نعرف مقبرته، ولا مدة حكمه، ولا موضعه الدقيق في أسرته."
+    }
+   ],
+   "narration": "لا نعرف مقبرته، ولا مدة حكمه، ولا موضعه الدقيق في أسرته."
+  },
+  {
+   "id": "s4",
+   "title": "حال المصادر عن هذا الملك",
+   "banner_slot": {
+    "subject": "كتاب مفتوح",
+    "text": "حال المصادر عن هذا الملك"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "الصفحة قائمة على مصدرين مستقلين: UCL في صفحته عن الملك، وBritannica في قائمة الملوك."
+    }
+   ],
+   "narration": "الصفحة قائمة على مصدرين مستقلين: UCL في صفحته عن الملك، وBritannica في قائمة الملوك."
+  }
+ ],
+ "references": [
+  {
+   "id": "1",
+   "citation": "UCL Digital Egypt for Universities, «Sobkhotep Sekhemresewadjtawy»",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/2interkings/sobkhotepIII.html"
+  },
+  {
+   "id": "2",
+   "citation": "Encyclopaedia Britannica, «list of pharaohs of ancient Egypt»",
+   "url": "https://kids.britannica.com/scholars/article/list-of-pharaohs-of-ancient-Egypt/641732"
+  }
+ ],
+ "narration": {
+  "voice": "صوت وثائقي واحد لكل الموقع، هادئ ودافئ",
+  "note": "نصوص التعليق الصوتي مأخوذة من نص الصفحة نفسها."
+ },
+ "status": "two-sources-declared",
+ "status_note": "الصفحة قائمة على مصدرين مستقلين (UCL وBritannica) بإعلان صريح في قسم «حال المصادر عن هذا الملك».",
+ "provenance": "researched",
+ "open_questions": [
+  "مقبرته",
+  "مدة حكمه"
+ ],
+ "order": 710
+}

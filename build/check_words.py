@@ -17,6 +17,20 @@ be gated before it is built:
 
     python3 build/check_words.py                  # the whole repo
     python3 build/check_words.py PATH [PATH...]   # files, directories or drafts
+
+Two defects this guard is written against, both of which make a scan worth less
+than no scan:
+
+  - Matching runs on text with its separators intact. Removing whitespace or
+    punctuation before matching assembles words nobody wrote: «مع خفرع، ونعرضه
+    كما ورد» becomes «...خفرعونعرضه...» and reports a hit on a correct page.
+    Every pattern below is anchored on real word boundaries, and the text handed
+    to it is the text the reader sees, spaces and all.
+  - A style rule runs on rendered text, never on the file's formatting. JSON
+    indentation and the spaces between HTML tags are layout, not prose, so a rule
+    that reads the file as a whole reports every file and teaches the agents to
+    ignore the report. Each rule here sees one text node or one parsed JSON
+    string, and a run of spaces containing a newline is layout.
 """
 import glob
 import json
@@ -33,11 +47,25 @@ FIROUN = re.compile(r'(?:ال)?فر(?:عون|اعن)[\u0621-\u0652]*')
 # Arabic letters only: diacritics (U+064B-U+0652) and the kashida U+0640 are
 # not letters, so a tanween ending - إلهًا، إلهٌ، إلهٍ - is still the word.
 LETTER = '\u0621-\u063a\u0641-\u064a'
-ILAH = re.compile(r'(?<![%s])(?:ال)?(?:إله|آلهة)(?![%s])' % (LETTER, LETTER))
+# the word and everything built on it - إلهة، الإلهة، إلههم، آلهتهم - but not the
+# three derived forms the owner kept: إلهي، الإلهية، الألوهية. A pattern that
+# requires the word to end right after إله misses إلهة, which is the same claim in
+# the feminine, and that is how four of them sat on three live pages unseen.
+ILAH = re.compile(
+    r'(?<![%s])(?:ال)?(?:آلهة|إله|آله)'
+    r'(?:ة|ت)?(?:هم|هما|هن|ها|ه|نا|كم|كن|ك)?'
+    r'(?![%s])' % (LETTER, LETTER))
+
+# text carried in a meta description is page text the reader meets in a search
+# result and in a link preview, and stripping tags hides it from every rule here
+META_TEXT = re.compile(r'<meta\b[^>]*\bcontent="([^"]*)"', re.I)
 
 # a title is introduced by one of these words just before its opening «
+# 'فصل' and 'باب' are here because a chapter title is a title: «في فصل «فراعنة
+# الأسرة السابعة عشرة» عند سليم حسن» is a source's own heading, and without them
+# the guard reports a correct sentence as our wording.
 TITLE_CUES = ('كتاب', 'مقال', 'مجلة', 'موسوعة', 'عنوان', 'بعنوان', 'دراسة',
-              'رسالة', 'دورية', 'صحيفة', 'جريدة', 'ديوان')
+              'رسالة', 'دورية', 'صحيفة', 'جريدة', 'ديوان', 'فصل', 'باب')
 
 # place names that carry the word and are not our description of a king:
 # مصطبة فرعون at Saqqara, جزيرة فرعون in the Gulf of Aqaba, and the like
@@ -77,6 +105,35 @@ def in_place_name(text, start, end):
     return any(name in window for name in PLACE_NAMES)
 
 
+# two or more spaces inside one line of rendered text
+DOUBLE_SPACE = re.compile(r' {2,}')
+
+
+def text_nodes(raw):
+    """Yield the text between tags, one node at a time.
+
+    Tag boundaries are not text: joining across them invents spaces and words.
+    A node keeps its own spaces, so a real double space is still visible."""
+    raw = re.sub(r'<(script|style)\b.*?</\1>', '', raw, flags=re.S | re.I)
+    for node in re.split(r'<[^>]*>', raw):
+        if node.strip():
+            yield node
+
+
+def style_hits(text):
+    """Rendered-text style faults in one node or one parsed JSON string.
+
+    A line is stripped first, because the indentation a text node carries in the
+    source file is layout: it sits after a newline and is not in the prose. What
+    is left is a run of spaces the reader meets inside a line."""
+    out = []
+    for line in text.split('\n'):
+        line = line.strip()
+        for m in DOUBLE_SPACE.finditer(line):
+            out.append((line[max(0, m.start() - 40):m.end() + 40],))
+    return out
+
+
 def check_text(text, flags, label, problems):
     for m in FIROUN.finditer(text):
         if in_source_title(text, m.start(), flags) or in_place_name(text, m.start(), m.end()):
@@ -112,9 +169,20 @@ def check_file(path):
         for key, value in walk_strings(data):
             text, flags = plain_text(value)
             check_text(text, flags, '%s:%s' % (path, key), problems)
+            # a parsed JSON string carries no source formatting, so a run of
+            # spaces here is a run the reader meets
+            for (ctx,) in style_hits(value):
+                problems.append(('%s:%s' % (path, key), 'مسافتان', ctx))
         return problems
     text, flags = plain_text(raw)
     check_text(text, flags, path, problems)
+    for m in META_TEXT.finditer(raw):
+        text, flags = plain_text(m.group(1))
+        check_text(text, flags, '%s:meta' % path, problems)
+    # HTML: the rule sees text nodes, so tag boundaries and indentation are not text
+    for node in text_nodes(raw):
+        for (ctx,) in style_hits(node):
+            problems.append((path, 'مسافتان', ctx))
     return problems
 
 
@@ -145,7 +213,9 @@ def run(argv=None):
             bad += 1
             lines.append('FAIL %-46s %-9s %s' % (
                 os.path.relpath(label.split(':')[0], ROOT)[:46], word, ' '.join(ctx.split())))
-    lines.append('banned-word guard: %d files scanned, %d hits' % (scanned, bad))
+    words = sum(1 for l in lines if l.startswith('FAIL') and 'مسافتان' not in l)
+    lines.append('content guard: %d files scanned, %d banned-word hits, %d style hits'
+                 % (scanned, words, bad - words))
     return (1 if bad else 0), lines
 
 

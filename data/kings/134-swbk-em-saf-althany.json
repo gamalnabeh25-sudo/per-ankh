@@ -1,0 +1,112 @@
+{
+ "schema": "per-ankh-king-content/1",
+ "number": 134,
+ "slug": "134-swbk-em-saf-althany",
+ "name_ar": "سوبك إم ساف الثاني",
+ "name_en": "Sobkemsaf II (Sekhemrewadjkhaw)",
+ "page_title": "سوبك إم ساف الثاني — ملك من الأسرة السابعة عشرة في قائمة ريهولت",
+ "meta_description": "سوبك إم ساف الثاني (سخم رع واج خعو)، ملك من الأسرة السابعة عشرة، يذكره UCL في قائمته المبنية على ريهولت ١٩٩٧.",
+ "era": "العصر الانتقالي الثاني",
+ "dynasty": "الأسرة السابعة عشرة",
+ "stats": [
+  {
+   "label": "اسمه",
+   "value": "سوبك إم ساف الثاني (سخم رع واج خعو)",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "أسرته",
+   "value": "الأسرة السابعة عشرة",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "تأريخه",
+   "value": "غير معطى",
+   "refs": [
+    "1"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "title": "من هو؟",
+   "banner_slot": {
+    "subject": "خرطوش ملكي",
+    "text": "من هو؟"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "يذكر UCL في أسرته السابعة عشرة ملكا باسم «سوبك إم ساف الثاني سخم رع واج خعو»، ويضعه بعد إنتف الثامن وقبل سنخت إن رع."
+    }
+   ],
+   "narration": "يذكر UCL في أسرته السابعة عشرة ملكا باسم «سوبك إم ساف الثاني سخم رع واج خعو»، ويضعه بعد إنتف الثامن وقبل سنخت إن رع."
+  },
+  {
+   "id": "s2",
+   "title": "ما لا نعرفه",
+   "banner_slot": {
+    "subject": "حجر خال",
+    "text": "ما لا نعرفه"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "لا نعرف له تاريخا ولا أثرا مفصلا ولا مقبرة في هذا المصدر."
+    }
+   ],
+   "narration": "لا نعرف له تاريخا ولا أثرا مفصلا ولا مقبرة في هذا المصدر."
+  },
+  {
+   "id": "s3",
+   "title": "حال المصادر عن هذا الملك",
+   "banner_slot": {
+    "subject": "كتاب مفتوح",
+    "text": "حال المصادر عن هذا الملك"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "الصفحة قائمة على مصدر واحد: قائمة UCL المبنية على ريهولت ١٩٩٧، ولم نجده في المصادر المصرية التي بين أيدينا."
+    }
+   ],
+   "narration": "الصفحة قائمة على مصدر واحد: قائمة UCL المبنية على ريهولت ١٩٩٧، ولم نجده في المصادر المصرية التي بين أيدينا."
+  }
+ ],
+ "references": [
+  {
+   "id": "1",
+   "citation": "UCL Digital Egypt for Universities, «Kings of the 2nd Intermediate Period» (بعد Ryholt 1997)",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/2interkings/kings2intermediateryholt.html"
+  }
+ ],
+ "narration": {
+  "voice": "صوت وثائقي واحد لكل الموقع، هادئ ودافئ",
+  "note": "نصوص التعليق الصوتي مأخوذة من نص الصفحة نفسها."
+ },
+ "status": "single-source-declared",
+ "status_note": "الصفحة قائمة على مصدر واحد (UCL) بإعلان صريح في قسم «حال المصادر عن هذا الملك».",
+ "provenance": "researched",
+ "open_questions": [
+  "تاريخه",
+  "أثره"
+ ],
+ "order": 1010
+}

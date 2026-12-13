@@ -1,0 +1,135 @@
+{
+ "schema": "per-ankh-king-content/1",
+ "number": 118,
+ "slug": "118-wah-eb-ra-ebyaw",
+ "name_ar": "واح إب رع إبياو",
+ "name_en": "Ibiaw (Wahibre)",
+ "page_title": "واح إب رع إبياو — ملك من الأسرة الثالثة عشرة حكم نحو عشر سنوات",
+ "meta_description": "واح إب رع إبياو، ملك من الأسرة الثالثة عشرة، وتاريخه عند Britannica نحو ١٦٩٥–١٦٨٥ق.م.",
+ "era": "العصر الانتقالي الثاني",
+ "dynasty": "الأسرة الثالثة عشرة",
+ "stats": [
+  {
+   "label": "اسمه",
+   "value": "واح إب رع إبياو",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "اسم التتويج",
+   "value": "واح إب رع (بترجمة عن الإنجليزية: ثابت هو قلب رع)",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "أسرته",
+   "value": "الأسرة الثالثة عشرة",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "تأريخه عند Britannica",
+   "value": "نحو ١٦٩٥–١٦٨٥ق.م",
+   "refs": [
+    "2"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "title": "من هو؟",
+   "banner_slot": {
+    "subject": "خرطوش ملكي",
+    "text": "من هو؟"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "يذكر UCL واح إب رع إبياو في قائمته لملوك الأسرة الثالثة عشرة المبنية على دراسة ريهولت ١٩٩٧، ويضعه بعد سوبك حتب الخامس."
+    },
+    {
+     "badge": "موثّق",
+     "refs": [
+      "2"
+     ],
+     "text": "وتعطيه Britannica نحو ١٦٩٥–١٦٨٥ق.م، أي نحو عشر سنوات."
+    }
+   ],
+   "narration": "يذكر UCL واح إب رع إبياو في قائمته لملوك الأسرة الثالثة عشرة المبنية على دراسة ريهولت ١٩٩٧، ويضعه بعد سوبك حتب الخامس. وتعطيه Britannica نحو ١٦٩٥–١٦٨٥ق.م، أي نحو عشر سنوات."
+  },
+  {
+   "id": "s2",
+   "title": "ما لا نعرفه",
+   "banner_slot": {
+    "subject": "حجر خال",
+    "text": "ما لا نعرفه"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "لا نعرف له أثرا مفصلا ولا مقبرة في المصادر التي بين أيدينا، ولا مدة حكمه بيقين."
+    }
+   ],
+   "narration": "لا نعرف له أثرا مفصلا ولا مقبرة في المصادر التي بين أيدينا، ولا مدة حكمه بيقين."
+  },
+  {
+   "id": "s3",
+   "title": "حال المصادر عن هذا الملك",
+   "banner_slot": {
+    "subject": "كتاب مفتوح",
+    "text": "حال المصادر"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "الصفحة قائمة على مصدرين مستقلين: قائمة UCL المبنية على ريهولت ١٩٩٧، وقائمة Britannica للملوك."
+    }
+   ],
+   "narration": "الصفحة قائمة على مصدرين مستقلين: قائمة UCL المبنية على ريهولت ١٩٩٧، وقائمة Britannica للملوك."
+  }
+ ],
+ "references": [
+  {
+   "id": "1",
+   "citation": "UCL Digital Egypt for Universities, «Kings of the 2nd Intermediate Period» (بعد Ryholt 1997)",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/2interkings/kings2intermediateryholt.html"
+  },
+  {
+   "id": "2",
+   "citation": "Encyclopaedia Britannica, «list of pharaohs of ancient Egypt»",
+   "url": "https://kids.britannica.com/scholars/article/list-of-pharaohs-of-ancient-Egypt/641732"
+  }
+ ],
+ "narration": {
+  "voice": "صوت وثائقي واحد لكل الموقع، هادئ ودافئ",
+  "note": "نصوص التعليق الصوتي مأخوذة من نص الصفحة نفسها."
+ },
+ "status": "two-sources-declared",
+ "status_note": "الصفحة قائمة على مصدرين مستقلين بإعلان صريح في قسم «حال المصادر عن هذا الملك».",
+ "provenance": "researched",
+ "open_questions": [
+  "أثره",
+  "مقبرته"
+ ],
+ "order": 750
+}

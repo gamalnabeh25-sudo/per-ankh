@@ -1,0 +1,135 @@
+{
+ "schema": "per-ankh-king-content/1",
+ "number": 117,
+ "slug": "117-swbk-htb-alkhams",
+ "name_ar": "سوبك حتب الخامس",
+ "name_en": "Sobekhotep V (Merhotepre)",
+ "page_title": "سوبك حتب الخامس — ملك من الأسرة الثالثة عشرة بعد نفر حتب الأول",
+ "meta_description": "سوبك حتب الخامس (مر حتب رع)، ملك من الأسرة الثالثة عشرة، وتاريخه عند Britannica نحو ١٧٠٠–١٦٩٥ق.م.",
+ "era": "العصر الانتقالي الثاني",
+ "dynasty": "الأسرة الثالثة عشرة",
+ "stats": [
+  {
+   "label": "اسمه",
+   "value": "سوبك حتب الخامس",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "اسم التتويج",
+   "value": "مر حتب رع (بترجمة عن الإنجليزية: محبوب رع)",
+   "refs": [
+    "1"
+   ]
+  },
+  {
+   "label": "أسرته",
+   "value": "الأسرة الثالثة عشرة",
+   "refs": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "label": "تأريخه عند Britannica",
+   "value": "نحو ١٧٠٠–١٦٩٥ق.م",
+   "refs": [
+    "2"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "title": "من هو؟",
+   "banner_slot": {
+    "subject": "خرطوش ملكي",
+    "text": "من هو؟"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1"
+     ],
+     "text": "يذكر UCL سوبك حتب الخامس في قائمته لملوك الأسرة الثالثة عشرة المبنية على دراسة ريهولت ١٩٩٧، ويضعه بعد سوبك حتب الرابع."
+    },
+    {
+     "badge": "موثّق",
+     "refs": [
+      "2"
+     ],
+     "text": "وتعطيه Britannica نحو ١٧٠٠–١٦٩٥ق.م، أي نحو خمس سنوات."
+    }
+   ],
+   "narration": "يذكر UCL سوبك حتب الخامس في قائمته لملوك الأسرة الثالثة عشرة المبنية على دراسة ريهولت ١٩٩٧، ويضعه بعد سوبك حتب الرابع. وتعطيه Britannica نحو ١٧٠٠–١٦٩٥ق.م، أي نحو خمس سنوات."
+  },
+  {
+   "id": "s2",
+   "title": "ما لا نعرفه",
+   "banner_slot": {
+    "subject": "حجر خال",
+    "text": "ما لا نعرفه"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "لا نعرف له أثرا مفصلا ولا مقبرة في المصادر التي بين أيدينا، ولا مدة حكمه بيقين."
+    }
+   ],
+   "narration": "لا نعرف له أثرا مفصلا ولا مقبرة في المصادر التي بين أيدينا، ولا مدة حكمه بيقين."
+  },
+  {
+   "id": "s3",
+   "title": "حال المصادر عن هذا الملك",
+   "banner_slot": {
+    "subject": "كتاب مفتوح",
+    "text": "حال المصادر"
+   },
+   "image_slot": null,
+   "paragraphs": [
+    {
+     "badge": "موثّق",
+     "refs": [
+      "1",
+      "2"
+     ],
+     "text": "الصفحة قائمة على مصدرين مستقلين: قائمة UCL المبنية على ريهولت ١٩٩٧، وقائمة Britannica للملوك."
+    }
+   ],
+   "narration": "الصفحة قائمة على مصدرين مستقلين: قائمة UCL المبنية على ريهولت ١٩٩٧، وقائمة Britannica للملوك."
+  }
+ ],
+ "references": [
+  {
+   "id": "1",
+   "citation": "UCL Digital Egypt for Universities, «Kings of the 2nd Intermediate Period» (بعد Ryholt 1997)",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/2interkings/kings2intermediateryholt.html"
+  },
+  {
+   "id": "2",
+   "citation": "Encyclopaedia Britannica, «list of pharaohs of ancient Egypt»",
+   "url": "https://kids.britannica.com/scholars/article/list-of-pharaohs-of-ancient-Egypt/641732"
+  }
+ ],
+ "narration": {
+  "voice": "صوت وثائقي واحد لكل الموقع، هادئ ودافئ",
+  "note": "نصوص التعليق الصوتي مأخوذة من نص الصفحة نفسها."
+ },
+ "status": "two-sources-declared",
+ "status_note": "الصفحة قائمة على مصدرين مستقلين بإعلان صريح في قسم «حال المصادر عن هذا الملك».",
+ "provenance": "researched",
+ "open_questions": [
+  "أثره",
+  "مقبرته"
+ ],
+ "order": 740
+}

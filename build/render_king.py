@@ -426,6 +426,16 @@ def main(slug):
         refs_block = ''
         # the old list goes, and the data's takes its place
         m_refs = re.search(r'<details class="acc[^"]*" id="refs"[^>]*>.*?</details>', secs, re.S)
+        if not m_refs:
+            # A page whose data carries no references section still has one on the
+            # page, and it carries a banner. Take it from the page, in its place at
+            # the end, rather than dropping it: the section is a section.
+            m_refs = re.search(r'<details class="acc[^"]*"[^>]*id="refs"[^>]*>.*?</details>', src, re.S)
+            if m_refs:
+                block = replace_element(m_refs.group(0), '<ol', 'ol',
+                                        '<ol style="list-style:none;padding:0">' + refs + '</ol>')
+                secs = secs + block
+                m_refs = None
         if m_refs:
             block = replace_element(m_refs.group(0), '<ol', 'ol',
                                     '<ol style="list-style:none;padding:0">' + refs + '</ol>')

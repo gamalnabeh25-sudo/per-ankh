@@ -94,7 +94,48 @@ def refs_sup(refs):
         out += '<a href="#%s">[%s]</a>' % (rid, label)
     return '<sup>' + out + '</sup>'
 
-def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
+def _author_key(citation):
+    """The name a sentence would carry for this reference: the last two words before the first comma."""
+    head = re.split(r'[\u060C,]', citation or '', 1)[0].strip()
+    words = head.split()
+    if not words: return ''
+    return ' '.join(words[-2:]) if len(words) >= 2 else words[-1]
+
+def para_text(text, refs, refs_meta=None):
+    """The paragraph with each marker after the sentence that cites its work.
+
+    One reference, or no metadata: the marker stays at the end of the paragraph, as before.
+    Two or more: a marker goes after the first sentence that names its author, and any
+    marker whose author no sentence names stays at the end. Whitespace is never touched:
+    the marker goes in at the sentence's final punctuation and nothing else moves.
+    """
+    esc = html.escape(text)
+    if not refs: return esc
+    if not refs_meta or len(refs) < 2: return esc + refs_sup(refs)
+    stops = [m.start() for m in re.finditer(r'(?<=[.\u061F!])\s+', esc)]
+    if not stops: return esc + refs_sup(refs)
+    starts = [0] + [q + 1 for q in stops]
+    ends = stops + [len(esc)]
+    placed, leftover = {}, []
+    for r in refs:
+        rid = str(r)
+        key = _author_key(refs_meta.get(rid, ''))
+        at = None
+        if key:
+            for i in range(len(starts)):
+                if key in esc[starts[i]:ends[i]]:
+                    at = ends[i]; break
+        if at is None: leftover.append(rid)
+        else: placed.setdefault(at, []).append(rid)
+    out, last = '', 0
+    for pos in sorted(placed):
+        out += esc[last:pos] + refs_sup(placed[pos])
+        last = pos
+    out += esc[last:]
+    if leftover: out += refs_sup(leftover)
+    return out
+
+def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None):
     sid = sec['id']
     body = ''
     paras = sec.get('paragraphs') or []
@@ -102,7 +143,7 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
         for p in paras:
             b = badge_class(p.get('badge'))
             badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
-            body += '<p>%s%s%s</p>' % (badge, html.escape(p['text']), refs_sup(p.get('refs')))
+            body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
     if not paras:
         body = orig_blocks.get(sid, '')
         body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', body)
@@ -224,7 +265,8 @@ def main(slug):
 
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug) for i, s in enumerate(data['sections']))
+    refs_meta = {str(r['id']): r.get('citation', '') for r in data.get('references', [])}
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta) for i, s in enumerate(data['sections']))
     def _ref_li(r):
         cit = html.escape(r.get('citation', ''))
         url = (r.get('url') or '').strip()

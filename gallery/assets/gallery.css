@@ -45,3 +45,7 @@ h1{font-size:clamp(24px,4vw,38px);margin:6px 0 2px;color:var(--gold2);font-weigh
 .card span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
 @media(max-width:760px){.cell{margin-bottom:9px}}
 @media(max-width:520px){.wrap{padding:18px 12px 60px}}
+
+/* صورة تعذّر تحميلها: مكان هادئ بدل مربع مكسور */
+.cell.failed{background:linear-gradient(160deg,rgba(198,161,91,.10),rgba(198,161,91,.03));border:1px solid rgba(198,161,91,.28)}
+.cell.failed::after{content:'الصورة غير متاحة';display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;color:#a9b7c5}

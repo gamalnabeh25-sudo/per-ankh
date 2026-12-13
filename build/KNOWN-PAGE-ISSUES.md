@@ -91,3 +91,12 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   a build log. A page whose origin no one can name is not a documented page.
 - **What a fix would touch:** the renderer (write the hash into the page) and a one-off pass to classify
   the 20 pages that have no data file.
+
+## A listen button with no file is a silent 404
+
+- **Where:** `kings/002-hwr-aha/index.html` had three disabled listen buttons whose files
+  (`intro-1.mp3`, `s9-1.mp3`, `s10-1.mp3`) are not on the site. The visitor pressed and nothing happened.
+- **What was done:** the three buttons were removed, 939 bytes; the files and the rest of the page are
+  untouched. A button that plays nothing is a visible defect; its absence is a gap that can be filled.
+- **The check that prevents it, one line, to run with every batch:** for every `<audio>` and every
+  `data-s` in the tree, does the file it names exist next to the page?

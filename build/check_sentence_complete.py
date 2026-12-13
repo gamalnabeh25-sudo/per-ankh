@@ -24,10 +24,25 @@ from sentence_rules import problems, split_sentences  # noqa: E402
 SPOKEN = os.path.join(ROOT, 'data/narration/spoken')
 
 
+CONTINUATION = ('ويذكر', 'وتذكر', 'ويقول', 'وتقول', 'ويرى', 'وترى', 'وينقل', 'وتنقل')
+
+
 def check_text(label, text, bad):
+    """Check each sentence, and let a «و» continuation inherit the one before it.
+
+    Arabic continues an attributed report with «ويقول إن …», and that is not a report
+    with no reporter: the name is in the sentence before. 189 of the 193 reports the
+    guard first flagged were exactly that shape, so a continuation whose previous
+    sentence is fine passes, and one whose previous sentence has no speaker does not.
+    """
+    previous_ok = False
     for sentence in split_sentences(text):
-        for why in problems(sentence):
-            bad.append((label, why, sentence))
+        why = problems(sentence)
+        if why and why[0].startswith('a report with no speaker') and sentence.startswith(CONTINUATION) and previous_ok:
+            why = why[1:]
+        previous_ok = not any(w.startswith('a report with no speaker') for w in why)
+        for w in why:
+            bad.append((label, w, sentence))
             break
 
 

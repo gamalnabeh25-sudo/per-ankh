@@ -124,3 +124,11 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   printed page is that number minus four. Never subtract from a number whose kind was not read
   from its sentence, and never subtract twice from a number that was already converted.
 - **What a fix would touch:** the pages' citation numbers only.
+
+## Petrie is «بتري» in Arabic, one spelling for the whole site
+
+- **Where:** every page that names the excavator in Arabic.
+- **What:** the site carried both «بيتري» (53 times, 14 pages) and «بتري» (36). One man read as
+  two names. The Arabic source the site cites writes «بتري» and never «بيتري».
+- **The rule:** «بتري» everywhere; the Latin form stays only inside a reference's own title.
+- **What a fix would touch:** page text only.

@@ -132,3 +132,13 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   two names. The Arabic source the site cites writes «بتري» and never «بيتري».
 - **The rule:** «بتري» everywhere; the Latin form stays only inside a reference's own title.
 - **What a fix would touch:** page text only.
+
+## A spelling check belongs before the recording, not after
+
+Whoever writes the text checks its spelling. Whoever records a clip reports a
+bad word and does not fix it. If the narrator fixes the clip and nobody fixes
+the page, the site then holds two different texts and shows neither as the
+wrong one.
+
+Picture strips and reference lists carry no listen button either: captions and
+citations are not read aloud, so a play button there plays noise.

@@ -55,6 +55,8 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-stats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pa-stats li{display:flex;gap:12px;border-top:1px solid var(--line-soft);padding:8px 0;font-size:15px}
 .pa-stats b{flex:0 0 112px;color:var(--gold-300);font-weight:700}
+.pa-stats sup{margin-inline-start:4px;white-space:nowrap}
+.pa-stats sup a{color:var(--teal-500);text-decoration:none;font-size:12px}
 .pa-sec{background:var(--ink-800);border:1px solid var(--line-gold);border-radius:14px;margin:12px 0;overflow:hidden}
 .pa-sec[open]{border-color:rgba(198,161,91,.5)}
 .pa-sec-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
@@ -258,7 +260,12 @@ def main(slug):
             break
 
     stats = data.get('stats') or []
-    stats_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (html.escape(s['label']), html.escape(s['value'])) for s in stats)
+    # A stat's refs are citations like any other, and the validator has counted
+    # them as citations since 2026-12-13. The page drew label and value only, so
+    # a reference cited from a stat was counted as cited and printed nowhere: 831
+    # such citations across the corpus. The marker is drawn here.
+    stats_html = ''.join('<li><b>%s</b><span>%s%s</span></li>' % (
+        html.escape(s['label']), html.escape(s['value']), refs_sup(s.get('refs'))) for s in stats)
     hero = ('<header class="pa-hero">'
             + ('<figure class="pa-hero-art"><img src="%s" width="900" height="1200" alt="%s" fetchpriority="high"></figure>' % (cover_rel, html.escape(data['name_ar'])) if cover_rel else '')
             + '<div class="pa-hero-txt"><p class="pa-eyebrow">%s · %s</p><h1>%s</h1><p class="pa-lede">%s</p>' % (

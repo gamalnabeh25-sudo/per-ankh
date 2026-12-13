@@ -43,6 +43,11 @@ def head_of(html):
 def check_html(html):
     """(failures, warnings) for one page's head."""
     fails, warns = [], []
+    # The document has to start as a document. On 2026-12-13 the homepage opened
+    # with «<!DOCTYP<script …></script>E html>» -- a script tag written inside the
+    # doctype -- and the browser printed «E html>» above the header for readers.
+    if not re.match(r'\s*<!doctype html>', html[:400], re.I):
+        fails.append(('no clean doctype', ' '.join(html[:70].split())))
     head = head_of(html)
     if head is None:
         return [('no head close', 'page has no </head>')], warns

@@ -76,17 +76,20 @@ def plain_text(raw):
     """HTML (or plain text) to text, with a per-character flag: inside «…» or not."""
     raw = re.sub(r'<(script|style)\b.*?</\1>', ' ', raw, flags=re.S | re.I)
     text = re.sub(r'<[^>]+>', ' ', raw)
-    inside, flags = False, []
+    # A quotation can hold another one: an inscription quoted whole may carry
+    # «…» inside it. Closing the outer quote at the inner one made a title inside
+    # a quoted inscription read as our own wording. Depth, not a switch.
+    depth, flags = 0, []
     for ch in text:
         if ch == '«':
-            inside = True
+            depth += 1
             flags.append(True)
             continue
         if ch == '»':
             flags.append(True)
-            inside = False
+            depth = max(0, depth - 1)
             continue
-        flags.append(inside)
+        flags.append(depth > 0)
     return text, flags
 
 

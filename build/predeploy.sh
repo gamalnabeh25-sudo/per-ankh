@@ -17,4 +17,12 @@ echo "== fonts: size, glyphs and codepoints against the baseline"
 python3 build/font_guard.py numbers --fonts assets/fonts --baseline build/font-baseline.json
 echo "== fonts: every character in the pages is drawn by a declared face"
 python3 build/font_guard.py cmap --pages . --fonts assets/fonts
+echo "== fonts: one family per text node, measured in a browser on a served page"
+python3 -m http.server 8094 >/dev/null 2>&1 &
+SRV=$!
+sleep 2
+python3 build/font_guard.py families --pages http://127.0.0.1:8094/index.html http://127.0.0.1:8094/kings/001-narmr/index.html
+FAM=$?
+kill $SRV 2>/dev/null || true
+[ $FAM -eq 0 ] || { echo "families check failed"; exit 1; }
 echo "all guards passed"

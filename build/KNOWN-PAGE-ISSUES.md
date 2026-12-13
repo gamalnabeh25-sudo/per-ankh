@@ -142,3 +142,12 @@ wrong one.
 
 Picture strips and reference lists carry no listen button either: captions and
 citations are not read aloud, so a play button there plays noise.
+
+## kings/019-khwfw — unbalanced `</div>`
+
+The page carries 196 `<div>` openings and 197 closings: one `</div>` has no
+partner. It was measured on the committed file, so it predates the reference
+work of 13 December 2026 and is not caused by it. It is recorded here rather
+than fixed there because the page is under active work by another task; a stray
+closing tag usually renders without a visible symptom, which is what makes it
+worth writing down instead of leaving to be noticed.

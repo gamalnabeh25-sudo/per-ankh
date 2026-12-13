@@ -118,3 +118,30 @@ is not.
 019-khwfw، 088، 107، 108، 109، 110، 112، 114، 115، 116، 121، 122، 123، 124، 125، 126، 127، 129، 130،
 131، 132، 133، 134، 135، 136، 139، 141، 142، 146، 147، 148، 156، 157، 158، 159، 160.
 التحويل شغل جولة كاملة: تنقل المحتوى للبيانات، تولّد، وتقارن الناتج بالصفحة الحيّة نصًّا نصًّا.
+
+## Known state: reference lists without a copy link
+
+Measured on the whole site on 13 December 2026: **174 of 356 reference-list
+entries carry no `<a href>` at all**. They name a book or an article and give no
+way to reach the copy that was read. The count is on the raw markup, one entry
+per `<li id="rN">`, so it does not depend on how the text is parsed.
+
+This is a known, measured state, not an accepted one. A citation is finished
+when it names the edition it was read from and links that exact copy; an entry
+without a link is unfinished. Re-measure before quoting the number:
+
+    python3 - <<'PY'
+    import re, glob
+    tot = nolink = 0
+    for f in glob.glob('**/index.html', recursive=True):
+        s = open(f, encoding='utf-8').read()
+        i = s.find('<ol class="rl">'); j = s.find('</ol>', i)
+        if i < 0: continue
+        for m in re.finditer(r'<li id="r\d+">(.*?)</li>', s[i:j], re.S):
+            tot += 1
+            if '<a href' not in m.group(1): nolink += 1
+    print(nolink, 'of', tot)
+    PY
+
+Measure on raw markup, never on text with the links stripped out: a stripped
+`<a>` leaves a trailing colon behind, which reads like a broken entry and is not.

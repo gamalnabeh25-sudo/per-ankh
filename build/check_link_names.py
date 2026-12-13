@@ -36,11 +36,14 @@ def main():
     names = kings()
     by_slug = {s: n for s, n in names.items()}
     rows, bad = [], []
+    total_links = skipped = 0
     for page in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)):
         raw = open(page, encoding='utf-8', errors='replace').read()
         for m in re.finditer(r'<a[^>]+href="(/kings/[^"]+)"[^>]*>(.*?)</a>', raw, re.S):
             href, text = m.group(1), re.sub(r'<[^>]*>', '', m.group(2)).strip()
+            total_links += 1
             if not text or text not in {n for n in by_slug.values()}:
+                skipped += 1
                 continue
             slug = href.strip('/').split('/')[1]
             target = os.path.join(ROOT, 'kings', slug, 'index.html')
@@ -49,8 +52,9 @@ def main():
             rows.append((os.path.relpath(page, ROOT), text, href, tt, ok))
             if not ok:
                 bad.append(rows[-1])
-    print('king-name links checked: %d | wrong: %d | pages with a wrong link: %d'
-          % (len(rows), len(bad), len({b[0] for b in bad})))
+    print('links to /kings/ found: %d | text is a king name, compared: %d | not a king name, '
+          'skipped: %d | wrong: %d | pages with a wrong link: %d'
+          % (total_links, len(rows), skipped, len(bad), len({b[0] for b in bad})))
     for r in bad[:40]:
         print('  WRONG %s: «%s» -> %s | target title: %s' % (r[0], r[1], r[2], r[3][:60]))
     return 1 if bad else 0

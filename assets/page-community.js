@@ -335,7 +335,11 @@
     loadComments();
   }
 
+  var started = false;
+
   function boot() {
+    if (started) return;
+    started = true;
     if (window.supabase && window.supabase.createClient) { init(); return; }
     var s = document.createElement('script');
     s.src = SB_SRC;
@@ -344,7 +348,26 @@
     document.head.appendChild(s);
   }
 
+  // The widget sits at the foot of every page, and it used to pull 47 KB of
+  // Supabase SDK from a third-party CDN on DOMContentLoaded, before the reader
+  // had read a line of the article. Nothing above the widget needs it. It is now
+  // fetched when the widget comes within 300 px of the viewport, or on the first
+  // click inside it, whichever happens first. Pages without the widget, and
+  // browsers without IntersectionObserver, behave exactly as before.
+  function whenNeeded() {
+    var host = document.getElementById('pageCommunity');
+    if (!host) return;
+    if (!('IntersectionObserver' in window)) { boot(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { io.disconnect(); boot(); return; }
+      }
+    }, { rootMargin: '300px' });
+    io.observe(host);
+    host.addEventListener('click', function () { io.disconnect(); boot(); }, { once: true });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else { boot(); }
+    document.addEventListener('DOMContentLoaded', whenNeeded);
+  } else { whenNeeded(); }
 })();

@@ -64,7 +64,7 @@
     '<button type="button" class="pa-listen-all">▶ استماع كامل للصفحة</button>' +
     '<span class="pa-listen-now" aria-live="polite"></span>' +
     '<button type="button" class="pa-listen-resume" hidden></button>' +
-    '<span class="pa-listen-hint">مسافة = تشغيل/إيقاف · ← → = 10 ثوانٍ</span>';
+    '<span class="pa-listen-hint">مسافة = تشغيل/إيقاف · السهمان = 10 ثوانٍ</span>';
   var host = null;
   var firstBtn = buttons[0];
   var sec = firstBtn && firstBtn.closest ? firstBtn.closest('section, article') : null;

@@ -5,3 +5,4 @@
 .pa-listen-now{color:#cfe0ea;font-size:12.5px;min-height:1em}
 .pa-listen-hint{color:#7e93a3;font-size:11px;margin-inline-start:auto}
 @media(max-width:640px){.pa-listen{padding:10px}.pa-listen button{font-size:12px;padding:8px 12px}.pa-listen-hint{display:none}}
+@media (hover:none){.pa-listen-hint{display:none}}

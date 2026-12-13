@@ -39,12 +39,29 @@ def strip_nested(t, open_ch, close_ch):
             out.append(ch)
     return ''.join(out)
 
+# A citation is apparatus wherever it sits, not only inside brackets: «يقول صالح
+# ص155 إن...» reads the page number aloud just as «(ص155)» does. The lookbehind is
+# load-bearing -- without it the «ج» at the end of «الخروج» matches and the date
+# that follows is eaten. That happened once, on 2026-12-13, before it was added.
+BARE_CIT = re.compile(r'(?<![\u0621-\u064a])(?:ج|ص|صفحة|ملف)\s*[\d\u0660-\u0669]+(?:\s*[-\u2013]\s*[\d\u0660-\u0669]+)?')
+# A provenance sentence is apparatus whole, so it is removed whole: a listener
+# gains nothing from which edition and which pages were read as images.
+# A file name or a URL is apparatus too: the rule is that the spoken field carries no
+# page number, no volume, no file name. Same 2026-12-13 decision as BARE_CIT.
+URL_TOKEN = re.compile(r'\s*\S*\.(?:de|com|org|net|gov|edu|io)\S*\s*|/[\w/-]+/')
+ISNAD = re.compile(r'^هذه الصفحة (?:مبنية|قائمة)[^.]+\.$')
+
 def clean(t):
     t = strip_nested(t, '(', ')')          # (ص24), (ج1 ص217), (Rec. Trav. XXI (1889) ص12-21)
     t = strip_nested(t, '[', ']')          # bracketed notes
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r'\s+([.،؛:!؟»])', r'\1', t)
     t = re.sub(r'«\s+', '«', t)
+    t = BARE_CIT.sub('', t)
+    t = URL_TOKEN.sub(' ', t)
+    t = ' '.join(x for x in re.split(r'(?<=[.؟!])\s+', t) if not ISNAD.match(x.strip()))
+    t = re.sub(r'\s+', ' ', t)
+    t = re.sub(r'\s+([.،؛:!؟»])', r'\1', t)
     return t.strip()
 
 def check_file(path):

@@ -21,6 +21,7 @@ OUT = os.path.join(ROOT, 'data/narration/spoken')
 MAP = json.load(open('/tmp/name_map.json', encoding='utf-8')) if os.path.exists('/tmp/name_map.json') else {}
 
 LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
+ARABIC = re.compile(r'[\u0621-\u064a]')
 
 # English that shows up inside Arabic sentences: translate it, do not drop it.
 ENGLISH = [
@@ -135,6 +136,9 @@ REPAIRS = [
     (r'«[^»]{0,60}»\s*:\s*[.،؛]', ' '),   # a label whose quoted English was removed: «…»:. 
     (r'\s*»\s*:\s*[.،؛]', ' '),
     (r':\s*[.،؛]', '.'),
+    # The word PDF is apparatus and is removed, and it left its article standing:
+    # «لا أرقام ملف الـ.» on 149-bsmatyk-althalth s7 and 146-awsrkwn-althalth s6.
+    (r'ملف الـ\.', 'ملف البي دي إف.'),
     # «O’Connor» loses its O to the single-letter rule above, because the apostrophe
     # is not a letter: «’Connor» is what is left. The name is put back whole.
     (r"[\u2019']?Connor", 'أوكونور'),
@@ -169,7 +173,15 @@ METRE = re.compile(r'(\d+)\s?م(?![^\s،.؛])')
 
 def strip_latin_spans(t):
     """Quoted or bracketed spans that carry Latin letters are apparatus: drop them."""
-    t = re.sub(r'«[^»]*[A-Za-zÀ-ÖØ-öø-ÿ][^»]*»', ' ', t)
+    # A quoted span that holds a Latin word is usually a quoted English phrase and
+    # goes whole. When it also holds Arabic, it is a quotation of a source with a
+    # citation inside it, and deleting it took the Arabic with it: 150-amyrtayws s4
+    # lost the dates 410 and 404 BCE and the recognition of Egypt's independence,
+    # because the citation (Xenophon Anabase 1, 4, 5, 13) sat inside the quote. Those
+    # are unwrapped instead, and the Latin inside is removed by the rules below.
+    t = re.sub(r'«[^»]*[A-Za-zÀ-ÖØ-öø-ÿ][^»]*»',
+               lambda m: (' ' + m.group(0)[1:-1].replace('«', '').replace('»', '') + ' '
+                          if ARABIC.search(m.group(0)) else ' '), t)
     t = re.sub(r'\([^()]*[A-Za-zÀ-ÖØ-öø-ÿ][^()]*\)', ' ', t)
     t = re.sub(r'\[[^\[\]]*[A-Za-zÀ-ÖØ-öø-ÿ][^\[\]]*\]', ' ', t)
     return t

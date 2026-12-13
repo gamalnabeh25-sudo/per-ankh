@@ -25,7 +25,9 @@ does not fail the run, and a page that stops being broken is reported too.
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SMAP = re.compile(r'var S=(\{.*?\}),\$=', re.S)
+# The map is followed by `,$=function` on some pages and by `,au=$("au")` on others;
+# matching only the first shape reported four working pages as having no map at all.
+SMAP = re.compile(r'var S\s*=\s*(\{.*?\})\s*,\s*[A-Za-z_$]', re.S)
 BTN = re.compile(r'data-s="([^"]+)"')
 
 

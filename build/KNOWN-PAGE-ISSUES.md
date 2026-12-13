@@ -100,3 +100,14 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   untouched. A button that plays nothing is a visible defect; its absence is a gap that can be filled.
 - **The check that prevents it, one line, to run with every batch:** for every `<audio>` and every
   `data-s` in the tree, does the file it names exist next to the page?
+
+## The check to run with every batch: does every listen button have its file, and is its section a reference list?
+
+- **Where:** every `kings/*/index.html`.
+- **What:** a `<button class="lbtn" data-s="X">` plays `audio/X-1.mp3`. Two ways it goes wrong: the file is
+  absent (a silent 404), or the section is a reference list, which by standing decision carries no audio.
+- **State after the 2026-12-13 pass:** three buttons with no file removed from 002; the `refs` button
+  removed from 001, 002 and 019, which were the only three that had one. Zero buttons now point at a
+  missing file, and zero pages carry a `refs` button. The `refs-1.mp3` files stay on disk, unlinked.
+- **The check, one pass:** for every `data-s` in the tree, does `audio/<data-s>-1.mp3` exist beside the
+  page, and is `<data-s>` a reference section?

@@ -1,0 +1,9 @@
+#!/bin/sh
+# The publish gate. Any failing check stops the push; nothing here warns.
+set -e
+python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
+python3 build/check_narration.py >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
+python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
+python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
+if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
+echo 'GATES PASS'

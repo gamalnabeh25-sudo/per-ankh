@@ -52,7 +52,7 @@ LETTER = '\u0621-\u063a\u0641-\u064a'
 # requires the word to end right after إله misses إلهة, which is the same claim in
 # the feminine, and that is how four of them sat on three live pages unseen.
 ILAH = re.compile(
-    r'(?<![%s])(?:ال)?(?:آلهة|إله|آله)'
+    r'(?<![%s])[وفبكل]?(?:ال)?(?:آلهة|إله|آله)'
     r'(?:ة|ت)?(?:هم|هما|هن|ها|ه|نا|كم|كن|ك)?'
     r'(?![%s])' % (LETTER, LETTER))
 
@@ -134,15 +134,27 @@ def style_hits(text):
     return out
 
 
-def check_text(text, flags, label, problems):
+def check_text(text, flags, label, problems, exempt=None):
+    """Report hits; count what was exempted instead of dropping it silently.
+
+    An exemption nobody counts is indistinguishable from a scan that never looked,
+    so `exempt` collects the reasons and each file reports its own numbers."""
+    if exempt is None:
+        exempt = {}
     for m in FIROUN.finditer(text):
-        if in_source_title(text, m.start(), flags) or in_place_name(text, m.start(), m.end()):
+        if in_source_title(text, m.start(), flags):
+            exempt['source title'] = exempt.get('source title', 0) + 1
+            continue
+        if in_place_name(text, m.start(), m.end()):
+            exempt['place name'] = exempt.get('place name', 0) + 1
             continue
         problems.append((label, 'فرعون', text[max(0, m.start() - 70):m.start() + 70]))
     for m in ILAH.finditer(text):
         if flags[m.start()]:
+            exempt['inside «»'] = exempt.get('inside «»', 0) + 1
             continue
         problems.append((label, 'إله/آلهة', text[max(0, m.start() - 70):m.start() + 70]))
+    return exempt
 
 
 def walk_strings(node, key=''):
@@ -158,8 +170,10 @@ def walk_strings(node, key=''):
                 yield item
 
 
-def check_file(path):
+def check_file(path, exempt=None):
     problems = []
+    if exempt is None:
+        exempt = {}
     raw = open(path, encoding='utf-8', errors='ignore').read()
     if path.endswith('.json'):
         try:
@@ -168,17 +182,17 @@ def check_file(path):
             return problems
         for key, value in walk_strings(data):
             text, flags = plain_text(value)
-            check_text(text, flags, '%s:%s' % (path, key), problems)
+            check_text(text, flags, '%s:%s' % (path, key), problems, exempt)
             # a parsed JSON string carries no source formatting, so a run of
             # spaces here is a run the reader meets
             for (ctx,) in style_hits(value):
                 problems.append(('%s:%s' % (path, key), 'مسافتان', ctx))
         return problems
     text, flags = plain_text(raw)
-    check_text(text, flags, path, problems)
+    check_text(text, flags, path, problems, exempt)
     for m in META_TEXT.finditer(raw):
         text, flags = plain_text(m.group(1))
-        check_text(text, flags, '%s:meta' % path, problems)
+        check_text(text, flags, '%s:meta' % path, problems, exempt)
     # HTML: the rule sees text nodes, so tag boundaries and indentation are not text
     for node in text_nodes(raw):
         for (ctx,) in style_hits(node):
@@ -207,15 +221,27 @@ def run(argv=None):
     """Return (exit code, report lines) so check_pages.py can fold it in."""
     argv = list(argv or [])
     lines, bad, scanned = [], 0, 0
+    exempted = {}
     for path in sorted(targets(argv)):
         scanned += 1
-        for label, word, ctx in check_file(path):
+        ex = {}
+        for label, word, ctx in check_file(path, ex):
             bad += 1
-            lines.append('FAIL %-46s %-9s %s' % (
-                os.path.relpath(label.split(':')[0], ROOT)[:46], word, ' '.join(ctx.split())))
+            rel = os.path.relpath(label.split(':')[0], ROOT)
+            where = label.split(':', 1)[1] if ':' in label else ''
+            # the field matters: a paragraph and the narration that repeats it are
+            # two hits for one sentence, and a label that hides which one it was
+            # makes a doubled count read as two separate defects
+            tail = ('…' + where[-30:]) if where else ''
+            lines.append('FAIL %-40s %-22s %-9s %s' % (rel[:40], tail, word, ' '.join(ctx.split())))
+        for reason, n in ex.items():
+            exempted[reason] = exempted.get(reason, 0) + n
+            lines.append('EXEMPT %-38s %2d %s' % (os.path.relpath(path, ROOT)[:38], n, reason))
     words = sum(1 for l in lines if l.startswith('FAIL') and 'مسافتان' not in l)
-    lines.append('content guard: %d files scanned, %d banned-word hits, %d style hits'
-                 % (scanned, words, bad - words))
+    ex_total = sum(exempted.values())
+    lines.append('content guard: %d files scanned, %d banned-word hits, %d style hits, %d exempted (%s)'
+                 % (scanned, words, bad - words, ex_total,
+                    ', '.join('%d %s' % (v, k) for k, v in sorted(exempted.items())) or 'none'))
     return (1 if bad else 0), lines
 
 

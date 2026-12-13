@@ -10,6 +10,13 @@ import json, os, re, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+CHEV_OPEN = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+            'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg>')
+CHEV_CLOSE = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+              'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<path d="M6 13l6-6 6 6M6 20l6-6 6 6"/></svg>')
+
 CSS = """
 :root{--ink-900:#050C14;--ink-800:#08131F;--ink-700:#0C1B29;--ink-600:#12283A;
 --gold-100:#F2E0B4;--gold-300:#D9BC80;--gold-500:#C6A15B;--gold-700:#8A6B32;--gold-900:#4A3A1B;
@@ -463,9 +470,9 @@ def main(slug):
                         html.escape(v.get('license') or '—'), v.get('source','#')))
         credits = '<section class="pa-credits" id="image-credits"><h2>مصادر الصور</h2><table><thead><tr><th>الموضوع</th><th>المؤلف</th><th>الرخصة</th><th>المصدر</th></tr></thead><tbody>%s</tbody></table></section>' % rows
 
-    tools = ('<div class="pa-tools"><button id="all" type="button">فتح الكل</button>'
-            '<button id="none" type="button">إغلاق الكل</button></div>'
-            )
+    tools = ('<div class="pa-tools"><button id="all" type="button">' + CHEV_OPEN +
+             '<span>فتح الكل</span></button><button id="none" type="button">' + CHEV_CLOSE +
+             '<span>إغلاق الكل</span></button></div>')
     mcard = map_card(slug, data)
     article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + mcard + refs_block + '</div>' + credits + '</article>'
     out = src[:a] + article + src[b:]

@@ -26,3 +26,15 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why not fixed:** the image is supplied by the imagery side, not by this build; the aside on the
   page already says imagery is a placeholder until the art arrives.
 - **What a fix would touch:** the hero image file and its `plates/cover.jpg` slot only.
+
+## Merge note: `build/render_king.py` exists on two branches
+
+- **Where:** `build/render_king.py`, on `fix/digital-lab` (commit 0ef6c3f) and on `feat/renderer-art-legend`.
+- **What:** 0ef6c3f changes the citation marker so it sits after the sentence that cites its work
+  instead of at the end of the paragraph (`refs_sup` plus the new `para_text`). A paragraph with one
+  reference is unchanged and no whitespace moves. `feat/renderer-art-legend` carries its own copy of
+  the same file, so it must be rebased on 0ef6c3f before either branch is merged. Merging one over the
+  other without a rebase silently drops one of the two changes.
+- **Why not fixed here:** the two branches belong to different work streams; rebasing is the owner's
+  call, and the note is the cheap way to make sure it is not missed.
+- **What a fix would touch:** `build/render_king.py` only.

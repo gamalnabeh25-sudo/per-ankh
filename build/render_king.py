@@ -214,9 +214,12 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
                 body = body[:at] + extra + body[at:]
 
     listen = ''
+    # The old pages carry their own player, inside the body, where it belongs. A
+    # second one beside the body is how a re-render doubles a control.
+    page_has_player = ('data-s="%s"' % sid) in body
     # A picture strip and a reference list are not read aloud: the strip carries
     # captions and the list carries citations, so a play button there plays noise.
-    if sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
+    if not page_has_player and sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
     # The banner the page already carries belongs inside the summary, before the

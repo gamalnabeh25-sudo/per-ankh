@@ -15,6 +15,7 @@ python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: ch
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
 python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; }
 python3 build/check_audio_wiring.py --baseline build/known_audio_wiring.txt >/tmp/wiring.out 2>&1 || { echo 'GATE FAIL: check_audio_wiring'; grep '^FAIL' /tmp/wiring.out | head -3; exit 1; }
+python3 build/check_holder_on_page.py >/tmp/holders.out 2>&1 || { echo 'GATE FAIL: check_holder_on_page'; grep '^FAIL' /tmp/holders.out | head -3; exit 1; }
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
 echo 'GATES PASS'

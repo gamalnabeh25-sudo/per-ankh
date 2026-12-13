@@ -56,3 +56,8 @@ details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:n
    (237 at 390). The live selector is .acc>summary .bnr, so a bare .bnr loses; !important
    is what makes this apply. Height and page length are unchanged. */
 .bnr{background:radial-gradient(ellipse at 50% 30%,#4a3210,#14100a 70%)!important}
+
+/* /eras/ pages overflow 11px at 390 with a classic scrollbar: one 42-character archive
+   URL in «المصادر» with no break opportunity. The wider version of this rule (li/p/span
+   too) grew the section by 463px, so it is scoped to the links. */
+#refs a{overflow-wrap:anywhere!important}

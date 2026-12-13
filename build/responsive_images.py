@@ -95,7 +95,12 @@ def derivative_name(src_path, width):
     return f'{stem}.{width}.webp'
 
 
-def make_derivative(abspath, width, outpath, quality=78):
+def make_derivative(abspath, width, outpath, quality=78, force=False):
+    # A derivative already on disk is the answer. Re-encoding it to find out is
+    # what made every repeat pass cost as much as the first, and this script is
+    # re-run every time the width rule grows.
+    if not force and os.path.isfile(outpath) and os.path.getsize(outpath) > 0:
+        return os.path.getsize(outpath), False
     im = Image.open(abspath)
     im.load()
     nw, nh = im.size
@@ -148,6 +153,43 @@ def convert_page(rel, dry_run):
         # already inside a <picture> we wrote
         before = html[max(0, pos - 400):pos]
         if before.rstrip().endswith('>') and '<picture' in before[-200:]:
+            # Already wrapped. The widths a rule asks for can grow later (400w was
+            # added after the first pass), so top the srcset up instead of skipping:
+            # a skip here is how every existing picture kept a srcset the rule no
+            # longer produced.
+            sm = SRC_ATTR.search(tag)
+            srcset_m = re.search(r'<source type="image/webp" srcset="([^"]+)"', before[-800:])
+            if sm and srcset_m:
+                src = sm.group(2).strip().split('?')[0].split('#')[0]
+                fs = src.lstrip('/') if src.startswith('/') else os.path.normpath(
+                    os.path.join(os.path.dirname(rel), src))
+                fspath = os.path.join(ROOT, fs)
+                if os.path.isfile(fspath):
+                    have = []
+                    for cand in srcset_m.group(1).split(','):
+                        cand = cand.strip()
+                        if cand.endswith('w'):
+                            have.append((cand.split()[0], int(cand.split()[1][:-1])))
+                    try:
+                        with Image.open(fspath) as probe:
+                            natural = probe.size[0]
+                        want = widths_for(natural, os.path.getsize(fspath))
+                    except Exception:
+                        want = []
+                    missing = [w for w in want if w not in {h[1] for h in have}]
+                    if missing:
+                        for w in missing:
+                            if not dry_run:
+                                make_derivative(fspath, w, os.path.join(ROOT, derivative_name(fs, w)))
+                                stats['files'] += 1
+                            have.append((derivative_name(src, w), w))
+                        have.sort(key=lambda e: e[1])
+                        newset = ', '.join('%s %dw' % (u, w) for u, w in have)
+                        start = before.rindex(srcset_m.group(0))
+                        if not dry_run:
+                            html = (html[:start] + '<source type="image/webp" srcset="%s"' % newset
+                                    + html[start + len(srcset_m.group(0)):])
+                        stats['converted'] += 1
             stats['skipped_already'] += 1
             continue
         sm = SRC_ATTR.search(tag)

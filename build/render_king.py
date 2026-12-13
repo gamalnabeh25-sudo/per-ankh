@@ -10,6 +10,13 @@ import json, os, re, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# The open/close marker is drawn by CSS, not typed as a character and not an SVG
+# per section. U+2304 is in no bundled face, so every rendered page carried a
+# glyph the font guard could not place and a phone would draw as a box; an inline
+# SVG fixes that but costs about 200 bytes on every section of a page that is
+# already the heaviest on the site. A rotated border costs nothing per section.
+CHEV = ''
+
 CSS = """
 :root{--ink-900:#050C14;--ink-800:#08131F;--ink-700:#0C1B29;--ink-600:#12283A;
 --gold-100:#F2E0B4;--gold-300:#D9BC80;--gold-500:#C6A15B;--gold-700:#8A6B32;--gold-900:#4A3A1B;
@@ -43,6 +50,8 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-sec-n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:13px}
 .pa-sec-t{flex:1;min-width:0;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.15rem,1rem+.6vw,1.6rem);font-weight:700;line-height:1.35}
 .pa-sec-ch{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold-300)}
+.pa-sec-ch::before{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.pa-sec[open]>.pa-sec-head .pa-sec-ch::before{transform:rotate(225deg) translate(-2px,-2px)}
 .pa-sec-body{padding:4px 16px 18px}
 .pa-sec-body p{margin:0 0 14px;font-size:var(--fs-body);line-height:1.75;color:var(--text-1)}
 .pa-badge{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:999px;font-size:12.5px;border:1px solid currentColor}
@@ -134,8 +143,8 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
     return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
-            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
+            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), CHEV, listen, body)
 
 
 def fmt_deg(v, hemi):

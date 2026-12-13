@@ -50,6 +50,44 @@ BARE_CIT = re.compile(r'(?<![\u0621-\u064a])(?:ج|ص|صفحة|ملف)\s*[\d\u066
 # page number, no volume, no file name. Same 2026-12-13 decision as BARE_CIT.
 URL_TOKEN = re.compile(r'\s*\S*\.(?:de|com|org|net|gov|edu|io)\S*\s*|/[\w/-]+/')
 ISNAD = re.compile(r'^هذه الصفحة (?:مبنية|قائمة)[^.]+\.$')
+# «وص234» slips past BARE_CIT's lookbehind because the conjunction is a letter.
+BARE_CIT_W = re.compile(r'\u0648(?:ص|ج|صفحة)\s*[\d\u0660-\u0669]+(?:\s*[-\u2013]\s*[\d\u0660-\u0669]+)?')
+
+# Four apparatus classes that survived the bracket strip on 2026-12-13 and were
+# still being read aloud: the source clause («المصدر: …»), the opinion label
+# («رأيه:»), the provenance sentence («الصفحة قائمة على …»), and the volume and
+# page spelled out in words («الجزء الثاني، و165»). The user's rule is absolute:
+# the audio carries no page number, no volume, no file name, no provenance
+# sentence. So these are removed when comparing, and refused outright in a
+# narration field.
+ORDINALS = ('الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|'
+            'الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر')
+SRC_CLAUSE = re.compile(r'المصدر\s*:\s*[^.]*\.')
+OPINION_LABEL = re.compile(r'\s*رأيه\s*:\s*')
+PAGE_PROV = re.compile(r'(?:هذه\s+)?الصفحة\s+قائمة\s+على[^.]*\.')
+VOL_WORDS = re.compile(r'،\s*الجزء\s+(?:' + ORDINALS + r')\s*،?\s*و[\d\u0660-\u0669]+')
+VOL_INLINE = re.compile(r'،\s*الجزء\s+(?:' + ORDINALS + r'|\d+)\s*،?')
+LINE_RANGE = re.compile(r'\s*الجزء\s*من\s*السطر\s*\S+\s*إلى\s*\S+')
+CHAP_INLINE = re.compile(r'،\s*الفصل\s+(?:' + ORDINALS + r'|\d+)\s*،?')
+
+FORBIDDEN = (
+    ('source clause', SRC_CLAUSE),
+    ('opinion label', OPINION_LABEL),
+    ('provenance sentence', PAGE_PROV),
+    ('volume and page in words', VOL_WORDS),
+    ('line range', LINE_RANGE),
+    ('bare citation', BARE_CIT),
+    ('bare citation after waw', BARE_CIT_W),
+    ('url or file name', URL_TOKEN),
+)
+
+def narration_defects(nar):
+    """Apparatus that is still inside a narration field: hard fail, not a warning."""
+    out = []
+    for name, rx in FORBIDDEN:
+        for m in rx.finditer(nar or ''):
+            out.append((name, (nar[max(0, m.start() - 40):m.end() + 20]).strip()))
+    return out
 
 def clean(t):
     t = strip_nested(t, '(', ')')          # (ص24), (ج1 ص217), (Rec. Trav. XXI (1889) ص12-21)
@@ -57,6 +95,14 @@ def clean(t):
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r'\s+([.،؛:!؟»])', r'\1', t)
     t = re.sub(r'«\s+', '«', t)
+    t = SRC_CLAUSE.sub(' ', t)
+    t = PAGE_PROV.sub(' ', t)
+    t = LINE_RANGE.sub(' ', t)
+    t = VOL_WORDS.sub(' ', t)
+    t = VOL_INLINE.sub('، ', t)
+    t = CHAP_INLINE.sub('، ', t)
+    t = OPINION_LABEL.sub(' ', t)
+    t = BARE_CIT_W.sub('', t)
     t = BARE_CIT.sub('', t)
     t = URL_TOKEN.sub(' ', t)
     t = ' '.join(x for x in re.split(r'(?<=[.؟!])\s+', t) if not ISNAD.match(x.strip()))
@@ -66,9 +112,12 @@ def clean(t):
 
 def check_file(path):
     d = json.load(open(path, encoding='utf-8'))
-    bad, sections = [], 0
+    bad, sections, defects = [], 0, []
     for s in d.get('sections') or []:
-        nar = clean(s.get('narration') or '')
+        raw = s.get('narration') or ''
+        for name, frag in narration_defects(raw):
+            defects.append((s.get('id'), name, frag))
+        nar = clean(raw)
         if not nar:
             continue
         sections += 1
@@ -76,7 +125,7 @@ def check_file(path):
             text = clean(p.get('text') or '')
             if len(text) >= MIN_LEN and text not in nar:
                 bad.append((s.get('id'), i, text[:90]))
-    return sections, bad
+    return sections, bad, defects
 
 def self_test():
     """Two synthetic sections: one compliant, one with the subject stripped."""
@@ -89,7 +138,7 @@ def self_test():
     for name, doc, want in (('compliant narration', good, 0), ('source names stripped', gutted, 1)):
         f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8')
         json.dump(doc, f, ensure_ascii=False); f.close()
-        _sections, bad = check_file(f.name)
+        _sections, bad, _defects = check_file(f.name)
         os.unlink(f.name)
         got = 1 if bad else 0
         print('%-4s %-28s flagged %d (wanted %d)' % ('PASS' if got == want else 'FAIL', name, got, want))
@@ -106,19 +155,26 @@ def main(argv):
                        if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
     total = flagged = 0
     rows = []
+    hard = []
     for p in paths:
-        sections, bad = check_file(p)
+        sections, bad, defects = check_file(p)
         total += sections
         if bad:
             flagged += 1
             rows.append((os.path.basename(p), sections, bad))
+        if defects:
+            hard.append((os.path.basename(p), defects))
     for name, sections, bad in rows:
         print('WARN %-34s %d of %d sections differ' % (name, len(bad), sections))
         for sid, i, text in bad:
             print('       section %-5s paragraph %-2d  %s' % (sid, i, text))
-    print('\n%d sections checked, %d files with a narration that is not the paragraph text minus the apparatus'
-          % (total, flagged))
-    return 1 if (strict and flagged) else 0
+    for name, defects in hard:
+        print('FAIL %-34s apparatus inside the narration field' % name)
+        for sid, kind, frag in defects:
+            print('       section %-5s %-26s %s' % (sid, kind, frag[:90]))
+    print('\n%d sections checked, %d files with a narration that is not the paragraph text minus the apparatus, '
+          '%d files with apparatus still spoken' % (total, flagged, len(hard)))
+    return 1 if hard or (strict and flagged) else 0
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

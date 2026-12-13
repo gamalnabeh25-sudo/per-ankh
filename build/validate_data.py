@@ -11,6 +11,47 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BADGES = {'موثّق', 'محل خلاف', 'لم يُتحقق منه'}
 NOISE = ('استمع لهذا القسم', 'صوت اصطناعي')
 
+# The keys each node may carry. A citation can only hang off a declared key, so
+# these lists are what makes "every place a reference can be attached" a finite,
+# checkable set instead of whatever the last file happened to use.
+TOP_KEYS = {'schema', 'number', 'slug', 'name_ar', 'name_en', 'era', 'dynasty',
+            'sections', 'references', 'narration', 'image_credits', 'open_questions',
+            'page_title', 'meta_description', 'stats', 'status', 'status_note',
+            'provenance', 'order', 'era_order', 'home_card', 'source_notes',
+            'dynasty_note', 'map'}
+SEC_KEYS = {'id', 'title', 'banner', 'images', 'paragraphs', 'narration',
+            'banner_slot', 'image_slot', 'narration_chars', 'embed_src',
+            'embed_title', 'embed_ratio'}
+PARA_KEYS = {'text', 'badge', 'refs'}
+STAT_KEYS = {'label', 'value', 'refs'}
+REF_KEYS = {'id', 'citation', 'url'}
+
+
+def unknown_keys(d):
+    """(label, key) for every key the schema does not declare."""
+    out = []
+    for k in d:
+        if k not in TOP_KEYS:
+            out.append(('file', k))
+    for s in d.get('sections') or []:
+        for k in s:
+            if k not in SEC_KEYS:
+                out.append(('section %s' % s.get('id'), k))
+        for p in s.get('paragraphs') or []:
+            for k in p:
+                if k not in PARA_KEYS:
+                    out.append(('section %s paragraph' % s.get('id'), k))
+    for st in d.get('stats') or []:
+        for k in st:
+            if k not in STAT_KEYS:
+                out.append(('stat %r' % st.get('label'), k))
+    for r in d.get('references') or []:
+        for k in r:
+            if k not in REF_KEYS:
+                out.append(('reference %s' % r.get('id'), k))
+    return out
+
+
 def norm(rid):
     s = str(rid)
     return s[1:] if s.startswith('r') else s
@@ -56,8 +97,6 @@ def check(path):
             b = p.get('badge')
             if b and b not in BADGES:
                 warns.append('section %s has unknown badge %r' % (sid, b))
-            for r in p.get('refs') or []:
-                cited[norm(r)] = cited.get(norm(r), 0) + 1
         if not paras and not s.get('narration'):
             warns.append('section %s has no paragraphs and no narration' % sid)
         if not (s.get('narration') or '').strip():
@@ -65,19 +104,45 @@ def check(path):
     for st in d.get('stats') or []:
         if not st.get('refs'):
             warns.append('stat %r has no reference' % st.get('label'))
-        # a stat's footnote number is a citation, so it counts as one. Until
-        # 2026-12-13 this loop ran after the two checks below and never fed
-        # `cited`, so a reference cited only from a stat looked unused: the
-        # cleanup pass deleted صالح ص250 from 045-snwsrt-alawl while the stat
-        # still pointed at its old id, and every check stayed green.
-        for r in st.get('refs') or []:
-            cited[norm(r)] = cited.get(norm(r), 0) + 1
+
+    # Every place a reference can be attached, found by walking the document
+    # instead of by naming the places we happen to use today. Until 2026-12-13
+    # the collector read paragraphs only, so a reference cited from a stat looked
+    # unused: the cleanup pass deleted صالح ص250 from 045-snwsrt-alawl while the
+    # stat still pointed at its old id, and every check stayed green. A collector
+    # that names its places has the same hole the moment a new place appears.
+    cited = {}
+
+    def collect(o, path):
+        if isinstance(o, dict):
+            if 'refs' in o:
+                for r in o.get('refs') or []:
+                    cited.setdefault(norm(r), set()).add((path or 'file') + '.refs')
+            for k, v in o.items():
+                collect(v, path + '.' + k if path else k)
+        elif isinstance(o, list):
+            for x in o:
+                collect(x, path + '[]')
+
+    collect(d, '')
     for i in ids:
-        if cited.get(i, 0) == 0:
+        if i not in cited:
             errs.append('reference %s is listed but never cited' % i)
-    for r in cited:
+    for r in sorted(cited):
         if r not in ids:
-            errs.append('citation to undefined reference %s' % r)
+            errs.append('citation to undefined reference %s (from %s)' % (r, ', '.join(sorted(cited[r]))))
+    # A reference cited only from a stat is counted as cited here and printed
+    # nowhere: the renderer draws a stat as label and value with no footnote
+    # marker. Say so instead of letting the check and the page agree with each
+    # other about a citation the reader cannot see.
+    for r in sorted(cited):
+        if r in ids and cited[r] == {'stats[].refs'}:
+            warns.append('reference %s is cited only from a stat, and the page prints no stat footnote' % r)
+    # A key nobody declared cannot be validated. An unexpected key is an error,
+    # not something to ignore: the next citation-bearing field to appear will be
+    # caught here rather than by a person reading the output.
+    for label, k in unknown_keys(d):
+        errs.append('%s has an unknown key %r' % (label, k))
     return errs, warns
 
 def main(argv):

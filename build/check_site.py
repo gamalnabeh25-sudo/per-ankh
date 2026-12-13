@@ -32,6 +32,27 @@ checks everything checks nothing seriously.
 
 A failure here does not block a publish window on its own: it names a defect to
 fix and to report, and the page that is ready still goes out.
+
+What each check cannot see, written here because a check that hides its blind spot
+is worse than no check:
+
+  text    it counts Arabic words, so a page whose text is English, or a page whose
+          body is an image, comes out empty and is reported as empty. It cannot
+          tell a short page from a page whose content failed to render.
+  tags    it counts opening and closing tags, so it cannot see a document that is
+          mis-nested with balanced counts, and it cannot see a tag that is closed
+          in the wrong place. Measured on this site: 47 pages open <main> and never
+          close it, and the browser's parser still exposes one main landmark - the
+          count catches a written defect, not a broken page.
+  words   it is check_words.py, so it sees exactly what that sees, and nothing
+          about meaning: a banned word spelled with a letter it does not know, or
+          split across two elements, passes.
+  claims  it looks for four specific phrases and for any external link. A page can
+          claim documentation in other words, and one unrelated link satisfies it.
+
+The first version of the tag check stacked tags and demanded an end tag for every
+<p> and <li>; it reported 48 pages, nearly all of them invented. That is why the
+count is a count, and why the blind spots are written down.
 """
 import glob
 import json

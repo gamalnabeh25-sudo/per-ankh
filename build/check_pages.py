@@ -97,9 +97,9 @@ def body_text_length(path):
 #      a stylesheet it links, which is how the shell pages inherit the stack -
 #      also links the sheet that declares the face
 #   2. every built page links that sheet at all
-#   3. every character in the built pages' text is either in the body face's
-#      cmap or in the exception list below, which is written here rather than
-#      in a comment so that adding one is a change to this file
+#   3. every character in the built pages' text is in a face that page's body
+#      stack names, or in the exception list below, which is written here rather
+#      than in a comment so that adding one is a change to this file
 #
 # and then the sheet's own integrity: every url() absolute and present, no page
 # reaching it by a relative path, every body stack that names the face also
@@ -117,13 +117,17 @@ FONTS_CSS = os.path.join(ROOT, 'assets', 'fonts.css')
 COVERAGE = os.path.join(ROOT, 'assets', 'fonts', 'coverage.txt')
 BODY_FAMILY = 'Noto Naskh Arabic'
 
-# Characters the pages put in text that the body face does not carry. Each one
-# is a decision, not an accident: the guard fails on anything that is not here,
-# which is what stops a new character arriving on a page and rendering in
-# whatever the reader's device happens to have.
-EXCEPTION_RANGES = [
-    (0x13000, 0x1342F, 'Egyptian hieroglyphs, drawn from the site hieroglyph face'),
-]
+# Characters the pages put in text that no bundled face carries. Each one is a
+# decision, not an accident: the guard fails on anything that is not here, which
+# is what stops a new character arriving on a page and rendering in whatever the
+# reader's device happens to have.
+#
+# Hieroglyphs were the first entry here, as the range U+13000-1342F. They are
+# gone from the list because the site now bundles a 61-sign hieroglyph subset and
+# names it in the body stack. Check 3 asks the stronger question - is this
+# character in a face this page's body stack asks for - and a page that loses the
+# family fails with the codepoint printed, which the range could never do: the
+# range passed whether or not any face existed.
 EXCEPTION_CHARS = {
     0x2060: 'WORD JOINER, zero-width line-breaking control (no glyph required)',
     0x002A: 'asterisk, reign chart note marker (standard serif fallback)',
@@ -159,9 +163,7 @@ EXCEPTION_CHARS = {
 
 
 def _excepted(cp):
-    if cp in EXCEPTION_CHARS:
-        return True
-    return any(lo <= cp <= hi for lo, hi, _ in EXCEPTION_RANGES)
+    return cp in EXCEPTION_CHARS
 
 
 def _charname(cp):
@@ -272,26 +274,92 @@ def check_fonts():
              ('  (%d token file with no markup, not counted: %s)' % (len(tokens), ', '.join(tokens)))
              if tokens else ''))
 
-    # 3. every character in page text is in the body face's cmap or in the list
+    # 3. every character in page text is in a face that every stack on the page
+    #    which carries the site body face also names
+    #
+    # A page does not have one stack. The body rule is the base, but the header
+    # draws its brandmark from #pash, and the community pages have no body rule at
+    # all: their text sits in #pageCommunity. So the question is asked of every
+    # stack the page establishes that begins with the site body face, and the
+    # character has to survive all of them. @font-face blocks are stripped first,
+    # because a face being declared is not a face being asked for, and counting
+    # declarations is how a page looks covered while rendering boxes.
+    #
+    # This is not weaker than the old body-face-only rule. Before, the hieroglyph
+    # range passed by being listed; now every stack has to name a face that draws
+    # the character, and a stack that loses the family fails here with the
+    # codepoint, the page and nothing to guess.
     bodycps = body['cps'] if body else set()
+    by_family = {}
+    for rec in records:
+        by_family.setdefault(rec['family'], set()).update(rec['cps'])
     strip = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
     tags = re.compile(r'<[^>]+>')
-    seen = {}
+    fam_decl = re.compile(r'font-family\s*:\s*([^;}]+)', re.I)
+    chunk = re.compile(r'<style\b[^>]*>(.*?)</style>|<link\b[^>]*href="([^"]+\.css)[^"]*"[^>]*>', re.S | re.I)
+    sheet_text = {}
+
+    def site_stacks(raw):
+        """Every font stack this page sets, in its markup or a sheet it links,
+        whose first family is the site body face."""
+        out = []
+        for m in chunk.finditer(raw):
+            if m.group(1) is not None:
+                text = m.group(1)
+            else:
+                fp = os.path.join(ROOT, m.group(2).lstrip('/').split('?')[0])
+                if fp not in sheet_text:
+                    sheet_text[fp] = (open(fp, encoding='utf-8', errors='replace').read()
+                                      if os.path.isfile(fp) else '')
+                text = sheet_text[fp]
+            text = re.sub(r'@font-face\s*\{[^}]*\}', '', text)
+            for d in fam_decl.finditer(text):
+                fams = [f.strip() for f in d.group(1).split(',')]
+                if fams and fams[0].strip('"').strip("'") == BODY_FAMILY:
+                    out.append(fams)
+        return out
+
+    seen, covered, unlisted, no_stack = {}, set(), {}, []
     for p, raw in pages:
+        rel = os.path.relpath(p, ROOT)
+        stacks = site_stacks(raw)
+        if not stacks:
+            no_stack.append(rel)
+            reachable = [set(bodycps)]
+        else:
+            reachable = []
+            for fams in stacks:
+                one = set(bodycps)
+                for fam in fams:
+                    one |= by_family.get(fam, set())
+                reachable.append(one)
         text = html.unescape(tags.sub(' ', strip.sub(' ', raw)))
         for ch in text:
-            if not ch.isspace():
-                seen.setdefault(ord(ch), os.path.relpath(p, ROOT))
-    uncovered = {cp: rel for cp, rel in seen.items() if cp not in bodycps}
-    unlisted = {cp: rel for cp, rel in uncovered.items() if not _excepted(cp)}
-    elsewhere = sum(1 for cp in uncovered if _excepted(cp) and any(cp in r['cps'] for r in records))
-    for cp in sorted(unlisted):
-        problems.append('%s: U+%04X %s is in no bundled face and not in the exception list'
-                        % (unlisted[cp], cp, _charname(cp)))
-    print('3. page text: %d distinct characters | in the body face: %d | exceptions: %d '
-          '(%d in another bundled face, %d in none) | unlisted: %d'
-          % (len(seen), len(seen) - len(uncovered), len(uncovered) - len(unlisted),
-             elsewhere, len(uncovered) - len(unlisted) - elsewhere, len(unlisted)))
+            if ch.isspace():
+                continue
+            cp = ord(ch)
+            seen.setdefault(cp, rel)
+            if all(cp in one for one in reachable):
+                covered.add(cp)
+            elif not _excepted(cp):
+                # Per page and per stack, not site-wide: one page losing the family
+                # is the defect, and a codepoint that 268 other pages draw is
+                # exactly the case a site-wide tally hides.
+                unlisted.setdefault((rel, cp), True)
+    for rel, cp in sorted(unlisted):
+        problems.append("%s: U+%04X %s is in no face this page's stacks name "
+                        "and not in the exception list" % (rel, cp, _charname(cp)))
+    excepted = {cp for cp in seen if cp not in covered}
+    print('3. page text: %d distinct characters | in every stack that carries the body face: %d | '
+          'excepted: %d (%d in a bundled face the stacks do not name, %d in none) | '
+          'page/codepoint pairs unlisted: %d'
+          % (len(seen), len(covered), len(excepted),
+             sum(1 for cp in excepted if any(cp in r['cps'] for r in records)),
+             sum(1 for cp in excepted if not any(cp in r['cps'] for r in records)),
+             len(unlisted)))
+    if no_stack:
+        print('   pages with no stack carrying the body face: %d (%s)'
+              % (len(no_stack), ', '.join(no_stack[:3])))
 
     # 4. the sheet itself, and the stacks that name the face
     relpath = stacks = stackbad = 0
@@ -309,7 +377,24 @@ def check_fonts():
             if 'Per Ankh Translit' not in decl:
                 stackbad += 1
                 problems.append('%s: body stack names Noto Naskh Arabic without Per Ankh Translit' % rel)
-    print('4. sheet: %d url() | relative paths: %d | body stacks: %d | without the translit face: %d'
+    # The shared stylesheets carry body stacks too, and a page that inherits one
+    # never names the family in its own markup. Reading only page markup left the
+    # stack 34 pages actually get unchecked.
+    for sheet in sorted(glob.glob(os.path.join(ROOT, 'assets', '*.css'))):
+        text = re.sub(r'@font-face\s*\{[^}]*\}', '', open(sheet, encoding='utf-8').read())
+        for m in re.finditer(r'body\s*\{[^}]*font-family:[^;}]*Noto Naskh Arabic[^;}]*', text):
+            decl = m.group(0)
+            decl = decl.split('{', 1)[1]
+            first = decl.split(':', 1)[1].split(',')[0].strip().strip('"').strip("'")
+            if first != BODY_FAMILY:
+                continue
+            stacks += 1
+            if 'Per Ankh Translit' not in decl:
+                stackbad += 1
+                problems.append('%s: body stack names Noto Naskh Arabic without Per Ankh Translit'
+                                % os.path.relpath(sheet, ROOT))
+    print('4. sheet: %d url() | relative paths: %d | body stacks (pages and sheets): %d | '
+          'without the translit face: %d'
           % (len(sheet_urls), relpath, stacks, stackbad))
     return problems
 

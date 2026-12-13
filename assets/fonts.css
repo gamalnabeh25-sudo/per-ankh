@@ -22,3 +22,16 @@
   font-style:normal;
   font-display:swap;
 }
+
+/* Hieroglyphs outside the academy: one subset of 61 signs, 16,164 bytes.
+   unicode-range keeps it inside U+13000-1342F so it can never claim an Arabic or
+   Latin codepoint from the faces that should have them. Named in the body stack
+   by build/hiero_font.py. */
+@font-face{
+  font-family:"PAHiero";
+  src:url("/assets/fonts/pa-hiero-symbols-61.woff2") format("woff2");
+  unicode-range:U+13000-1342F;
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}

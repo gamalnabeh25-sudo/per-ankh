@@ -135,7 +135,7 @@ def para_text(text, refs, refs_meta=None):
     if leftover: out += refs_sup(leftover)
     return out
 
-def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None):
+def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None, orig_banners=None):
     sid = sec['id']
     body = ''
     paras = sec.get('paragraphs') or []
@@ -169,9 +169,13 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     if sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
-    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
+    # The banner the page already carries belongs inside the summary, before the
+    # section number, with the same tag and attributes it had. Dropping it here is
+    # how a re-render quietly deletes a page's images.
+    banner = (orig_banners or {}).get(sid, '')
+    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, banner, n, html.escape(sec['title']), listen, body)
 
 
 def fmt_deg(v, hemi):
@@ -248,8 +252,16 @@ def main(slug):
     b = src.index('</article>', a) + len('</article>')
     orig = src[a:b]
     orig_blocks = {}
+    orig_banners = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
         orig_blocks[m.group(1)] = m.group(2)
+        bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
+        if bm:
+            orig_banners[m.group(1)] = bm.group(0)
+        else:
+            bm = re.search(r'<img[^>]*src="banners/[^"]*"[^>]*>', m.group(2))
+            if bm:
+                orig_banners[m.group(1)] = bm.group(0)
 
     audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
     cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')
@@ -268,7 +280,7 @@ def main(slug):
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
     refs_meta = {str(r['id']): r.get('citation', '') for r in data.get('references', [])}
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta) for i, s in enumerate(data['sections']))
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta, orig_banners) for i, s in enumerate(data['sections']))
     def _ref_li(r):
         cit = html.escape(r.get('citation', ''))
         url = (r.get('url') or '').strip()

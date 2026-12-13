@@ -24,7 +24,7 @@ SEC_KEYS = {'id', 'title', 'banner', 'images', 'paragraphs', 'narration',
             'embed_title', 'embed_ratio'}
 PARA_KEYS = {'text', 'badge', 'refs'}
 STAT_KEYS = {'label', 'value', 'refs'}
-REF_KEYS = {'id', 'citation', 'url'}
+REF_KEYS = {'id', 'citation', 'url', 'anchor'}
 
 
 def unknown_keys(d):
@@ -77,10 +77,19 @@ def check(path):
     if len(ids) < 3:
         warns.append('fewer than three references (%d)%s' % (
             len(ids), ' - page states its sourcing status' if declares_status else ''))
-    if ids != [str(i + 1) for i in range(len(ids))]:
-        # promoted from a warning on 2026-12-12: fourteen of twenty files carried
-        # gaps in their reference ids, and a warning never failed a batch
-        errs.append('reference ids not sequential: %s' % ids)
+    # two numbering series side by side: the Egyptian source as [ب1], the foreign
+    # ones as [1], [2], … and a later addition as [1a], [2a]. Each runs from one.
+    series = {}
+    for i in ids:
+        m = re.match(r'^([^0-9]*)([0-9]+)([^0-9]*)$', i)
+        if not m:
+            errs.append('reference id %r is not a number with an optional prefix' % i)
+            continue
+        series.setdefault((m.group(1), m.group(3)), []).append(int(m.group(2)))
+    for key, nums in series.items():
+        if nums != list(range(1, len(nums) + 1)):
+            errs.append('reference ids not sequential in the %r series: %s' % (
+                (key[0] or '') + 'n' + (key[1] or ''), nums))
     for r in refs:
         if not (r.get('citation') or r.get('text')):
             errs.append('reference %s has no citation text' % r.get('id'))

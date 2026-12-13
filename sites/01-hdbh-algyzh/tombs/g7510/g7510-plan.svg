@@ -1,0 +1,66 @@
+<style>#g7510plan{display:none}#g7510plan390{display:block}@media(min-width:641px){#g7510plan{display:block}#g7510plan390{display:none}}</style>
+<svg id="g7510plan390" viewBox="0 0 620 592.0" role="img" aria-label="مخطط مقصورة عنخ حاف، نسخة الهاتف: مستطيل طوله 7.55 متراً وعرضه 1.65 متراً، بحائطين طرفيين، وبالجدار الغربي أعلى الرسم، والشمال إلى اليمين كما في سهم اللوحة">
+<style>
+#g7510plan390 .wall{fill:#c8a45c;stroke:none}
+#g7510plan390 .void{fill:#12161c;stroke:none}
+#g7510plan390 .westband{fill:none;stroke:#c8a45c;stroke-width:3}
+#g7510plan390 .thinbox{fill:none;stroke:#7d7a70;stroke-width:2}
+#g7510plan390 line{stroke:#7d7a70;stroke-width:2;fill:none}
+#g7510plan390 .north line,#g7510plan390 .north polyline{stroke:#a99f8c;stroke-width:2.6;fill:none}
+#g7510plan390 .north text{fill:#a99f8c;font-size:34px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan390 .dim line{stroke:#a99f8c;stroke-width:1.8}
+#g7510plan390 .dim text{fill:#e9e2d3;font-size:36px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan390 .sub{fill:#a99f8c;font-size:28px}
+#g7510plan390 .lbl{fill:#c8a45c;font-size:34px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan390 .note{fill:#7d7a70;font-size:26px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+</style>
+<rect class="wall" x="40.0" y="190.0" width="540.0" height="118.0"/>
+<rect class="void" x="50.0" y="200.0" width="520.0" height="98.0"/>
+<rect class="wall" x="40.0" y="190.0" width="48.6" height="118.0"/>
+<rect class="void" x="44.0" y="200.0" width="40.6" height="98.0"/>
+<rect class="wall" x="531.4" y="190.0" width="48.6" height="118.0"/>
+<rect class="void" x="535.4" y="200.0" width="40.6" height="98.0"/>
+<rect class="westband" x="40.0" y="140.0" width="540.0" height="50.0"/>
+<text class="lbl" x="310.0" y="176.0">الجدار الغربي</text>
+<rect class="thinbox" x="70.0" y="308.0" width="490.0" height="112.0"/>
+<line class="thin" x1="151.7" y1="308.0" x2="151.7" y2="420.0"/>
+<line class="thin" x1="233.3" y1="308.0" x2="233.3" y2="420.0"/>
+<line class="thin" x1="315.0" y1="308.0" x2="315.0" y2="420.0"/>
+<line class="thin" x1="396.7" y1="308.0" x2="396.7" y2="420.0"/>
+<line class="thin" x1="478.3" y1="308.0" x2="478.3" y2="420.0"/>
+<text class="note" x="310.0" y="450.0">الخلايا كما ترسمها اللوحة</text>
+<g class="north"><line x1="370.0" y1="82.0" x2="510.0" y2="82.0"/><polyline points="495.0,71.0 512.0,82.0 495.0,93.0"/><text x="440.0" y="122.0">شمال</text></g>
+<g class="dim"><line x1="40.0" y1="492.0" x2="580.0" y2="492.0"/><line x1="40.0" y1="481.0" x2="40.0" y2="503.0"/><line x1="580.0" y1="481.0" x2="580.0" y2="503.0"/><text x="310.0" y="532.0">7.55 م</text><text class="sub" x="310.0" y="574.0">والعرض 1.65 م</text></g>
+</svg>
+<svg id="g7510plan" viewBox="-20 -250 916.9 730.1" role="img" aria-label="مخطط مقصورة عنخ حاف مرسوم عن لوحة المقال: مستطيل طوله 7.55 متراً وعرضه 1.65 متراً، بحائطين طرفيين سميكين، وبالجدار الغربي الأسمك أعلى الرسم، والشمال إلى اليمين كما في سهم اللوحة">
+<style>#g7510plan .wall{fill:#c8a45c;stroke:none}
+#g7510plan .void{fill:#12161c;stroke:none}
+#g7510plan .westband{fill:none;stroke:#c8a45c;stroke-width:2.5}
+#g7510plan .thin{stroke:#7d7a70;stroke-width:1.6;fill:none}
+#g7510plan .north line,#g7510plan .north polyline{stroke:#a99f8c;stroke-width:2;fill:none}
+#g7510plan .north text{fill:#a99f8c;font-size:24px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan .dim line{stroke:#a99f8c;stroke-width:1.2}
+#g7510plan .dim text{fill:#e9e2d3;font-size:26px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan .lbl{fill:#c8a45c;font-size:24px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7510plan .note{fill:#7d7a70;font-size:20px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}</style>
+<rect class="wall" x="0" y="0" width="756.9" height="161.0"/>
+<rect class="void" x="12.0" y="12.0" width="732.9" height="137.0"/>
+<rect class="wall" x="64.9" y="0" width="9.0" height="161.0"/>
+<rect class="void" x="67.9" y="12.0" width="3" height="137.0"/>
+<rect class="wall" x="692.0" y="0" width="9.0" height="161.0"/>
+<rect class="void" x="695.0" y="12.0" width="3" height="137.0"/>
+<rect class="westband" x="0" y="-70.5" width="756.9" height="70.5"/>
+<text class="lbl" x="378.4" y="-27.25">الجدار الغربي</text>
+<line class="thin" x1="66.4" y1="165.1" x2="754.9" y2="165.1"/>
+<line class="thin" x1="66.4" y1="318.1" x2="754.9" y2="318.1"/>
+<line class="thin" x1="66.4" y1="165.1" x2="66.4" y2="318.1"/>
+<line class="thin" x1="754.9" y1="165.1" x2="754.9" y2="318.1"/>
+<line class="thin" x1="281.8" y1="165.1" x2="281.8" y2="318.1"/>
+<line class="thin" x1="336.2" y1="165.1" x2="336.2" y2="318.1"/>
+<line class="thin" x1="515.3" y1="165.1" x2="515.3" y2="318.1"/>
+<line class="thin" x1="609.9" y1="165.1" x2="609.9" y2="318.1"/>
+<line class="thin" x1="692.5" y1="165.1" x2="692.5" y2="318.1"/>
+<text class="note" x="378.4" y="348.1">صف الخلايا كما ترسمه اللوحة، خارج المقصورة</text>
+<g class="north"><line x1="454.1" y1="-140.5" x2="666.1" y2="-140.5"/><polyline points="650.9,-150.5 673.6,-140.5 650.9,-130.5"/><text x="560.1" y="-108.5">شمال</text></g>
+<g class="dim"><line x1="0" y1="370.1" x2="756.9" y2="370.1"/><line x1="0" y1="360.1" x2="0" y2="380.1"/><line x1="756.9" y1="360.1" x2="756.9" y2="380.1"/><text x="378.4" y="402.1">7.55 م</text><line x1="802.9" y1="0" x2="802.9" y2="161.0"/><line x1="792.9" y1="0" x2="812.9" y2="0"/><line x1="792.9" y1="161.0" x2="812.9" y2="161.0"/><text x="836.9" y="89.5" text-anchor="middle">1.65 م</text></g>
+</svg>

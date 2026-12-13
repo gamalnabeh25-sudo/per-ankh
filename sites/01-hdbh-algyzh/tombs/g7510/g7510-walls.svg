@@ -1,4 +1,4 @@
-<svg viewBox="-30 -165 820 430" role="img" aria-label="مخطط تخطيطي لجدران مقصورة عنخ حاف الأربعة، الشمال يمين والغرب أعلى">
+<svg viewBox="-30 -165 820 430" role="img" aria-label="مخطط تخطيطي لجدران مقصورة عنخ حاف الأربعة، الشمال يمين والغرب أعلى، لأن المقال يضع البابين الوهميين على الجدار الغربي، الجنوبي لعنخ حاف والشمالي لحتب حرس">
   <g font-family="Noto Naskh Arabic, serif">
     <!-- chamber: 755 long (north-south) by 165 wide (east-west) -->
     <rect x="0" y="0" width="755" height="165" fill="#12161c" stroke="#3a424c" stroke-width="2"/>
@@ -18,9 +18,9 @@
 
     <!-- false door labels -->
     <text x="115" y="-68" text-anchor="middle" font-size="26" fill="#e9e2d3">الباب الوهمي الجنوبي</text>
-    <text x="115" y="-26" text-anchor="middle" font-size="26" fill="#a99f8c">عنخ حاف</text>
+    <text x="115" y="-22" text-anchor="middle" font-size="26" fill="#a99f8c">عنخ حاف</text>
     <text x="640" y="-68" text-anchor="middle" font-size="26" fill="#e9e2d3">الباب الوهمي الشمالي</text>
-    <text x="640" y="-26" text-anchor="middle" font-size="26" fill="#a99f8c">حتب حرس</text>
+    <text x="640" y="-22" text-anchor="middle" font-size="26" fill="#a99f8c">حتب حرس</text>
 
     <!-- north arrow inside the chamber, top right -->
     <line x1="630" y1="30" x2="718" y2="30" stroke="#a99f8c" stroke-width="2"/>

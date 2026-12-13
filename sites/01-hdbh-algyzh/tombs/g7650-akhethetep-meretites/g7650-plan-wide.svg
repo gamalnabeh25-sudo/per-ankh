@@ -1,0 +1,44 @@
+<svg id="g7650plan" viewBox="20 -160 1420 1180" role="img" aria-label="مخطط مفتاحي لمقصورة أخثتب ومريت إتس G 7650 مرسوم عن لوحة المقال شكل 6، التي رسمتها باربرا هاربر عن ريزنر 1942: 47، شكل 9. ست غرف تحمل حروف اللوحة نفسها a وb وc وd وe وf، وأبعادها ومواضعها مقيسة على اللوحة بمقياس مسطرتها المطبوعة، 15 متراً من طرفها إلى طرفها. والشمال إلى اليمين كما في سهم اللوحة. والمسافة بين الغرف في هذا الرسم سماكة جدران لم تُرسم، وليست أرضاً مفتوحة. واللوحة ترسم حول الغرف بناء المصطبة المظلل والآبار والسلم ولم تُرسم هنا">
+<style>#g7650plan .room{fill:#12161c;stroke:#c8a45c;stroke-width:3;stroke-linejoin:round}
+#g7650plan .slab{fill:#c8a45c;stroke:none}
+#g7650plan .thin{stroke:#7d7a70;stroke-width:2;fill:none}
+#g7650plan .lbl{fill:#c8a45c;font-size:44px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7650plan .north line,#g7650plan .north polyline{stroke:#a99f8c;stroke-width:2.5;fill:none}
+#g7650plan .north text{fill:#a99f8c;font-size:40px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7650plan .bar line{stroke:#e9e2d3;stroke-width:2.5}
+#g7650plan .bar text{fill:#e9e2d3;font-size:38px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7650plan .note{fill:#7d7a70;font-size:34px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}</style>
+<polygon class="room" points="275.0,73.0 884.7,73.0 884.7,237.4 822.3,237.4 822.3,407.6 771.3,407.6 771.3,328.2 275.0,328.2"/>
+<polygon class="room" points="552.9,521.0 1049.1,521.0 1049.1,810.2 552.9,810.2"/>
+<polygon class="room" points="360.1,620.2 473.5,620.2 473.5,725.1 360.1,725.1"/>
+<polygon class="room" points="275.0,521.0 397.0,521.0 397.0,611.7 275.0,611.7"/>
+<polygon class="room" points="90.7,521.0 255.2,521.0 255.2,810.2 90.7,810.2"/>
+<polygon class="room" points="1190.9,620.2 1346.9,620.2 1346.9,847.1 1190.9,847.1"/>
+<rect class="slab" x="655.0" y="572.0" width="79.4" height="127.6"/>
+<circle class="thin" cx="845.0" cy="611.7" r="34.0"/>
+<line class="thin" x1="1190.9" y1="847.1" x2="1346.9" y2="620.2"/>
+<text class="lbl" x="558.6" y="186.4">a</text>
+<text class="lbl" x="935.7" y="620.2">b</text>
+<text class="lbl" x="428.2" y="696.8">c</text>
+<text class="lbl" x="360.1" y="569.2">d</text>
+<text class="lbl" x="184.3" y="648.6">e</text>
+<text class="lbl" x="1253.3" y="676.9">f</text>
+<g class="north"><line x1="900" y1="-70" x2="1110" y2="-70"/><polyline points="1085,-80 1115,-70 1085,-60"/><text x="1005" y="-92">شمال</text></g>
+<g class="bar">
+<line x1="120" y1="900" x2="1120" y2="900"/>
+<line x1="120" y1="886" x2="120" y2="914"/>
+<line x1="220" y1="892" x2="220" y2="908"/>
+<line x1="320" y1="892" x2="320" y2="908"/>
+<line x1="420" y1="892" x2="420" y2="908"/>
+<line x1="520" y1="892" x2="520" y2="908"/>
+<line x1="620" y1="886" x2="620" y2="914"/>
+<line x1="720" y1="892" x2="720" y2="908"/>
+<line x1="820" y1="892" x2="820" y2="908"/>
+<line x1="920" y1="892" x2="920" y2="908"/>
+<line x1="1020" y1="892" x2="1020" y2="908"/>
+<line x1="1120" y1="886" x2="1120" y2="914"/>
+<text x="120" y="946">0</text>
+<text x="620" y="946">5</text>
+<text x="1140" y="946" style="text-anchor:middle">10</text><text x="1092" y="946" style="text-anchor:middle">م</text>
+</g>
+</svg>

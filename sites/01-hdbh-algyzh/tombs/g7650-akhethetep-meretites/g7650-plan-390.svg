@@ -1,0 +1,43 @@
+<svg id="g7650plan390" viewBox="0 0 620 1035" role="img" aria-label="مخطط مفتاحي لمقصورة G 7650، نسخة الهاتف: الغرف الست كما ترسمها لوحة المقال، بأبعادها المقيسة على اللوحة، والشمال إلى أعلى، والمسطرة أسفل الرسم">
+<style>#g7650plan390 .room{fill:#12161c;stroke:#c8a45c;stroke-width:3.5;stroke-linejoin:round}
+#g7650plan390 .slab{fill:#c8a45c;stroke:none}
+#g7650plan390 .thin{stroke:#7d7a70;stroke-width:2.4;fill:none}
+#g7650plan390 .lbl{fill:#c8a45c;font-size:30px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7650plan390 .north line,#g7650plan390 .north polyline{stroke:#a99f8c;stroke-width:3;fill:none}
+#g7650plan390 .north text{fill:#a99f8c;font-size:28px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}
+#g7650plan390 .bar line{stroke:#e9e2d3;stroke-width:3}
+#g7650plan390 .bar text{fill:#e9e2d3;font-size:26px;font-family:'Noto Naskh Arabic','Per Ankh Translit',serif;text-anchor:middle}</style>
+<polygon class="room" points="82.5,811.8 82.5,372.9 200.9,372.9 200.9,417.8 323.4,417.8 323.4,454.5 266.3,454.5 266.3,811.8"/>
+<polygon class="room" points="405.1,611.7 405.1,254.5 613.3,254.5 613.3,611.7"/>
+<polygon class="room" points="476.6,750.6 476.6,668.9 552.1,668.9 552.1,750.6"/>
+<polygon class="room" points="405.1,811.8 405.1,724.0 470.4,724.0 470.4,811.8"/>
+<polygon class="room" points="405.1,944.5 405.1,826.1 613.3,826.1 613.3,944.5"/>
+<polygon class="room" points="476.6,152.4 476.6,40.1 639.9,40.1 639.9,152.4"/>
+<rect class="slab" x="441.9" y="481.1" width="91.9" height="57.2"/>
+<circle class="thin" cx="470.4" cy="401.4" r="24.5"/>
+<line class="thin" x1="639.9" y1="152.4" x2="476.6" y2="40.1"/>
+<text class="lbl" x="164.2" y="616.6">a</text>
+<text class="lbl" x="476.6" y="345.1">b</text>
+<text class="lbl" x="531.7" y="710.6">c</text>
+<text class="lbl" x="439.8" y="759.6">d</text>
+<text class="lbl" x="497.0" y="886.1">e</text>
+<text class="lbl" x="517.4" y="116.5">f</text>
+<g class="north"><line x1="60" y1="96" x2="60" y2="20"/><polyline points="52,40 60,14 68,40"/><text x="92" y="46">شمال</text></g>
+<g class="bar">
+<line x1="70" y1="975" x2="550" y2="975"/>
+<line x1="70" y1="963" x2="70" y2="987"/>
+<line x1="118" y1="968" x2="118" y2="982"/>
+<line x1="166" y1="968" x2="166" y2="982"/>
+<line x1="214" y1="968" x2="214" y2="982"/>
+<line x1="262" y1="968" x2="262" y2="982"/>
+<line x1="310" y1="963" x2="310" y2="987"/>
+<line x1="358" y1="968" x2="358" y2="982"/>
+<line x1="406" y1="968" x2="406" y2="982"/>
+<line x1="454" y1="968" x2="454" y2="982"/>
+<line x1="502" y1="968" x2="502" y2="982"/>
+<line x1="550" y1="963" x2="550" y2="987"/>
+<text x="70" y="1009">0</text>
+<text x="310" y="1009">5</text>
+<text x="560" y="1009" style="text-anchor:middle">10</text><text x="520" y="1009" style="text-anchor:middle">م</text>
+</g>
+</svg>

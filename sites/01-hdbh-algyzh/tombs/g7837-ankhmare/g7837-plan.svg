@@ -1,0 +1,93 @@
+<svg viewBox="10 10 1470 980" role="img" aria-label="مخطط مقبرتي G 7837 و G 7843 مرسوم بقلم عن لوحة XXXI في Porter and Moss: خطوط الجدران منقولة عن اللوحة، والأرقام من 1 إلى 8 والحروف من a إلى f في مواضعها على اللوحة، والغرفة I هي G 7837 والغرفة II هي G 7843">
+  <g font-family="Noto Naskh Arabic, serif">
+    <rect x="10" y="10" width="1470" height="980" fill="#12161c"/>
+
+    <!-- outer boundary, traced from the plate -->
+    <polyline points="95,196 371,196 371,72 456,72 456,52 501,52 501,33 536,33 536,52 573,52 573,72 664,72 664,235 1372,235 1438,673 1229,673 1229,647 1351,647 1351,557 1421,557"
+              fill="none" stroke="#cfc8b8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- west and south boundary of Room II -->
+    <polyline points="95,196 78,300 63,400 52,500 45,625 150,640 250,655 330,663 330,800"
+              fill="none" stroke="#cfc8b8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- inner face of the long narrow recess (5) on the east side -->
+    <line x1="1303" y1="240" x2="1346" y2="557" stroke="#cfc8b8" stroke-width="4"/>
+
+    <!-- dividing stub and the long south wall of Room I -->
+    <polyline points="448,811 448,641 888,641"
+              fill="none" stroke="#cfc8b8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- small niche e under that wall, and the step east of it -->
+    <polyline points="839,656 839,718 877,718 877,668"
+              fill="none" stroke="#cfc8b8" stroke-width="4" stroke-linejoin="round"/>
+    <polyline points="877,668 897,700 897,743"
+              fill="none" stroke="#cfc8b8" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- long feature on the south wall (2) -->
+    <polyline points="557,641 557,698 799,698 799,641"
+              fill="none" stroke="#c8a45c" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- niche cut into the north wall (3) -->
+    <polyline points="730,235 730,214 924,214 924,235"
+              fill="none" stroke="#c8a45c" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- the two blank niches on the north wall (4) -->
+    <polyline points="976,235 976,174 1037,174 1037,235"
+              fill="none" stroke="#c8a45c" stroke-width="4.5" stroke-linejoin="round"/>
+    <polyline points="1111,235 1111,174 1177,174 1177,235"
+              fill="none" stroke="#c8a45c" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- false door in the north bay (8) -->
+    <polyline points="371,196 371,72 456,72 456,52 501,52 501,33 536,33 536,52 573,52 573,72 664,72 664,235"
+              fill="none" stroke="#c8a45c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- masonry mass west of the entrance, and the entrance corridor walls -->
+    <polyline points="830,887 1002,887 1002,743 847,743"
+              fill="none" stroke="#cfc8b8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="1124,638 1124,743 1185,743 1185,917 1259,917"
+              fill="none" stroke="#cfc8b8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="1137" y1="887" x2="1137" y2="917" stroke="#cfc8b8" stroke-width="4"/>
+
+    <!-- room labels -->
+    <g text-anchor="middle">
+      <text x="1010" y="380" font-size="76" fill="#7d7a70">I</text>
+      <text x="1010" y="500" font-size="42" fill="#c8a45c">G 7837</text>
+      <text x="330" y="350" font-size="76" fill="#7d7a70">II</text>
+      <text x="330" y="475" font-size="42" fill="#c8a45c">G 7843</text>
+    </g>
+
+    <!-- position numbers, as the volume numbers them -->
+    <g font-size="44" fill="#0e1116" text-anchor="middle">
+      <circle cx="1068" cy="926" r="31" fill="#c8a45c"/><text x="1068" y="941">1</text>
+      <circle cx="682" cy="605" r="31" fill="#c8a45c"/><text x="682" y="620">2</text>
+      <circle cx="827" cy="275" r="31" fill="#c8a45c"/><text x="827" y="290">3</text>
+      <circle cx="1072" cy="270" r="31" fill="#c8a45c"/><text x="1072" y="285">4</text>
+      <circle cx="1290" cy="431" r="31" fill="#c8a45c"/><text x="1290" y="446">5</text>
+      <circle cx="1216" cy="596" r="31" fill="#c8a45c"/><text x="1216" y="611">6</text>
+      <circle cx="469" cy="605" r="31" fill="#c8a45c"/><text x="469" y="620">7</text>
+      <circle cx="527" cy="190" r="31" fill="#c8a45c"/><text x="527" y="205">8</text>
+    </g>
+
+    <!-- the volume's letters on the entrance thicknesses -->
+    <g font-size="46" fill="#e9e2d3" text-anchor="middle" font-style="italic">
+      <text x="1029" y="832">a</text>
+      <text x="1103" y="828">b</text>
+      <text x="958" y="728">c</text>
+      <text x="1137" y="732">d</text>
+      <text x="928" y="668">e</text>
+      <text x="1142" y="649">f</text>
+    </g>
+
+    <!-- north arrow: the plate carries one arrow for its plans, pointing to the right of the sheet -->
+    <g stroke="#a99f8c" stroke-width="4" fill="none" stroke-linecap="round">
+      <line x1="180" y1="900" x2="380" y2="900"/>
+      <polyline points="352,878 382,900 352,922"/>
+    </g>
+    <text x="280" y="866" text-anchor="middle" font-size="38" fill="#a99f8c">شمال</text>
+
+    <!-- names the feature the volume names -->
+    <g font-size="34" fill="#a99f8c" text-anchor="middle">
+      <text x="527" y="126">باب وهمي</text>
+    </g>
+  </g>
+</svg>

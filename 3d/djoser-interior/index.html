@@ -1,0 +1,126 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هرم زوسر · المقطع الرأسي</title><link rel="canonical" href="https://per-ankh-egypt.vercel.app/3d/djoser-interior/">
+<style>
+@font-face{font-family:'PAKufi';src:url('noto-kufi-xb.woff') format('woff');font-weight:800;font-display:swap}
+:root{--bg:#071321;--gold:#d8b56b;--gold2:#f0d79d;--teal:#55c4b5;--papyrus:#e8d8b5;--muted:#a9b7c5;--granite:#a9806f}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:#f5f1e8;font-family:'PAKufi','Noto Kufi Arabic',Tahoma,sans-serif}
+body{min-height:100vh}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;padding:14px;min-height:100vh;align-items:start}
+.col{display:flex;flex-direction:column;min-width:0;position:sticky;top:14px;height:calc(100vh - 28px)}
+h1{font-size:19px;color:var(--gold2);margin:0 0 8px}
+.stage{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;border:1px solid rgba(216,181,107,.22);
+background:radial-gradient(120% 90% at 55% 0%,#0f2a41,#081826 60%,#061220)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.lbl{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:13px;color:#0a1a28;background:rgba(240,215,157,.92);
+padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;font-weight:600}
+.lbl.sch{background:rgba(85,196,181,.92);color:#04201c;font-weight:400}
+.gt.lat{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.gt{position:absolute;z-index:2;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;
+  font-family:"PAKufi","Noto Kufi Arabic",Tahoma,sans-serif;font-weight:600;font-size:13px;color:#f0d79d;
+  text-shadow:0 1px 5px rgba(4,12,20,.95);display:none}
+.galcap{display:none;margin:8px 2px 0;font-size:12px;line-height:1.75;color:#a9b7c5;text-align:right}
+.galtab{width:100%;border-collapse:collapse;margin:6px 0 2px;font-size:12px;color:#e8dfc9}
+.galtab caption{caption-side:top;text-align:right;color:#55c4b5;font-size:11px;padding-bottom:3px}
+.galtab th,.galtab td{padding:2px 6px;line-height:1.35;border-bottom:1px solid rgba(126,101,60,.35);text-align:right}
+.galtab th{color:#f0d79d;font-weight:600}
+.galtab td:first-child,.galtab th:first-child{width:52px;color:#f0d79d;font-family:Georgia,'Times New Roman',serif}
+@media(max-width:619px){.gt{font-size:11px}}
+.lead{position:absolute;z-index:1;height:1px;background:rgba(126,101,60,.8);transform-origin:0 50%;display:none;pointer-events:none}
+.dot{position:absolute;z-index:1;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold2);
+box-shadow:0 0 0 3px rgba(240,215,157,.16);pointer-events:none;display:none}
+.hint{display:none;font-size:10.5px;color:var(--muted);text-align:center;padding-top:5px}
+@media(max-width:619px){.hint{display:block}.lbl{font-size:10.5px;padding:2px 7px}}
+.bar{display:flex;gap:8px;justify-content:center;padding:9px 0 2px;flex-wrap:wrap}
+button{font:inherit;font-size:11px;color:var(--gold2);background:rgba(8,24,38,.8);
+border:1px solid rgba(216,181,107,.35);border-radius:999px;padding:6px 12px;cursor:pointer}
+button:hover{background:rgba(216,181,107,.16)}
+button[aria-pressed="true"]{background:rgba(216,181,107,.22);border-color:var(--gold2)}
+aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
+.card{border:1px solid rgba(216,181,107,.2);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(10,26,40,.6)}
+.card h2{font-size:12.5px;color:var(--teal);margin:0 0 6px;font-weight:600}
+.card p{font-size:11.5px;line-height:1.85;color:#e6e2d6;margin:0 0 4px}
+.card p:last-child{margin:0}
+.k{color:var(--gold2)}
+.sch{color:var(--teal)}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:4px}
+.foot{font-size:10.5px;color:var(--muted);line-height:1.9;margin-top:4px}
+@media(max-width:860px){
+ .wrap{grid-template-columns:1fr;min-height:0;padding:12px}
+ .col{position:static;height:auto}
+ .stage{flex:none;height:auto;aspect-ratio:1.12;min-height:0}
+ .stage.tall{aspect-ratio:1.02}
+ @media(max-width:619px){.stage.tall{aspect-ratio:2.6}}
+ .bar{flex-wrap:wrap;padding:6px;gap:6px}
+ button{font-size:10px;padding:5px 9px}
+ .lbl{font-size:12px;padding:3px 9px}
+}
+.acc{background:rgba(10,26,40,.6);border:1px solid rgba(216,181,107,.2);border-radius:12px;margin:10px 0;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--gold2)}
+.acc summary::-webkit-details-marker{display:none}
+.acc .n{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(216,181,107,.35);color:var(--gold);font-size:11px;display:flex;align-items:center;justify-content:center}
+.acc .t{flex:1}
+.acc .ch{flex:none;width:8px;height:8px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .2s;margin-inline-end:2px}
+.acc[open] .ch{transform:rotate(135deg)}
+.acc .body{padding:0 12px 10px;font-size:11.5px;line-height:1.85;color:#e6e2d6}
+.acc .body ol{padding-inline-start:18px;margin:6px 0}
+.acc .body li{margin:4px 0}
+.acc .body a{color:var(--teal);word-break:break-word}
+.flag{border-right:3px solid var(--gold);background:rgba(216,181,107,.08);padding:8px 12px;border-radius:8px;margin:10px 0 0;font-size:11px;line-height:1.8}
+sup a{color:var(--gold);text-decoration:none;font-size:10px}
+</style></head><body><div class="wrap">
+<div class="col">
+  <h1>هرم زوسر · البئر والحجرات</h1>
+  <div class="stage" id="stage">
+    <canvas id="gl"></canvas>
+  </div>
+  <div class="galcap" id="galcap">المقطع يلقى الممرات الستة (VI–XI) رأسيًا، فالجذوع مختصرة لتبيّن الاتجاه لا الطول، والتباعد بين الآبار تخطيطي. والجدول أدناه يعطي طول كل ممر من الواجهة الغربية للبئر. والممرات من الأول إلى الخامس ليست في هذا المجلد، ولا نعرض لها أرقامًا.
+  <table class="galtab"><caption>أطوال الممرات من الواجهة الغربية للبئر (بالمتر)</caption>
+  <tr><th>الممر</th><th>الطول</th></tr>
+  <tr><td>VI</td><td>نحو ٣٠</td></tr>
+  <tr><td>VII</td><td>٣٠٫٣</td></tr>
+  <tr><td>VIII</td><td>٣٠</td></tr>
+  <tr><td>IX</td><td>٣٠</td></tr>
+  <tr><td>X</td><td>٢٩٫٢</td></tr>
+  <tr><td>XI</td><td>٣١</td></tr>
+  </table></div>
+  <div class="bar">
+    <button data-view="full" aria-pressed="true">المقطع الكامل</button>
+    <button data-view="chambers" aria-pressed="false">البئر والحجرة</button>
+    <button data-view="galleries" aria-pressed="false">الممرات الشرقية</button>
+    <button id="bLbl" aria-pressed="true">الأسماء</button>
+    <button id="bShell" aria-pressed="true">جسم الهرم</button>
+    <button id="bReset">إعادة الضبط</button>
+  </div>
+</div>
+<aside>
+  <div class="card">
+    <h2>ما يثبته المصدر</h2>
+    <p>القاعدة <span class="k">121 × 109.2</span> م، والارتفاع <span class="k">60</span> م، والكتلة من <span class="k">ست</span> مراحل. <sup><a href="#r1">[1]</a></sup></p>
+    <p>البئر المركزي <span class="k">7</span> م مربعًا، وعمقه <span class="k">28</span> م من سطح المصطبة الأولية إلى أرضية الحجرة الملكية. <sup><a href="#r2">[2]</a></sup></p>
+    <p>الحجرة الملكية من الجرانيت في قاع البئر، محفورة في كتلة جرانيت أوسع يهبط عليها البئر؛ وعرض الحجرة نفسه لم يُذكر هنا، لأن قراءة اللوحة لا توافق الرقم المنشور.</p>
+    <p>فوقها حجرة مناورة مفروشة بحجر الديوريت، ترتفع نحو <span class="k">1.50</span> م عن مستوى سقف حجرة الجرانيت. <sup><a href="#r2">[2]</a></sup></p>
+  </div>
+  <div class="card">
+    <h2>المفتاح</h2>
+    <div class="legend"><span><i style="background:#f0d79d"></i>موثّق</span><span><i style="background:#55c4b5"></i>تخطيطي</span></div>
+    <p class="foot">الأبعاد بالمتر، والمقياس في الرسم واحد. اسحب للتدوير، عجلة الفأرة للتقريب، ولا شيء يدور من نفسه.</p>
+  </div>
+  <div class="card">
+    <h2>ما هو تخطيطي</h2>
+    <p class="sch">المقطع يمر شرق-غرب في محور الهرم؛ فممر المدخل الشمالي يقع خارج مستوى القطع، ولم يُرسم بدلًا من أن يُرسم في غير موضعه.</p>
+    <p class="sch">الدرجات الست متساوية في الرسم؛ توزيع الأدوار الحقيقي لم يُنشر بقياس، فالحد يتبع الدورات في الشكل لا في الأبعاد، والدورات في وجه القطع مرسومة على متر واحد لتُقرأ لا لتُقاس.</p>
+    <p class="sch">المخازن والحجرات الزرقاء المحيطة بالحجرة الملكية: مواضعها في مخطط اللوحة XXI §2<sup><a href="#r2">[2]</a></sup>، واللوحة أفقية لا تعطي منسوبًا، فلم تُرسم بدلًا من أن تُرسم بمناسيب مخترعة.</p>
+    <p class="sch">فم البئر مرسوم على أول خط دورة، ومنسوب سطح المصطبة الأولية لم يُنشر؛ فالعمق 28 م مقروء من منسوب مرسوم لا من منسوب مسوَّح.</p>
+    <p class="sch">الحجرة الملكية وكتلتها: عرض الكتلة مقروء من اللوحة XXI (نحو 10.4 م)<sup><a href="#r2">[2]</a></sup> وارتفاعها في الرسم لا في القياس؛ وعرض الحجرة نفسه لا يُعرض، لأن قراءة اللوحة (3.3 م)<sup><a href="#r2">[2]</a></sup> لا توافق الرقم المنشور (1.65 × 2.96 م).</p>
+    <p class="sch">شريط الصخر تحت القاعدة تخطيطي: سمكه وعرضه للرسم لا للقياس.</p>
+  </div>
+  <details class="acc" id="refs"><summary><span class="n">1</span><span class="t">المراجع</span><span class="ch"></span></summary><div class="body"><p><b>مصادر فتحتُ صفحاتها وقرأتها:</b></p><ol><li id="r1" dir="auto">تيسا ديكنسون، <span dir="ltr" style="display:inline-block;text-align:left"><i>A Landscape and Materials-based Approach to Royal Mortuary Architecture in Early Third Millennium BC Egypt</i></span>، أطروحة دكتوراه، معهد الآثار، كلية لندن الجامعية، 2014، المجلد الأول: النص، ص144–146؛ وفيها نقلًا عن لوير 1936أ: مخطط 121 × 109.2 م والمراحل الست.</li><li id="r2" dir="auto">كريم لوير، <span dir="ltr" style="display:inline-block;text-align:left"><i>La pyramide à degrés III: Compléments</i></span>، القاهرة 1939، ص39–40، ووصف اللوحات ص295؛ اللوحة XXI (المقطع الشرقي-غربي بمقياس 0.005) واللوحة XXII (المخطط العام للسراديب).</li></ol><div class="flag"><b>تنبيه:</b> الرسم يقوم على هذين المصدرين. وحيث تختلف قراءة اللوحة عن رقم منشور، لا يُعرض الرقم، ويُذكر الخلاف في بطاقة «ما هو تخطيطي».</div></div></details>
+</aside>
+</div>
+<script src="/assets/vendor/three.min.js"></script>
+<script src="app_djoser.js"></script>
+</body></html>

@@ -52,7 +52,7 @@ LETTER = '\u0621-\u063a\u0641-\u064a'
 # requires the word to end right after إله misses إلهة, which is the same claim in
 # the feminine, and that is how four of them sat on three live pages unseen.
 ILAH = re.compile(
-    r'(?<![%s])[وفبكل]?(?:ال)?(?:آلهة|إله|آله)'
+    r'(?<![%s])[وفبكلس]{0,3}(?:ال)?(?:آلهة|إله|آله)'
     r'(?:ة|ت)?(?:هم|هما|هن|ها|ه|نا|كم|كن|ك)?'
     r'(?![%s])' % (LETTER, LETTER))
 

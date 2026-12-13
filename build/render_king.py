@@ -135,44 +135,54 @@ def para_text(text, refs, refs_meta=None):
     if leftover: out += refs_sup(leftover)
     return out
 
-def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None):
+def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None, orig_banners=None):
+    """Rebuild one section by replacing its prose and nothing else.
+
+    The old section markup is kept whole: headings, tables, figures, extra
+    images, lists and the reference block all survive by construction. Only the
+    paragraph elements are replaced, by the paragraphs the data file carries. If
+    the two do not line up one for one, the section is not rebuilt at all.
+    """
     sid = sec['id']
-    body = ''
+    old = orig_blocks.get(sid, '')
+    m = re.search(r'</summary>', old)
+    old_body = old[m.end():] if m else old
+    old_body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', old_body)
+
     paras = sec.get('paragraphs') or []
+    body = old_body
     if paras:
-        for p in paras:
-            b = badge_class(p.get('badge'))
-            badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
-            body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
-    if not paras:
-        body = orig_blocks.get(sid, '')
-        body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', body)
-        body = re.sub(r'<img[^>]*src="banners/[^"]*"[^>]*>', '', body)
-    photo = ''
-    num = re.sub(r'\D', '', sid)
-    if num and images:
-        ent = images.get('s%02d' % int(num))
-        if ent and ent.get('file'):
-            f = os.path.basename(ent['file'])
-            if os.path.exists(os.path.join(ROOT, 'kings', slug, 'photos', f)):
-                alt = (sec.get('image_slot') or {}).get('alt') or ent.get('subject_ar') or ''
-                photo = ('<figure class="pa-photo"><img src="photos/%s" alt="%s" loading="lazy" decoding="async" width="%s" height="%s">'
-                         '<a class="pa-photo-i" href="#image-credits" aria-label="sources">i</a></figure>'
-                         % (f, html.escape(alt), ent.get('width') or 1400, ent.get('height') or 933))
-    if sec.get('embed_src'):
-        body = ('<figure class="pa-embed" data-pm="stage" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
-                % (sec.get('embed_ratio', '4 / 3'), html.escape(sec['embed_src']), html.escape(sec.get('embed_title', '')))) + body
-    body = photo + body
+        old_ps = list(re.finditer(r'<p[^>]*>.*?</p>', old_body, re.S))
+        if old_body and len(old_ps) != len(paras):
+            raise SystemExit(
+                'STOP %s section %s: %d paragraphs in the page, %d in the data. '
+                'Not rebuilding this section.' % (slug, sid, len(old_ps), len(paras)))
+        if not old_body:
+            body = ''
+            for p in paras:
+                b = badge_class(p.get('badge'))
+                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
+        else:
+            for mo, p in reversed(list(zip(old_ps, paras))):
+                b = badge_class(p.get('badge'))
+                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                newp = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
+                body = body[:mo.start()] + newp + body[mo.end():]
+
     listen = ''
     # A picture strip and a reference list are not read aloud: the strip carries
     # captions and the list carries citations, so a play button there plays noise.
     if sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
-    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
-            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), listen, body)
-
+    # The banner the page already carries belongs inside the summary, before the
+    # section number, with the same tag and attributes it had. Dropping it here is
+    # how a re-render quietly deletes a page's images.
+    banner = (orig_banners or {}).get(sid, '')
+    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
+            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">\u2304</span></summary>'
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, banner, n, html.escape(sec['title']), listen, body)
 
 def fmt_deg(v, hemi):
     return ('%.5f' % abs(v)).rstrip('0').rstrip('.') + '° ' + hemi
@@ -248,8 +258,16 @@ def main(slug):
     b = src.index('</article>', a) + len('</article>')
     orig = src[a:b]
     orig_blocks = {}
+    orig_banners = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
         orig_blocks[m.group(1)] = m.group(2)
+        bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
+        if bm:
+            orig_banners[m.group(1)] = bm.group(0)
+        else:
+            bm = re.search(r'<img[^>]*src="banners/[^"]*"[^>]*>', m.group(2))
+            if bm:
+                orig_banners[m.group(1)] = bm.group(0)
 
     audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
     cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')
@@ -268,7 +286,7 @@ def main(slug):
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
     refs_meta = {str(r['id']): r.get('citation', '') for r in data.get('references', [])}
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta) for i, s in enumerate(data['sections']))
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta, orig_banners) for i, s in enumerate(data['sections']))
     def _ref_li(r):
         cit = html.escape(r.get('citation', ''))
         url = (r.get('url') or '').strip()

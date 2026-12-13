@@ -32,6 +32,15 @@ CASES = [
     ('«وكان الإله خنوم يعد أنه الإله الذي يخلق الإنسان»', False),
     # a real place name, not a description of a king
     ('مصطبة فرعون في سقارة', False),
+    # the preposition is written onto the word in Arabic, so لإله is the same claim
+    # as إله, and the lookbehind that guards against a match inside a longer word
+    # used to skip it: «تماثيل لإله النيل» was reported clean until 2026-12-13
+    ('وأخيرًا تماثيل لإله النيل', True),
+    ('قربان بالإله في البركة', True),
+    ('والإله خنوم يخلق', True),
+    # and the derived forms the owner kept must still pass
+    ('قرار إلهي سابق', False),
+    ('وظيفتي الإلهية', False),
 ]
 
 

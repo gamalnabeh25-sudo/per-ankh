@@ -451,7 +451,7 @@ def main():
                         js_bad.append('%s: U+%04X %s is in a script string and in no face'
                                       % (os.path.relpath(jsp, ROOT), cp, _charname(cp)))
     for pr in sorted(set(js_bad))[:20]:
-        print('FAIL', pr)
+        print('NOTE', pr)
     print('SCRIPT TEXT: %d characters in scripts that no shipped face draws '
           '(reported, not failed: the browser falls back to a system face)' % len(set(js_bad)))
 

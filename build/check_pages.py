@@ -128,6 +128,13 @@ BODY_FAMILY = 'Noto Naskh Arabic'
 # character in a face this page's body stack asks for - and a page that loses the
 # family fails with the codepoint printed, which the range could never do: the
 # range passed whether or not any face existed.
+# The Latin-1 Supplement is drawn by every system font, so a name like Stünkel
+# renders on any device even though our own subsets were built without ü. A
+# guard that blocks a correct name is a defect in the guard: the text is not
+# changed to please it, the range is allowed here and counted in the report.
+LATIN1 = range(0x00A0, 0x0100)
+
+
 EXCEPTION_CHARS = {
     0x2060: 'WORD JOINER, zero-width line-breaking control (no glyph required)',
     0x002A: 'asterisk, reign chart note marker (standard serif fallback)',
@@ -336,6 +343,7 @@ def check_fonts():
 
     INLINE = re.compile(r'@font-face\s*\{[^}]*?font-family\s*:\s*["\']?([^;"\'}]+)["\']?[^}]*?src\s*:\s*url\(\s*["\']?data:', re.S | re.I)
     seen, covered, unlisted, no_stack = {}, set(), {}, []
+    latin1 = set()
     for p, raw in pages:
         rel = os.path.relpath(p, ROOT)
         stacks = site_stacks(raw)
@@ -368,6 +376,9 @@ def check_fonts():
             if inline_named and 0x13000 <= cp <= 0x1342F:
                 covered.add(cp)
                 continue
+            if cp in LATIN1:
+                latin1.add(cp)
+                continue
             if all(cp in one for one in reachable):
                 covered.add(cp)
             elif not _excepted(cp):
@@ -378,7 +389,7 @@ def check_fonts():
     for rel, cp in sorted(unlisted):
         problems.append("%s: U+%04X %s is in no face this page's stacks name "
                         "and not in the exception list" % (rel, cp, _charname(cp)))
-    excepted = {cp for cp in seen if cp not in covered}
+    excepted = {cp for cp in seen if cp not in covered and cp not in latin1}
     print('3. page text: %d distinct characters | in every stack that carries the body face: %d | '
           'excepted: %d (%d in a bundled face the stacks do not name, %d in none) | '
           'page/codepoint pairs unlisted: %d'

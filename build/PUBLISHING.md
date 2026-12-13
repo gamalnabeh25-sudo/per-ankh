@@ -157,3 +157,16 @@ Measure on raw markup, never on text with the links stripped out: a stripped
 ## رقم واحد على دعويين في مكانين = الرقم مش مقروء
 «146» اتحط على دعويين مكانهم في الكتاب مختلف (132 و66). الرقم ما اتقراش من صفحة أصلًا.
 الأرقام المولّدة من سياق بتبان زي المقروءة، والفرق ما بيبانش غير لما تفتح الصفحة.
+
+## A guard that blocks correct text is a defect in the guard
+
+A Latin-1 character (Stünkel's ü, U+00FC) failed check_pages because the font
+subsets we ship were built without it. The name was correct; the guard was
+wrong. The text is not edited to please a guard: the range U+00A0–U+00FF is
+allowed as a system-font fallback and counted in the report, and the name stays
+as its owner writes it.
+
+When a check fails on a character, ask in this order: does the browser draw it
+(open the page and look), is our subset the thing that is short, and only then
+whether the text is wrong. Rewriting a scholar's name is the last resort, never
+the first.

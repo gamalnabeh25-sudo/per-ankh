@@ -247,7 +247,10 @@ def name_the_opinions(src, paragraphs):
             skipped.append((holder, key, 'not found'))
             continue
         head = src[:at]
-        if head.strip() and not re.search(r'[.؟!]\s*$', head):
+        # A badge in brackets may stand between the stop and the sentence
+        # («… تحسم الأمر. (لم يُتحقق منه) يقول إن …»); it is removed later, so it
+        # does not make the sentence a continuation.
+        if head.strip() and not re.search(r'[.؟!]\s*(?:\([^)]{0,40}\)\s*)*$', head):
             skipped.append((holder, key, 'mid-sentence'))
             continue
         src = head + holder + ' ' + src[at:]

@@ -59,8 +59,13 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-stats sup a{color:var(--teal-500);text-decoration:none;font-size:12px}
 .pa-sec{background:var(--ink-800);border:1px solid var(--line-gold);border-radius:14px;margin:12px 0;overflow:hidden}
 .pa-sec[open]{border-color:rgba(198,161,91,.5)}
-.pa-sec-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
-.pa-sec-head::-webkit-details-marker{display:none}
+/* The page's own stylesheet has .acc>summary{padding:0;display:block;line-height:0}
+   for the old banner summaries, and it outranks a single class, so the new header
+   was laid out as a block with no padding: the number sat on top of the title and
+   clipped its first letters. The selector below is specific enough to win, and it
+   names the same element the markup uses. */
+details.pa-sec>summary.pa-sec-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px;line-height:1.35;position:relative}
+details.pa-sec>summary.pa-sec-head::-webkit-details-marker{display:none}
 .pa-sec-n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:13px}
 .pa-sec-t{flex:1;min-width:0;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.15rem,1rem+.6vw,1.6rem);font-weight:700;line-height:1.35}
 .pa-sec-ch{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold-300)}

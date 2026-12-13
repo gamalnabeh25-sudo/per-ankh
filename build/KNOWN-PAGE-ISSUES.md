@@ -111,3 +111,16 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   missing file, and zero pages carry a `refs` button. The `refs-1.mp3` files stay on disk, unlinked.
 - **The check, one pass:** for every `data-s` in the tree, does `audio/<data-s>-1.mp3` exist beside the
   page, and is `<data-s>` a reference section?
+
+## نور الدين: two number kinds in one source, and the sentence decides which
+
+- **Where:** every king page that cites عبد الحليم نور الدين.
+- **What:** his king lists and his running text are numbered differently. The list page in the
+  file is the printed page plus six (file 723 = printed 717, the Eighteenth Dynasty list from
+  Ahmose to Ay; file 717 = printed 711, the Eleventh and Twelfth Dynasty list). His body text is
+  the printed page plus four. One page can carry both kinds, which is why the defect appeared twice.
+- **The rule:** for each number, read the sentence. If it is about an entry in a king list, the
+  number is printed and stays. If it is about the running text, the number is a file page and the
+  printed page is that number minus four. Never subtract from a number whose kind was not read
+  from its sentence, and never subtract twice from a number that was already converted.
+- **What a fix would touch:** the pages' citation numbers only.

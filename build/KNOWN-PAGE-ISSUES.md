@@ -38,3 +38,19 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why not fixed here:** the two branches belong to different work streams; rebasing is the owner's
   call, and the note is the cheap way to make sure it is not missed.
 - **What a fix would touch:** `build/render_king.py` only.
+
+## Before any king page is rebuilt: compare the sources, not the counts
+
+- **Where:** every page rebuilt from `data/kings/<slug>.json`.
+- **What:** the data file can carry more references than the live page and still lose one. On
+  2026-12-13 the rebuilt 045 would have carried five references and dropped محمد بيومي مهران, which
+  supports two explicit claims on the live page («سنوسرت أكبر أبناء أمنمحات الأول بلا ريب» ص108, and
+  «سنوهي عاش في عهد أمنمحات الأول وولده سنوسرت الأول» ص95). A count of references would have passed.
+- **The step, before the render:** list the works named in the live page's reference list, list the
+  works named in the data file's `references`, and name every work present in the first and absent from
+  the second. A page is not rebuilt while one is missing, unless the owner of the content states that
+  the claim it supported is gone from the new text. The comparison is on works, not on item counts, and
+  not on markers: markers can agree with a list and still leave a claim without its source.
+- **Why it is written here and not in a script:** the decision needs a reader who knows what the claim
+  was. A script can print the two lists; it cannot decide whether a missing source lost a claim.
+- **What a fix would touch:** nothing by itself. It gates `python3 build/render_king.py <slug>`.

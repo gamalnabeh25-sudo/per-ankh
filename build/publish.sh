@@ -9,6 +9,7 @@ python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
 python3 build/check_head_integrity.py --baseline build/known_markup_defects.txt >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
+python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
 python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; }

@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""The spoken layer carries no Latin letter. Not few. None.
+
+The audio script is built by build/gen_spoken.py from the same data the page is
+built from, with the page's apparatus removed: catalogue numbers, English book
+titles, quoted English, citation brackets, the editor's notes about what he could
+not check, internal headings. This gate is what makes that promise checkable. It
+fails on:
+
+  * any Latin letter inside a spoken string
+  * a kings page with no spoken file
+  * a section that has a narration but no spoken entry
+
+--source checks the narration fields themselves instead of the spoken files. Run
+it against a tree that has not been converted yet: it must fail, or the gate is
+looking at nothing.
+
+  python3 build/check_spoken.py [--source] [paths...]
+"""
+import glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPOKEN = os.path.join(ROOT, 'data/narration/spoken')
+LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
+# The four shapes the reader named on 2026-12-13, each of which a listener hears as a
+# stumble: a comma before a full stop, a space before punctuation, a dash between two
+# numbers, «1849ق.م» with no space, and a sentence that stops on a function word.
+SHAPES = [
+    ('comma before full stop', re.compile(r'،\s*[.؟!]')),
+    ('space before punctuation', re.compile(r'\s+[.،؛:!؟]')),
+    ('dash between numbers', re.compile(r'\d\s*[–—-]\s*\d')),
+    ('date glued to ق.م', re.compile(r'\dق')),
+    ('ends on a function word', re.compile(r'(?:^|\s)(?:و|من|في|على|عن|إلى|لا|وموقع)\.?\s*$')),
+    ('lone waw', re.compile(r'(?:^|[\s،.])(و)(?=[\s،.]|$)')),
+    ('colon before punctuation', re.compile(r':\s*[،.]')),
+    ('waw then a verb', re.compile(r'(?:^|[\.؟!]\s*)و\s+(?:تقول|يقول|تذكر|يذكر|ترى|يرى|تضع|يضع)')),
+]
+
+
+def kings_files():
+    return sorted(p for p in glob.glob(os.path.join(ROOT, 'data/kings/*.json'))
+                  if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
+
+
+def check_spoken():
+    bad, seen_files, seen_sections = [], 0, 0
+    for p in kings_files():
+        slug = os.path.basename(p)[:-5]
+        d = json.load(open(p, encoding='utf-8'))
+        ids = [s.get('id') for s in d.get('sections') or []
+               if (s.get('narration') or '').strip()
+               and (s.get('id') or '').lower() not in ('refs', 'sources', 'bibliography', 'references')]
+        sp_path = os.path.join(SPOKEN, slug + '.json')
+        if not os.path.exists(sp_path):
+            if ids:
+                bad.append((slug, '-', 'no spoken file'))
+            continue
+        seen_files += 1
+        sp = json.load(open(sp_path, encoding='utf-8'))
+        got = {s.get('id'): s.get('spoken') or '' for s in sp.get('sections') or []}
+        for sid in ids:
+            if sid not in got:
+                bad.append((slug, sid, 'section has no spoken entry'))
+        for sid, text in got.items():
+            seen_sections += 1
+            letters = LATIN.findall(text)
+            if letters:
+                bad.append((slug, sid, 'Latin letter: %s' % ''.join(sorted(set(letters)))))
+            for name, rx in SHAPES:
+                if rx.search(text.strip()):
+                    bad.append((slug, sid, name))
+    return seen_files, seen_sections, bad
+
+
+def check_source(paths):
+    bad, seen = [], 0
+    for p in paths or kings_files():
+        d = json.load(open(p, encoding='utf-8'))
+        slug = os.path.basename(p)[:-5]
+        for s in d.get('sections') or []:
+            nar = s.get('narration') or ''
+            if not nar:
+                continue
+            seen += 1
+            if LATIN.search(nar):
+                bad.append((slug, s.get('id'), 'narration carries Latin'))
+    return seen, bad
+
+
+def main(argv):
+    if '--source' in argv:
+        seen, bad = check_source([a for a in argv if not a.startswith('--')])
+        for slug, sid, why in bad[:20]:
+            print('FAIL %-24s %-8s %s' % (slug, sid, why))
+        print('\n%d narration sections checked, %d carry a Latin letter' % (seen, len(bad)))
+        return 1 if bad else 0
+    files, sections, bad = check_spoken()
+    for slug, sid, why in bad[:20]:
+        print('FAIL %-24s %-8s %s' % (slug, sid, why))
+    print('\n%d spoken files, %d spoken sections checked, %d defects' % (files, sections, len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

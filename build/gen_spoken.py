@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Build the spoken layer: the audio script for a page, with the page's apparatus out.
+
+A page carries things a listener cannot use: catalogue numbers (JE 36143, KV 34),
+English book titles, quoted English sentences, citation brackets, the editor's
+notes about what he could not check, and internal headings. Reading them aloud
+produced clips that opened with «موثق.» or said «المصدر. موسوعة مصر القديمة،
+الجزء الثاني» in a microphone.
+
+So the spoken text is built here, from the same data the page is built from, and
+the page is not touched. The rule this layer exists to satisfy: no Latin letter
+survives into a spoken string. Anything that still has one is reported, not
+guessed at.
+
+  python3 build/gen_spoken.py [--report /path.csv] [--check]
+"""
+import glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'data/narration/spoken')
+MAP = json.load(open('/tmp/name_map.json', encoding='utf-8')) if os.path.exists('/tmp/name_map.json') else {}
+
+LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
+
+# English that shows up inside Arabic sentences: translate it, do not drop it.
+ENGLISH = [
+    (r'most scholars', 'أغلب العلماء'),
+    (r'\bsome scholars\b', 'بعض العلماء'),
+    (r'\bscholars\b', 'العلماء'),
+    (r'\breigned\b', 'حكم'),
+    (r'\blegendary\b', 'أسطوري'),
+    (r'\bbce\b', 'قبل الميلاد'),
+    (r'\bb\.c\.e\.?\b', 'قبل الميلاد'),
+    (r'\bpontoon\b', 'مركبة عائمة'),
+    (r'\btomb of\b', 'مقبرة'),
+    (r'\bmay\b', 'قد'),
+    (r'\bsome\b', 'بعض'),
+    (r'\bmost\b', 'أغلب'),
+    (r'\band\b', 'و'),
+    (r'\bThe\b', ''),
+    (r'\bAncient Egypt\b', 'مصر القديمة'),
+    (r'\bEgypt\b', 'مصر'),
+    (r'\bEgyptian\b', 'المصرية'),
+    (r'\btomb\b', 'المقبرة'),
+    (r'\bSite\b', 'الموقع'),
+    (r'\bWorld History Encyclopedia\b', 'موسوعة تاريخ العالم'),
+]
+
+# Names of sites and databases are subjects in these sentences: «وEBSCO تقول إن…»,
+# «حسب BBC», «يذكر UCL أن…». Deleting them left a verb with no subject, which is
+# worse than a Latin letter because a listener cannot tell something is missing.
+# So each one is replaced with the Arabic the site itself uses for it, and a name
+# with no Arabic form on the site is KEPT AS IT IS and listed for review.
+SITE_AR = {
+    'UCL': 'جامعة لندن',            # the site's own words, 205 times
+    'NMEC': 'المتحف القومي للحضارة المصرية',  # the site's own words, 29 times
+    'Reuters': 'رويترز',            # 3 times
+    'ScanPyramids': 'سكان بيراميدز',  # 2 times
+    'nefershapiland': 'الألماني',   # the page writes «وموقع nefershapiland»
+    'Britannica': 'الموسوعة البريطانية',
+    'World History Encyclopedia': 'موسوعة تاريخ العالم',
+    'Smarthistory': 'سمارتهيستوري',
+    'Smithsonian': 'سميثسونيان',
+    'EBSCO': 'إبسكو',
+    'Nature': 'مجلة نيتشر',
+    'Archaeology': 'مجلة آركيولوجي',
+    'egymonuments': 'موقع الوزارة',
+    'AERA': 'مشروع الآثار',
+    'KIU': 'جامعة كيوتو',
+    'BBC': 'بي بي سي',
+}
+# Apparatus that is a code and never a subject: removed outright.
+APPARATUS = ['PDF', 'OCR', 'UC', 'JE', 'CG', 'EA', 'KV', 'WHE', 'X',
+             'Mouth', 'bulletins', 'ausführliches', 'Verzeichniss', 'Anabase',
+             'Armageddon', 'Ibid', 'op', 'cit', 'No', 'Rec', 'Trav', 'ENiM',
+             'Ka', 'Rev', 'Arch', 'ASAE', 'MDAIK', 'JEA']
+# Codes that are apparatus wherever they stand: a listener gains nothing.
+CODES = re.compile(r'\b(?:[A-Z]{1,3}\s?\.?\s?\d+[A-Za-z]?)\b|(?<![\u0621-\u064a])\b[TUPQ]\b')
+
+ROMAN = {'III': 'الثالث', 'XIV': 'الرابع عشر', 'XXI': 'الحادي والعشرون', 'II': 'الثاني',
+         'IV': 'الرابع', 'V': 'الخامس', 'VI': 'السادس', 'XVIII': 'الثامن عشر'}
+
+# What the editor wrote about his own work: honesty for the reader, not narration.
+# First person only. «لم يظهر عليها إلا خمسة ملوك» is the page's finding, not the
+# editor talking about his own work, and an earlier version of this pattern deleted
+# that whole sentence and left 084-smnds s4c with nothing to say.
+EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
+HEADING = re.compile(r'[^.؟!]{0,40}(?:يستند إلى|ما تقوله المصادر|ما لا نعرفه|المصدر|رأيه)\s*:\s*')
+# A bracketed reference is apparatus however it is written: a page number (ص24), a
+# volume (ج1), a papyrus column and fragment (العمود 7، الشظية 79-80), an English
+# citation. None of it is narration.
+CITATION = re.compile(r'\((?:[^()]*(?:ص|ج|Ibid|No|op\.|cit\.|العمود|الشظية|الأسطر|السطر|اللوح)\s*[\d\u0660-\u0669][^()]*)\)')
+CODE = re.compile(r'\b(?:UC|KV|JE|CG|EA|KIU|CK|MDAIK|ASAE|JEA|GM|SAK|BIFAO|CdE|ZÄS)\s?\.?\s?\d+[A-Za-z]?\b')
+YEAR = re.compile(r'\b(1[0-9]{3})\s?م\b')
+# A date written the way the page writes it: 1849ق.م, 1887–1849ق.م, 1837-1819.
+# The page also writes an alternate reading with a slash: «1152/51–1145/44ق.م».
+# The audio says the range and drops the alternate, and the section goes on the
+# review list, because dropping a reading is a decision a person should see.
+DIG = r'[\d\u0660-\u0669]'
+ALT = r'(?:\s*/\s*(' + DIG + r'{1,4}))?'
+# A date on this site is written 1152/51–1145/44: a range, and inside it an
+# alternate reading for each end. The reader wanted both kept, so the spoken form
+# is «من 1152 إلى 1145 أو 44 قبل الميلاد» -- the slash becomes «أو», the dash
+# becomes «إلى», and no number is spelled out in words.
+BC_MARK = r'\s*(?:ق\.?\s?م\b|قبل\s+الميلاد)'
+RANGE_BC = re.compile(r'(' + DIG + r'{3,4})' + ALT + r'\s*[–—-]\s*(' + DIG + r'{3,4})' + ALT + BC_MARK)
+RANGE = re.compile(r'(' + DIG + r'{3,4})' + ALT + r'\s*[–—-]\s*(' + DIG + r'{3,4})' + ALT + r'(?![\d\u0660-\u0669])')
+SLASH_PAIR = re.compile(r'(' + DIG + r'{3,4})\s*/\s*(' + DIG + r'{1,4})(?![\d\u0660-\u0669])')
+BC_GLUED = re.compile(r'(' + DIG + r'{3,4})' + ALT + BC_MARK)
+BARE_YEAR_PAREN = re.compile(r'\(\s*\d{3,4}\s*\)')
+
+# Named repairs. Each one is a sentence the rules above broke in a way only a
+# reader would notice, and each was reported by the reader before it was added.
+REPAIRS = [
+    (r'إن يعدّونه', 'إنهم يعدّونه'),        # 001-narmr s3: a quoted English subject was removed
+    (r'على موقع\.', 'على موقعها.'),        # 001-narmr s3: the site's name was removed with it
+    (r'\sوموقع\.', '.'),                  # 001-narmr s9
+    (r'الأسرة صفر\.', ' '),                # 001-narmr s3: a heading glued into the text
+    (r'«[^»]{0,60}»\s*:\s*[.،؛]', ' '),   # a label whose quoted English was removed: «…»:. 
+    (r'\s*»\s*:\s*[.،؛]', ' '),
+    (r':\s*[.،؛]', '.'),
+    # «O’Connor» loses its O to the single-letter rule above, because the apostrophe
+    # is not a letter: «’Connor» is what is left. The name is put back whole.
+    (r"[\u2019']?Connor", 'أوكونور'),
+    # «وU16175» loses the code letter and leaves «و 16175»: a catalogue number with a
+    # conjunction in front of it, which is not a sentence.
+    (r'(?:^|\s)و\s+\d{4,6}(?=[\s،.]|$)', ' '),
+]
+# Section ids that are a list of sources, not narration: no audio for them at all.
+NO_AUDIO = ('refs', 'sources', 'bibliography', 'references')
+METRE = re.compile(r'(\d+)\s?م(?![^\s،.؛])')
+
+
+def strip_latin_spans(t):
+    """Quoted or bracketed spans that carry Latin letters are apparatus: drop them."""
+    t = re.sub(r'«[^»]*[A-Za-zÀ-ÖØ-öø-ÿ][^»]*»', ' ', t)
+    t = re.sub(r'\([^()]*[A-Za-zÀ-ÖØ-öø-ÿ][^()]*\)', ' ', t)
+    t = re.sub(r'\[[^\[\]]*[A-Za-zÀ-ÖØ-öø-ÿ][^\[\]]*\]', ' ', t)
+    return t
+
+
+def spell_year(y):
+    digits = ['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة']
+    names = {1: 'ألف', 2: 'ألفان', 3: 'ثلاثة آلاف', 4: 'أربعة آلاف', 5: 'خمسة آلاف'}
+    n = int(y)
+    thousands, rest = divmod(n, 1000)
+    parts = []
+    if thousands == 1:
+        parts.append('ألف')
+    elif thousands == 2:
+        parts.append('ألفان')
+    else:
+        parts.append(names.get(thousands, '%d آلاف' % thousands))
+    hundreds, rest = divmod(rest, 100)
+    if hundreds:
+        parts.append({1: 'مئة', 2: 'مئتان', 3: 'ثلاث مئة', 4: 'أربع مئة',
+                      5: 'خمس مئة', 6: 'ست مئة', 7: 'سبع مئة', 8: 'ثمان مئة', 9: 'تسع مئة'}[hundreds])
+    tens, units = divmod(rest, 10)
+    if tens or units:
+        tens_words = {1: 'عشرة', 2: 'عشرون', 3: 'ثلاثون', 4: 'أربعون', 5: 'خمسون',
+                      6: 'ستون', 7: 'سبعون', 8: 'ثمانون', 9: 'تسعون'}
+        if tens and units:
+            parts.append('%s و%s' % (digits[units], tens_words[tens]))
+        elif tens:
+            parts.append(tens_words[tens])
+        else:
+            parts.append(digits[units])
+    return 'سنة ' + ' و'.join(parts) + ' ميلاديًا'
+
+
+def spoken(text):
+    t = text or ''
+    t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
+    t = CITATION.sub(' ', t)
+    t = strip_latin_spans(t)
+    t = HEADING.sub(' ', t)
+    t = EDITOR.sub(' ', t)
+    t = CODES.sub(' ', t)
+    t = CODE.sub(' ', t)
+    for pat, ar in ENGLISH:
+        t = re.sub(pat, ar, t, flags=re.I)
+    for code in APPARATUS:
+        t = re.sub(r'(?<![A-Za-zÀ-ÿ])' + re.escape(code) + r'(?![A-Za-zÀ-ÿ])', ' ', t)
+    # The same name with a straight apostrophe is the same name.
+    t = re.sub(r"(?<![A-Za-z])O'Connor(?![A-Za-z])", 'أوكونور', t)
+    t = re.sub(r"(?<![A-Za-z])O\u2019Connor(?![A-Za-z])", 'أوكونور', t)
+    # A slash or a bare apostrophe left where a code was removed.
+    t = re.sub(r'\s*/\s*(?=[\s،.]|$)', ' ', t)
+    t = re.sub(r'(?<![\u0621-\u064a\w])[\u2019\'](?![\u0621-\u064a\w])', ' ', t)
+    for latin, ar in sorted(SITE_AR.items(), key=lambda kv: len(kv[0]), reverse=True):
+        t = re.sub(r'(?<![A-Za-zÀ-ÿ])' + re.escape(latin) + r'(?![A-Za-zÀ-ÿ])', ar, t)
+    for latin, ar in sorted(MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        t = re.sub(r'(?<![A-Za-zÀ-ÿ])' + re.escape(latin) + r'(?![A-Za-zÀ-ÿ])', ar, t)
+    # Single letters last: «O’Connor» and «UCL» must be replaced whole first, or the
+    # letter rule eats their first letter and leaves «و أوكونور» behind.
+    t = re.sub(r'(?<![A-Za-zÀ-ÿ])[A-Za-z](?![A-Za-zÀ-ÿ])', ' ', t)
+    for r, ar in ROMAN.items():
+        t = re.sub(r'(?<![A-Za-z])' + r + r'(?![A-Za-z])', ar, t)
+    def _end(num, alt):
+        return '%s أو %s' % (num, alt) if alt else num
+    t = RANGE_BC.sub(lambda m: 'من %s إلى %s قبل الميلاد'
+                     % (_end(m.group(1), m.group(2)), _end(m.group(3), m.group(4))), t)
+    t = BC_GLUED.sub(lambda m: '%s قبل الميلاد' % _end(m.group(1), m.group(2)), t)
+    t = re.sub(r'قبل\s+الميلاد\s+قبل\s+الميلاد', 'قبل الميلاد', t)
+    t = RANGE.sub(lambda m: 'من %s إلى %s'
+                  % (_end(m.group(1), m.group(2)), _end(m.group(3), m.group(4))), t)
+    t = SLASH_PAIR.sub(lambda m: '%s أو %s' % (m.group(1), m.group(2)), t)
+    t = BARE_YEAR_PAREN.sub(' ', t)
+    t = YEAR.sub(lambda m: '%s ميلاديًا' % m.group(1), t)
+    t = METRE.sub(r'\1 مترًا', t)
+    t = re.sub(r'\s+', ' ', t)
+    t = re.sub(r'\s+([.،؛:!؟])', r'\1', t)
+    t = re.sub(r'([.،؛:])\s*\1+', r'\1', t)
+    t = re.sub(r'،\s*([.؟!])', r'\1', t)          # «سليم حسن،.» -> «سليم حسن.»
+    t = re.sub(r'([.؟!])\s*،', r'\1', t)
+    for pat, rep in REPAIRS:
+        t = re.sub(pat, rep, t)
+    t = re.sub(r'\s+([.،؛:!؟])', r'\1', t)
+    t = re.sub(r'^[\s.،؛:!؟»-]+', '', t)
+    t = re.sub(r'[\s،؛:]+$', '', t).strip()
+    return t
+
+
+def build(check_only=False):
+    report, written = [], 0
+    if not check_only:
+        os.makedirs(OUT, exist_ok=True)
+    for p in sorted(glob.glob(os.path.join(ROOT, 'data/kings/*.json'))):
+        if p.endswith(('index.json', 'old-kingdom.json')) or '.images.' in p:
+            continue
+        slug = os.path.basename(p)[:-5]
+        d = json.load(open(p, encoding='utf-8'))
+        sections = []
+        for s in d.get('sections') or []:
+            if (s.get('id') or '').lower() in NO_AUDIO:
+                continue          # a source list is not narration and gets no audio
+            src = s.get('narration') or ' '.join(x.get('text') or '' for x in (s.get('paragraphs') or []))
+            sp = re.sub(r'\s{2,}', ' ', spoken(src)).strip()
+            if not sp:
+                if (src or '').strip():
+                    report.append({'file': slug, 'section': s.get('id'), 'latin_left': '',
+                                   'removed_chars': len(src), 'review': 'empty',
+                                   'spoken': ''})
+                continue
+            latin = LATIN.findall(sp)
+            sections.append({'id': s.get('id'), 'heading': s.get('heading') or s.get('title') or '', 'spoken': sp})
+            # A section worth a human's eye: something was removed from it, or what is
+            # left does not read like a sentence.
+            src_len = len(src)
+            # A section is worth a reader's eye when what is left does not read as a
+            # sentence: a dangling comma before a full stop, a space before a full
+            # stop, a dash between two numbers, «1849ق.م» with no space, a last word
+            # that is a function word, or no closing punctuation at all. Losing
+            # apparatus is expected and is not a defect.
+            # Per section: the source of THIS section carried an alternate reading and
+            # the spoken string does not, so a reading was dropped here.
+            # Both readings are kept now («1152 أو 51»), so a slash in the source is no
+            # longer a reason to review. Only a reading that vanished without a trace is.
+            slash_dropped = bool(re.search(r'\d\s*/\s*\d', src or '')) and ' أو ' not in sp
+            suspicious = slash_dropped or bool(re.search(r'،\s*[.؟!]|\s+[.،]|\d\s*[–—-]\s*\d|\dق|'
+                                        r'(?:^|\s)(?:و|من|في|على|عن|إلى|لا|وموقع)\.?\s*$', sp))
+            if latin or suspicious:
+                report.append({'file': slug, 'section': s.get('id'),
+                               'latin_left': ''.join(sorted(set(latin))),
+                               'removed_chars': src_len - len(sp),
+                               'review': 'yes' if suspicious else '',
+                               'spoken': sp[:200]})
+        if not check_only:
+            json.dump({'slug': slug, 'sections': sections},
+                      open(os.path.join(OUT, slug + '.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+            written += 1
+    return written, report
+
+
+def main(argv):
+    check_only = '--check' in argv
+    written, report = build(check_only)
+    if '--report' in argv:
+        import csv
+        path = argv[argv.index('--report') + 1]
+        with open(path, 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=['file', 'section', 'latin_left', 'removed_chars', 'review', 'spoken'])
+            w.writeheader()
+            w.writerows(report)
+    latin_n = sum(1 for r in report if r['latin_left'])
+    review_n = sum(1 for r in report if r.get('review'))
+    print('%d spoken files %s | %d sections still carrying a Latin letter | %d sections to review'
+          % (written, 'checked' if check_only else 'written', latin_n, review_n))
+    for r in report[:12]:
+        print('   %-24s %-6s %-10s %s' % (r['file'], r['section'], r['latin_left'], r['spoken'][:90]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

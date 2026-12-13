@@ -151,3 +151,68 @@ work of 13 December 2026 and is not caused by it. It is recorded here rather
 than fixed there because the page is under active work by another task; a stray
 closing tag usually renders without a visible symptom, which is what makes it
 worth writing down instead of leaving to be noticed.
+
+## Which king pages the generator cannot rebuild — the one list
+
+Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number was counted from the tree at the moment of writing.
+
+- **`kings/` holds 155 directories. 154 of them are king pages; 1 is a redirect page** (`142-amnmsw`, a `<meta http-equiv="refresh">` to `/kings/074-amnmsh/` with eight words of visible text). A folder in `kings/` is not automatically a king page.
+- **119 of the 154** carry the article block `build/render_king.py` rewrites (`<article class="pa-article"` or `<article>`). **35** do not.
+- **119 of 154 build today = 77.3%.** After the «؟» data patch, all 119 build.
+- **The failure is safe:** a page in the 35 is not written and the code returns 1. Nothing is half-rendered.
+
+### The 35 are two different problems — do not merge them into one number
+
+- **34 pages on the `kp-` template.** The generator finds no article block because the whole template has no generator, not because some pages of it are odd. They are maintained by direct edit: a link, a citation or a badge on them does not come from `data/`. All 34 have a `data/kings/<slug>.json`; the file is simply not what draws the page.
+- **`019-khwfw` — the only page on the generator's own `pa-` template that refuses to build.** Its article is hand-authored and shaped differently from what the renderer expects, so it is the one outlier inside the template that otherwise works.
+
+### Redirect pages in `kings/`
+
+- **`142-amnmsw`** is not a king page: it redirects to `/kings/074-amnmsh/` and exists so an old address still lands. It has no `data/kings/` file and needs none. **It is the only such page in `kings/` today.** It must not be counted in the king-page total, and a future scan that counts directories will count it as one.
+
+### Not in this list
+
+- **017-hwny, 064-akhnatwn, 066-twt-ankh-amwn** have an article block and are rebuildable. They stopped because a paragraph cited a reference the data did not define (the «؟» placeholders). That is a data problem, fixed by `data-question-mark-base-137ec21f`, not a template problem. They were never among the 35.
+
+### What a fix touches
+
+- Any fix in these pages is a **direct edit to the HTML**, plus the same value in `data/` where the field exists — otherwise a later regeneration brings the old state back.
+- **`check_rebuild.py` protects them weakly:** its `bnr` and `details` counters are 0 in the `kp-` template, so it can pass a page that lost content. It was built for the `pa-` pages and should not be read as covering these.
+
+### The list
+
+- `088-taklwt-althany`
+- `107-entf-shtb-ka-ra`
+- `108-st-mrybra`
+- `109-amnmhat-alkhams`
+- `110-amny-qmaw`
+- `112-eywfny`
+- `114-swadg-ka-ra`
+- `115-ngm-eb-ra`
+- `116-amnmhat-ra-nyswnb`
+- `121-snkhn-ra-swadgtw`
+- `122-mr-skhm-ra-end`
+- `123-swahn-ra-snb-myw`
+- `124-nfr-htb-althalth-eykhrnwfrt-skhm-ra-snkh-tawy`
+- `125-swsr-en-ra-byby-ankh`
+- `126-skhm-ra-shd-wast`
+- `127-mr-khbrw-ra`
+- `129-snkht-en-ra-thwt-aa`
+- `130-antf-alkhams`
+- `131-antf-alsads`
+- `132-antf-alsaba`
+- `133-swbk-em-saf-alawl`
+- `134-swbk-em-saf-althany`
+- `135-dghwty`
+- `136-mntwhtb-alsads`
+- `139-smn-ra`
+- `141-entf-althamn-skhm-ra-hr-hr-maat`
+- `146-awsrkwn-althalth`
+- `147-taklwt-althalth`
+- `148-eywbwt-althany`
+- `156-nfrytys-alawl`
+- `157-mwts`
+- `158-bsamwtys`
+- `159-hgr-awkwrys`
+- `160-nfrytys-althany`
+- `019-khwfw` — `pa-` template, the one outlier

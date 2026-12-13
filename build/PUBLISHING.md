@@ -145,3 +145,7 @@ without a link is unfinished. Re-measure before quoting the number:
 
 Measure on raw markup, never on text with the links stripped out: a stripped
 `<a>` leaves a trailing colon behind, which reads like a broken entry and is not.
+
+## إزاحة الصفحات: لا إزاحة واحدة للكتاب
+نور الدين، آثار وحضارة مصر القديمة ج1: الإزاحة −٢ في أول الكتاب، و−٤ في قسم اللغة وقسم الأهرام.
+رقم الصفحة بيتقرا من صفحته على الصورة، مش بيتحوّل بطرح ثابت. أي كتاب مسكان جديد يبدأ بقياس إزاحته في موضعين على الأقل.

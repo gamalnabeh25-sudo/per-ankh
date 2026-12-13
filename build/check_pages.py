@@ -439,11 +439,42 @@ def check_fonts():
     return problems
 
 
+def check_head():
+    """No element that belongs in the body may appear inside <head>.
+
+    An image pass wrote <source> tags into the <head> of 198 pages: the description
+    was cut mid-sentence and the canonical lost its host. A <source> belongs inside
+    a <picture> in the body, so any of them before </head> is a page that shipped
+    broken markup, and this is the check that would have stopped it.
+    """
+    problems = []
+    pages = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
+        if '/.git/' in p:
+            continue
+        raw = open(p, encoding='utf-8', errors='replace').read()
+        end = raw.lower().find('</head>')
+        if end < 0:
+            continue
+        pages += 1
+        head = raw[:end]
+        for tag in ('<source', '<picture', '<img'):
+            if tag in head.lower():
+                problems.append('%s: %s inside <head>' % (os.path.relpath(p, ROOT), tag))
+    print('head: %d pages | body-only elements inside <head>: %d' % (pages, len(problems)))
+    return problems
+
+
 def main():
     # The fonts guard runs on every invocation, not behind a flag. A guard that
     # only runs when somebody remembers to ask for it protects nothing: the
     # pre-push hook and the Vercel build both call this file with no arguments.
     rc = 0
+    head_problems = check_head()
+    for pr in head_problems[:10]:
+        print('FAIL', pr)
+    if head_problems:
+        rc = 1
     if '--no-fonts' in sys.argv:
         print('FONTS GUARD: skipped (--no-fonts)')
     else:

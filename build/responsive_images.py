@@ -185,7 +185,12 @@ def convert_page(rel, dry_run):
                             have.append((derivative_name(src, w), w))
                         have.sort(key=lambda e: e[1])
                         newset = ', '.join('%s %dw' % (u, w) for u, w in have)
-                        start = before.rindex(srcset_m.group(0))
+                        # `before` is a 400-character window ending at the img, not
+                        # the head of the document. The offset has to be turned back
+                        # into an absolute one: using the window index directly wrote
+                        # the <source> into the <head> of 198 pages, and a <source>
+                        # outside a <picture> is markup that belongs nowhere.
+                        start = pos - len(before) + before.rindex(srcset_m.group(0))
                         if not dry_run:
                             html = (html[:start] + '<source type="image/webp" srcset="%s"' % newset
                                     + html[start + len(srcset_m.group(0)):])
@@ -238,6 +243,15 @@ def convert_page(rel, dry_run):
         if not dry_run:
             html = html[:pos] + picture + html[m.end():]
     if dry_run or html == original:
+        return None, stats
+    # The <head> is not this script's business. If any of these passes changed a
+    # byte before </head>, the page is left as it was and reported, because a
+    # broken head is worse than a srcset that is one width short.
+    def head_of(text):
+        i = text.lower().find('</head>')
+        return text[:i] if i >= 0 else ''
+    if head_of(html) != head_of(original):
+        stats['head_changed'] = stats.get('head_changed', 0) + 1
         return None, stats
     return html, stats
 

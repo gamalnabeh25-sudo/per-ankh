@@ -26,3 +26,88 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **Why not fixed:** the image is supplied by the imagery side, not by this build; the aside on the
   page already says imagery is a placeholder until the art arrives.
 - **What a fix would touch:** the hero image file and its `plates/cover.jpg` slot only.
+
+## Merge note: `build/render_king.py` exists on two branches
+
+- **Where:** `build/render_king.py`, on `fix/digital-lab` (commit 0ef6c3f) and on `feat/renderer-art-legend`.
+- **What:** 0ef6c3f changes the citation marker so it sits after the sentence that cites its work
+  instead of at the end of the paragraph (`refs_sup` plus the new `para_text`). A paragraph with one
+  reference is unchanged and no whitespace moves. `feat/renderer-art-legend` carries its own copy of
+  the same file, so it must be rebased on 0ef6c3f before either branch is merged. Merging one over the
+  other without a rebase silently drops one of the two changes.
+- **Why not fixed here:** the two branches belong to different work streams; rebasing is the owner's
+  call, and the note is the cheap way to make sure it is not missed.
+- **What a fix would touch:** `build/render_king.py` only.
+
+## Before any king page is rebuilt: compare the sources, not the counts
+
+- **Where:** every page rebuilt from `data/kings/<slug>.json`.
+- **What:** the data file can carry more references than the live page and still lose one. On
+  2026-12-13 the rebuilt 045 would have carried five references and dropped محمد بيومي مهران, which
+  supports two explicit claims on the live page («سنوسرت أكبر أبناء أمنمحات الأول بلا ريب» ص108, and
+  «سنوهي عاش في عهد أمنمحات الأول وولده سنوسرت الأول» ص95). A count of references would have passed.
+- **The step, before the render:** list the works named in the live page's reference list, list the
+  works named in the data file's `references`, and name every work present in the first and absent from
+  the second. A page is not rebuilt while one is missing, unless the owner of the content states that
+  the claim it supported is gone from the new text. The comparison is on works, not on item counts, and
+  not on markers: markers can agree with a list and still leave a claim without its source.
+- **Why it is written here and not in a script:** the decision needs a reader who knows what the claim
+  was. A script can print the two lists; it cannot decide whether a missing source lost a claim.
+- **What a fix would touch:** nothing by itself. It gates `python3 build/render_king.py <slug>`.
+
+## A key nothing reads is not storage, it is a trap
+
+- **Where:** every file under `data/kings/`.
+- **What:** six files (045, 146, 147, 148, 149, 150) carried a `narration` key inside each paragraph, 88
+  keys in all. `PARA_KEYS` in `build/validate_data.py` does not know the key, every reader takes narration
+  at section level, and `build/render_king.py` emits one listen button per section. So those 88 keys were
+  read by nothing: dead data inside a schema that rejected them. A schema that accepts a key no reader
+  reads is worse than one that refuses it, because the next writer will put text there and expect it to be
+  heard.
+- **The rule:** a new key is added only after something is shown to read it. Until then it is refused, not
+  stored. Narration is now section-level only, and `build/check_narration.py` warns rather than fails: the
+  section text is written for the ear, so it is no longer required to match the paragraphs word for word.
+- **What a fix would touch:** `build/validate_data.py` if a key is ever genuinely added; nothing otherwise.
+
+## A citation is read from its sentence, not from its page
+
+- **Where:** any block of page-number corrections for a source whose pages carry more than one work.
+- **What:** one page of ج4 carries «صالح ص189» and «كتاب الميت ص31» and «حواس ص61». A block built by
+  collecting every page number on a page and attributing it to a single source attributes numbers to
+  whoever did not say them. The number belongs to the work its own sentence names.
+- **The rule:** before a citation block is applied, each line is read from its sentence in the source, not
+  from the page it sits on. A line that changes a number without naming the entry it comes from is not
+  applied.
+
+## A page built by hand is lost at the first re-render
+
+- **Where:** the king pages. 155 of them in the tree, 135 with a `data/kings/<slug>.json`, 20 with none
+  (093–100, 125, 126, 132, 135–138, 142, 157–160).
+- **What:** no page in the tree carries the current renderer's mark: zero pages contain `pa-sec`. 120 are
+  in the older `details.acc` shape and 35 carry neither. Nothing in the repository ties a page to the data
+  file it came from, so no one can say which page a file regenerates. A page rebuilt from a file that is
+  thinner than the page loses text silently — that is what nearly happened to 045 and its مهران claims.
+- **The rule:** every page that is built records the hash of the data file it came from, in the page or in
+  a build log. A page whose origin no one can name is not a documented page.
+- **What a fix would touch:** the renderer (write the hash into the page) and a one-off pass to classify
+  the 20 pages that have no data file.
+
+## A listen button with no file is a silent 404
+
+- **Where:** `kings/002-hwr-aha/index.html` had three disabled listen buttons whose files
+  (`intro-1.mp3`, `s9-1.mp3`, `s10-1.mp3`) are not on the site. The visitor pressed and nothing happened.
+- **What was done:** the three buttons were removed, 939 bytes; the files and the rest of the page are
+  untouched. A button that plays nothing is a visible defect; its absence is a gap that can be filled.
+- **The check that prevents it, one line, to run with every batch:** for every `<audio>` and every
+  `data-s` in the tree, does the file it names exist next to the page?
+
+## The check to run with every batch: does every listen button have its file, and is its section a reference list?
+
+- **Where:** every `kings/*/index.html`.
+- **What:** a `<button class="lbtn" data-s="X">` plays `audio/X-1.mp3`. Two ways it goes wrong: the file is
+  absent (a silent 404), or the section is a reference list, which by standing decision carries no audio.
+- **State after the 2026-12-13 pass:** three buttons with no file removed from 002; the `refs` button
+  removed from 001, 002 and 019, which were the only three that had one. Zero buttons now point at a
+  missing file, and zero pages carry a `refs` button. The `refs-1.mp3` files stay on disk, unlinked.
+- **The check, one pass:** for every `data-s` in the tree, does `audio/<data-s>-1.mp3` exist beside the
+  page, and is `<data-s>` a reference section?

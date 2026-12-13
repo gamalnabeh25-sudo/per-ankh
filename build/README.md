@@ -56,3 +56,24 @@ narration. «أ)» and «ب)» are read as list punctuation, not as unmatched cl
 named this one check_balance.py until 2026-12-13, and the script it named did not
 exist in the tree: a documented check that cannot be run reads like a check that
 passed.
+
+**check_site.py** — the same four checks for every page that is not a king page:
+body text present, structural tags balanced, the owner's banned words, and no
+claim of documented measurements without a source on the page. The king pages
+have their own gate; everything else - the home page first among them - had none.
+
+It runs on the tree and on the live site, and the two answer different questions.
+On the tree it stops a defect before it ships. On the live site it catches what
+shipped anyway, from someone else or from a page that slipped past the gate:
+
+```
+python3 build/check_site.py                 # the tree
+python3 build/check_site.py --live          # every URL in the live sitemap
+python3 build/check_site.py --live --limit 5
+```
+
+Keep it to four checks. A gate that checks everything checks nothing seriously,
+and a gate that reports a defect it invented teaches people to ignore it - the
+first run of the tag check reported 48 pages because it demanded an end tag for
+every `<p>`, and the count it reports now is a count of opening and closing tags
+that cannot be invented.

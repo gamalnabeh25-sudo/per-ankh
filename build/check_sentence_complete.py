@@ -65,7 +65,7 @@ def main(argv):
                 check_text('%s/%s' % (slug, s.get('id')), s.get('spoken') or '', bad)
         what = '%d section(s) in %s' % (checked, os.path.relpath(folder, ROOT))
     for label, why, sentence in bad:
-        print('FAIL %-26s %-46s %s' % (label, why, sentence[:90]))
+        print('FAIL\t%s\t%s\t%s' % (label, why, sentence[:200]))
     print('%s, %d sentence(s) unfit to record' % (what, len(bad)))
     return 1 if bad else 0
 

@@ -159,8 +159,11 @@ FURNITURE = [
      'كل رأي هنا منسوب لصاحبه، ومعه ما يستند إليه، وحدود ما تقوله المصادر عنه.'),
     (r'الأحكام المنسوبة لأسماء[^.]{0,140}?قراءة الصفحة[^.]{0,140}?حقيقة مقررة\.?',
      'والأحكام المنسوبة لأسماء هي أقوالهم، ومقارنتي أنا بين المصادر ليست حقيقة مقررة.'),
-    (r'قراءة الصفحة للمصادر\s*\(ليست حقيقة مقررة\)\s*:',
-     'قراءتي أنا للمصادر، لا حقيقة مقررة:'),
+    # The label this project added on 2026-12-13 is work-talk too: the sentence after
+    # it is content, the label is the page talking about itself. The label goes
+    # and the sentence stays.
+    (r'قراءة الصفحة للمصادر\s*\(ليست حقيقة مقررة\)\s*:\s*', ''),
+    (r'(^|[.،؛!؟]\s*)قراءتي أنا للمصادر، لا حقيقة مقررة\s*:\s*', r'\1'),
     # 150-amyrtayws s9: a note about the printed edition's question mark. Its only
     # content is the page number it points at (ص١١٧), and page numbers are apparatus
     # the layer removes by rule, so the sentence arrives broken: «التي في للمؤلف».

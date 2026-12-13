@@ -67,3 +67,31 @@
     /community/member/  /community/new-discussion/  /community/write/
 
 آخر قياس: 50 مقابل 26 في العشر جميعًا. هذا فحص يدوي لا يعمل في CI، ويُكتب هكذا لا أكثر: النصّ الذي يُنشأ وقت التشغيل غير مُفحوص تلقائيًا، ومن يدّعي غير ذلك يقيس الملفات ويسمّيه صفحة.
+
+## A generator that emits less than the page it replaces is a deletion
+
+A re-render is a comparison of two rendered pages, never of data against data.
+The lost markup is generated, not written, so `git diff` shows a small, tidy
+change and says nothing about the banners, figures or tables that went.
+
+Two rules follow, and both are enforced by `build/check_rebuild.py`:
+
+1. Rebuild a section by replacing only its prose. Take the section markup the
+   page already has, swap its paragraph elements for the paragraphs in the data
+   file, and leave every other element where it is. You are not deciding what to
+   keep; you are deciding what to replace, and the only thing you replace is
+   prose. If a section's paragraphs do not line up one for one with the data,
+   the section is not rebuilt and the build stops with the section's name.
+2. Before any regenerated page is pushed, count on the old page and on the new
+   one: banner images, `<details>` sections, `<img>` elements and the length of
+   the visible text. Banners, sections and images must come out equal. A drop in
+   any of them stops the push and names the page and the count.
+
+Run it as the last step before a push:
+
+    python3 build/render_king.py <slug>
+    python3 build/check_rebuild.py          # every page changed against HEAD
+    python3 build/check_rebuild.py <slug>   # one page
+
+A section left exactly as it was is a safe outcome. A section that lost a table
+is not.

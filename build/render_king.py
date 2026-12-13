@@ -136,33 +136,40 @@ def para_text(text, refs, refs_meta=None):
     return out
 
 def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None, orig_banners=None):
+    """Rebuild one section by replacing its prose and nothing else.
+
+    The old section markup is kept whole: headings, tables, figures, extra
+    images, lists and the reference block all survive by construction. Only the
+    paragraph elements are replaced, by the paragraphs the data file carries. If
+    the two do not line up one for one, the section is not rebuilt at all.
+    """
     sid = sec['id']
-    body = ''
+    old = orig_blocks.get(sid, '')
+    m = re.search(r'</summary>', old)
+    old_body = old[m.end():] if m else old
+    old_body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', old_body)
+
     paras = sec.get('paragraphs') or []
+    body = old_body
     if paras:
-        for p in paras:
-            b = badge_class(p.get('badge'))
-            badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
-            body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
-    if not paras:
-        body = orig_blocks.get(sid, '')
-        body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', body)
-        body = re.sub(r'<img[^>]*src="banners/[^"]*"[^>]*>', '', body)
-    photo = ''
-    num = re.sub(r'\D', '', sid)
-    if num and images:
-        ent = images.get('s%02d' % int(num))
-        if ent and ent.get('file'):
-            f = os.path.basename(ent['file'])
-            if os.path.exists(os.path.join(ROOT, 'kings', slug, 'photos', f)):
-                alt = (sec.get('image_slot') or {}).get('alt') or ent.get('subject_ar') or ''
-                photo = ('<figure class="pa-photo"><img src="photos/%s" alt="%s" loading="lazy" decoding="async" width="%s" height="%s">'
-                         '<a class="pa-photo-i" href="#image-credits" aria-label="sources">i</a></figure>'
-                         % (f, html.escape(alt), ent.get('width') or 1400, ent.get('height') or 933))
-    if sec.get('embed_src'):
-        body = ('<figure class="pa-embed" data-pm="stage" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
-                % (sec.get('embed_ratio', '4 / 3'), html.escape(sec['embed_src']), html.escape(sec.get('embed_title', '')))) + body
-    body = photo + body
+        old_ps = list(re.finditer(r'<p[^>]*>.*?</p>', old_body, re.S))
+        if old_body and len(old_ps) != len(paras):
+            raise SystemExit(
+                'STOP %s section %s: %d paragraphs in the page, %d in the data. '
+                'Not rebuilding this section.' % (slug, sid, len(old_ps), len(paras)))
+        if not old_body:
+            body = ''
+            for p in paras:
+                b = badge_class(p.get('badge'))
+                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
+        else:
+            for mo, p in reversed(list(zip(old_ps, paras))):
+                b = badge_class(p.get('badge'))
+                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                newp = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
+                body = body[:mo.start()] + newp + body[mo.end():]
+
     listen = ''
     # A picture strip and a reference list are not read aloud: the strip carries
     # captions and the list carries citations, so a play button there plays noise.
@@ -174,9 +181,8 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     # how a re-render quietly deletes a page's images.
     banner = (orig_banners or {}).get(sid, '')
     return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
-            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">⌄</span></summary>'
+            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">\u2304</span></summary>'
             '<div class="pa-sec-body">%s%s</div></details>') % (sid, banner, n, html.escape(sec['title']), listen, body)
-
 
 def fmt_deg(v, hemi):
     return ('%.5f' % abs(v)).rstrip('0').rstrip('.') + '° ' + hemi

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Stop a rebuild that ships less than the page it replaces.
+
+A generator that emits less than the page it replaces is not a refactor, it is a
+deletion, and the diff will not show it because the lost markup is generated, not
+written. So compare the rendered page against the rendered page.
+
+    python3 build/check_rebuild.py                 # every page changed against HEAD
+    python3 build/check_rebuild.py 069-rmsys-alawl # named pages
+
+The old page is read from git (HEAD:path) and the new one from disk, then four
+counts are taken on each: banner images, <details> sections, <img> elements and
+the length of the visible text.
+
+banner, details and img must come out equal. A drop in any of them fails the
+check and stops the push, naming the page and the count. The character count is
+reported, and a drop is a warning rather than a failure, because replacing prose
+is allowed to shorten it.
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def counts(html):
+    return {
+        'bnr': len(re.findall(r'class="bnr"', html)),
+        'details': html.count('<details'),
+        'img': html.count('<img'),
+        'chars': len(re.sub(r'<[^>]+>', '', html)),
+    }
+
+
+def committed(path):
+    try:
+        out = subprocess.run(['git', 'show', 'HEAD:%s' % path], cwd=ROOT,
+                             capture_output=True, check=True)
+        return out.stdout.decode('utf-8')
+    except subprocess.CalledProcessError:
+        return None
+
+
+def changed_pages():
+    out = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'kings'],
+                         cwd=ROOT, capture_output=True, check=True)
+    slugs = set()
+    for line in out.stdout.decode('utf-8').splitlines():
+        m = re.match(r'kings/([^/]+)/index\.html$', line)
+        if m:
+            slugs.add(m.group(1))
+    return sorted(slugs)
+
+
+def main(argv):
+    slugs = argv or changed_pages()
+    if not slugs:
+        print('no page changed against HEAD')
+        return 0
+    failures = 0
+    for slug in slugs:
+        path = 'kings/%s/index.html' % slug
+        old = committed(path)
+        if old is None:
+            print('%-24s new page, nothing to compare' % slug)
+            continue
+        new = open(os.path.join(ROOT, path), encoding='utf-8').read()
+        o, n = counts(old), counts(new)
+        drops = {k: (o[k], n[k]) for k in ('bnr', 'details', 'img') if n[k] < o[k]}
+        grown = ' chars %d -> %d' % (o['chars'], n['chars']) if o['chars'] != n['chars'] else ''
+        if drops:
+            failures += 1
+            detail = ', '.join('%s %d -> %d' % (k, v[0], v[1]) for k, v in drops.items())
+            print('FAIL %-24s %s%s' % (slug, detail, grown))
+        else:
+            print('ok   %-24s bnr %d, details %d, img %d%s'
+                  % (slug, n['bnr'], n['details'], n['img'], grown))
+    if failures:
+        print('%d page(s) lose blocks. Push stops here.' % failures)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

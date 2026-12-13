@@ -334,6 +334,7 @@ def check_fonts():
                     out.append(fams)
         return out
 
+    INLINE = re.compile(r'@font-face\s*\{[^}]*?font-family\s*:\s*["\']?([^;"\'}]+)["\']?[^}]*?src\s*:\s*url\(\s*["\']?data:', re.S | re.I)
     seen, covered, unlisted, no_stack = {}, set(), {}, []
     for p, raw in pages:
         rel = os.path.relpath(p, ROOT)
@@ -351,12 +352,22 @@ def check_fonts():
                     # reports a page as uncovered when it is covered.
                     one |= by_family.get(fam.strip().strip('"').strip("'"), set())
                 reachable.append(one)
+        # A face embedded in the page itself as a data URI is a face the page
+        # really has; coverage.txt cannot list a subset built for one page. The
+        # allowance is narrowed to the hieroglyph block, which is what those
+        # subsets carry, so it cannot excuse a missing Arabic body face.
+        inline = {m.group(1).strip().strip('"').strip("'") for m in INLINE.finditer(raw)}
+        inline_named = bool(inline) and any(fam.strip().strip('"').strip("'") in inline
+                                            for fams in stacks for fam in fams)
         text = html.unescape(tags.sub(' ', strip.sub(' ', raw)))
         for ch in text:
             if ch.isspace():
                 continue
             cp = ord(ch)
             seen.setdefault(cp, rel)
+            if inline_named and 0x13000 <= cp <= 0x1342F:
+                covered.add(cp)
+                continue
             if all(cp in one for one in reachable):
                 covered.add(cp)
             elif not _excepted(cp):

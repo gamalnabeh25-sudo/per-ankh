@@ -16,6 +16,16 @@ python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: ch
 python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; }
 python3 build/check_audio_wiring.py --baseline build/known_audio_wiring.txt >/tmp/wiring.out 2>&1 || { echo 'GATE FAIL: check_audio_wiring'; grep '^FAIL' /tmp/wiring.out | head -3; exit 1; }
 python3 build/check_holder_on_page.py >/tmp/holders.out 2>&1 || { echo 'GATE FAIL: check_holder_on_page'; grep '^FAIL' /tmp/holders.out | head -3; exit 1; }
+# Readability: every text run on the pages this push changes must be readable, judged
+# by contrast against the colour actually painted behind it. Scoped to the changed
+# pages so the gate stays seconds: a full-site scan is 155 pages at about 3.5s each.
+# The gate is 2:1, not 4.5:1 -- the reference links sit at 3.5-4.2 on the brand
+# colours and the owner ruled those stay. Under 2:1 is text a visitor cannot read.
+CHANGED_HTML=$(git diff --name-only origin/main..HEAD -- '*.html' 2>/dev/null | grep -E '/index\.html$' | head -40 || true)
+if [ -n "$CHANGED_HTML" ]; then
+  python3 build/check_contrast.py $CHANGED_HTML --fail-under=2 >/tmp/contrast.out 2>&1 || {
+    echo 'GATE FAIL: check_contrast'; grep -E 'under 2:1 = [1-9]' /tmp/contrast.out | head -3; exit 1; }
+fi
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
 echo 'GATES PASS'

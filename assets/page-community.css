@@ -88,3 +88,25 @@
 .flag.flag a,
 .pal.pal a,
 .egmap.egmap a { color: #6b4400; }
+
+/* The .acc template (the architecture page and the king pages built on it) puts the
+   whole card on cream (#f6ecd4) and then inherits the dark theme's ink: the chart
+   notes sat at 1.9:1. Everything inside the card body gets the card's own ink.
+   Badges (.bdg/.wc) are left exactly as they are: they are pills with their own
+   backgrounds and some of them carry dark text on a light pill. */
+.acc:not(.pa-sec)>summary { color: #2a2013; }
+.acc>.body p,
+.acc>.body li,
+.acc>.body b,
+.acc>.body small,
+.acc>.body .note,
+.acc>.body .soon,
+.acc>.body span:not(.bdg):not(.wc),
+.acc>.body div { color: #2a2013; }
+.acc>.body svg text { fill: #2a2013; }
+.acc>.body a { color: #6b4400; }
+
+/* The red-flag note (.flag) is cream too, and its body text and its bold label were
+   the dark theme's light ink: 1.02:1 on 58 pages. */
+.flag.flag { color: #2b2113; }
+.flag.flag b { color: #c8402b; }

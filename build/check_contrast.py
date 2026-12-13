@@ -46,8 +46,12 @@ for(var i=0;i<els.length;i++){
   if(own.length<2) continue;
   var cs=getComputedStyle(e);
   if(cs.visibility==='hidden'||cs.display==='none') continue;
+  // A hidden copy of the same text (a mobile variant inside a display:none parent,
+  // a collapsed section) is not what a visitor sees. Measure what is rendered.
+  if(!e.getClientRects().length){unmeasured++;continue;}
   var op=parseFloat(cs.opacity); if(op===0) continue;
-  var fg=parse(cs.color);
+  var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
+  var fg=parse(isSvg?(cs.fill||cs.color):cs.color);
   var fill=cs.webkitTextFillColor||'';
   if(!fg||fg[3]===0) {unmeasured++;continue;}
   if(fill && /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(fill)) {unmeasured++;continue;}
@@ -59,6 +63,7 @@ for(var i=0;i<els.length;i++){
     var sec=(e.closest('details[id]')||{}).id||'';
     out.push({sec:sec,tag:e.tagName,cls:String(e.className||'').slice(0,40),
               ratio:Math.round(r*100)/100,fg:cs.color,bg:'rgb('+bg.join(',')+')',
+              dbg:(isSvg?('fill='+cs.fill+' lumFg='+lum(fg).toFixed(3)+' lumBg='+lum(bg).toFixed(3)):''),
               text:own.slice(0,60)});
   }
 }
@@ -72,9 +77,11 @@ document.title='R='+JSON.stringify({seen:seen,unmeasured:unmeasured,bad:out.leng
 def check(page):
     html = open(page, encoding='utf-8', errors='replace').read()
     d = os.path.dirname(page) or '.'
-    probe = os.path.join(d, '_contrast_probe.html')
+    import uuid
+    name = '_contrast_probe_%s.html' % uuid.uuid4().hex[:8]
+    probe = os.path.join(d, name)
     open(probe, 'w', encoding='utf-8').write(html.replace('</body>', JS + '</body>', 1))
-    url = 'http://127.0.0.1:%d/%s/_contrast_probe.html' % (PORT, d)
+    url = 'http://127.0.0.1:%d/%s/%s' % (PORT, d, name)
     r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                         '--virtual-time-budget=5000', '--window-size=1200,900',
                         '--dump-dom', url], capture_output=True, text=True)
@@ -84,6 +91,10 @@ def check(page):
 
 
 def main(argv):
+    fail_under = THRESHOLD
+    for a in argv:
+        if a.startswith('--fail-under='):
+            fail_under = float(a.split('=', 1)[1])
     if '--all' in argv:
         pages = sorted(p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
                        if '/node_modules/' not in p and '/.git/' not in p)
@@ -93,6 +104,7 @@ def main(argv):
                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     total_bad = 0
+    failing = 0
     try:
         for p in pages:
             res = check(p)
@@ -102,6 +114,13 @@ def main(argv):
                 continue
             total_bad += res['bad']
             b = res.get('bands', {})
+            if fail_under >= 4.5:
+                over = res['bad']
+            elif fail_under >= 3:
+                over = b.get('under2', 0) + b.get('from2to3', 0)
+            else:
+                over = b.get('under2', 0)
+            failing += over
             print('%-46s %3d measured, %3d unmeasurable, below %.1f:1 = %3d '
                   '(under 2:1 = %d, 2-3 = %d, 3-4.5 = %d)'
                   % (rel, res['seen'], res.get('unmeasured', 0), THRESHOLD, res['bad'],
@@ -111,8 +130,9 @@ def main(argv):
                       % (o['sec'] or '-', o['ratio'], o['tag'], o['cls'], o['fg'], o['text']))
     finally:
         srv.terminate()
-    print('TOTAL unreadable text runs: %d' % total_bad)
-    return 1 if total_bad else 0
+    print('TOTAL below %.1f:1 = %d, below the gate (%.1f:1) = %d'
+          % (THRESHOLD, total_bad, fail_under, failing))
+    return 1 if failing else 0
 
 
 if __name__ == '__main__':

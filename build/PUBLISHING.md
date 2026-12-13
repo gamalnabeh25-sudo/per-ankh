@@ -170,3 +170,28 @@ When a check fails on a character, ask in this order: does the browser draw it
 (open the page and look), is our subset the thing that is short, and only then
 whether the text is wrong. Rewriting a scholar's name is the last resort, never
 the first.
+
+## Rules learned the hard way
+
+**The text layer locates the words; the number is read from the image.** The OCR layer said
+«١٤ كم» where the page prints ٤٥ كم, and «١٩٨١» where it prints ١٨٩٣. The error is in the
+digit, so it passes every text check and only the image catches it. No exceptions.
+
+**A guard that is right can still be explained wrong.** The reference scan said twenty list
+entries are cited by no text, and that was true; the reading that followed, that six of them
+held two sources merged into one entry, came from a truncated 120-character window that ran
+past `</li>` into the next entry. Every one of the twenty is a single clean source. A
+convincing number with a wrong explanation is as dangerous as a wrong number.
+
+**An overflow check must read body.scrollWidth as well as documentElement.scrollWidth, and
+must not hide the scrollbar.** documentElement read 375 on nine /eras/ pages that were
+scrolling sideways by 11px, and a browser started with --hide-scrollbars reported zero
+overflow on all 287 pages. Prove any such checker with a 2000px element before trusting it.
+
+**Disable the browser cache when measuring a stylesheet change.** The first reading after
+appending rules to /assets/fonts.css said nothing had applied; the rules were live and the
+profile was serving a cached copy.
+
+**A file you edit is not always the file the page reads**, and a gate line in publish.sh is
+not a gate until its script is committed: check_header_blocks sat in publish.sh for two
+commits while the script itself was never added, so a fresh clone could not run the build.

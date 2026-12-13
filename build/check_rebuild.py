@@ -34,6 +34,10 @@ def counts(html):
     }
 
 
+def section_ids(html):
+    return set(re.findall(r'<details[^>]*id="([a-z0-9-]+)"', html))
+
+
 def committed(path):
     try:
         out = subprocess.run(['git', 'show', 'HEAD:%s' % path], cwd=ROOT,
@@ -69,10 +73,17 @@ def main(argv):
         new = open(os.path.join(ROOT, path), encoding='utf-8').read()
         o, n = counts(old), counts(new)
         drops = {k: (o[k], n[k]) for k in ('bnr', 'details', 'img') if n[k] < o[k]}
+        # a page can keep every image and still lose a section: the four counts
+        # would pass and the page would be broken
+        lost = sorted(section_ids(old) - section_ids(new))
+        if lost:
+            drops['sections'] = (len(section_ids(old)), len(lost))
         grown = ' chars %d -> %d' % (o['chars'], n['chars']) if o['chars'] != n['chars'] else ''
         if drops:
             failures += 1
-            detail = ', '.join('%s %d -> %d' % (k, v[0], v[1]) for k, v in drops.items())
+            detail = ', '.join(
+                ('sections: %s gone' % ', '.join(lost)) if k == 'sections'
+                else '%s %d -> %d' % (k, v[0], v[1]) for k, v in drops.items())
             print('FAIL %-24s %s%s' % (slug, detail, grown))
         else:
             print('ok   %-24s bnr %d, details %d, img %d%s'

@@ -41,3 +41,18 @@
    the browser default (Times New Roman) and drawing a box. Naming the face on the
    span itself does not depend on what the surrounding page happens to set. */
 .pa-mark span,.pa-mark>span{font-family:"PAHiero","Noto Naskh Arabic",serif}
+
+/* Contrast and one legacy duplicate, measured on the live DOM.
+   .oth b 11 pages: rgb(122,82,0) on rgb(35,38,35) was 2.21:1, now 7.94:1.
+   .pgb sup.cn a 45 pages: rgb(138,90,0) on rgb(235,217,181) was 4.27:1, now 4.89:1.
+   .flag b 55 pages: rgb(200,64,43) on rgb(253,230,194) was 4.09:1, now 4.75:1.
+   The last rule drops the old listen button wherever the modern one is present. */
+.oth b{color:rgb(226,180,87)!important}
+.pgb sup.cn a{color:rgb(126,82,0)!important}
+.flag b{color:rgb(186,54,34)!important}
+details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:none!important}
+
+/* /architecture/: a panel whose banner picture never loaded showed a 615px black box
+   (237 at 390). The live selector is .acc>summary .bnr, so a bare .bnr loses; !important
+   is what makes this apply. Height and page length are unchanged. */
+.bnr{background:radial-gradient(ellipse at 50% 30%,#4a3210,#14100a 70%)!important}

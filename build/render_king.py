@@ -90,6 +90,34 @@ def badge_class(b):
 REF_HREF = {}
 
 
+
+def replace_element(html, open_tag, tag, new_html):
+    """Replace the first <tag> block with new_html, counting nesting.
+
+    Inserting beside or inside the old block leaves two blocks, which is how the
+    stats and the reference list came out doubled. The element is found by depth
+    and replaced whole.
+    """
+    i0 = html.find(open_tag)
+    if i0 < 0:
+        return html
+    open_re = '<' + tag
+    close = '</' + tag + '>'
+    depth, j = 0, i0
+    while j < len(html):
+        if html.startswith(open_re, j):
+            depth += 1
+            j += len(open_re)
+        elif html.startswith(close, j):
+            depth -= 1
+            j += len(close)
+            if depth == 0:
+                return html[:i0] + new_html + html[j:]
+        else:
+            j += 1
+    return html
+
+
 def refs_sup(refs):
     if not refs: return ''
     out = ''
@@ -333,20 +361,7 @@ def main(slug):
             if stats_html_old:
                 # the data supplies the block, so the page's own copy is removed
                 # rather than kept beside it: two stats blocks is one too many
-                i0 = page_hero.find('<div class="stats">')
-                if i0 >= 0:
-                    depth, j = 0, i0
-                    while j < len(page_hero):
-                        if page_hero.startswith('<div', j):
-                            depth += 1; j += 4
-                        elif page_hero.startswith('</div>', j):
-                            depth -= 1; j += 6
-                            if depth == 0: break
-                        else:
-                            j += 1
-                    page_hero = page_hero[:i0] + stats_html_old + page_hero[j:]
-                else:
-                    page_hero = page_hero.replace('</header>', stats_html_old + '</header>', 1)
+                page_hero = replace_element(page_hero, '<div class="stats">', 'div', stats_html_old)
             hero = page_hero
     if old_hero_art and 'pa-hero-art' in hero:
         hero = re.sub(r'<figure class="pa-hero-art">.*?</figure>', lambda _m: old_hero_art, hero, count=1, flags=re.S)
@@ -363,6 +378,8 @@ def main(slug):
     body_sections = [x for x in data['sections'] if x['id'] != 'voices']
     secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta, orig_banners)
                    for i, s in enumerate(body_sections))
+    if old_template and stats_html_old:
+        secs = replace_element(secs, '<div class="stats">', 'div', stats_html_old)
     if voices and '<div class="oth"' not in secs:
         vhtml = ('<div class="oth"><b>أصوات أخرى (مضاف، كل رأي باسم صاحبه)</b><ul>%s</ul></div>'
                  % ''.join('<li>%s</li>' % para_text(p['text'], p.get('refs'), refs_meta)
@@ -399,10 +416,15 @@ def main(slug):
             for r in data.get('references') or [])
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
     if old_template:
-        # one list, in the position the page gives it: the old one goes
-        secs = re.sub(r'(<details class="acc[^"]*" id="refs"[^>]*>.*?)(<ol[^>]*>.*?</ol>)',
-                      lambda m: m.group(1) + '<ol style="list-style:none;padding:0">' + refs + '</ol>',
-                      secs, count=1, flags=re.S)
+        # the page keeps its own references section, so the generated one is not
+        # added beside it: one list, in the position the page gives it
+        refs_block = ''
+        # the old list goes, and the data's takes its place
+        m_refs = re.search(r'<details class="acc[^"]*" id="refs"[^>]*>.*?</details>', secs, re.S)
+        if m_refs:
+            block = replace_element(m_refs.group(0), '<ol', 'ol',
+                                    '<ol style="list-style:none;padding:0">' + refs + '</ol>')
+            secs = secs[:m_refs.start()] + block + secs[m_refs.end():]
 
     credits = ''
     if images:

@@ -124,11 +124,7 @@
   function draw() {
     if (state.drawn) return;
     state.drawn = true;
-    /* الصوت: الشارة في شريط الاستماع الظاهر أعلى الصفحة، وفي المشغّل أيضًا */
-    var bar = document.querySelector('.pa-listen') || document.querySelector('.tools');
-    if (bar && !bar.querySelector('.pa-gate-chip')) bar.appendChild(chip(true));
-    var player = document.getElementById('pl');
-    if (player && !player.querySelector('.pa-gate-chip')) player.appendChild(chip(true));
+    /* لا شارة «للمسجلين» على شريط الاستماع ولا في المشغّل: الصوت مفتوح. */
   }
 
   function apply() {
@@ -139,17 +135,9 @@
     if (state.known) document.dispatchEvent(new CustomEvent('perankh:gate'));
   }
 
-  /* الصوت ميزة للمسجلين: الزائر المؤكد يُحوَّل إلى إنشاء الحساب قبل التشغيل. */
-  document.addEventListener('click', function (e) {
-    if (!state.known || state.member) return;
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var hit = t.closest('.lbtn, #pp');
-    if (!hit) return;
-    e.preventDefault();
-    e.stopPropagation();
-    location.href = '/?account=1';
-  }, true);
+  /* الصوت مفتوح للزائر غير المسجل: التعليق جزء من محتوى الصفحة، لا ميزة أعضاء.
+     البوابة باقية على الأقسام الأربعة (المعمل الرقمي، المعمل التفاعلي، أكاديمية بر عنخ،
+     أكاديمية الهيروغليفية) وعلى نقاط الاختبارات، وليس على الاستماع. */
 
   function awardQuiz(correct, total) {
     if (!state.member) return false;

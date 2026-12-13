@@ -77,6 +77,7 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-photo-i{position:absolute;inset-inline-end:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.72);border:1px solid var(--line-gold);color:var(--gold-300);font-size:13px;text-decoration:none}
 .pa-info{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-gold);background:transparent;color:var(--gold-300);opacity:.45;cursor:pointer;font-size:14px}
 .pa-info:hover,.pa-info:focus{opacity:1}
+@media(max-width:700px){.pa-article{display:flex;flex-direction:column}.pa-tools{order:1}.pa-hero{order:2}.legend{order:3}.pa-article-wrap{order:4}.pa-credits{order:5}}
 @media(min-width:768px){.pa-hero{grid-template-columns:minmax(280px,44%) 1fr;padding:32px}.pa-hero-art img{max-width:480px}}
 @media(min-width:1024px){.pa-main{display:grid;grid-template-columns:1fr minmax(0,1080px) 1fr}.pa-hero,.pa-credits{grid-column:1/-1}.pa-article-wrap{grid-column:2;max-width:760px}}
 @media(min-width:1280px){.pa-hero,.pa-credits{padding-inline:40px}}
@@ -109,6 +110,12 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
         body = re.sub(r'<img[^>]*src="banners/[^"]*"[^>]*>', '', body)
     photo = ''
     num = re.sub(r'\D', '', sid)
+    banner = ''
+    if num:
+        for cand in ('banners/b%02d.jpg' % int(num), 'banners/b%d.jpg' % int(num)):
+            if os.path.exists(os.path.join(ROOT, 'kings', slug, cand)):
+                banner = '<img class="pa-plate" src="%s" alt="" width="1000" height="667">' % cand
+                break
     if num and images:
         ent = images.get('s%02d' % int(num))
         if ent and ent.get('file'):
@@ -121,7 +128,7 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
     if sec.get('embed_src'):
         body = ('<figure class="pa-embed" data-pm="stage" style="--ar:%s"><iframe src="%s" title="%s" loading="lazy" allow="fullscreen"></iframe></figure>'
                 % (sec.get('embed_ratio', '4 / 3'), html.escape(sec['embed_src']), html.escape(sec.get('embed_title', '')))) + body
-    body = photo + body
+    body = banner + photo + body
     listen = ''
     if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
@@ -209,8 +216,13 @@ def main(slug):
         orig_blocks[m.group(1)] = m.group(2)
 
     audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
-    cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')
-    cover_rel = 'plates/cover.jpg' if os.path.exists(cover) else ''
+    # the pages keep their plate under banners/, and the renderer only looked in
+    # plates/, so every rebuilt page came out with no plate at all
+    cover_rel = ''
+    for cand in ('plates/cover.jpg', 'banners/cover_b.jpg', 'banners/cover.webp', 'banners/cover.jpg'):
+        if os.path.exists(os.path.join(ROOT, 'kings', slug, cand)):
+            cover_rel = cand
+            break
 
     stats = data.get('stats') or []
     stats_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (html.escape(s['label']), html.escape(s['value'])) for s in stats)
@@ -256,8 +268,12 @@ def main(slug):
     tools = ('<div class="pa-tools"><button id="all" type="button">فتح الكل</button>'
             '<button id="none" type="button">إغلاق الكل</button></div>'
             )
+    legend = ('<div class="legend" role="note"><b>دليل العلامات في الصفحة</b>'
+              '<div class="row"><span class="bdg v">موثّق</span><span>مذكور في مصدر مرقّم يمكن فتحه من قسم المراجع.</span></div>'
+              '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
+              '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>الصفحة تذكر أنه من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     mcard = map_card(slug, data)
-    article = '<article class="pa-article">' + tools + hero + '<div class="pa-article-wrap">' + secs + mcard + refs_block + '</div>' + credits + '</article>'
+    article = '<article class="pa-article">' + tools + legend + hero + '<div class="pa-article-wrap">' + secs + mcard + refs_block + '</div>' + credits + '</article>'
     out = src[:a] + article + src[b:]
     if 'id="pa-standard"' in out:
         out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)

@@ -74,9 +74,14 @@ def guard_ranges(home_html):
     return ranges
 
 
-def widths_for(natural):
+def widths_for(natural, byte_size=0):
+    # Small by width is not the same as small by weight. Narmer_Macehead.png is
+    # 363px wide and 286 KB because it is a photograph stored as PNG: at the width
+    # the page draws it, WebP is a fraction of the bytes, and the width rule alone
+    # left it alone on the grounds that there was nothing to win.
+    heavy = byte_size > 80000
     if natural <= 480:
-        return []
+        return [natural] if heavy else []
     if natural <= 760:
         return [natural]
     return sorted({720, min(natural, 1000)})
@@ -162,7 +167,7 @@ def convert_page(rel, dry_run):
                 natural = probe.size[0]
         except Exception:
             continue
-        widths = widths_for(natural)
+        widths = widths_for(natural, os.path.getsize(fspath))
         if not widths:
             stats['skipped_small'] += 1
             continue

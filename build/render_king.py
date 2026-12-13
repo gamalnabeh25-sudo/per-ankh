@@ -17,6 +17,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # already the heaviest on the site. A rotated border costs nothing per section.
 CHEV = ''
 
+# How many sections ship inside the first document. The rest keep their header
+# and fetch their body when the reader opens them, one small file each.
+INLINE_SECTIONS = 5
+
+LAZY_JS = ('<script>(function(){function load(d){var b=d.querySelector(".pa-sec-body"),src=d.getAttribute("data-src");'
+           'if(!src||b.getAttribute("data-loaded"))return;b.textContent="…";'
+           'fetch(src).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){'
+           'b.innerHTML=t;b.setAttribute("data-loaded","1")}).catch(function(){'
+           'b.textContent="تعذّر تحميل هذا القسم. أعد فتحه للمحاولة مرة أخرى."})}'
+           'document.addEventListener("toggle",function(e){var d=e.target;'
+           'if(d&&d.tagName==="DETAILS"&&d.open&&d.hasAttribute("data-src"))load(d)},true)})();</script>')
+
 CSS = """
 :root{--ink-900:#050C14;--ink-800:#08131F;--ink-700:#0C1B29;--ink-600:#12283A;
 --gold-100:#F2E0B4;--gold-300:#D9BC80;--gold-500:#C6A15B;--gold-700:#8A6B32;--gold-900:#4A3A1B;
@@ -104,7 +116,7 @@ def refs_sup(refs):
         out += '<a href="#%s">[%s]</a>' % (rid, label)
     return '<sup>' + out + '</sup>'
 
-def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
+def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', lazy=False):
     sid = sec['id']
     body = ''
     paras = sec.get('paragraphs') or []
@@ -142,9 +154,15 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug=''):
     if audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
-    return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
+    head = ('<details class="acc pa-sec" id="%s"%s><summary class="pa-sec-head"><span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, n, html.escape(sec['title']), CHEV, listen, body)
+            % (sid, '' if not lazy else ' data-src="sections/%s.html"' % sid, n, html.escape(sec['title']), CHEV))
+    if lazy:
+        # the header ships, the prose does not: a 74-section page is 344 KB of
+        # HTML that a phone on a slow line spends twenty seconds on, and the
+        # reader needs the first screen, not the whole chapter
+        return head + '<div class="pa-sec-body"></div></details>', listen + body
+    return head + '<div class="pa-sec-body">%s%s</div></details>' % (listen, body), None
 
 
 def fmt_deg(v, hemi):
@@ -245,7 +263,23 @@ def main(slug):
 
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug) for i, s in enumerate(data['sections']))
+    frag_dir = os.path.join(ROOT, 'kings', slug, 'sections')
+    if os.path.isdir(frag_dir):
+        for f in os.listdir(frag_dir):
+            if f.endswith('.html'):
+                os.remove(os.path.join(frag_dir, f))
+    secs = ''
+    lazy_count = 0
+    for i, s in enumerate(data['sections']):
+        lazy = i >= INLINE_SECTIONS
+        html_sec, frag = render_section(i + 1, s, orig_blocks, audio_dir, images, slug, lazy=lazy)
+        secs += html_sec
+        if frag is not None:
+            os.makedirs(frag_dir, exist_ok=True)
+            open(os.path.join(frag_dir, '%s.html' % s['id']), 'w', encoding='utf-8').write(frag)
+            lazy_count += 1
+    if lazy_count:
+        secs += LAZY_JS
     def _ref_li(r):
         cit = html.escape(r.get('citation', ''))
         url = (r.get('url') or '').strip()

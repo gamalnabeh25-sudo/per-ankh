@@ -85,13 +85,46 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 def badge_class(b):
     return {'موثّق':'v','محل خلاف':'d','لم يُتحقق منه':'u'}.get(b or '','')
 
+# id -> the anchor the page already gives that reference, so a marker points at
+# the id the page has rather than at a number nobody can find on it
+REF_HREF = {}
+
+
+
+def replace_element(html, open_tag, tag, new_html):
+    """Replace the first <tag> block with new_html, counting nesting.
+
+    Inserting beside or inside the old block leaves two blocks, which is how the
+    stats and the reference list came out doubled. The element is found by depth
+    and replaced whole.
+    """
+    i0 = html.find(open_tag)
+    if i0 < 0:
+        return html
+    open_re = '<' + tag
+    close = '</' + tag + '>'
+    depth, j = 0, i0
+    while j < len(html):
+        if html.startswith(open_re, j):
+            depth += 1
+            j += len(open_re)
+        elif html.startswith(close, j):
+            depth -= 1
+            j += len(close)
+            if depth == 0:
+                return html[:i0] + new_html + html[j:]
+        else:
+            j += 1
+    return html
+
+
 def refs_sup(refs):
     if not refs: return ''
     out = ''
     for r in refs:
         rid = str(r)
         label = rid[1:] if rid.startswith('r') else rid
-        out += '<a href="#%s">[%s]</a>' % (rid, label)
+        out += '<a href="#%s">[%s]</a>' % (REF_HREF.get(rid, rid), label)
     return '<sup>' + out + '</sup>'
 
 def _author_key(citation):
@@ -153,7 +186,9 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     body = old_body
     if paras:
         old_ps = list(re.finditer(r'<p(?:\s[^>]*)?>.*?</p>', old_body, re.S))
-        if old_body and len(old_ps) != len(paras):
+        if old_body and len(paras) < len(old_ps):
+            # the data is thinner than the page: rebuilding would delete prose the
+            # page has and the data never carried
             raise SystemExit(
                 'STOP %s section %s: %d paragraphs in the page, %d in the data. '
                 'Not rebuilding this section.' % (slug, sid, len(old_ps), len(paras)))
@@ -169,11 +204,22 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
                 badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
                 newp = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
                 body = body[:mo.start()] + newp + body[mo.end():]
+            # the data carries more prose than the page did: the extra paragraphs go
+            # after the last one, which is the page gaining what it was missing
+            for p in paras[len(old_ps):]:
+                b = badge_class(p.get('badge'))
+                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                extra = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
+                at = (body.rfind('</p>') + 4) if old_ps else len(body)
+                body = body[:at] + extra + body[at:]
 
     listen = ''
+    # The old pages carry their own player, inside the body, where it belongs. A
+    # second one beside the body is how a re-render doubles a control.
+    page_has_player = ('data-s="%s"' % sid) in body
     # A picture strip and a reference list are not read aloud: the strip carries
     # captions and the list carries citations, so a play button there plays noise.
-    if sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
+    if not page_has_player and sid not in ('gal', 'refs') and audio_dir and os.path.exists(os.path.join(audio_dir, '%s-1.mp3' % sid)):
         listen = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
                   '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (sid, html.escape(sec['title'])))
     # The banner the page already carries belongs inside the summary, before the
@@ -256,25 +302,43 @@ def main(slug):
     else:
         raise SystemExit('no article block found')
     b = src.index('</article>', a) + len('</article>')
+    # The pages come in two shapes. The older ones carry a hero header and a stats
+    # div inside it; the newer ones use the pa- classes. The page being replaced
+    # decides which one it gets, because the page is the standard.
+    old_template = '<header class="hero"' in src or '<div class="stats"' in src
+
     orig = src[a:b]
     orig_blocks = {}
     orig_banners = {}
     for m in re.finditer(r'<details class="acc[^"]*" id="([^"]+)">(.*?)</details>', orig, re.S):
         orig_blocks[m.group(1)] = m.group(2)
+    # The banners are read from both shapes: the old pages put one in the body,
+    # the pages already rendered put one in the summary. A page that is read back
+    # in only one shape loses every picture it has.
+    for m in re.finditer(r'<details class="acc[^"]*"[^>]*id="([^"]+)"[^>]*>(.*?)</details>', orig, re.S):
         bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
-        if bm:
-            orig_banners[m.group(1)] = bm.group(0)
-        else:
+        if not bm:
             bm = re.search(r'<img[^>]*src="banners/[^"]*"[^>]*>', m.group(2))
-            if bm:
-                orig_banners[m.group(1)] = bm.group(0)
+        if bm and m.group(1) not in orig_banners:
+            orig_banners[m.group(1)] = bm.group(0)
 
     audio_dir = os.path.join(ROOT, 'kings', slug, 'audio')
     cover = os.path.join(ROOT, 'kings', slug, 'plates', 'cover.jpg')
     cover_rel = 'plates/cover.jpg' if os.path.exists(cover) else ''
 
+    REF_HREF.clear()
+    REF_HREF.update({str(r.get('id')): (r.get('anchor') or str(r.get('id')))
+                     for r in data.get('references') or []})
     stats = data.get('stats') or []
     stats_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (html.escape(s['label']), html.escape(s['value'])) for s in stats)
+    stats_html_old = ''.join(
+        '<div class="stat"><b>%s</b><span>%s%s</span></div>' % (
+            html.escape(s['label']), html.escape(s['value']),
+            ('<sup>' + ''.join('<a href="#%s">[%s]</a>' % (
+                REF_HREF.get(str(r), str(r)), str(r)) for r in s.get('refs') or []) + '</sup>')
+            if s.get('refs') else '')
+        for s in stats)
+    stats_html_old = ('<div class="stats">%s</div>' % stats_html_old) if stats_html_old else ''
     # Keep the hero art the page already has. A page whose cover lives under
     # banners/ rather than plates/ would otherwise come back with no hero image.
     old_hero_art = ''
@@ -293,6 +357,17 @@ def main(slug):
                 html.escape(data.get('meta_description','')[:220]))
             + ('<ul class="pa-stats">%s</ul>' % stats_html if stats_html else '')
             + '</div></header>')
+    if old_template:
+        # The page's own header is the standard: keep it whole and only replace the
+        # stats it shows with the stats the data carries, cited the way it cites.
+        m_hero = re.search(r'<header class="hero">.*?</header>', src, re.S)
+        if m_hero:
+            page_hero = m_hero.group(0)
+            if stats_html_old:
+                # the data supplies the block, so the page's own copy is removed
+                # rather than kept beside it: two stats blocks is one too many
+                page_hero = replace_element(page_hero, '<div class="stats">', 'div', stats_html_old)
+            hero = page_hero
     if old_hero_art and 'pa-hero-art' in hero:
         hero = re.sub(r'<figure class="pa-hero-art">.*?</figure>', lambda _m: old_hero_art, hero, count=1, flags=re.S)
     elif old_hero_art:
@@ -301,7 +376,21 @@ def main(slug):
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
     refs_meta = {str(r['id']): r.get('citation', '') for r in data.get('references', [])}
-    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta, orig_banners) for i, s in enumerate(data['sections']))
+    # «أصوات أخرى» is a list inside the introduction, not an accordion of its own:
+    # the page it belongs to prints it there, and a section of its own would add a
+    # panel the page never had.
+    voices = next((x for x in data['sections'] if x['id'] == 'voices'), None)
+    body_sections = [x for x in data['sections'] if x['id'] != 'voices']
+    secs = ''.join(render_section(i + 1, s, orig_blocks, audio_dir, images, slug, refs_meta, orig_banners)
+                   for i, s in enumerate(body_sections))
+    if old_template and stats_html_old:
+        secs = replace_element(secs, '<div class="stats">', 'div', stats_html_old)
+    if voices and '<div class="oth"' not in secs:
+        vhtml = ('<div class="oth"><b>أصوات أخرى (مضاف، كل رأي باسم صاحبه)</b><ul>%s</ul></div>'
+                 % ''.join('<li>%s</li>' % para_text(p['text'], p.get('refs'), refs_meta)
+                           for p in voices.get('paragraphs') or []))
+        secs = re.sub(r'(<details class="acc[^"]*" id="intro"[^>]*>.*?)(</details>)',
+                      lambda m: m.group(1) + vhtml + m.group(2), secs, count=1, flags=re.S)
     def _ref_li(r):
         cit = html.escape(r.get('citation', ''))
         url = (r.get('url') or '').strip()
@@ -317,7 +406,30 @@ def main(slug):
                 break
         return '<li id="%s">%s <a href="%s" rel="noopener">%s</a></li>' % (r['id'], cit, url, esc)
     refs = ''.join(_ref_li(r) for r in data.get('references', []))
+    if old_template:
+        # the old pages list the references as items carrying the anchor the
+        # markers point at, with the label the page prints
+        refs = ''.join(
+            '<li id="%s">%s %s%s</li>' % (
+                html.escape(r.get('anchor') or str(r.get('id'))),
+                html.escape('[%s]' % r.get('id')),
+                html.escape(r.get('citation', '')),
+                (' <a href="%s" rel="noopener" target="_blank">%s</a>' % (
+                    html.escape((r.get('url') or '').strip()),
+                    html.escape(re.sub(r'^https?://', '', (r.get('url') or '').strip())))
+                 if (r.get('url') or '').strip() else ''))
+            for r in data.get('references') or [])
     refs_block = '<section class="pa-refs" id="refs"><h2>المراجع</h2><ol>%s</ol></section>' % refs
+    if old_template:
+        # the page keeps its own references section, so the generated one is not
+        # added beside it: one list, in the position the page gives it
+        refs_block = ''
+        # the old list goes, and the data's takes its place
+        m_refs = re.search(r'<details class="acc[^"]*" id="refs"[^>]*>.*?</details>', secs, re.S)
+        if m_refs:
+            block = replace_element(m_refs.group(0), '<ol', 'ol',
+                                    '<ol style="list-style:none;padding:0">' + refs + '</ol>')
+            secs = secs[:m_refs.start()] + block + secs[m_refs.end():]
 
     credits = ''
     if images:

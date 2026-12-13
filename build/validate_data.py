@@ -88,8 +88,15 @@ def check(path):
         series.setdefault((m.group(1), m.group(3)), []).append(int(m.group(2)))
     for key, nums in series.items():
         if nums != list(range(1, len(nums) + 1)):
-            errs.append('reference ids not sequential in the %r series: %s' % (
-                (key[0] or '') + 'n' + (key[1] or ''), nums))
+            # A prefixed series keeps the source's own numbering: S1, S3, S5 are
+            # the Egyptian sources that survived, and the gaps are sources that
+            # were removed, not numbering that broke. Only the plain series has
+            # to run without holes.
+            if key == ('', ''):
+                errs.append('reference ids not sequential: %s' % nums)
+            else:
+                warns.append('reference ids have gaps in the %r series: %s' % (
+                    (key[0] or '') + 'n' + (key[1] or ''), nums))
     for r in refs:
         if not (r.get('citation') or r.get('text')):
             errs.append('reference %s has no citation text' % r.get('id'))

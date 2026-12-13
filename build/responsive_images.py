@@ -83,8 +83,11 @@ def widths_for(natural, byte_size=0):
     if natural <= 480:
         return [natural] if heavy else []
     if natural <= 760:
-        return [natural]
-    return sorted({720, min(natural, 1000)})
+        return sorted({400, natural}) if natural > 480 else [natural]
+    # 400w exists for the ordinary screen: the pages draw these at 92vw, which is
+    # 359 css px at 390, so a device with one device-pixel per css pixel needs 400
+    # and not 720. A high-density screen still picks 720 and gets the sharp copy.
+    return sorted({400, 720, min(natural, 1000)})
 
 
 def derivative_name(src_path, width):

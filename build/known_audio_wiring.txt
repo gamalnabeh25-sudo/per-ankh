@@ -1,0 +1,34 @@
+# Pages that carry audio a player cannot reach, found when the wiring gate was
+# written on 2026-12-13. Listed so the gate can run from today without pretending
+# the site is clean, and so the list cannot grow quietly: a page here is printed as
+# KNOWN, a page that is fixed is printed as FIXED and must be removed.
+#
+# Two shapes, both reported to the owner on 2026-12-13:
+#   - 22 pages carry clips and no player map at all (the player was hidden while the
+#     page had no audio, and the clips arrived afterwards): the clip cannot be played.
+#   - beliefs/divinities carries refs-1.mp3, a section the player never offers.
+#
+# A new page with a clip no player can reach fails the gate.
+beliefs/atum
+beliefs/divinities
+beliefs/khnum
+beliefs/min
+beliefs/shu-tefnut
+dynasties/01-alasrh-alawla
+dynasties/02-alasrh-althanyh
+dynasties/03-alasrh-althalthh
+dynasties/04-alasrh-alraabh
+dynasties/05-alasrh-alkhamsh
+dynasties/06-alasrh-alsadsh
+dynasties/07-alasrh-alsabgh
+dynasties/11-alasrh-alhadyh-ashrh
+dynasties/12-alasrh-althanyh-ashrh
+dynasties/13-alasrh-althalthh-ashrh
+dynasties/15-alasrh-alkhamsh-ashrh
+dynasties/16-alasrh-alsadsh-ashrh
+dynasties/17-alasrh-alsabgh-ashrh
+dynasties/19-alasrh-altasgh-ashrh
+dynasties/21-alasrh-alhadyh-walashrun
+sites/09-alkrnk
+sites/10-aldyr-albhry
+sites/13-abw-smbl

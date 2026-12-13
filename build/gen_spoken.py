@@ -95,7 +95,7 @@ LABEL = re.compile(r'[^.؟!:]{0,45}(?:ما تقوله المصادر عن حدو
                    r'ما لا نعرفه|يستند إلى|المصدر|رأيه)\s*:\s*')
 # The same labels standing at the start of a sentence, where the pattern above would
 # have to eat the sentence before them. Strip the label, keep what it introduces.
-LABEL_HEAD = re.compile(r'(?:^|[.،؛!؟]\s*)(?:و?تنبيه(?:\s+في\s+الاسم)?|ما تقوله المصادر عن حدوده|'
+LABEL_HEAD = re.compile(r'(^|[.،؛!؟:]\s*)(?:و?تنبيه(?:\s+(?:في\s+الاسم|ثانٍ|ثان|أول|آخر))?|ما تقوله المصادر عن حدوده|'
                         r'خلاصة قراءة الصفحة|قراءة الصفحة|ما لا نعرفه)\s*:\s*')
 # The verification badge, as a label with apparatus after it, and as a quoted name.
 BADGE_LABEL = re.compile(r'لم\s*يُ?تحقق\s*منه\s*:\s*[^.؟!]*[.؟!]?')
@@ -142,6 +142,26 @@ REPAIRS = [
     # conjunction in front of it, which is not a sentence.
     (r'(?:^|\s)و\s+\d{4,6}(?=[\s،.]|$)', ' '),
 ]
+# The page's own furniture, said aloud. The audio narrates the content, not the
+# interface: box titles, labels and hints belong on the screen only. On 2026-12-13
+# the views section of 001-narmr read three of them in one breath -- the box title
+# «ميزان الأدلة», «وما تقوله المصادر عن حدوده», and «ما كُتب تحت قراءة الصفحة» --
+# and four sections opened with the label «قراءة الصفحة للمصادر (ليست حقيقة مقررة):».
+# The user's rule: meaning that is real is said inside a full sentence, the rest goes.
+# Each entry keeps what the sentence meant and drops the furniture that framed it.
+FURNITURE = [
+    (r'وفي نهاية أقسام[^.]{0,200}?ميزان الأدلة»?\s*:\s*[^.]*?حدوده\.?',
+     'كل رأي هنا منسوب لصاحبه، ومعه ما يستند إليه، وحدود ما تقوله المصادر عنه.'),
+    (r'الأحكام المنسوبة لأسماء[^.]{0,140}?قراءة الصفحة[^.]{0,140}?حقيقة مقررة\.?',
+     'والأحكام المنسوبة لأسماء هي أقوالهم، ومقارنتي أنا بين المصادر ليست حقيقة مقررة.'),
+    (r'قراءة الصفحة للمصادر\s*\(ليست حقيقة مقررة\)\s*:',
+     'قراءتي أنا للمصادر، لا حقيقة مقررة:'),
+    # 150-amyrtayws s9: a note about the printed edition's question mark. Its only
+    # content is the page number it points at (ص١١٧), and page numbers are apparatus
+    # the layer removes by rule, so the sentence arrives broken: «التي في للمؤلف».
+    # The whole note goes.
+    (r'وتنبيه\s+ثانٍ\s*:\s*علامة الشك[^.]*\.', ''),
+]
 # Section ids that are a list of sources, not narration: no audio for them at all.
 NO_AUDIO = ('refs', 'sources', 'bibliography', 'references')
 METRE = re.compile(r'(\d+)\s?م(?![^\s،.؛])')
@@ -186,12 +206,14 @@ def spell_year(y):
 
 def spoken(text):
     t = text or ''
+    for pat, rep in FURNITURE:
+        t = re.sub(pat, rep, t)
     t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
     t = CITATION.sub(' ', t)
     t = strip_latin_spans(t)
     t = BADGE_LABEL.sub(' ', t)
     t = BADGE_QUOTED.sub(' ', t)
-    t = LABEL_HEAD.sub(' ', t)
+    t = LABEL_HEAD.sub(r'\1', t)          # keep the full stop that ends the sentence before the label
     t = LABEL.sub(' ', t)
     t = HEADING.sub(' ', t)
     t = EDITOR.sub(' ', t)

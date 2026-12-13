@@ -9,7 +9,7 @@ python3 build/validate_data.py        # shape, ids, citations, page folders
 python3 build/check_words.py data/kings   # banned and discouraged wording
 python3 build/check_narration.py      # narration is the paragraph minus apparatus
 python3 build/check_brackets.py       # parentheses, guillemets and square brackets
-python3 build/check_balance.py kings  # div balance on the rendered pages
+python3 build/check_pages.py kings    # structure and div balance on the rendered pages
 ```
 
 `build/test_validate_data.py`, `build/check_narration.py --self-test` and
@@ -23,9 +23,21 @@ like a guard that passes.
 three references without a section that states the sourcing status, reference
 ids that are not 1..n, references that are listed but never cited, citations to
 an id that does not exist, empty paragraphs, player text inside a paragraph,
-unknown badges. A reference counts as cited from a paragraph **or a stat**; that
-was the hole until 2026-12-13, when a reference cited only from a stat was
-deleted as unused and its footnote was left pointing at nothing.
+unknown badges. A reference counts as cited from **anywhere the document carries a
+`refs` key**, found by walking the file rather than by naming the two places in
+use; that was the hole until 2026-12-13, when a reference cited only from a stat
+was deleted as unused and its footnote was left pointing at nothing. Two more
+guards came out of the same defect. Every key a file, section, paragraph, stat
+and reference may carry is declared in the script, and an undeclared key is an
+error: a citation-bearing field nobody declared cannot be validated, so it must
+not be able to appear quietly. And a reference cited only from a stat gets a
+warning, because the renderer draws a stat as label and value with no footnote
+marker, so that citation reaches the reader nowhere.
+
+Probe all three after touching the collector. A section-level `refs` key and a
+paragraph-level `sources` key must both fail as unknown keys, and a stat-only
+reference must warn; the script catches them on files built from a known-good
+file with one field moved, which is what `test_validate_data.py` does.
 
 **check_words.py** — the owner's banned wording, in paragraphs, narration and
 references. Its patterns must be probed with a known-bad string, because a
@@ -40,4 +52,7 @@ paragraph is sometimes left out of the narration on purpose.
 **check_brackets.py** — «», () and [] have to balance in paragraph text and in
 narration. «أ)» and «ب)» are read as list punctuation, not as unmatched closes.
 
-**check_balance.py** — div balance across the rendered pages.
+**check_pages.py** — structure and div balance across the rendered pages. The README
+named this one check_balance.py until 2026-12-13, and the script it named did not
+exist in the tree: a documented check that cannot be run reads like a check that
+passed.

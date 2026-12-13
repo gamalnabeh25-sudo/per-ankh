@@ -50,6 +50,12 @@
 .oth b{color:rgb(226,180,87)!important}
 .pgb sup.cn a{color:rgb(126,82,0)!important}
 .flag b{color:rgb(186,54,34)!important}
+
+/* A citation chip inside a cream evidence card on /kings/019-khwfw/: the chip has no
+   ink of its own, so it took the shell's a{color:var(--teal)} — rgb(95,208,196) on
+   rgb(236,218,179) = 1.35:1 for three chips. Same blue as the rest of the chips: 4.93:1. */
+.vws .vw a[href^="#r"]{color:#04618c!important}
+
 details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:none!important}
 
 /* /architecture/: a panel whose banner picture never loaded showed a 615px black box

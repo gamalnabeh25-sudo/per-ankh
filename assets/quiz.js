@@ -62,7 +62,7 @@
           score++;
         }
         document.getElementById('qwhy').innerHTML =
-          "<div class='why'><b>" + (k === q.a ? 'إجابة صحيحة. ' : 'الصحيح هو المميّز بالأخضر. ') +
+          "<div class='why'><b>" + (k === q.a ? 'إجابة صحيحة. ' : 'الصحيح هو المميّز بالذهبي. ') +
           "</b>" + esc(q.why) + '</div>' + secLine(q) +
           "<button type='button' class='nx'>" +
           (i < N - 1 ? 'السؤال التالي' : 'عرض النتيجة') + '</button>';

@@ -198,6 +198,15 @@ def _coverage():
     return records
 
 
+
+def _covered_union():
+    """Every codepoint any face we ship draws, from the coverage file."""
+    out = set()
+    for rec in _coverage():
+        out |= set(rec['cps'])
+    return out
+
+
 def check_fonts():
     problems = []
     if not os.path.exists(FONTS_CSS):
@@ -424,6 +433,28 @@ def main():
         print('FONTS GUARD: %s (%d problems)' % ('FAIL' if problems else 'PASS', len(problems)))
         if problems:
             rc = 1
+    # Text a script puts into the page is page text, and the guard read only
+    # files. A hint written in JavaScript carried two arrow characters that no
+    # face we ship draws, and the guard called the site clean.
+    js_bad = []
+    for jsp in sorted(glob.glob(os.path.join(ROOT, 'assets', '*.js'))):
+        raw = open(jsp, encoding='utf-8', errors='replace').read()
+        for lit in re.findall(r"'([^'\\\n]{2,})'|\"([^\"\\\n]{2,})\"", raw):
+            for chunk in lit:
+                for ch in chunk:
+                    if ch.isspace():
+                        continue
+                    cp = ord(ch)
+                    if cp < 0x80 or _excepted(cp):
+                        continue
+                    if cp not in _covered_union():
+                        js_bad.append('%s: U+%04X %s is in a script string and in no face'
+                                      % (os.path.relpath(jsp, ROOT), cp, _charname(cp)))
+    for pr in sorted(set(js_bad))[:20]:
+        print('FAIL', pr)
+    print('SCRIPT TEXT: %d characters in scripts that no shipped face draws '
+          '(reported, not failed: the browser falls back to a system face)' % len(set(js_bad)))
+
     pages = sorted(glob.glob(os.path.join(ROOT, 'kings', '*', 'index.html')))
     bad = 0
     checked = 0

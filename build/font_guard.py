@@ -184,19 +184,27 @@ def cmd_families(a):
                 continue
             if all(f['familyName'] in DECLARED_FAMILIES for f in fams):
                 continue                      # a declared range-limited face beside the body face
-            text = cmd('Runtime.evaluate', {'expression':
-                    "document.querySelector('[data-fg]')&&''", 'returnByValue': True}, sid=sid)
+            # The node's own text, by its index among the marked nodes. It used to
+            # be read from the first node every time, so the character named in the
+            # report belonged to a different element than the one being reported.
+            idx = ids.index(nid)
             txt = cmd('Runtime.evaluate', {'expression':
                     "(function(n){var e=[...document.querySelectorAll('[data-fg]')];return e.map(function(x){return x.textContent;})[n]||'';})"
-                    "(%d)" % 0, 'returnByValue': True}, sid=sid)['result'].get('value', '')
+                    "(%d)" % idx, 'returnByValue': True}, sid=sid)['result'].get('value', '')
             uncovered = {c for c in txt if ord(c) not in covered and not c.isspace()}
             if not uncovered:
                 continue
             bad += 1
-            print('families: %s node %d drawn by %s | uncovered %r' % (
-                os.path.basename(page), nid,
+            el = cmd('DOM.describeNode', {'nodeId': nid, 'depth': 0}, sid=sid)['node']
+            attrs = el.get('attributes') or []
+            cls = ''
+            for k in range(0, len(attrs) - 1, 2):
+                if attrs[k] == 'class':
+                    cls = attrs[k + 1]
+            print('families: %s <%s class="%s"> drawn by %s | uncovered %r | text %r' % (
+                page.replace('http://127.0.0.1:','').replace('file://',''), (el.get('nodeName') or '').lower(), cls,
                 ' + '.join('%s(%d)' % (f['familyName'], f['glyphCount']) for f in fams),
-                ''.join(sorted(uncovered))[:40]))
+                ''.join(sorted(uncovered))[:40], txt[:60]))
     ws.close(); p.terminate()
     if bad:
         print('families: %d node(s) drawn by more than one family' % bad); return 1

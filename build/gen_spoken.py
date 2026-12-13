@@ -98,7 +98,8 @@ LABEL = re.compile(r'[^.؟!:]{0,45}(?:ما تقوله المصادر عن حدو
 # The same labels standing at the start of a sentence, where the pattern above would
 # have to eat the sentence before them. Strip the label, keep what it introduces.
 LABEL_HEAD = re.compile(r'(^|[.،؛!؟:]\s*)(?:و?تنبيه(?:\s+(?:في\s+الاسم|ثانٍ|ثان|أول|آخر))?|ما تقوله المصادر عن حدوده|'
-                        r'خلاصة قراءة الصفحة|قراءة الصفحة|ما لا نعرفه)\s*:\s*')
+                        r'خلاصة قراءة الصفحة|قراءة الصفحة|ما لا نعرفه|'
+                        r'استنتاج من المصادر(?:، وليس حقيقة مقررة)?|خلاصة المصادر)\s*:\s*')
 # The verification badge, as a label with apparatus after it, and as a quoted name.
 BADGE_LABEL = re.compile(r'لم\s*يُ?تحقق\s*منه\s*:\s*[^.؟!]*[.؟!]?')
 BADGE_QUOTED = re.compile(r'«\s*لم\s*يُ?تحقق\s*منه\s*»')
@@ -163,6 +164,11 @@ FURNITURE = [
     # it is content, the label is the page talking about itself. The label goes
     # and the sentence stays.
     (r'قراءة الصفحة للمصادر\s*\(ليست حقيقة مقررة\)\s*:\s*', ''),
+    # 2026-12-13, the owner's rule: a sentence about the page goes, a sentence about
+    # the sources stays. The label «قراءة الصفحة» named the page, so the page now
+    # says «استنتاج من المصادر» instead; the ear does not need either label.
+    (r'استنتاج من المصادر(?:، وليس حقيقة مقررة)?\s*:\s*', ''),
+    (r'(^|[.،؛!؟]\s*)خلاصة المصادر\s*:\s*', r'\1'),
     (r'(^|[.،؛!؟]\s*)قراءتي أنا للمصادر، لا حقيقة مقررة\s*:\s*', r'\1'),
     # 150-amyrtayws s9: a note about the printed edition's question mark. Its only
     # content is the page number it points at (ص١١٧), and page numbers are apparatus

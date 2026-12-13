@@ -1617,11 +1617,11 @@ const sites=[
 ];
 const SITE_PAGES={"هضبة الجيزة": "01-hdbh-algyzh", "سقارة": "02-sqarh", "دهشور": "03-dhshwr", "أبو صير": "04-abw-syr", "ميدوم": "05-mydwm", "أبيدوس": "06-abydws", "أبيدوس – أم الجعاب": "06-abydws", "بني حسن": "07-bny-hsn", "الأقصر والكرنك": "08-tybh-alaqsr", "الدير البحري": "10-aldyr-albhry", "وادي الملوك": "11-wady-almlwk", "تل العمارنة": "12-tl-alamarnh", "أبو سمبل": "13-abw-smbl", "مدينة هابو": "14-mdynh-habw", "تانيس / صان الحجر": "15-tanys", "فيلة": "16-fylh"};sites.forEach(x=>{if(SITE_PAGES[x.name]&&!x.page)x.page='sites/'+SITE_PAGES[x.name]+'/'});const results=document.getElementById('atlasResults'),filter=document.getElementById('atlasFilter'),search=document.getElementById('atlasSearch');let map=null,markers=[];
 const NEWSITES=[
-{name:'الرمسيوم (معبد رعمسيس الثاني الجنازي)',type:'temple',lat:25.7283,lng:32.6102,desc:'معبد ملايين السنين لرعمسيس الثاني بطيبة الغربية، وجدل «اغتصاب» معبد سيتي الأول.',page:'sites/19-alramsyum/',eras:['new']},
-{name:'دير المدينة (مكان الصدق)',type:'city',lat:25.7285,lng:32.6012,desc:'قرية عمال المقابر الملكية وجبانتها على الجبل الغربي بطيبة.',page:'sites/25-dyr-almdynh/',eras:['new']},
-{name:'تمثالا ممنون ومعبد أمنحتب الثالث',type:'temple',lat:25.7210,lng:32.6100,desc:'ما بقي من أضخم معبد جنائزي في طيبة الغربية.',page:'sites/28-tmthala-mmnwn/',eras:['new']},
-{name:'أواريس (تل الضبعة)',type:'city',lat:30.7867,lng:31.8200,desc:'عاصمة الهكسوس؛ أين كانت أواريس؟ من تانيس عند سليم حسن إلى تل الضبعة.',page:'sites/29-awaris-tl-aldbaa/',eras:['int']},
-{name:'الإسكندرية القديمة (راقودة)',type:'city',lat:31.2001,lng:29.9187,desc:'عاصمة البطالمة، ومدينة المعالم المفقودة والجبانات الباقية.',page:'sites/24-alaskndryh/',eras:['late']},
+{name:'الرمسيوم (معبد رعمسيس الثاني الجنازي)',type:'temple',lat:25.7283,lng:32.6102,desc:'معبد ملايين السنين لرعمسيس الثاني بطيبة الغربية، وجدل «اغتصاب» معبد سيتي الأول.',eras:['new']},
+{name:'دير المدينة (مكان الصدق)',type:'city',lat:25.7285,lng:32.6012,desc:'قرية عمال المقابر الملكية وجبانتها على الجبل الغربي بطيبة.',eras:['new']},
+{name:'تمثالا ممنون ومعبد أمنحتب الثالث',type:'temple',lat:25.7210,lng:32.6100,desc:'ما بقي من أضخم معبد جنائزي في طيبة الغربية.',eras:['new']},
+{name:'أواريس (تل الضبعة)',type:'city',lat:30.7867,lng:31.8200,desc:'عاصمة الهكسوس؛ أين كانت أواريس؟ من تانيس عند سليم حسن إلى تل الضبعة.',eras:['int']},
+{name:'الإسكندرية القديمة (راقودة)',type:'city',lat:31.2001,lng:29.9187,desc:'عاصمة البطالمة، ومدينة المعالم المفقودة والجبانات الباقية.',eras:['late']},
 {name:'المتحف المصري بالتحرير',type:'museum',lat:30.0478,lng:31.2336,desc:'متحف الآثار المصرية بالقاهرة، يضم مجموعات من أغلب العصور.',eras:[]},
 {name:'المتحف المصري الكبير',type:'museum',lat:29.9941,lng:31.1189,desc:'متحف بجوار هضبة الجيزة، وتُعرض فيه مجموعة توت عنخ آمون بحسب بيانات المتحف.',eras:[]},
 {name:'المحجر غير المكتمل بأسوان (المسلة غير المكتملة)',type:'quarry',lat:24.0786,lng:32.8886,desc:'محجر جرانيت بأسوان فيه مسلة لم يكتمل نحتها.',eras:['new']},

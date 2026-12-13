@@ -78,3 +78,16 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
 - **The rule:** before a citation block is applied, each line is read from its sentence in the source, not
   from the page it sits on. A line that changes a number without naming the entry it comes from is not
   applied.
+
+## A page built by hand is lost at the first re-render
+
+- **Where:** the king pages. 155 of them in the tree, 135 with a `data/kings/<slug>.json`, 20 with none
+  (093–100, 125, 126, 132, 135–138, 142, 157–160).
+- **What:** no page in the tree carries the current renderer's mark: zero pages contain `pa-sec`. 120 are
+  in the older `details.acc` shape and 35 carry neither. Nothing in the repository ties a page to the data
+  file it came from, so no one can say which page a file regenerates. A page rebuilt from a file that is
+  thinner than the page loses text silently — that is what nearly happened to 045 and its مهران claims.
+- **The rule:** every page that is built records the hash of the data file it came from, in the page or in
+  a build log. A page whose origin no one can name is not a documented page.
+- **What a fix would touch:** the renderer (write the hash into the page) and a one-off pass to classify
+  the 20 pages that have no data file.

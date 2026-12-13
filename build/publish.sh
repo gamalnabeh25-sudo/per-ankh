@@ -5,7 +5,9 @@ python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: v
 python3 build/check_narration.py >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
+python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
+python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
+python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; }
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
-python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
 echo 'GATES PASS'

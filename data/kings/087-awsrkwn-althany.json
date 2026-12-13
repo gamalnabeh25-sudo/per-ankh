@@ -49,7 +49,7 @@
       "label": "تواريخ حكمه عند Britannica",
       "value": "نحو 872–842ق.م",
       "refs": [
-        "6"
+        "5"
       ]
     },
     {
@@ -155,7 +155,7 @@
         {
           "badge": "موثّق",
           "refs": [
-            "6",
+            "5",
             "1",
             "1a"
           ],
@@ -326,7 +326,7 @@
       "anchor": ""
     },
     {
-      "id": "6",
+      "id": "5",
       "citation": "Encyclopaedia Britannica, «list of pharaohs of ancient Egypt»",
       "url": "https://kids.britannica.com/scholars/article/list-of-pharaohs-of-ancient-Egypt/641732",
       "anchor": ""
@@ -363,6 +363,7 @@
     "أُضيف مرجع من ملف البيانات: وزارة السياحة والآثار، «منطقة آثار صان الحجر»",
     "أُضيف مرجع من ملف البيانات: Livius, «Byblos, Statue of pharaoh Osorkon II»",
     "أُضيف مرجع من ملف البيانات: Encyclopaedia Britannica, «list of pharaohs of ancient Egypt»",
-    "حُذف مرجع «سليم حسن، ج9» لأنه كان مذكورًا بلا رابط ولا رقم صفحة ولا موضع، فلا يمكن الإشارة إليه."
+    "حُذف مرجع «سليم حسن، ج9» لأنه كان مذكورًا بلا رابط ولا رقم صفحة ولا موضع، فلا يمكن الإشارة إليه.",
+    "أُعيد ترقيم المرجع 6 إلى 5 بعد حذف المرجع الذي كان قبله."
   ]
 }

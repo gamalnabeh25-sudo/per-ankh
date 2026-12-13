@@ -259,7 +259,8 @@ def main(slug):
     # the pages keep their plate under banners/, and the renderer only looked in
     # plates/, so every rebuilt page came out with no plate at all
     cover_rel = ''
-    for cand in ('plates/cover.jpg', 'banners/cover_b.jpg', 'banners/cover.webp', 'banners/cover.jpg'):
+    for cand in ('plates/cover.webp', 'plates/cover.jpg', 'banners/cover_b.webp', 'banners/cover_b.jpg',
+                 'banners/cover.webp', 'banners/cover.jpg'):
         if os.path.exists(os.path.join(ROOT, 'kings', slug, cand)):
             cover_rel = cand
             break

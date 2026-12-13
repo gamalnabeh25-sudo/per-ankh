@@ -1,0 +1,27 @@
+{
+  "noto-naskh-var.woff2": {
+    "bytes": 66792,
+    "glyphs": 1080,
+    "codepoints": 993
+  },
+  "amiri-700.woff2": {
+    "bytes": 99480,
+    "glyphs": 4547,
+    "codepoints": 994
+  },
+  "gentium-translit.woff2": {
+    "bytes": 1408,
+    "glyphs": 21,
+    "codepoints": 11
+  },
+  "pa-hiero-symbols-61.woff2": {
+    "bytes": 16164,
+    "glyphs": 62,
+    "codepoints": 61
+  },
+  "noto-kufi-xb.woff": {
+    "bytes": 69844,
+    "glyphs": 729,
+    "codepoints": 299
+  }
+}

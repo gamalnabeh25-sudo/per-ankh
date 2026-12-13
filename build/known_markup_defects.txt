@@ -1,0 +1,10 @@
+# Pages with a markup defect that predates 2026-12-13 and is not from the image
+# pass. A gate that fails on these would block every publish for a defect nobody
+# caused today; a gate that ignores them silently would hide the next one. So they
+# are listed here by path, and the gates fail on anything not in this file.
+# Verified present, unchanged, in 6121e45, 8b46411, a6ce9a4 and e3b3189.
+google50cca9201ac901b3.html
+index.html
+kings/001-narmr/index.html
+kings/019-khwfw/index.html
+references/index.html

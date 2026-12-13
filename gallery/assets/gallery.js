@@ -27,7 +27,7 @@ fetch('assets/gallery/'+SLUG+'.json').then(r=>r.json()).then(d=>{D=d;
  document.title=d.ar+' — معرض الصور | بر عنخ';
  document.getElementById('ttl').textContent=d.ar;
  document.getElementById('cnt').textContent=d.items.length+' صورة';
- if(d.sub)document.getElementById('sub').textContent=d.sub;
+ if(d.sub)document.getElementById('sub').textContent=d.sub; if(d.site){const a=document.createElement('a');a.className='back-site';a.href='/sites/'+d.site+'/';a.textContent='العودة إلى صفحة الموقع';document.getElementById('cnt').after(a);}
  const g=document.getElementById('grid');
  if(D.flow==='rows')g.classList.add('rows');
  g.innerHTML=d.items.map((it,k)=>'<button class="cell" data-k="'+k+'" aria-label="صورة '+(k+1)+' من '+d.items.length+'" style="aspect-ratio:'+it.w+'/'+it.h+'"><img src="'+it.thumb+'" width="'+it.w+'" height="'+it.h+'" loading="'+(k<6?'eager':'lazy')+'" decoding="async" alt=""></button>').join('');

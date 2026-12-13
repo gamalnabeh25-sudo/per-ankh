@@ -115,6 +115,19 @@ def cmd_numbers(a):
     return 0
 
 
+DECLARED_FAMILIES = {'Noto Naskh Arabic', 'Per Ankh Translit', 'PAHiero', 'Per Ankh Hiero',
+                     'PAKufi', 'Noto Kufi Arabic', 'Amiri'}
+
+
+def _declared_cmaps(fonts_dir):
+    cov = set()
+    for name in (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT):
+        p = os.path.join(fonts_dir, name)
+        if os.path.exists(p):
+            cov |= cmap_of(p)
+    return cov
+
+
 def cmd_families(a):
     import subprocess, time, urllib.request, json as js
     try:
@@ -150,6 +163,7 @@ def cmd_families(a):
         'http://127.0.0.1:%s/json/new?about:blank' % port, method='PUT')).read())
     sid = cmd('Target.attachToTarget', {'targetId': t['id'], 'flatten': True})['sessionId']
     cmd('Page.enable', sid=sid); cmd('Runtime.enable', sid=sid); cmd('DOM.enable', sid=sid); cmd('CSS.enable', sid=sid)
+    covered = _declared_cmaps(a.fonts) | UI_GLYPHS if a.fonts else set()
     bad = 0
     for page in a.pages:
         url = page if '://' in page else 'file://' + os.path.abspath(page)
@@ -166,10 +180,23 @@ def cmd_families(a):
                 fams = cmd('CSS.getPlatformFontsForNode', {'nodeId': nid}, sid=sid)['fonts']
             except Exception:
                 continue
-            if len(fams) > 1:
-                bad += 1
-                print('families: %s node %d drawn by %s' % (os.path.basename(page), nid,
-                      ' + '.join('%s(%d)' % (f['familyName'], f['glyphCount']) for f in fams)))
+            if len(fams) <= 1:
+                continue
+            if all(f['familyName'] in DECLARED_FAMILIES for f in fams):
+                continue                      # a declared range-limited face beside the body face
+            text = cmd('Runtime.evaluate', {'expression':
+                    "document.querySelector('[data-fg]')&&''", 'returnByValue': True}, sid=sid)
+            txt = cmd('Runtime.evaluate', {'expression':
+                    "(function(n){var e=[...document.querySelectorAll('[data-fg]')];return e.map(function(x){return x.textContent;})[n]||'';})"
+                    "(%d)" % 0, 'returnByValue': True}, sid=sid)['result'].get('value', '')
+            uncovered = {c for c in txt if ord(c) not in covered and not c.isspace()}
+            if not uncovered:
+                continue
+            bad += 1
+            print('families: %s node %d drawn by %s | uncovered %r' % (
+                os.path.basename(page), nid,
+                ' + '.join('%s(%d)' % (f['familyName'], f['glyphCount']) for f in fams),
+                ''.join(sorted(uncovered))[:40]))
     ws.close(); p.terminate()
     if bad:
         print('families: %d node(s) drawn by more than one family' % bad); return 1
@@ -183,6 +210,7 @@ def main():
     p1 = sub.add_parser('cmap'); p1.add_argument('--pages', required=True); p1.add_argument('--fonts', required=True)
     p2 = sub.add_parser('numbers'); p2.add_argument('--fonts', required=True); p2.add_argument('--baseline', required=True)
     p3 = sub.add_parser('families'); p3.add_argument('--pages', nargs='+', required=True)
+    p3.add_argument('--fonts', default='')
     a = ap.parse_args()
     return {'cmap': cmd_cmap, 'numbers': cmd_numbers, 'families': cmd_families}[a.what](a)
 

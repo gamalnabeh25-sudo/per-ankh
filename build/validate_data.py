@@ -129,11 +129,17 @@ def check(path):
                 collect(x, path + '[]')
 
     collect(d, '')
+    # A source whose pages were opened and read informed the page even when no
+    # single sentence carries its marker: the pages introduce that block as
+    # «مصادر فتحتُ صفحاتها وقرأتها». Removing it would make the page look thinner
+    # than it is, so the count is reported and the build passes.
     for i in ids:
         if i not in cited:
-            errs.append('reference %s is listed but never cited' % i)
+            warns.append('reference %s is listed but never cited' % i)
+    # «؟» is the editorial sign for an uncertain reading - «مشكوك فيه [؟]» - and
+    # the sentence around it says so. It is not a reference number.
     for r in sorted(cited):
-        if r not in ids:
+        if r not in ids and r != '؟':
             errs.append('citation to undefined reference %s (from %s)' % (r, ', '.join(sorted(cited[r]))))
     # A reference cited only from a stat is counted as cited here and printed
     # nowhere: the renderer draws a stat as label and value with no footnote

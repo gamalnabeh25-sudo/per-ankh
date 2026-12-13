@@ -21,6 +21,7 @@ OUT = os.path.join(ROOT, 'data/narration/spoken')
 MAP = json.load(open('/tmp/name_map.json', encoding='utf-8')) if os.path.exists('/tmp/name_map.json') else {}
 
 LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
+OPINION_LABEL = re.compile(r'^(?:رأيه|رأيها|رأيهما)\s*:\s*')
 ARABIC = re.compile(r'[\u0621-\u064a]')
 
 # English that shows up inside Arabic sentences: translate it, do not drop it.
@@ -216,6 +217,41 @@ def spell_year(y):
     return 'سنة ' + ' و'.join(parts) + ' ميلاديًا'
 
 
+def name_the_opinions(src, paragraphs):
+    """Put the opinion's owner in front of it, from the data, not from a guess.
+
+    A views paragraph on the page sits inside a card whose header carries the name.
+    The data paragraph says «رأيه: يذكر أن المؤرخين اختلفوا» and the narration has
+    already dropped the label, so reading it aloud gave a report with no reporter.
+    build/add_holders.py writes the name onto the paragraph as `holder`; here the
+    name goes in front of the sentence that carries that paragraph's own words.
+
+    The insertion happens only where the paragraph's first five words begin a
+    sentence. A paragraph whose words are found mid-sentence is left alone and
+    reported, because a name in the wrong place is worse than a missing one.
+    """
+    skipped = []
+    for q in paragraphs or []:
+        holder = (q.get('holder') or '').strip()
+        if not holder:
+            continue
+        body = OPINION_LABEL.sub('', (q.get('text') or '').strip())
+        key = ' '.join(body.split()[:5])
+        if not key:
+            continue
+        at = src.find(key)
+        if at < 0:
+            skipped.append((holder, key, 'not found'))
+            continue
+        head = src[:at]
+        if head.strip() and not re.search(r'[.؟!]\s*$', head):
+            skipped.append((holder, key, 'mid-sentence'))
+            continue
+        src = head + holder + ' ' + src[at:]
+    name_the_opinions.skipped = skipped
+    return src
+
+
 def spoken(text):
     t = text or ''
     for pat, rep in FURNITURE:
@@ -291,6 +327,7 @@ def build(check_only=False):
             if (s.get('id') or '').lower() in NO_AUDIO:
                 continue          # a source list is not narration and gets no audio
             src = s.get('narration') or ' '.join(x.get('text') or '' for x in (s.get('paragraphs') or []))
+            src = name_the_opinions(src, s.get('paragraphs'))
             sp = re.sub(r'\s{2,}', ' ', spoken(src)).strip()
             if not sp:
                 if (src or '').strip():

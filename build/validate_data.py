@@ -22,7 +22,10 @@ TOP_KEYS = {'schema', 'number', 'slug', 'name_ar', 'name_en', 'era', 'dynasty',
 SEC_KEYS = {'id', 'title', 'banner', 'images', 'paragraphs', 'narration',
             'banner_slot', 'image_slot', 'narration_chars', 'embed_src',
             'embed_title', 'embed_ratio'}
-PARA_KEYS = {'text', 'badge', 'refs'}
+# `holder` names the person whose opinion the paragraph carries. It is read from
+# the card that contains the paragraph on the page (build/add_holders.py), and the
+# spoken layer puts it in front of the sentence so a report has a reporter.
+PARA_KEYS = {'text', 'badge', 'refs', 'holder'}
 STAT_KEYS = {'label', 'value', 'refs'}
 REF_KEYS = {'id', 'citation', 'url', 'anchor'}
 

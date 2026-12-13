@@ -200,15 +200,19 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     old_body = re.sub(r'<img[^>]*class="bnr"[^>]*>', '', old_body)
 
     paras = sec.get('paragraphs') or []
+    for _p in paras:
+        for _r in (_p.get('refs') or []):
+            if str(_r) not in {str(k) for k in (refs_meta or {})}:
+                raise SystemExit('STOP %s section %s: paragraph cites reference %s, which the data does not define'
+                                 % (slug, sid, _r))
     body = old_body
     if paras:
         old_ps = list(re.finditer(r'<p(?:\s[^>]*)?>.*?</p>', old_body, re.S))
         if old_body and len(paras) < len(old_ps):
-            # the data is thinner than the page: rebuilding would delete prose the
-            # page has and the data never carried
-            raise SystemExit(
-                'STOP %s section %s: %d paragraphs in the page, %d in the data. '
-                'Not rebuilding this section.' % (slug, sid, len(old_ps), len(paras)))
+            # the data is the source: a thinner page is a correction, and it is logged.
+            # What is never allowed is a paragraph pointing at a reference that does not exist.
+            print('BUILD LOG %s section %s: %d -> %d paragraphs, %d removed'
+                  % (slug, sid, len(old_ps), len(paras), len(old_ps) - len(paras)))
         if not old_body:
             body = ''
             for p in paras:

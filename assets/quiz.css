@@ -8,9 +8,9 @@
 .q .qn{font-size:13px;color:#e2b457;margin-bottom:4px}
 .q button.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid rgba(226,180,87,.5);background:rgba(255,255,255,.04);color:#f1e6cc;font:inherit;font-size:16px;line-height:1.7;cursor:pointer}
 .q button.opt:disabled{cursor:default}
-.q button.opt.ok{background:#e3f6f3;border-color:#2aa79b;color:#0a4f4a;font-weight:700}
-.q button.opt.no{background:#fde7da;border-color:#c8552d;color:#7a2a10}
-.q .why{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f6ecd4;color:#2a2013;font-size:15px;line-height:1.8}
+.q button.opt.ok{background:rgba(198,161,91,.16);border-color:#C6A15B;color:#F2E0B4;font-weight:700}
+.q button.opt.no{background:rgba(138,59,45,.22);border-color:#8A3B2D;color:#E8C9B8}
+.q .why{margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(12,27,41,.72);border-inline-start:2px solid #C6A15B;color:#D9CFBB;font-size:15px;line-height:1.8}
 .q .nx,.qagain{margin-top:12px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(#f0d28a,#c99a3c);color:#1a1206;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .q .qsec{display:block;margin-top:10px;font-size:14px;line-height:1.8;color:#8fd3c8;text-decoration:none;border-bottom:1px dotted #8fd3c8}
 #qres{text-align:center}
@@ -24,3 +24,10 @@
 #qres .qmiss li{margin:4px 0}
 @media(max-width:620px){.q h3{font-size:17px}.q button.opt{font-size:15px}#qres .sc{font-size:30px}}
 #qres .qmiss a{color:#8fd3c8;text-decoration:none;border-bottom:1px dotted #8fd3c8}
+
+/* The right and the wrong are marked with drawn shapes, not characters: a site
+   with a hand-built type system cannot let a tick change shape per device. */
+.q button.opt.ok::after,.q button.opt.no::after{content:"";display:inline-block;width:18px;height:18px;
+  margin-inline-start:10px;vertical-align:-3px;background-repeat:no-repeat;background-size:18px 18px}
+.q button.opt.ok::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2E0B4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")}
+.q button.opt.no::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8C9B8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}

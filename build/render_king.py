@@ -152,7 +152,7 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     paras = sec.get('paragraphs') or []
     body = old_body
     if paras:
-        old_ps = list(re.finditer(r'<p[^>]*>.*?</p>', old_body, re.S))
+        old_ps = list(re.finditer(r'<p(?:\s[^>]*)?>.*?</p>', old_body, re.S))
         if old_body and len(old_ps) != len(paras):
             raise SystemExit(
                 'STOP %s section %s: %d paragraphs in the page, %d in the data. '
@@ -275,6 +275,17 @@ def main(slug):
 
     stats = data.get('stats') or []
     stats_html = ''.join('<li><b>%s</b><span>%s</span></li>' % (html.escape(s['label']), html.escape(s['value'])) for s in stats)
+    # Keep the hero art the page already has. A page whose cover lives under
+    # banners/ rather than plates/ would otherwise come back with no hero image.
+    old_hero_art = ''
+    m_art = re.search(r'<figure class="pa-hero-art">.*?</figure>', src, re.S)
+    if m_art:
+        old_hero_art = m_art.group(0)
+    else:
+        # Older pages carry the cover as <header class="hero"><div class="hero-img">.
+        m_img = re.search(r'<header class="hero">.*?(<img[^>]*>)', src, re.S)
+        if m_img:
+            old_hero_art = '<figure class="pa-hero-art">%s</figure>' % m_img.group(1)
     hero = ('<header class="pa-hero">'
             + ('<figure class="pa-hero-art"><img src="%s" width="900" height="1200" alt="%s" fetchpriority="high"></figure>' % (cover_rel, html.escape(data['name_ar'])) if cover_rel else '')
             + '<div class="pa-hero-txt"><p class="pa-eyebrow">%s · %s</p><h1>%s</h1><p class="pa-lede">%s</p>' % (
@@ -282,6 +293,10 @@ def main(slug):
                 html.escape(data.get('meta_description','')[:220]))
             + ('<ul class="pa-stats">%s</ul>' % stats_html if stats_html else '')
             + '</div></header>')
+    if old_hero_art and 'pa-hero-art' in hero:
+        hero = re.sub(r'<figure class="pa-hero-art">.*?</figure>', lambda _m: old_hero_art, hero, count=1, flags=re.S)
+    elif old_hero_art:
+        hero = hero.replace('<div class="pa-hero-txt">', old_hero_art + '<div class="pa-hero-txt">', 1)
 
     man_path = os.path.join(ROOT, 'data/kings/%s.images.json' % slug)
     images = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}

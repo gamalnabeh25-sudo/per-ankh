@@ -337,7 +337,10 @@ def check_fonts():
             for fams in stacks:
                 one = set(bodycps)
                 for fam in fams:
-                    one |= by_family.get(fam, set())
+                    # a family is quoted as often as not, and a quoted name is the
+                    # same face: a guard that only knows the unquoted spelling
+                    # reports a page as uncovered when it is covered.
+                    one |= by_family.get(fam.strip().strip('"').strip("'"), set())
                 reachable.append(one)
         text = html.unescape(tags.sub(' ', strip.sub(' ', raw)))
         for ch in text:

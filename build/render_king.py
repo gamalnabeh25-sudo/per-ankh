@@ -227,8 +227,11 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     # how a re-render quietly deletes a page's images.
     banner = (orig_banners or {}).get(sid, '')
     return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
-            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">\u2304</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, banner, n, html.escape(sec['title']), listen, body)
+            '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, banner, n, html.escape(sec['title']),
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+            listen, body)
 
 def fmt_deg(v, hemi):
     return ('%.5f' % abs(v)).rstrip('0').rstrip('.') + '° ' + hemi

@@ -77,3 +77,18 @@ details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:n
    URL in «المصادر» with no break opportunity. The wider version of this rule (li/p/span
    too) grew the section by 463px, so it is scoped to the links. */
 #refs a{overflow-wrap:anywhere!important}
+
+/* King section headers: the banner is the control.
+   The markup puts <picture> inside the summary together with a number chip, the title
+   and a chevron, and .acc>summary{display:block;line-height:0} beats .pa-sec-head's
+   display:flex on specificity, so the three landed under the picture as a title strip
+   with a number box and an arrow, and the picture itself ran 411px wide in a 390px
+   viewport. The owner asked for the card to be the picture and nothing else: the number
+   chip and the chevron go, the title stays in the DOM for the screen reader and search
+   but is not drawn, the picture is the hit target and the keyboard target. */
+.acc>summary.pa-sec-head{display:block!important;position:relative!important;padding:0!important;min-height:0!important;line-height:0!important;background:none!important;border:0!important}
+.acc>summary.pa-sec-head>picture{display:block!important}
+.acc>summary.pa-sec-head>picture img,.acc>summary.pa-sec-head .bnr{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;border-radius:13px}
+.acc>summary.pa-sec-head>.pa-sec-n,.acc>summary.pa-sec-head>.pa-sec-ch{display:none!important}
+.acc>summary.pa-sec-head>.pa-sec-t{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.acc>summary.pa-sec-head:focus-visible{outline:3px solid #f3d68e;outline-offset:3px;border-radius:13px}

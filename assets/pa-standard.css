@@ -1,0 +1,320 @@
+/* ============================================================================
+   Per Ankh — pa-standard.css
+   النظام الواحد للموقع، مستخرج من صفحة نارمر (kings/001-narmr).
+   كل قسم وكل صفحة تاخد من هنا. ممنوع قيمة لون أو خط أو مقاس مكتوبة بالإيد
+   في أي صفحة: كلها من المتغيّرات اللي تحت.
+
+   الأرقام دي مقيسة من الصفحة الحيّة في متصفح حقيقي (1440 و390):
+     الخط           Noto Naskh Arabic (نفس السلسلة في كل الموقع)
+     body           16px / سطر 30.4 (1.9)
+     نص الفقرة      17px / 29.75 (1.75) · --text-1
+     العمود         760px جوّه هيكل 980 · حشو 28 (كمبيوتر) / 16 (موبايل)
+     h1             32px / 36.8 · --gold-100 · خط العرض Amiri
+     h2             clamp(24px, 2.6vw, 34px)
+     h3             18px
+     عنوان القسم    18px موبايل / 19px كمبيوتر
+     الكارت         --ink-800 · حد 1px --line-gold · استدارة 14
+
+   تنبيه مقصود — h1 = 32px:
+   في نارمر القاعدة مكتوبة `clamp(2.6rem,1.8rem+3.2vw,4.4rem)` بلا مسافات حوالين
+   الـ`+`، فالمتصفح بيرمي السطر كله وبيرجع لمقاس h1 الافتراضي 2em = 32px.
+   **الـ32px ده هو الاستاندرد المعتمد** لأنه اللي المستخدم شافه ووافق عليه.
+   متصلّحهاش. لو حد "صلّحها" العنوان هيكبر لـ70px وده يغيّر صفحة نارمر نفسها.
+   ========================================================================== */
+
+:root{
+  color-scheme:dark;
+  /* أسطح */
+  --ink-900:#050C14; --ink-800:#08131F; --ink-700:#0C1B29; --ink-600:#12283A;
+  --pa-bg:#071321;
+  /* ذهب */
+  --gold-100:#F2E0B4; --gold-300:#D9BC80; --gold-500:#C6A15B; --gold-700:#8A6B32;
+  /* نص */
+  --text-1:#F4EFE4; --text-2:#B9B2A3; --text-3:#7E8794;
+  /* accents */
+  --teal-500:#5FB3A8; --teal-700:#2F6E68;
+  --badge-ok:#6FA97B; --badge-disputed:#C9A24B; --badge-unverified:#8A8F98;
+  /* خطوط */
+  --line-gold:rgba(198,161,91,.22); --line-soft:rgba(255,255,255,.08);
+  --surface:rgba(12,27,41,.72);
+  /* مقاسات */
+  --fs-h1:32px; --fs-h2:clamp(24px,2.6vw,34px); --fs-h3:18px;
+  --fs-sec:18px; --fs-body:17px; --fs-small:14px; --fs-ref:17px;
+  --lh-page:1.9; --lh-body:1.75;
+  --col:760px; --shell:980px;
+  --pad:16px; --radius:14px; --radius-s:8px;
+  --display:Amiri,"Noto Naskh Arabic",serif;
+  --font:"Noto Naskh Arabic",PAHiero,"Per Ankh Translit","Segoe UI",Tahoma,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media(min-width:768px){:root{--pad:28px;--fs-sec:19px;--fs-small:14.5px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--pa-bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--pa-bg);color:var(--text-1);
+  font-family:var(--font);font-size:16px;line-height:var(--lh-page);
+  overflow-x:hidden;
+}
+body.pa-page{
+  background:
+    radial-gradient(900px 500px at 85% -120px,#1d4a7a 0,transparent 70%),
+    radial-gradient(700px 400px at 0 300px,rgba(95,179,168,.10),transparent 70%),
+    var(--pa-bg);
+}
+img{max-width:100%}
+a{color:var(--teal-500);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px;border-radius:6px}
+
+/* ---------------------------------------------------------------- الهيكل */
+.pa-topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold-500),var(--teal-500),var(--gold-500),transparent);position:relative;z-index:61}
+#pash{position:sticky;top:0;z-index:65;background:rgba(7,19,33,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-gold);font-family:var(--font);line-height:1.5}
+#pash a{text-decoration:none}
+.pa-nav{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pa-brand{display:flex;align-items:center;gap:12px;color:inherit}
+.pa-mark{width:35px;height:35px;border:1px solid var(--gold-500);transform:rotate(45deg);display:grid;place-items:center;color:var(--gold-500);border-radius:8px;flex:none}
+.pa-mark>span{transform:rotate(-45deg);font-size:19px;font-family:PAHiero,"Noto Naskh Arabic",serif}
+.pa-name{font-size:17px;font-weight:800;letter-spacing:1.5px;color:var(--gold-100)}
+.pa-name small{display:block;font-size:9px;letter-spacing:4px;color:var(--text-2);font-weight:500;direction:ltr}
+#panav{display:none;align-items:center;gap:24px;color:#c4ced8;font-size:13px}
+#panav a{color:#c4ced8;transition:color .25s}
+#panav a:hover{color:var(--gold-100)}
+.pa-act{display:flex;align-items:center;gap:10px}
+.pa-lang,.pa-menu{border:1px solid var(--line-gold);background:transparent;color:var(--text-1);padding:8px 13px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px}
+.pa-acc{border:1px solid rgba(216,181,107,.55);background:linear-gradient(135deg,#b28b4e,#725832);color:#fff5df!important;border-radius:8px;padding:7px 9px;font-size:12px;display:inline-block}
+.pa-menu{font-size:16px}
+@media(min-width:851px){#panav{display:flex}#panav .nav-extra{display:none}.pa-menu{display:none}.pa-nav{padding:14px 24px}.pa-name{font-size:21px}.pa-mark{width:42px;height:42px}.pa-acc{padding:9px 14px;font-size:13px}}
+@media(max-width:850px){
+  #panav.open{display:flex;position:absolute;top:100%;left:0;width:clamp(132px,28vw,230px);height:calc(100dvh - 66px);overflow-y:auto;padding:12px 10px 34px;flex-direction:column;gap:0;background-color:var(--pa-bg);border-inline-end:2px solid var(--gold-500);box-shadow:0 0 22px rgba(216,181,107,.5),6px 0 26px rgba(0,0,0,.5);z-index:9999;animation:paSlide .3s var(--ease)}
+  #panav.open a{display:block;padding:11px 4px;font-size:13.5px;line-height:1.5;border-bottom:1px solid rgba(216,181,107,.14);color:var(--gold-100)}
+}
+@keyframes paSlide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+
+/* -------------------------------------------------------------- الصفحة */
+main.wrap{max-width:var(--shell);margin:auto;padding:var(--pad) var(--pad) 60px}
+main.wrap.pa-wide{max-width:none;padding:0}
+.pa-crumb{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 4px;padding:5px 16px;border:1px solid rgba(216,181,107,.6);border-radius:999px;background:rgba(7,19,33,.85);box-shadow:inset 0 0 0 1px rgba(216,181,107,.12),0 2px 10px rgba(0,0,0,.35);font-size:13.5px;line-height:1.7;color:var(--text-2)}
+.pa-crumb a{color:var(--gold-100)}
+.pa-crumb i{font-style:normal;color:var(--gold-500);font-size:16px}
+
+/* الهيرو: صورة، ثم سطر ذهبي صغير (h1) وسطر توضيحي */
+.pa-hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin:0 auto;max-width:var(--shell);padding:24px var(--pad)}
+.pa-hero-art{margin:0}
+.pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--gold-500);box-shadow:0 0 0 6px rgba(198,161,91,.10),0 18px 40px rgba(0,0,0,.45)}
+.pa-hero-txt{min-width:0}
+.pa-eyebrow{margin:0 0 8px;color:var(--gold-300);font-size:15px;letter-spacing:.04em}
+.pa-hero-txt h1,.pa-page-title{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:var(--fs-h1);line-height:1.15;color:var(--gold-100)}
+.pa-lede{margin:0 0 16px;color:var(--text-2);font-size:var(--fs-body);line-height:var(--lh-body)}
+@media(min-width:768px){.pa-hero{grid-template-columns:minmax(0,520px) minmax(0,1fr)}}
+
+/* شريط الأدوات: استماع كامل · فتح الكل · إغلاق الكل */
+.pa-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:var(--shell);margin:0 auto;padding:0 var(--pad) 8px}
+.pa-tools button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line-gold);color:var(--text-2);border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:16px;cursor:pointer;transition:border-color .2s,color .2s}
+.pa-tools button:hover{border-color:var(--gold-500);color:var(--gold-100)}
+.pa-tools button svg{width:20px;height:20px;flex:none}
+
+/* ------------------------------------------------- الأقسام المقفولة */
+.acc,.pa-sec{background:var(--ink-800);border:1px solid var(--line-gold);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+.acc[open],.pa-sec[open]{border-color:rgba(198,161,91,.22)}
+.acc>summary,.pa-sec>summary{list-style:none;cursor:pointer;display:block;padding:0;min-height:0;line-height:0;position:relative;border-bottom:0;background:none}
+.acc>summary::-webkit-details-marker,.pa-sec>summary::-webkit-details-marker{display:none}
+/* البانر هو الكارت: الصورة بعرضه كامل، والاسم جوّاها في الرسم نفسه */
+.acc>summary .bnr,.pa-sec>summary .bnr{width:100%;height:auto;aspect-ratio:3/2;display:block;border-radius:calc(var(--radius) - 1px);background:var(--ink-700);object-fit:cover}
+.acc>summary .n,.acc>summary .t,.pa-sec>summary .pa-sec-n,.pa-sec>summary .pa-sec-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.acc>summary .ch,.pa-sec>summary .pa-sec-ch{position:absolute;inset-inline-start:10px;bottom:10px;width:34px;height:34px;margin:0;border:1.5px solid var(--gold-500);border-radius:50%;background:rgba(10,8,4,.82);display:flex;align-items:center;justify-content:center;color:var(--gold-300);z-index:2}
+.acc>summary .ch:before,.pa-sec>summary .pa-sec-ch:before{content:"";width:9px;height:9px;border-left:2px solid var(--gold-300);border-bottom:2px solid var(--gold-300);transform:rotate(-45deg) translate(1px,-1px)}
+.acc[open]>summary .ch:before,.pa-sec[open]>summary .pa-sec-ch:before{transform:rotate(135deg) translate(-1px,1px)}
+.acc>summary .ch svg,.pa-sec>summary .pa-sec-ch svg{display:none}
+/* قسم بلا بانر: رأس نصّي بنفس النِسَب، مش كارت فاضي */
+.acc>summary.plain,.acc>summary:not(:has(.bnr)),.pa-sec>summary.plain,.pa-sec>summary:not(:has(.bnr)){
+  display:flex;align-items:center;gap:12px;padding:15px 16px;line-height:1.4;min-height:56px
+}
+.acc>summary.plain .n,.acc>summary:not(:has(.bnr)) .n,
+.acc>summary.plain .t,.acc>summary:not(:has(.bnr)) .t,
+.pa-sec>summary.plain .pa-sec-n,.pa-sec>summary:not(:has(.bnr)) .pa-sec-n,
+.pa-sec>summary.plain .pa-sec-t,.pa-sec>summary:not(:has(.bnr)) .pa-sec-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+.acc>summary.plain .n,.acc>summary:not(:has(.bnr)) .n,.pa-sec>summary.plain .pa-sec-n,.pa-sec>summary:not(:has(.bnr)) .pa-sec-n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:13px}
+.acc>summary.plain .t,.acc>summary:not(:has(.bnr)) .t,.pa-sec>summary.plain .pa-sec-t,.pa-sec>summary:not(:has(.bnr)) .pa-sec-t{flex:1;min-width:0;font-family:var(--display);font-size:var(--fs-sec);font-weight:700;color:var(--gold-100)}
+.acc>summary.plain .ch,.acc>summary:not(:has(.bnr)) .ch,.pa-sec>summary.plain .pa-sec-ch,.pa-sec>summary:not(:has(.bnr)) .pa-sec-ch{position:static;flex:none;width:44px;height:44px;border:0;background:none;color:var(--gold-300)}
+.acc[open]>summary.plain,.acc[open]>summary:not(:has(.bnr)){border-bottom:1px solid var(--line-gold)}
+.acc>summary:focus-visible,.pa-sec>summary:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px;border-radius:var(--radius)}
+
+/* جسم القسم */
+.body,.pa-sec-body{padding:6px 16px 18px;animation:paBody .18s var(--ease)}
+@keyframes paBody{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------------------------------------------------------- النصوص */
+.body p,.pa-sec-body p{margin:0 0 14px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-1)}
+.body li,.pa-sec-body li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-1);margin-bottom:6px}
+.body h2,.pa-sec-body h2{margin:18px 0 10px;font-family:var(--display);font-size:var(--fs-h2);line-height:1.3;color:var(--gold-100);font-weight:700}
+.body h3,.pa-sec-body h3{margin:16px 0 8px;font-family:var(--display);font-size:var(--fs-h3);line-height:1.4;color:var(--gold-300);font-weight:700}
+.body h4,.pa-sec-body h4{margin:14px 0 6px;font-size:16px;color:var(--gold-300)}
+.body strong,.pa-sec-body strong{color:var(--gold-300);font-weight:700}
+.body a,.pa-sec-body a{color:var(--teal-500)}
+.body ul,.body ol,.pa-sec-body ul,.pa-sec-body ol{padding-inline-start:22px}
+.body,.body p,.body li,.body a,.body ol,.body ul{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+
+/* علامة المرجع: رقم صغير يفتح بطاقة المصدر في مكانه */
+sup a,.body sup a,.pa-sec-body sup a{color:var(--teal-500);text-decoration:none;font-size:12px;font-weight:700;padding:0 1px}
+sup a:hover{text-decoration:underline}
+#refs li,.pa-refs li{display:block;font-size:var(--fs-ref);color:var(--text-2);margin-bottom:10px;line-height:1.7}
+#refs li:target,.pa-refs li:target{background:rgba(198,161,91,.12);border-radius:8px;padding:4px 8px;margin-inline:-8px}
+#refs li a,.pa-refs li a{word-break:break-all;color:var(--teal-500)}
+
+/* الأدلة والبادجات */
+.bdg,.pa-badge{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:999px;font-size:12.5px;border:1px solid currentColor;line-height:1.7}
+.bdg.v,.pa-badge.v{color:var(--badge-ok)}
+.bdg.d,.pa-badge.d{color:var(--badge-disputed)}
+.bdg.u,.pa-badge.u{color:var(--badge-unverified)}
+.flag{border-right:3px solid var(--gold-500);background:rgba(198,161,91,.08);padding:10px 14px;border-radius:var(--radius-s);margin:14px 0;color:var(--text-1)}
+.flag b{color:var(--gold-100)}
+
+/* جدول الخصائص */
+.stats{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0 0}
+.stat{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.stat b{flex:0 0 112px;color:var(--gold-500);font-size:var(--fs-small);font-weight:700}
+.stat span{font-size:15px;line-height:1.7;color:var(--text-1)}
+@media(min-width:1100px){.stats{grid-template-columns:1fr 1fr;column-gap:32px}}
+
+/* صور وأشرطة صور: الصورة كاملة، مفيش قص */
+.fig{margin:0 0 14px;background:var(--ink-700);border:1px solid var(--line-gold);border-radius:12px;padding:8px;text-align:center}
+.fig img{display:block;width:auto;max-width:100%;height:auto;margin:auto;border-radius:8px;cursor:zoom-in}
+.fig figcaption{font-size:13px;color:var(--text-2);line-height:1.7;margin-top:6px;text-align:right}
+.slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;margin:12px 0 4px}
+.slider .fig{flex:0 0 88%;scroll-snap-align:center;margin:0}
+@media(min-width:720px){.slider .fig{flex-basis:46%}}
+@media(min-width:1100px){.slider .fig{flex-basis:calc(33.3% - 7px)}}
+
+/* ------------------------------------------------ كروت الفهرس (الشبكة) */
+.pa-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 8px}
+@media(min-width:620px){.pa-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.pa-grid{grid-template-columns:1fr 1fr 1fr;gap:16px}}
+.pa-card{display:flex;flex-direction:column;background:var(--ink-800);border:1px solid var(--line-gold);border-radius:var(--radius);overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.pa-card:hover{border-color:var(--gold-500);text-decoration:none}
+.pa-card:focus-visible{outline:2px solid var(--gold-300)}
+.pa-card img{display:block;width:100%;height:auto;background:var(--ink-700)}
+.pa-card .c-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pa-card .c-t{margin:0;font-family:var(--display);font-size:18px;line-height:1.4;font-weight:700;color:var(--gold-100)}
+.pa-card .c-m{margin:0;font-size:13px;color:var(--text-3)}
+.pa-card .c-d{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.pa-card .c-go{margin-top:auto;padding-top:6px;font-size:14px;color:var(--gold-300);font-weight:700}
+
+/* ------------------------------------------- بطاقة المصدر (في مكانها) */
+#csheet{position:fixed;inset-inline:12px;bottom:12px;z-index:200;display:none;max-width:560px;margin:auto;background:var(--ink-700);border:1px solid var(--gold-500);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:14px 16px;color:var(--text-1);font-size:15px;line-height:1.8;direction:rtl}
+#csheet.on{display:block;animation:paSheet .18s var(--ease)}
+@keyframes paSheet{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#csheet h4{margin:0 0 8px;font-family:var(--display);font-size:17px;color:var(--gold-100)}
+#csheet button{position:absolute;inset-inline-start:12px;top:10px;background:none;border:1px solid var(--line-gold);color:var(--text-2);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+#csheet a.go{display:inline-block;margin:10px 0 0 8px;padding:7px 14px;border:1px solid var(--gold-500);border-radius:999px;color:var(--gold-100);font-size:14px;text-decoration:none}
+
+/* ------------------------------------------------------------ الضوء */
+#lb{border:0;background:rgba(0,0,0,.92);max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:14px;color:#fff;margin:0}
+#lb::backdrop{background:#000}
+#lb img{max-width:100%;max-height:78vh;display:block;margin:auto;background:#fff;border-radius:8px}
+#lb p{font-size:13px;text-align:center;color:#ccc;margin:10px 0}
+#lb button{display:block;margin:6px auto;background:var(--gold-500);border:0;border-radius:10px;padding:8px 22px;font-size:16px;font-family:inherit;color:#14100a;font-weight:700}
+
+/* -------------------------------------------------------- زرار الاستماع */
+.lbtn{display:inline-flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 18px;border-radius:999px;border:0;background:linear-gradient(180deg,#f3d68e,#d9a73d);color:#1b1306;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;min-height:44px;box-shadow:0 3px 0 #8a5a00;touch-action:manipulation}
+.lbtn svg{width:20px;height:20px;flex:none}
+.lbtn small{font-weight:700;font-size:11.5px;opacity:.75}
+.lbtn:hover{filter:brightness(1.05)}
+
+/* ------------------------------------------------------- أسهم الصفحة */
+.back-controls{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;gap:8px;direction:ltr}
+.back-top{width:32px;height:32px;min-width:32px;padding:0;font-size:16px;line-height:1;cursor:pointer;border-radius:50%;background:var(--gold-500);color:#091725;border:1px solid #f0d79d;box-shadow:0 4px 12px #0005;display:none;align-items:center;justify-content:center}
+.back-top.visible{display:flex}
+@media(max-width:600px){.back-controls{left:12px;bottom:12px;gap:6px}.back-top{width:31px;height:31px;min-width:31px;font-size:15px}}
+
+
+
+
+/* ------------------------------------------------ أسماء قديمة ← النظام الجديد */
+/* صفحات كثيرة ومكوّنات (community.css مثلًا) لسه بتستخدم الأسماء القديمة.
+   البلوك ده بيوصّلها بالنظام بدل ما نعدّل كل ملف. */
+:root{
+  --pa-bg:#071321; --pa-gold:#d8b56b; --pa-gold2:#f2dca0; --pa-teal:#83d6ce;
+  --pa-line:rgba(216,181,107,.25); --pa-muted:#a9b7c5;
+  --bg:var(--pa-bg); --panel:var(--ink-700); --white:var(--text-1); --muted:var(--text-2);
+  --gold:var(--gold-500); --gold2:var(--gold-100); --teal:var(--teal-500); --line:var(--line-gold);
+  --fbg:var(--ink-800);
+}
+
+
+
+
+/* ------------------------------- عنوان القسم فوق البانر (قرار ١٤ ديسمبر) */
+/* العنوان نص HTML مش حبر في الصورة: بيتقرا، بيترجم، بيتبحث، وبيتكبّر.
+   قاعدة واحدة لكل كارت بانر. نارمر مستثنى لأنه اسمه محروق في الرسم:
+   <details class="acc pa-sec" data-title-in-art>. */
+summary:has(.bnr):not([data-title-in-art]) .pa-sec-head{position:relative}
+summary:has(.bnr):not([data-title-in-art]) .pa-sec-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(5,12,24,0),rgba(5,12,24,.85));pointer-events:none}
+summary:has(.bnr):not([data-title-in-art]) .pa-sec-t,
+summary:has(.bnr):not([data-title-in-art]) .t{position:absolute;inset-inline:6%;bottom:6%;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(17px,3.4vw,34px);line-height:1.4;color:#FFF3D0;text-shadow:0 2px 10px #000,0 0 3px #000;border-radius:0;background:none;padding:0;z-index:1}
+summary:has(.bnr):not([data-title-in-art]) .n,
+summary:has(.bnr):not([data-title-in-art]) .pa-sec-n{display:none}
+
+/* ------------------------------------------------- مطابقة المرجع (نارمر) */
+/* ١) في نارمر السهم جوّه كارت البانر مش موجود (محسوب 0×0 لأن .acc>summary
+      بتخلي display:block وline-height:0). كنا زوّدنا دايرة 34px مش في المرجع
+      وبتتكرر ٢٣ مرة. اتشالت من كارت البانر بس، وفضلت في الأقسام اللي بلا بانر
+      زي نارمر بالحرف. */
+summary:has(.bnr) .ch,summary:has(.bnr) .pa-sec-ch{display:none}
+/* ٢) عرض كارت القسم في نارمر 718px (عمود 760 بحشو 16). الأقسام في الصفحات
+      القديمة مش دايمًا ابن مباشر لـmain، فالقيد على الأبناء المباشرين ما كانش
+      بيوصلها، وطلعت 922px. القيد بقى على القسم نفسه. */
+.acc,.pa-sec{max-width:720px;margin-inline:auto}
+.acc:has(.pa-grid),.pa-sec:has(.pa-grid){max-width:var(--shell)}
+
+/* --------------------------------------------------- توحيد نص الأقسام */
+/* الصفحات القديمة كانت بتضيّق نص القسم (.pgb .pt = 16px/1.95) — ده اللي كان
+   بيخلي العمارة والحياة اليومية والمكتبة والمراجع بمقاس تالت غير نارمر. */
+.pgb .pt,.pgb p,.body .pt,.pa-sec-body .pt{font-size:var(--fs-body);line-height:var(--lh-body);margin:0 0 14px}
+/* عنوان القسم المقفول: 1.35 زي نارمر */
+.acc>summary .t,.acc>summary .pa-sec-t{line-height:1.35}
+/* سطر المراجع: 17 على الموبايل و18 من 1024 زي نارمر */
+@media(min-width:1024px){:root{--fs-ref:18px}}
+
+
+/* ------------------------------------------- إطار صفحات المجتمع */
+/* المكوّنات (.co-*) بتاعة الصفحة تفضل زي ما هي، والإطار بس ياخد النظام:
+   العنوان، والسطر التعريفي، ولون النص. */
+.co .co-hero h1,main .co-hero h1{font-family:var(--display);font-weight:700;font-size:var(--fs-h1);line-height:1.15;color:var(--gold-100);margin:0 0 10px}
+.co .co-hero p,main .co-hero p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-2);margin:0 auto 14px;max-width:640px}
+
+
+/* مقصود: main.wrap في نارمر max-width 760 تحت 760px، وهنا 980.
+   الفرق بيختفي لأن الشاشة نفسها أصغر من 760 فالعرض المحسوب واحد.
+   متصلّحهاش: تعديل بلا أثر مرئي وبيغيّر صفحة نارمر. (اتقاس ٣٩٠ و١٤٤٠) */
+
+/* --------------------------------------------------- النص الأساسي */
+/* مقاس نص واحد في كل صفحة. الصغير ياخد كلاسه (.note · .micro · figcaption). */
+p,li{font-size:var(--fs-body);line-height:var(--lh-body)}
+h1,.pa-page-title{font-family:var(--display);font-weight:700;font-size:var(--fs-h1);line-height:1.15;color:var(--gold-100)}
+h2{font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.3;color:var(--gold-100)}
+h3{font-family:var(--display);font-weight:700;font-size:var(--fs-h3);line-height:1.4;color:var(--gold-300)}
+.note,figcaption,small{font-size:13.5px;line-height:1.75;color:var(--text-2)}
+/* عمود القراءة: الأقسام 760 زي نارمر، وأي قسم جواه جريد كروت ياخد 980 */
+main.wrap > details.acc,main.wrap > details.pa-sec,main.wrap > .pa-read{max-width:var(--col);margin-inline:auto}
+main.wrap > details.acc:has(.pa-grid),main.wrap > details.pa-sec:has(.pa-grid){max-width:var(--shell)}
+
+/* ---------------------------------------------------- إضافات النظام */
+/* هيرو بدون صورة (صفحات الفهرس): عمود واحد، مفيش فراغ شمال */
+.pa-hero:not(:has(.pa-hero-art)){grid-template-columns:1fr}
+@media(min-width:768px){.pa-hero:not(:has(.pa-hero-art)){padding-top:28px}}
+/* كتلة قراءة بعرض العمود القياسي 760 */
+.pa-read{max-width:var(--col);margin:0 auto}
+/* أرقام سريعة تحت العنوان، نفس شكل .stats في نارمر */
+.pa-stats{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.pa-stats li{display:flex;gap:12px;border-top:1px solid var(--line-soft);padding:9px 0;font-size:15px;color:var(--text-1)}
+.pa-stats b{flex:0 0 112px;color:var(--gold-500);font-size:var(--fs-small);font-weight:700}
+@media(min-width:1100px){.pa-stats{grid-template-columns:1fr 1fr;column-gap:32px}}
+/* سطر تنبيه/ملاحظة داخل الصفحة */
+.pa-note{margin:14px 0;padding:10px 14px;border-inline-start:3px solid var(--gold-500);background:rgba(198,161,91,.08);border-radius:var(--radius-s);color:var(--text-1);font-size:15px;line-height:1.8}
+
+/* ------------------------------------------------------------ الحركة */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

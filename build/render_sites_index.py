@@ -34,6 +34,17 @@ def main():
     if "/assets/pa-standard.css" not in page:
         page = page.replace("<style", '<link rel="stylesheet" href="/assets/pa-standard.css?v=2"><style', 1)
 
+    # بطاقات الصف الواحد بارتفاع واحد، والوصف سطرين بالظبط. القاعدتين دول مكانهم
+    # pa-standard.css، وهنا مؤقت لحد ما يوصلوا فيه.
+    if 'id="pa-site-cards"' not in page:
+        page = page.replace("</head>", '<style id="pa-site-cards">'
+            '.pa-grid{align-items:stretch}'
+            '.pa-grid>.pa-card{height:100%}'
+            '.pa-card .c-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;'
+            'overflow:hidden;min-height:calc(2*1.7em)}'
+            '.pa-card .c-t{-webkit-line-clamp:1}'
+            '</style></head>', 1)
+
     if START in page:
         a = page.index(START)
         b = page.index(END) + len(END)

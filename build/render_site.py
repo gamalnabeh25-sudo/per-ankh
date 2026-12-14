@@ -139,7 +139,7 @@ def sup(refs, sources):
     for n in refs:
         src = sources[n - 1]
         title = esc(src["cit"] + ("، " + src["meta"] if src["meta"] else ""))
-        out.append('<sup class="cn" title="%s"><a href="#r%d">[%d]</a></sup>' % (title, n, n))
+        out.append('<sup title="%s"><a href="#r%d">[%d]</a></sup>' % (title, n, n))
     return "".join(out)
 
 
@@ -160,7 +160,8 @@ AUDIO_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
              '<path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>')
 
 
-def render_section(site, sec, i, sources, kind_class):
+def render_section(site, sec, i, sources, kind_class=""):
+    kind_class = (" " + kind_class) if kind_class else ""
     if sec.get("kind") == "links":
         body = []
         body.append('<div class="pa-sec-body pgb">')
@@ -179,7 +180,7 @@ def render_section(site, sec, i, sources, kind_class):
                 body.append('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (esc(it["href"]), esc(name), esc(meta)))
             body.append("</ul>")
         body.append("</div>")
-        return ('<details class="acc pa-sec %s" id="%s" data-audio="%s"><summary class="pa-sec-head nob">'
+        return ('<details class="acc pa-sec%s" id="%s" data-audio="%s"><summary class="pa-sec-head nob">'
                 '<span class="pa-sec-n">%d</span><span class="pa-sec-t">%s</span></summary>%s</details>'
                 % (kind_class, sec["id"], sec["id"], i, esc(sec["title"]), "".join(body)))
 
@@ -199,7 +200,7 @@ def render_section(site, sec, i, sources, kind_class):
     if sec.get("link"):
         body.append('<a class="tlink" href="%s">%s ←</a>' % (esc(sec["link"]["href"]), esc(sec["link"]["text"])))
     body.append("</div>")
-    return ('<details class="acc pa-sec %s" id="%s" data-audio="%s"><summary class="pa-sec-head">%s'
+    return ('<details class="acc pa-sec%s" id="%s" data-audio="%s"><summary class="pa-sec-head">%s'
             '<span class="pa-sec-n">%d</span><span class="pa-sec-t">%s</span><span class="pa-sec-ch"></span>'
             '</summary>%s</details>'
             % (kind_class, sec["id"], sec["id"], banner(site, sec), i, esc(sec["title"]), "".join(body)))
@@ -269,7 +270,7 @@ def article(rec):
                '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
                '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
-        out.append(render_section(site, sec, i, sources, "k%d" % ((i - 1) % 4 + 1)))
+        out.append(render_section(site, sec, i, sources))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
     refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']
@@ -303,7 +304,7 @@ def article(rec):
                '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
                '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
-        out.append(render_section(site, sec, i, sources, "k%d" % ((i - 1) % 4 + 1)))
+        out.append(render_section(site, sec, i, sources))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
     refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']

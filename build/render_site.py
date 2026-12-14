@@ -16,6 +16,39 @@ SITE_URL = "https://per-ankh-egypt.vercel.app"
 
 BADGE_CLASS = {"موثّق": "v", "محل خلاف": "d", "لم يُتحقق منه": "u"}
 
+# --- مشغّل الاستماع (نارمر، بالحرف) -------------------------------------------
+# الماركب والـJS منقولين من kings/001-narmr. الستايل مش هنا: مكانه pa-standard.css
+# (build/pa-audio-player.css هو الباتش الجاهز للنقل عند وكيل النظام).
+
+ICON_PLAY = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+             '<path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>')
+
+
+def audio_map(site_id, rec, audio_dir=None):
+    """S بيتحسب من الملفات اللي على القرص وقت البناء، مش من قائمة مكتوبة بإيد.
+    مفيش ملفات => {} => مفيش زرار ومفيش مشغّل في الصفحة."""
+    d = audio_dir or os.path.join(ROOT, "sites", site_id, "audio")
+    if not os.path.isdir(d):
+        return {}
+    parts = {}
+    for f in sorted(os.listdir(d)):
+        m = re.match(r"^(.+)-(\d+)\.mp3$", f)
+        if not m:
+            continue
+        sid_, n = m.group(1), int(m.group(2))
+        parts[sid_] = max(parts.get(sid_, 0), n)
+    titles = {sec["id"]: sec["title"] for sec in rec["sections"]}
+    return {k: [titles[k], v] for k, v in parts.items() if k in titles}
+
+
+def lbtn(sid, title, icon=False):
+    if icon:
+        return ('<button class="lbtn" type="button" data-s="%s" aria-label="استمع إلى قسم %s">%s'
+                '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>'
+                % (esc(sid), esc(title), ICON_PLAY))
+    return ('<button class="lbtn" type="button" data-s="%s" data-title="%s"><span>استمع لهذا القسم</span>'
+            '<small>صوت اصطناعي</small></button>' % (esc(sid), esc(title)))
+
 
 BAD_SEL = (".acc:before", ".acc:after", ".ch:before", ".ch::before")
 
@@ -160,11 +193,14 @@ AUDIO_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
              '<path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>')
 
 
-def render_section(site, sec, i, sources, kind_class=""):
+def render_section(site, sec, i, sources, kind_class="", audio=None):
     kind_class = (" " + kind_class) if kind_class else ""
+    has_au = bool(audio and sec["id"] in audio)
+    b1 = lbtn(sec["id"], sec["title"]) if has_au else ""
+    b2 = lbtn(sec["id"], sec["title"], icon=True) if has_au else ""
     if sec.get("kind") == "links":
         body = []
-        body.append('<div class="pa-sec-body pgb">')
+        body.append('<div class="pa-sec-body">' + b1 + '<div class="body">' + b2)
         for b in sec.get("blocks", []):
             if b.get("h3"):
                 body.append("<h3>%s</h3>" % esc(b["h3"]))
@@ -179,12 +215,12 @@ def render_section(site, sec, i, sources, kind_class=""):
                 meta = txt[len(name):].strip()
                 body.append('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (esc(it["href"]), esc(name), esc(meta)))
             body.append("</ul>")
-        body.append("</div>")
-        return ('<details class="acc pa-sec%s" id="%s" data-audio="%s"><summary class="pa-sec-head nob">'
+        body.append("</div></div>")
+        return ('<details class="acc pa-sec%s" id="%s"><summary class="pa-sec-head nob">'
                 '<span class="pa-sec-n">%d</span><span class="pa-sec-t">%s</span></summary>%s</details>'
-                % (kind_class, sec["id"], sec["id"], i, esc(sec["title"]), "".join(body)))
+                % (kind_class, sec["id"], i, esc(sec["title"]), "".join(body)))
 
-    body = ['<div class="pa-sec-body pgb">']
+    body = ['<div class="pa-sec-body">' + b1 + '<div class="body">' + b2]
     if sec.get("facts"):
         body.append('<div class="facts-in">')
         for f in sec["facts"]:
@@ -199,11 +235,11 @@ def render_section(site, sec, i, sources, kind_class=""):
             body.append('<p class="note">%s</p>' % esc(n))
     if sec.get("link"):
         body.append('<a class="tlink" href="%s">%s ←</a>' % (esc(sec["link"]["href"]), esc(sec["link"]["text"])))
-    body.append("</div>")
-    return ('<details class="acc pa-sec%s" id="%s" data-audio="%s"><summary class="pa-sec-head">%s'
+    body.append("</div></div>")
+    return ('<details class="acc pa-sec%s" id="%s"><summary class="pa-sec-head">%s'
             '<span class="pa-sec-n">%d</span><span class="pa-sec-t">%s</span><span class="pa-sec-ch"></span>'
             '</summary>%s</details>'
-            % (kind_class, sec["id"], sec["id"], banner(site, sec), i, esc(sec["title"]), "".join(body)))
+            % (kind_class, sec["id"], banner(site, sec), i, esc(sec["title"]), "".join(body)))
 
 
 def plain_panel(pid, title, inner):
@@ -251,7 +287,7 @@ def photo_credits(site):
     return plain_panel("photo-credits", "مصادر الصور", inner)
 
 
-def article(rec):
+def article(rec, audio=None):
     site = rec["site_id"]
     sources = rec["sources"]
     out = ['<article>']
@@ -270,7 +306,7 @@ def article(rec):
                '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
                '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
-        out.append(render_section(site, sec, i, sources))
+        out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
     refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']
@@ -285,7 +321,7 @@ def article(rec):
     out.append('<details class="acc k6" id="refs"><summary class="nob"><span class="n">%d</span><span class="t">المراجع</span>'
                '</summary><div class="pa-sec-body pgb">%s</div></details>' % (len(rec["sections"]) + 1, "".join(refs)))
 
-def article(rec):
+def article(rec, audio=None):
     site = rec["site_id"]
     sources = rec["sources"]
     out = ['<article>']
@@ -304,7 +340,7 @@ def article(rec):
                '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
                '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
-        out.append(render_section(site, sec, i, sources))
+        out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
     refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']
@@ -348,15 +384,18 @@ def images_line(site):
             "وصورة الغلاف صورة توضيحية.")
 
 
-def build(rec):
+def build(rec, audio_dir=None):
     shell = open(SHELL, encoding="utf-8").read()
-    art = article(rec)
+    audio = audio_map(rec["site_id"], rec, audio_dir)
+    art = article(rec, audio)
     # replace the article
     a0 = shell.find("<article>")
     a1 = shell.find("</article>") + len("</article>")
     page = shell[:a0] + art + shell[a1:]
-    # drop the narration script (index 0): it addresses sections that no longer exist
-    scripts = list(re.finditer(r"<script[^>]*>.*?</script>", page, re.S))
+    # the shell's narration script (index 0) carries the page's own S; keep its body so it can
+    # be re-emitted with THIS page's S when there are audio files, and drop it otherwise.
+    scripts = list(re.finditer(r"<script[^>]*>(.*?)</script>", page, re.S))
+    narr = scripts[0].group(1)
     page = page[:scripts[0].start()] + page[scripts[0].end():]
     title = "%s | المواقع الأثرية — بر عنخ" % rec["title_ar"]
     desc = rec["sub"][:180]
@@ -392,6 +431,16 @@ def build(rec):
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/pa-shell.css?v=3"><link rel="stylesheet" href="/assets/pa-standard.css?v=2">'
                          '<style>@media(max-width:600px){aside.abt{margin-bottom:64px}}</style></head>', 1)
     page = page.replace("</body>", '<script src="/assets/pa-standard.js?v=2" defer></script><script src="/assets/pa-shell.js?v=3" defer></script></body>', 1)
+    if audio:
+        # المشغّل موجود أصلًا في الشل (مخفى ومعطّل). بنشغّله بس لما يبقى فيه ملف صوت،
+        # وبنسيب الـS تتولد من الملفات اللي على القرص.
+        S = json.dumps(audio, ensure_ascii=False, separators=(",", ":"))
+        pjs = re.sub(r"var S=\{.*?\},\$=function", lambda m: "var S=" + S + ",$=function", narr, count=1, flags=re.S)
+        pjs = pjs.replace('"/architecture/audio/"', '"/sites/%s/audio/"' % rec["site_id"])
+        assert "__S__" not in pjs
+        page = page.replace('id="pl" hidden style="display:none"', 'id="pl"', 1)
+        page = page.replace('id="pp" disabled aria-disabled="true"', 'id="pp"', 1)
+        page = page.replace("</body>", "<script>" + pjs + "</script>\n</body>", 1)
     return page
 
 

@@ -159,6 +159,13 @@ def main(argv):
     if not paths:
         paths = [p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
                  if '/node_modules/' not in p and '/.git/' not in p]
+    def is_verification_file(path):
+        try:
+            head = open(path, encoding='utf-8', errors='replace').read(120)
+        except OSError:
+            return False
+        return head.lstrip().startswith('google-site-verification:')
+    paths = [p for p in paths if not is_verification_file(p)]
     known = load_baseline(argv)
     paths = [p for p in paths if os.path.relpath(p, ROOT) not in known]
     seen, broken, warned = scan(sorted(paths))

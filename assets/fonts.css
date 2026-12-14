@@ -7,6 +7,19 @@
   font-style:normal;
   font-display:swap;
 }
+/* Two characters the body face never carried: U+00A7 (the section sign in
+   "Br. A. R. IV §§ 712–717") and U+00FC ("ausführliches Verzeichniss", "Altenmüller"). Both sit
+   inside Latin citations and were falling through the stack to Segoe UI or Arial. Same family,
+   two glyphs, 1,368 bytes, unicode-range keeps it to those two codepoints. */
+@font-face{
+  font-family:"Noto Naskh Arabic";
+  src:url("/assets/fonts/noto-naskh-ext.woff2") format("woff2-variations"),
+      url("/assets/fonts/noto-naskh-ext.woff2") format("woff2");
+  unicode-range:U+00A7,U+00FC;
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
 @font-face{
   font-family:"Per Ankh Translit";
   src:url("/assets/fonts/gentium-translit.woff2") format("woff2");
@@ -59,7 +72,8 @@
    The last rule drops the old listen button wherever the modern one is present. */
 .oth b{color:rgb(226,180,87)!important}
 .pgb sup.cn a{color:rgb(126,82,0)!important}
-.flag b{color:rgb(186,54,34)!important}
+.flag b{color:inherit!important}
+.pa-sec-body .flag b{color:#ba3622!important}
 
 /* The evidence cards («بطاقات بأسماء أصحابها») in a king page's section body.
    .pa-sec-body p{color:var(--text-1)} paints every paragraph light for the dark

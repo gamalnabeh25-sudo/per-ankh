@@ -12,6 +12,7 @@ import collections
 import os
 import re
 import sys
+from urllib.parse import urljoin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HREF = re.compile(r'<a\s[^>]*href="([^"]+)"', re.I)

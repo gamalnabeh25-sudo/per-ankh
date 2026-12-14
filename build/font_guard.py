@@ -27,6 +27,8 @@ BODY_FONT = 'noto-naskh-var.woff2'
 TRANSLIT_FONT = 'gentium-translit.woff2'
 HIERO_FONT = 'pa-hiero-symbols-61.woff2'
 KUFI_FONT = 'noto-kufi-xb.woff'
+EXT_FONT = 'noto-naskh-ext.woff2'
+EXT_CHARS = {0x00A7, 0x00FC}
 # glyphs used only in the SVG charts and the .kc-btn button, drawn by the Kufi face
 KUFI_CHARS = {0x2248}
 # Decorative glyphs that are drawn by the system icon face on purpose: menu glyph, player
@@ -70,14 +72,16 @@ def site_chars(pages_dir):
 
 def cmd_cmap(a):
     fonts = {name: cmap_of(os.path.join(a.fonts, name)) for name in
-             (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT)
+             (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT, EXT_FONT)
              if os.path.exists(os.path.join(a.fonts, name))}
     used = site_chars(a.pages)
     bad = []
     for cp, pages in sorted(used.items()):
         if cp in UI_GLYPHS or cp in LATIN_FALLBACK:
             continue
-        if cp in KUFI_CHARS:
+        if cp in EXT_CHARS:
+            face = EXT_FONT
+        elif cp in KUFI_CHARS:
             face = KUFI_FONT
         elif cp in HIERO:
             face = HIERO_FONT
@@ -129,7 +133,7 @@ DECLARED_FAMILIES = {'Noto Naskh Arabic', 'Per Ankh Translit', 'PAHiero', 'Per A
 
 def _declared_cmaps(fonts_dir):
     cov = set()
-    for name in (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT):
+    for name in (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT, EXT_FONT):
         p = os.path.join(fonts_dir, name)
         if os.path.exists(p):
             cov |= cmap_of(p)

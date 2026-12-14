@@ -16,6 +16,8 @@ python3 build/check_letters.py
 echo "== rebuilt pages"
 python3 build/check_rebuild.py
 echo "== fonts: size, glyphs and codepoints against the baseline"
+python3 build/check_content_diff.py || { echo 'GATE FAIL: content-diff'; exit 1; }
+python3 build/check_orphans.py --render || { echo 'GATE FAIL: orphans'; exit 1; }
 python3 build/font_guard.py numbers --fonts assets/fonts --baseline build/font-baseline.json
 echo "== fonts: every character in the pages is drawn by a declared face"
 python3 build/font_guard.py cmap --pages . --fonts assets/fonts

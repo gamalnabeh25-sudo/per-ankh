@@ -10,11 +10,15 @@ This gate checks, for every clip the manifest asks for:
 
   1. the file exists
   2. it is larger than 20 KB
-  3. it is longer than 20 seconds
-  4. the transcript of the file (read with `tools read`) contains the first five
+  3. the transcript of the file (read with `tools read`) contains the first five
      words of the spoken text it was made from -- the check that catches a file
-     recorded from the wrong text
-  5. no spoken section is left without a file
+     recorded from the wrong text, and the only length test that means anything:
+     a short section is a short clip, and a 20-second floor called three correct
+     clips broken on 2026-12-13 because their sections were 214, 307 and 524
+     characters long
+  4. no spoken section is left without a file
+
+Duration is printed as a warning, never a failure.
 
 Checks 1-3 and 5 run here. Check 4 needs a transcript, so it reads one file per
 clip written by `tools read` into a directory: --transcripts DIR expects
@@ -53,7 +57,7 @@ def main(argv):
     root = argv[argv.index('--root') + 1] if '--root' in argv else ROOT
     tdir = argv[argv.index('--transcripts') + 1] if '--transcripts' in argv else None
     rows = list(csv.DictReader(open(manifest, encoding='utf-8')))
-    bad, checked = [], 0
+    bad, warnings, checked = [], [], 0
     for r in rows:
         path = os.path.join(root, r['target_path'].lstrip('/'))
         clip = r['clip_file']
@@ -68,7 +72,7 @@ def main(argv):
         if secs is None:
             bad.append((clip, 'duration unreadable', path))
         elif secs < MIN_SECONDS:
-            bad.append((clip, 'too short: %.1fs' % secs, path))
+            warnings.append((clip, 'short: %.1fs (fine if the section is short)' % secs, path))
         if tdir:
             tp = os.path.join(tdir, clip + '.txt')
             if not os.path.exists(tp):
@@ -78,6 +82,8 @@ def main(argv):
                 want = ' '.join(norm(r['text']).split()[:WORDS])
                 if want and want not in heard:
                     bad.append((clip, 'transcript does not open with «%s»' % want, tp))
+    for clip, why, path in warnings[:10]:
+        print('WARN %-16s %-42s %s' % (clip, why, path))
     for clip, why, path in bad[:25]:
         print('FAIL %-16s %-42s %s' % (clip, why, path))
     print('\n%d clips in the manifest, %d present, %d defects' % (len(rows), checked, len(bad)))

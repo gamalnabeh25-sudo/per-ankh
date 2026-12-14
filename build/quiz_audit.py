@@ -85,6 +85,8 @@ def main():
     flagged = 0
     total = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'data', 'quiz', '**', '*.json'), recursive=True)):
+        if os.path.basename(path) == 'bank.json':
+            continue
         rel = os.path.relpath(path, os.path.join(ROOT, 'data', 'quiz'))[:-5]
         data = json.load(open(path, encoding='utf-8'))
         for n, q in enumerate(data.get('questions', []), 1):

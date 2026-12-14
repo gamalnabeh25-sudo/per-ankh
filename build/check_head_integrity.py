@@ -159,12 +159,16 @@ def main(argv):
     if not paths:
         paths = [p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
                  if '/node_modules/' not in p and '/.git/' not in p]
+    # A Google Search Console verification file is not a page: it is a 54-byte proof that the owner
+    # controls the domain, and editing it loses the verification. Excluded by name and by its own
+    # content, not by a wildcard, so a real page cannot hide here.
     def is_verification_file(path):
         try:
             head = open(path, encoding='utf-8', errors='replace').read(120)
         except OSError:
             return False
         return head.lstrip().startswith('google-site-verification:')
+
     paths = [p for p in paths if not is_verification_file(p)]
     known = load_baseline(argv)
     paths = [p for p in paths if os.path.relpath(p, ROOT) not in known]

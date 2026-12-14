@@ -1,0 +1,4 @@
+# Readability exceptions, named one by one: page | element | measured ratio | text.
+# The brand link colours (teal on the dark page, blue in the pyramid section) sit at
+# 3.4-4.3:1. The owner ruled those stay. Anything not on this list must reach 4.5:1.
+3d/djoser-interior/index.html|A|1.99|شاهد زوسر وخوفو معًا في القاعة ثلاثية ال

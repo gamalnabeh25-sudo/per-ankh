@@ -97,7 +97,7 @@ def load_all():
     out = {}
     for base, _dirs, files in os.walk(QUIZ_DIR):
         for name in sorted(files):
-            if not name.endswith('.json'):
+            if not name.endswith('.json') or name == 'bank.json':
                 continue
             path = os.path.join(base, name)
             rel = os.path.relpath(path, QUIZ_DIR)[:-5]

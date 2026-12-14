@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Refuse a page whose text carries more than the data that is supposed to generate it.
+
+The king pages are rendered from data/kings/<slug>.json, but the page has been edited
+by hand in places the renderer does not know about. 030-wnys is the case that was
+found: the page's reference [1] reads «ج1 (طبعة هنداوي 2019)، الفصل 15» and links to
+hindawi, while the data says «ج1، الفصل 15» and links to archive.org. Re-rendering
+would quietly replace the richer page with the poorer data.
+
+The same shape as render_king.py replacing the responsive <picture><source> banners
+with a plain <img>: the tool assumes the data is the higher source, and in places the
+page is.
+
+So: for every reference, the page's citation and link must match the data. A
+difference is reported with both sides, and the run fails.
+
+  python3 build/check_page_vs_data.py
+"""
+import glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LI = re.compile(r'<li id="(r\d+)">(.*?)</li>', re.S)
+HREF = re.compile(r'href="([^"]+)"')
+NUM = re.compile(r'^\s*\[\d+\]\s*')
+
+
+def norm(t):
+    t = re.sub(r'<[^>]+>', ' ', t)
+    t = re.sub(r'&[a-z]+;', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def main(argv):
+    bad = ok = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, 'kings/*/index.html'))):
+        slug = os.path.basename(os.path.dirname(path))
+        data_path = os.path.join(ROOT, 'data/kings/%s.json' % slug)
+        if not os.path.exists(data_path):
+            continue
+        d = json.load(open(data_path, encoding='utf-8'))
+        refs = {str(r.get('id')): r for r in d.get('references') or []}
+        if not refs:
+            continue
+        html = open(path, encoding='utf-8', errors='replace').read()
+        for anchor, body in LI.findall(html):
+            rid = anchor[1:]
+            if rid not in refs:
+                continue
+            # The anchor's own text is the link label the page shows; it is not part
+            # of the citation, and leaving it in made 233 references look wrong.
+            page_cite = norm(re.sub(r'<a\b.*?</a>', ' ', body, flags=re.S))
+            page_cite = norm(NUM.sub('', page_cite)).strip()
+            m = HREF.search(body)
+            page_url = m.group(1) if m else ''
+            data_cite = norm(refs[rid].get('citation') or '')
+            data_url = (refs[rid].get('url') or '').strip()
+            same_cite = page_cite.startswith(data_cite) and len(page_cite) == len(data_cite)
+            same_url = (page_url or '') == data_url
+            if same_cite and same_url:
+                ok += 1
+                continue
+            bad += 1
+            print('FAIL %-24s [%s]' % (slug, rid))
+            if not same_cite:
+                print('     page: %s' % page_cite[:110])
+                print('     data: %s' % data_cite[:110])
+            if not same_url:
+                print('     page link: %s' % (page_url or '(none)'))
+                print('     data link: %s' % (data_url or '(none)'))
+    print('%d reference(s) match their data, %d do not' % (ok, bad))
+    # Not in publish.sh yet, on purpose: 134 references diverge today and the data has
+    # to catch up with the pages before this can stop a push. Run it by hand before any
+    # re-render, which is the case it exists for.
+    return 0 if '--warn' in argv else (1 if bad else 0)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

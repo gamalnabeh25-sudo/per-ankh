@@ -18,7 +18,7 @@ import quiz_check
 
 ROOT = quiz_check.ROOT
 QUIZ_DIR = quiz_check.QUIZ_DIR
-VERSION = '1'
+VERSION = '2'   # keep in step with the assets' version served on main
 
 START = '<!--quiz:start-->'
 END = '<!--quiz:end-->'

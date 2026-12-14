@@ -21,6 +21,8 @@ OUT = os.path.join(ROOT, 'data/narration/spoken')
 MAP = json.load(open('/tmp/name_map.json', encoding='utf-8')) if os.path.exists('/tmp/name_map.json') else {}
 
 LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
+OPINION_LABEL = re.compile(r'^(?:رأيه|رأيها|رأيهما)\s*:\s*')
+ARABIC = re.compile(r'[\u0621-\u064a]')
 
 # English that shows up inside Arabic sentences: translate it, do not drop it.
 ENGLISH = [
@@ -85,6 +87,23 @@ ROMAN = {'III': 'الثالث', 'XIV': 'الرابع عشر', 'XXI': 'الحاد
 # editor talking about his own work, and an earlier version of this pattern deleted
 # that whole sentence and left 084-smnds s4c with nothing to say.
 EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
+# The page talking about its own widgets: «اضغط على أي رقم»، «اختر وجه اللوحة»،
+# «الأرقام تقريبية الموضع»، «المعاينة المباشرة»، «هذا القسم مضاف». A listener is
+# not clicking anything, and a sentence about the interface is not narration.
+WIDGET = re.compile(r'[^.؟!]*(?:اضغط|اختر|لترى ما تقوله|الأرقام تقريبية|المعاينة المباشرة|'
+                    r'هذا القسم|هذه الصفحة|وكل شرح مأخوذ|الشرح مأخوذ)[^.؟!]*[.؟!]')
+# Labels that are headings on the page and apparatus in the ear.
+LABEL = re.compile(r'[^.؟!:]{0,45}(?:ما تقوله المصادر عن حدوده|خلاصة قراءة الصفحة|تنبيه|'
+                   r'ما لا نعرفه|يستند إلى|المصدر|رأيه)\s*:\s*')
+# The same labels standing at the start of a sentence, where the pattern above would
+# have to eat the sentence before them. Strip the label, keep what it introduces.
+LABEL_HEAD = re.compile(r'(^|[.،؛!؟:]\s*)(?:و?تنبيه(?:\s+(?:في\s+الاسم|ثانٍ|ثان|أول|آخر))?|ما تقوله المصادر عن حدوده|'
+                        r'خلاصة قراءة الصفحة|قراءة الصفحة|ما لا نعرفه|'
+                        r'استنتاج من المصادر(?:، وليس حقيقة مقررة)?|خلاصة المصادر)\s*:\s*')
+# The verification badge, as a label with apparatus after it, and as a quoted name.
+BADGE_LABEL = re.compile(r'لم\s*يُ?تحقق\s*منه\s*:\s*[^.؟!]*[.؟!]?')
+BADGE_QUOTED = re.compile(r'«\s*لم\s*يُ?تحقق\s*منه\s*»')
+UNVERIFIED = re.compile(r'\(\s*لم\s*يُ?تحقق\s*منه\s*\)')
 HEADING = re.compile(r'[^.؟!]{0,40}(?:يستند إلى|ما تقوله المصادر|ما لا نعرفه|المصدر|رأيه)\s*:\s*')
 # A bracketed reference is apparatus however it is written: a page number (ص24), a
 # volume (ج1), a papyrus column and fragment (العمود 7، الشظية 79-80), an English
@@ -119,12 +138,43 @@ REPAIRS = [
     (r'«[^»]{0,60}»\s*:\s*[.،؛]', ' '),   # a label whose quoted English was removed: «…»:. 
     (r'\s*»\s*:\s*[.،؛]', ' '),
     (r':\s*[.،؛]', '.'),
+    # The word PDF is apparatus and is removed, and it left its article standing:
+    # «لا أرقام ملف الـ.» on 149-bsmatyk-althalth s7 and 146-awsrkwn-althalth s6.
+    (r'ملف الـ\.', 'ملف البي دي إف.'),
     # «O’Connor» loses its O to the single-letter rule above, because the apostrophe
     # is not a letter: «’Connor» is what is left. The name is put back whole.
     (r"[\u2019']?Connor", 'أوكونور'),
     # «وU16175» loses the code letter and leaves «و 16175»: a catalogue number with a
     # conjunction in front of it, which is not a sentence.
     (r'(?:^|\s)و\s+\d{4,6}(?=[\s،.]|$)', ' '),
+]
+# The page's own furniture, said aloud. The audio narrates the content, not the
+# interface: box titles, labels and hints belong on the screen only. On 2026-12-13
+# the views section of 001-narmr read three of them in one breath -- the box title
+# «ميزان الأدلة», «وما تقوله المصادر عن حدوده», and «ما كُتب تحت قراءة الصفحة» --
+# and four sections opened with the label «قراءة الصفحة للمصادر (ليست حقيقة مقررة):».
+# The user's rule: meaning that is real is said inside a full sentence, the rest goes.
+# Each entry keeps what the sentence meant and drops the furniture that framed it.
+FURNITURE = [
+    (r'وفي نهاية أقسام[^.]{0,200}?ميزان الأدلة»?\s*:\s*[^.]*?حدوده\.?',
+     'كل رأي هنا منسوب لصاحبه، ومعه ما يستند إليه، وحدود ما تقوله المصادر عنه.'),
+    (r'الأحكام المنسوبة لأسماء[^.]{0,140}?قراءة الصفحة[^.]{0,140}?حقيقة مقررة\.?',
+     'والأحكام المنسوبة لأسماء هي أقوالهم، ومقارنتي أنا بين المصادر ليست حقيقة مقررة.'),
+    # The label this project added on 2026-12-13 is work-talk too: the sentence after
+    # it is content, the label is the page talking about itself. The label goes
+    # and the sentence stays.
+    (r'قراءة الصفحة للمصادر\s*\(ليست حقيقة مقررة\)\s*:\s*', ''),
+    # 2026-12-13, the owner's rule: a sentence about the page goes, a sentence about
+    # the sources stays. The label «قراءة الصفحة» named the page, so the page now
+    # says «استنتاج من المصادر» instead; the ear does not need either label.
+    (r'استنتاج من المصادر(?:، وليس حقيقة مقررة)?\s*:\s*', ''),
+    (r'(^|[.،؛!؟]\s*)خلاصة المصادر\s*:\s*', r'\1'),
+    (r'(^|[.،؛!؟]\s*)قراءتي أنا للمصادر، لا حقيقة مقررة\s*:\s*', r'\1'),
+    # 150-amyrtayws s9: a note about the printed edition's question mark. Its only
+    # content is the page number it points at (ص١١٧), and page numbers are apparatus
+    # the layer removes by rule, so the sentence arrives broken: «التي في للمؤلف».
+    # The whole note goes.
+    (r'وتنبيه\s+ثانٍ\s*:\s*علامة الشك[^.]*\.', ''),
 ]
 # Section ids that are a list of sources, not narration: no audio for them at all.
 NO_AUDIO = ('refs', 'sources', 'bibliography', 'references')
@@ -133,7 +183,15 @@ METRE = re.compile(r'(\d+)\s?م(?![^\s،.؛])')
 
 def strip_latin_spans(t):
     """Quoted or bracketed spans that carry Latin letters are apparatus: drop them."""
-    t = re.sub(r'«[^»]*[A-Za-zÀ-ÖØ-öø-ÿ][^»]*»', ' ', t)
+    # A quoted span that holds a Latin word is usually a quoted English phrase and
+    # goes whole. When it also holds Arabic, it is a quotation of a source with a
+    # citation inside it, and deleting it took the Arabic with it: 150-amyrtayws s4
+    # lost the dates 410 and 404 BCE and the recognition of Egypt's independence,
+    # because the citation (Xenophon Anabase 1, 4, 5, 13) sat inside the quote. Those
+    # are unwrapped instead, and the Latin inside is removed by the rules below.
+    t = re.sub(r'«[^»]*[A-Za-zÀ-ÖØ-öø-ÿ][^»]*»',
+               lambda m: (' ' + m.group(0)[1:-1].replace('«', '').replace('»', '') + ' '
+                          if ARABIC.search(m.group(0)) else ' '), t)
     t = re.sub(r'\([^()]*[A-Za-zÀ-ÖØ-öø-ÿ][^()]*\)', ' ', t)
     t = re.sub(r'\[[^\[\]]*[A-Za-zÀ-ÖØ-öø-ÿ][^\[\]]*\]', ' ', t)
     return t
@@ -168,13 +226,59 @@ def spell_year(y):
     return 'سنة ' + ' و'.join(parts) + ' ميلاديًا'
 
 
+def name_the_opinions(src, paragraphs):
+    """Put the opinion's owner in front of it, from the data, not from a guess.
+
+    A views paragraph on the page sits inside a card whose header carries the name.
+    The data paragraph says «رأيه: يذكر أن المؤرخين اختلفوا» and the narration has
+    already dropped the label, so reading it aloud gave a report with no reporter.
+    build/add_holders.py writes the name onto the paragraph as `holder`; here the
+    name goes in front of the sentence that carries that paragraph's own words.
+
+    The insertion happens only where the paragraph's first five words begin a
+    sentence. A paragraph whose words are found mid-sentence is left alone and
+    reported, because a name in the wrong place is worse than a missing one.
+    """
+    skipped = []
+    for q in paragraphs or []:
+        holder = (q.get('holder') or '').strip()
+        if not holder:
+            continue
+        body = OPINION_LABEL.sub('', (q.get('text') or '').strip())
+        key = ' '.join(body.split()[:5])
+        if not key:
+            continue
+        at = src.find(key)
+        if at < 0:
+            skipped.append((holder, key, 'not found'))
+            continue
+        head = src[:at]
+        # A badge in brackets may stand between the stop and the sentence
+        # («… تحسم الأمر. (لم يُتحقق منه) يقول إن …»); it is removed later, so it
+        # does not make the sentence a continuation.
+        if head.strip() and not re.search(r'[.؟!]\s*(?:\([^)]{0,40}\)\s*)*$', head):
+            skipped.append((holder, key, 'mid-sentence'))
+            continue
+        src = head + holder + ' ' + src[at:]
+    name_the_opinions.skipped = skipped
+    return src
+
+
 def spoken(text):
     t = text or ''
+    for pat, rep in FURNITURE:
+        t = re.sub(pat, rep, t)
     t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
     t = CITATION.sub(' ', t)
     t = strip_latin_spans(t)
+    t = BADGE_LABEL.sub(' ', t)
+    t = BADGE_QUOTED.sub(' ', t)
+    t = LABEL_HEAD.sub(r'\1', t)          # keep the full stop that ends the sentence before the label
+    t = LABEL.sub(' ', t)
     t = HEADING.sub(' ', t)
     t = EDITOR.sub(' ', t)
+    t = WIDGET.sub(' ', t)
+    t = UNVERIFIED.sub(' ', t)
     t = CODES.sub(' ', t)
     t = CODE.sub(' ', t)
     for pat, ar in ENGLISH:
@@ -235,6 +339,7 @@ def build(check_only=False):
             if (s.get('id') or '').lower() in NO_AUDIO:
                 continue          # a source list is not narration and gets no audio
             src = s.get('narration') or ' '.join(x.get('text') or '' for x in (s.get('paragraphs') or []))
+            src = name_the_opinions(src, s.get('paragraphs'))
             sp = re.sub(r'\s{2,}', ' ', spoken(src)).strip()
             if not sp:
                 if (src or '').strip():

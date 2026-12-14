@@ -34,6 +34,21 @@ SHAPES = [
     ('lone waw', re.compile(r'(?:^|[\s،.])(و)(?=[\s،.]|$)')),
     ('colon before punctuation', re.compile(r':\s*[،.]')),
     ('waw then a verb', re.compile(r'(?:^|[\.؟!]\s*)و\s+(?:تقول|يقول|تذكر|يذكر|ترى|يرى|تضع|يضع)')),
+    # The page's own furniture, said aloud. The audio narrates the content, not the
+    # interface: box titles, labels and hints belong on the screen. This is the third
+    # time the same family of leak appeared in a different shape (a badge, a widget
+    # instruction, then a disclaimer paragraph that read three box titles in a row),
+    # so it is a class check now, not a one-off repair.
+    ('furniture: قراءة الصفحة', re.compile(r'قراءة الصفحة')),
+    ('furniture: ميزان الأدلة', re.compile(r'ميزان الأدلة')),
+    ('furniture: ما كُتب تحت', re.compile(r'ما ك[ُ]?تب تحت')),
+    ('furniture: ما تقوله المصادر عن حدوده', re.compile(r'ما تقوله المصادر عن حدوده')),
+    ('furniture: المعاينة', re.compile(r'المعاينة')),
+    ('furniture: تنبيه', re.compile(r'تنبيه')),
+    ('furniture: اضغط/اختر', re.compile(r'اضغط|اختر')),
+    ('furniture: هذا القسم', re.compile(r'هذا القسم')),
+    ('furniture: وكل شرح مأخوذ', re.compile(r'وكل شرح مأخوذ')),
+    ('unverified badge', re.compile(r'لم\s*ي[ُ]?تحقق\s*منه')),
 ]
 
 

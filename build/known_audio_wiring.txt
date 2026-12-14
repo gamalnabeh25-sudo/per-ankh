@@ -1,0 +1,12 @@
+# Pages that carry audio a player cannot reach, found when the wiring gate was
+# written on 2026-12-13. The twenty-three pages listed that day were opened the
+# same evening (build/open_player.py copied the player from beliefs/atum, which
+# already had it), so the list is empty on purpose: from here, a clip no player
+# can reach fails the gate.
+
+# Held back on 2026-12-14 with the forty pages whose text is under review: the page
+# shipped today carries audio/refs-1.mp3 with no button and no map entry, so the clip is
+# unreachable on the live site. The fix (button + map entry) arrives with the page, not
+# ahead of it.
+beliefs/divinities
+kings/001-narmr

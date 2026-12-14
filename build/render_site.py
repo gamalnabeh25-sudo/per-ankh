@@ -185,12 +185,24 @@ BADGE_TITLE = {
 
 
 def island(t):
-    """نص مختلط الاتجاه: الجزء الواحد في bdi واحدة، والاتجاه بالأغلبية.
-    العربي جوّه جزيرة إنجليزية بيتعرض صح محليًا، والعكس."""
+    """نص مختلط: الجزء كله في bdi باتجاه الأغلبية، وكل مقطع بالاتجاه التاني
+    بيتعزل جوّاه في bdi خاصة. كده الترتيب المنطقي بيتحفظ ومفيش قفز بين السطور."""
     ar = len(re.findall(r"[\u0600-\u06FF]", t))
     lat = len(re.findall(r"[A-Za-z]", t))
     d = "rtl" if ar >= lat else "ltr"
-    return '<bdi dir="%s">%s</bdi>' % (d, esc(t))
+    other = "ltr" if d == "rtl" else "rtl"
+    # مقاطع العربية = حروف عربية + مسافات وترقيم عربي بينها
+    runs = re.split(r"([\u0600-\u06FF][\u0600-\u06FF\s\u060C\u061B\u061F«»\u0600-\u06FF]*[\u0600-\u06FF]|[\u0600-\u06FF])", t)
+    out = []
+    for r in runs:
+        if not r:
+            continue
+        has_ar = bool(re.search(r"[\u0600-\u06FF]", r))
+        if (d == "ltr" and has_ar) or (d == "rtl" and not has_ar and re.search(r"[A-Za-z]", r)):
+            out.append('<bdi dir="%s">%s</bdi>' % (other, esc(r)))
+        else:
+            out.append(esc(r))
+    return '<bdi dir="%s">%s</bdi>' % (d, "".join(out))
 
 
 def badge(b):

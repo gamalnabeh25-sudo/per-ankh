@@ -60,3 +60,14 @@
 .pa-dlg .pa-dlg-row { display: flex; gap: 10px; justify-content: flex-start; }
 .pa-dlg button { font: inherit; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 1px solid rgba(231,199,120,.6); background: transparent; color: #f4d99d; }
 .pa-dlg button.pa-dlg-ok { background: #f4d99d; color: #0b1a2a; font-weight: 700; }
+
+/* Light-on-light fixes for the «تنبيه» box and the body links inside the accordion
+   sections. Measured on the built pages: the box text was rgb(244,234,210) on
+   rgb(253,230,194) = 1.02:1; with the rule below it is rgb(42,32,19) on the same
+   background = 13.14:1. Scoped to .pa-sec-body, so the dark-backed boxes elsewhere
+   (eras pages, 12.8:1) are not touched. */
+.pa-sec-body .flag{color:#2a2013!important}
+.pa-sec-body .flag a{color:#04618c!important}
+.pa-sec-body .wt p,.pa-sec-body .pal p,.pa-sec-body .egmap p{color:#2a2013!important}
+.wt a,.pal a,.egmap a,.vws .vw a{color:#04618c!important}
+.oth a{color:rgb(130,215,200)!important}

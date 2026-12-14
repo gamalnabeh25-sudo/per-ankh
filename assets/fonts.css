@@ -50,6 +50,12 @@
 .oth b{color:rgb(226,180,87)!important}
 .pgb sup.cn a{color:rgb(126,82,0)!important}
 .flag b{color:rgb(186,54,34)!important}
+/* «تنبيه:» was unreadable where the box is dark: rgb(186,54,34) measured 2.66:1 on
+   rgb(26,38,45) and 2.94:1 on rgb(34,28,17) across 7 live pages. The cream box keeps
+   the red (4.75:1); the dark boxes take the identity gold. Order matters: .pa-sec-body
+   .flag b (0,2,1) wins over .flag b (0,1,1), both !important. */
+.pa-sec-body .flag b{color:#ba3622!important}
+.flag b{color:#f2dca0!important}
 
 /* The evidence cards («بطاقات بأسماء أصحابها») in a king page's section body.
    .pa-sec-body p{color:var(--text-1)} paints every paragraph light for the dark

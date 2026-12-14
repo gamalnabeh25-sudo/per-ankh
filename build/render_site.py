@@ -11,7 +11,7 @@ import sys
 import html as H
 from urllib.parse import urlsplit
 
-ROOT = "/tmp/pa"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL = ROOT + "/architecture/index.html"
 SITE_URL = "https://per-ankh-egypt.vercel.app"
 

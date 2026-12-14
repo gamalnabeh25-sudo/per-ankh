@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import html as H
+from urllib.parse import urlsplit
 
 ROOT = "/tmp/pa"
 SHELL = ROOT + "/architecture/index.html"
@@ -176,10 +177,27 @@ def sup(refs, sources):
     return "".join(out)
 
 
+BADGE_TITLE = {
+    "موثّق": "من مصدر مصري رسمي أو كتاب متخصص، ومذكور في مصدر مرقّم يمكن فتحه.",
+    "محل خلاف": "الرأي منسوب لصاحبه، والصفحة تذكر أن الباحثين أو المصادر مختلفون فيه.",
+    "لم يُتحقق منه": "من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.",
+}
+
+
+def island(t):
+    """نص مختلط الاتجاه: الجزء الواحد في bdi واحدة، والاتجاه بالأغلبية.
+    العربي جوّه جزيرة إنجليزية بيتعرض صح محليًا، والعكس."""
+    ar = len(re.findall(r"[\u0600-\u06FF]", t))
+    lat = len(re.findall(r"[A-Za-z]", t))
+    d = "rtl" if ar >= lat else "ltr"
+    return '<bdi dir="%s">%s</bdi>' % (d, esc(t))
+
+
 def badge(b):
     if not b:
         return ""
-    return '<span class="bdg %s">%s</span>' % (BADGE_CLASS.get(b, "v"), esc(b))
+    return ('<span class="bdg %s" title="%s">%s</span>'
+            % (BADGE_CLASS.get(b, "v"), esc(BADGE_TITLE.get(b, "")), esc(b)))
 
 
 def banner(site, sec):
@@ -301,21 +319,19 @@ def article(rec, audio=None):
         out.append('<li><b>%s</b><span>%s</span></li>' % (esc(f["k"]), esc(f["v"])))
     out.append("</ul>")
     out.append('<div class="pa-tools"><button type="button" data-pa="all"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg><span>فتح الكل</span></button><button type="button" data-pa="none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6" fill="currentColor"/><path d="M3.5 18l5.5-5.5 4 4 3-3 4.5 4.5"/></svg><span>إغلاق الكل</span></button></div>')
-    out.append('<div class="legend" role="note"><b>دليل العلامات في الصفحة</b>'
-               '<div class="row"><span class="bdg v">موثّق</span><span>مذكور في مصدر مرقّم يمكن فتحه من علامة المرجع أو من قسم المراجع.</span></div>'
-               '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
-               '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
         out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
     refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
-        line = esc(s["cit"])
+        line = island(s["cit"])
         if s["meta"]:
-            line += "، " + esc(s["meta"])
+            line += "، " + island(s["meta"])
         if s["url"]:
-            line += ' — <a href="%s" rel="noopener" target="_blank" dir="ltr">%s</a>' % (esc(s["url"]), esc(s["url"]))
+            host = urlsplit(s["url"]).netloc.replace("www.", "")
+            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'
+                     % (esc(s["url"]), esc(s["url"]), esc(host)))
         refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")
     out.append(plain_panel("refs", "المراجع", len(rec["sections"]) + 2, "".join(refs)))
@@ -334,21 +350,19 @@ def article(rec, audio=None):
         out.append('<li><b>%s</b><span>%s</span></li>' % (esc(f["k"]), esc(f["v"])))
     out.append("</ul>")
     out.append('<div class="pa-tools"><button type="button" data-pa="all"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg><span>فتح الكل</span></button><button type="button" data-pa="none"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6" fill="currentColor"/><path d="M3.5 18l5.5-5.5 4 4 3-3 4.5 4.5"/></svg><span>إغلاق الكل</span></button></div>')
-    out.append('<div class="legend" role="note"><b>دليل العلامات في الصفحة</b>'
-               '<div class="row"><span class="bdg v">موثّق</span><span>مذكور في مصدر مرقّم يمكن فتحه من علامة المرجع أو من قسم المراجع.</span></div>'
-               '<div class="row"><span class="bdg d">محل خلاف</span><span>الصفحة نفسها تذكر أن الباحثين أو المصادر مختلفون فيه.</span></div>'
-               '<div class="row"><span class="bdg u">لم يُتحقق منه</span><span>من مصدر واحد ولم يُتحقق منه في مصدر ثانٍ.</span></div></div>')
     for i, sec in enumerate(rec["sections"], 1):
         out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
     refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
-        line = esc(s["cit"])
+        line = island(s["cit"])
         if s["meta"]:
-            line += "، " + esc(s["meta"])
+            line += "، " + island(s["meta"])
         if s["url"]:
-            line += ' — <a href="%s" rel="noopener" target="_blank" dir="ltr">%s</a>' % (esc(s["url"]), esc(s["url"]))
+            host = urlsplit(s["url"]).netloc.replace("www.", "")
+            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'
+                     % (esc(s["url"]), esc(s["url"]), esc(host)))
         refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")
     out.append(plain_panel("refs", "المراجع", len(rec["sections"]) + 2, "".join(refs)))

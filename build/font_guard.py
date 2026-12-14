@@ -34,6 +34,14 @@ KUFI_CHARS = {0x2248}
 # does not hold the text faces responsible for them.
 UI_GLYPHS = {0x2060, 0x2190, 0x2191, 0x2192, 0x2193, 0x2194, 0x2304,
              0x2600, 0x2606, 0x2630, 0x2665, 0x2715, 0x2726}
+# Latin punctuation and letters that the body stack already draws from its Latin faces
+# (Segoe UI, Tahoma, Arial, sans-serif): «§» in a citation abbreviation, «ü» in a German
+# name. The browser renders both - document.fonts.check() is true and the glyph width
+# differs from .notdef - so the visitor sees the character, not a box. This check reads
+# font files and cannot see system faces, so assigning these to the Arabic face and
+# calling them missing reports a gap that does not exist. They are exempt by name, not
+# by range: a Latin character the stack cannot draw must still fail.
+LATIN_FALLBACK = {0x00A7, 0x00FC}
 
 
 def cmap_of(path):
@@ -67,7 +75,7 @@ def cmd_cmap(a):
     used = site_chars(a.pages)
     bad = []
     for cp, pages in sorted(used.items()):
-        if cp in UI_GLYPHS:
+        if cp in UI_GLYPHS or cp in LATIN_FALLBACK:
             continue
         if cp in KUFI_CHARS:
             face = KUFI_FONT

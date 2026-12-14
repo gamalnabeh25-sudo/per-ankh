@@ -11,6 +11,8 @@ echo "== data"
 python3 build/validate_data.py
 echo "== words"
 python3 build/check_words.py
+echo "== letters: no Persian/Urdu lookalike inside Arabic text"
+python3 build/check_letters.py
 echo "== rebuilt pages"
 python3 build/check_rebuild.py
 echo "== fonts: size, glyphs and codepoints against the baseline"

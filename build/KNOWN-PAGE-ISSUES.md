@@ -15,8 +15,11 @@ Each entry: what it is, where, why it is not fixed yet, and what a fix would tou
   different problem: the markup is balanced, the intent is unclear, and deciding whether the badges
   belong on a neighbouring cell, on the whole block, or nowhere is an editorial call, not a tag fix.
 - **What a fix would touch:** one block of `kings/019-khwfw/index.html` only. Khufu's page is
-  hand-authored — there is no `data/kings/019-*.json` and the generator never emits `<div class="stats">` —
-  so nothing regenerates it and the edit is safe but not repeatable from data.
+  hand-authored and `build/render_king.py` refuses it with `no article block found`, so nothing
+  regenerates it and the edit is safe but not repeatable from data. A `data/kings/019-khwfw.json`
+  does exist (added in `f80c93c6`) and the schema checks run on it, but the page is not drawn from it.
+  An earlier version of this entry said no such data file existed; that was wrong, and a record that
+  states the wrong reason is worse than a missing one because it sends the next reader to the wrong place.
 
 ## 2. Khufu hero art is a placeholder
 
@@ -216,3 +219,19 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 - `159-hgr-awkwrys`
 - `160-nfrytys-althany`
 - `019-khwfw` — `pa-` template, the one outlier
+
+## `gen_spoken.py` does not reproduce 44 stored spoken lines in 17 pages
+
+- **What:** run today, the generator produces different `spoken` text for 44 sections that already
+  exist in `data/narration/spoken/`, spread over 17 pages (`002-hwr-aha`, `013-kha-skhmwy`,
+  `019-khwfw`, `034-mrn-ra-alawl`, `039-entf-althany`, `042-mntwhtb-althalth`, `046-amnmhat-althany`,
+  `052-swbk-htb-alraba`, `065-smnkh-ka-ra`, `066-twt-ankh-amwn`, `077-st-nkht`, `085-bswsns-alawl`,
+  `087-awsrkwn-althany`, `102-swbk-htb-althalth-…`, `103-nfr-htb-alawl-kha-skhm-ra`,
+  `123-swahn-ra-snb-myw`, `127-mr-khbrw-ra`, `156-nfrytys-alawl`, `157-mwts`). Regenerating all of
+  them would rewrite the audio script of pages no one asked to change.
+- **Why it is not fixed yet:** either those files were written by hand, or the generator changed after
+  they were made. Deciding which is right needs the history of each line, not a bulk rewrite. The
+  2026-12-14 batch therefore took only the 22 new sections `073-syty-althany` needed and kept every
+  existing `spoken` string byte for byte: `+22` entries, `-0` lines.
+- **What a fix would touch:** the generator and the stored files together. Until then, a full
+  regeneration must never be committed wholesale.

@@ -16,6 +16,7 @@ with no line in the map, and lines with no page behind them.
 """
 import argparse
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,12 +27,12 @@ SITEMAP = os.path.join(ROOT, 'sitemap.xml')
 EXCLUDE = {
     '/kings/142-amnmsw': 'redirect page (meta refresh to /kings/074-amnmsh/), not content',
     '/3d/3d/djoser-interior': 'duplicate nested copy of /3d/djoser-interior/; no page links to it',
-    # Orphans: the page exists but no page links to it, so the map would advertise
-    # something a visitor cannot reach by clicking. check_reachability.py fails on
-    # exactly this, so the two checks agree: a page joins the map when it is linked,
-    # and linking it is a content decision, not a sitemap one.
-    '/kings/019-khwfw/interior': 'orphan: no inbound link; link it from /kings/019-khwfw/ first',
-    '/museum/hall': 'orphan: linked only by a script at runtime; link it from a page first',
+    # Two pages sat here as orphans with a written reason. Both reasons were false:
+    # /kings/019-khwfw/interior is linked by <a href="interior/"> on its parent page,
+    # and /museum/hall carries six real <a href="/museum/hall/"> links on five pages.
+    # A reason typed by hand stops being true when the tree changes under it, and
+    # nothing was re-reading it. stale_exclusions() below now re-reads every entry
+    # that claims a page is unreachable, and fails when the claim is no longer true.
 }
 
 
@@ -47,6 +48,73 @@ def pages_in_tree():
             continue
         found.add(path)
     return found
+
+
+def inbound_links():
+    """target page -> set of pages carrying a real <a href> to it.
+
+    <script> is stripped first: a URL built at runtime is not a link a visitor can
+    click in the markup, and that difference is exactly what was misread before.
+    """
+    found = {}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules', '_shots')]
+        if 'index.html' not in filenames:
+            continue
+        rel = os.path.relpath(dirpath, ROOT)
+        here = '/' if rel == '.' else '/' + rel.replace(os.sep, '/')
+        html = open(os.path.join(dirpath, 'index.html'), encoding='utf-8', errors='replace').read()
+        html = re.sub(r'<script\b.*?</script>', ' ', html, flags=re.S | re.I)
+        for href in re.findall(r'<a\b[^>]*?href="([^"]+)"', html, re.I):
+            if href.startswith(('http:', 'https:', 'mailto:', 'tel:', '#', 'javascript:')):
+                continue
+            target = href.split('#')[0].split('?')[0]
+            if not target:
+                continue
+            if target.startswith('/'):
+                path = target
+            else:
+                path = (here.rstrip('/') + '/' + target) if here != '/' else '/' + target
+            parts = []
+            for seg in path.split('/'):
+                if seg in ('', '.'):
+                    continue
+                if seg == '..':
+                    if parts:
+                        parts.pop()
+                    continue
+                parts.append(seg)
+            path = '/' + '/'.join(parts)
+            if path != '/' and not path.endswith('/'):
+                path += '/'
+            found.setdefault(path, set()).add(here)
+    return found
+
+
+def stale_exclusions():
+    """EXCLUDE entries that claim a page is unreachable while a real link exists."""
+    bad = []
+    inbound = None
+    for path, why in sorted(EXCLUDE.items()):
+        # Every exclusion except a redirect claims the page is not offered to a
+        # visitor by clicking. That claim is re-read here, whatever words it uses.
+        if 'redirect' in why.lower():
+            continue
+        if inbound is None:
+            inbound = inbound_links()
+        key = path if path.endswith('/') else path + '/'
+        sources = sorted(inbound.get(key, ()))
+        if sources:
+            bad.append((path, why, sources))
+    return bad
+
+
+def report_stale(bad):
+    for path, why, sources in bad:
+        print('STALE EXCLUSION  %s' % path)
+        print('  the reason says: %s' % why)
+        print('  but %d page(s) link it: %s' % (len(sources), ', '.join(sources)))
+    return 1 if bad else 0
 
 
 def urls_of(pages):
@@ -106,6 +174,10 @@ def main():
     g.add_argument('--check', action='store_true')
     a = ap.parse_args()
     pages = pages_in_tree()
+    stale = report_stale(stale_exclusions())
+    if stale:
+        print('sitemap: FAIL - an exclusion says a page is unreachable and it is linked')
+        return stale
     if a.write:
         write(pages)
         return 0

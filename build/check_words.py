@@ -151,6 +151,14 @@ def check_text(text, flags, label, problems, exempt=None):
         if in_place_name(text, m.start(), m.end()):
             exempt['place name'] = exempt.get('place name', 0) + 1
             continue
+        # A quotation is the scholar's words, not ours. The owner's rule is how
+        # we name the king on the page; inside «…» the sentence is his, and
+        # rewriting it would be editing the source this site exists to quote.
+        # ILAH already worked this way; FIROUN did not, so the same sentence was
+        # clean as a quotation of إله and a fault as a quotation of فرعون.
+        if flags[m.start()]:
+            exempt['inside «»'] = exempt.get('inside «»', 0) + 1
+            continue
         problems.append((label, 'فرعون', text[max(0, m.start() - 70):m.start() + 70]))
     for m in ILAH.finditer(text):
         if flags[m.start()]:

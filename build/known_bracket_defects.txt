@@ -1,0 +1,8 @@
+# Files the bracket gate knows about by name, so it can fail on anything new.
+# A line here is a defect that exists today with a reason, not a permission.
+#
+# 019 refs p4 carries a copy of the player script inside a text field: one
+# closing paren with nothing open at char 202 and one `(function(){` still open
+# at char 1274. Both vanish when the paragraph is deleted, which is a queued
+# content fix; until then the file is named here rather than the gate loosened.
+data/kings/019-khwfw.json

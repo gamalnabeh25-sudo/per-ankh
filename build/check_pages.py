@@ -439,6 +439,49 @@ def check_fonts():
     return problems
 
 
+def check_markup():
+    """Markup that would print itself on the page.
+
+    An image pass wrote a <source> tag into the middle of a head attribute and into
+    the middle of img tags. The head half is caught by check_head; the body half is
+    not: a tag cut in the middle leaves its own attribute text sitting in the
+    document, so the reader sees `ty="high" decoding="async">` in the middle of a
+    sentence. This is that defect, made visible without a browser.
+
+    Two things are checked:
+      - after tags are stripped, no attribute-shaped text remains in what a reader
+        would see;
+      - every <picture> holds exactly one <img> and no <picture> holds another.
+    """
+    problems = []
+    strip = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
+    tags = re.compile(r'<[^>]+>')
+    attr_text = re.compile(r'\b[a-z-]+\s*=\s*"[^"]*"\s*>')
+    pages = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True)):
+        if '/.git/' in p:
+            continue
+        raw = open(p, encoding='utf-8', errors='replace').read()
+        if '<html' not in raw.lower():
+            continue
+        pages += 1
+        rel = os.path.relpath(p, ROOT)
+        text = html.unescape(tags.sub(' ', strip.sub(' ', raw)))
+        if attr_text.search(text):
+            problems.append('%s: attribute text is printed in the page (%r)'
+                            % (rel, attr_text.search(text).group(0)[:40]))
+        if '<picture' in raw.lower():
+            opened = raw.lower().count('<picture')
+            closed = raw.lower().count('</picture>')
+            if opened != closed:
+                problems.append('%s: %d <picture> and %d </picture>' % (rel, opened, closed))
+            if '<picture><picture' in raw.lower():
+                problems.append('%s: a <picture> nested inside a <picture>' % rel)
+    print('markup: %d pages | attribute text printed or pictures unbalanced: %d'
+          % (pages, len(problems)))
+    return problems
+
+
 def check_head():
     """No element that belongs in the body may appear inside <head>.
 
@@ -465,11 +508,63 @@ def check_head():
     return problems
 
 
+# The home page is the user's own band: the hero and every card below it are off
+# limits to this batch, so a block that starts open there is recorded, not changed.
+# Every other page starts closed, the way the king pages do.
+OPEN_DETAILS_EXEMPT = {
+    'index.html': 'the home page is the user\'s own area; its avg-box starts open and is not ours to change',
+}
+
+
+def check_open_details():
+    """A <details> that starts open shows its section to a visitor who did not ask.
+
+    Counted on the tag itself, not on a string: the earlier count used
+    grep '<details open>' and returned zero while the tree carried 1,034 open
+    sections, because the attribute sat at the end of the tag
+    (<details class="acc pa-sec" id="s1" open>). An attribute can be first, last,
+    or between others, so the check reads every attribute of every <details> tag.
+    """
+    problems = []
+    pages = 0
+    opened = 0
+    for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(('node_modules', '_shots')):
+            continue
+        pages += 1
+        html = open(path, encoding='utf-8', errors='replace').read()
+        html = re.sub(r'<script\b.*?</script>', ' ', html, flags=re.S | re.I)
+        for tag in re.findall(r'<details\b[^>]*>', html, re.I):
+            attrs = re.findall(r'([a-zA-Z-]+)(?:\s*=\s*"[^"]*")?', tag)
+            if 'open' not in [a.lower() for a in attrs]:
+                continue
+            if rel in OPEN_DETAILS_EXEMPT:
+                print('EXEMPT %-38s %s' % (rel, OPEN_DETAILS_EXEMPT[rel]))
+                continue
+            opened += 1
+            problems.append('%s: <details> starts open: %s' % (rel, tag[:90]))
+    print('open details: %d pages | sections that start open: %d' % (pages, opened))
+    return problems
+
+
 def main():
     # The fonts guard runs on every invocation, not behind a flag. A guard that
     # only runs when somebody remembers to ask for it protects nothing: the
     # pre-push hook and the Vercel build both call this file with no arguments.
     rc = 0
+    markup_problems = check_markup()
+    for pr in markup_problems[:10]:
+        print('FAIL', pr)
+    if markup_problems:
+        rc = 1
+    open_problems = check_open_details()
+    for pr in open_problems[:10]:
+        print('FAIL', pr)
+    if len(open_problems) > 10:
+        print('... and %d more' % (len(open_problems) - 10))
+    if open_problems:
+        rc = 1
     head_problems = check_head()
     for pr in head_problems[:10]:
         print('FAIL', pr)

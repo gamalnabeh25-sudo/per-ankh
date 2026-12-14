@@ -17,7 +17,17 @@
 }
 @font-face{
   font-family:Amiri;
-  src:url("/assets/fonts/amiri-700.woff2") format("woff2");
+  src:url("/assets/fonts/amiri-700-sub186.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+/* "PA Display" is the name 119 pages already ask for and no @font-face declared,
+   so every display stack fell through to Amiri. Declared here on the same file:
+   the page keeps the typeface it was rendering, and the name resolves. */
+@font-face{
+  font-family:"PA Display";
+  src:url("/assets/fonts/amiri-700-sub186.woff2") format("woff2");
   font-weight:700;
   font-style:normal;
   font-display:swap;

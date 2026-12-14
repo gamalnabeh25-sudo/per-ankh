@@ -64,18 +64,32 @@ def main():
     start = '/'
     seen = {start: 0}
     q = collections.deque([start])
+    broken_relative = []
     while q:
         u = q.popleft()
         f = page_file(u)
         if not f:
             continue
         raw = open(f, encoding='utf-8', errors='replace').read()
+        # href="..." inside a script is a string a script builds, not a link a
+        # reader can click; reading those made this report nine "broken relative
+        # links" that were all template fragments.
+        raw = re.sub(r'<script\b[^>]*>.*?</script>', ' ', raw, flags=re.S | re.I)
         for h in HREF.findall(raw):
             if h.startswith(('http://', 'https://', 'mailto:', 'tel:', 'sms:', '#')):
                 continue
-            if not h.startswith('/'):
-                continue
-            v = norm(h)
+            if h.startswith('/'):
+                v = norm(h)
+            else:
+                # A relative href was skipped here, which meant a link written the
+                # relative way was never walked and never counted: it could point
+                # at a page that does not exist and this file would still print a
+                # clean zero. Resolved against the page it sits on instead.
+                base = u if u.endswith('/') else u.rsplit('/', 1)[0] + '/'
+                target = os.path.normpath(os.path.join(base, h.split('#')[0].split('?')[0]))
+                v = norm('/' + target.lstrip('/'))
+                if not page_file(v):
+                    broken_relative.append((u, h))
             if v in seen:
                 continue
             if not page_file(v):
@@ -103,7 +117,11 @@ def main():
             print('  ... and %d more' % (len(missing) - 40))
     deep = max(seen.values()) if seen else 0
     print('deepest click path: %d' % deep)
-    return 1 if missing else 0
+    for u, h in broken_relative[:10]:
+        print('  BROKEN RELATIVE %s -> %s' % (u, h))
+    if broken_relative:
+        print('relative links that point at no page: %d' % len(broken_relative))
+    return 1 if (missing or broken_relative) else 0
 
 
 if __name__ == '__main__':

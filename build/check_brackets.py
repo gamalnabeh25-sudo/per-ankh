@@ -81,23 +81,58 @@ def self_test():
         ok = ok and got == want
     return 0 if ok else 1
 
+def load_baseline(argv):
+    """Files the gate knows about by name, so it can fail on anything new.
+
+    A file listed here is reported as KNOWN with its count and does not fail the
+    run; every other file with an unbalanced bracket fails. A baselined file that
+    balances again prints STALE, so an entry cannot hide in silence.
+    """
+    if '--baseline' not in argv:
+        return set()
+    i = argv.index('--baseline')
+    path = argv[i + 1] if i + 1 < len(argv) else ''
+    known = set()
+    with open(path if os.path.isabs(path) else os.path.join(ROOT, path), encoding='utf-8') as fh:
+        for line in fh:
+            line = line.split('#', 1)[0].strip()
+            if line:
+                known.add(os.path.normpath(line))
+    return known
+
+
 def main(argv):
     if '--self-test' in argv:
         return self_test()
-    paths = [a for a in argv if not a.startswith('--')]
+    known = load_baseline(argv)
+    paths = [a for i, a in enumerate(argv)
+             if not a.startswith('--') and not (i and argv[i - 1] == '--baseline')]
+    explicit = bool(paths)
     if not paths:
         paths = sorted(p for p in glob.glob(os.path.join(ROOT, 'data/kings/*.json'))
                        if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
-    total = 0
+    failed = 0
+    known_hits = set()
     for p in paths:
         bad = check_file(p)
+        rel = os.path.normpath(os.path.relpath(p, ROOT))
         if bad:
-            total += len(bad)
+            if rel in known:
+                known_hits.add(rel)
+                print('KNOWN %s (%d, in the baseline)' % (rel, len(bad)))
+                continue
+            failed += len(bad)
             print('FAIL %s' % os.path.basename(p))
             for sid, where, pair, kind, ctx in bad:
                 print('       section %-6s %-5s %-3s %-12s ...%s...' % (sid, where, pair, kind, ctx))
-    print('\n%d files checked, %d unbalanced brackets' % (len(paths), total))
-    return 1 if total else 0
+        elif rel in known:
+            print('STALE %s is in the baseline but balances now - take it out' % rel)
+    if not explicit:
+        for rel in sorted(known - known_hits):
+            if os.path.exists(os.path.join(ROOT, rel)):
+                print('STALE baseline entry with no finding: %s' % rel)
+    print('\n%d files checked, %d unbalanced brackets outside the baseline' % (len(paths), failed))
+    return 1 if failed else 0
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

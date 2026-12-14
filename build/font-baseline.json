@@ -1,32 +1,32 @@
 {
-  "noto-naskh-var.woff2": {
-    "bytes": 67252,
-    "glyphs": 1087,
-    "codepoints": 1000
-  },
-  "amiri-700.woff2": {
-    "bytes": 99480,
-    "glyphs": 4547,
-    "codepoints": 994
-  },
-  "gentium-translit.woff2": {
-    "bytes": 1408,
-    "glyphs": 21,
-    "codepoints": 11
-  },
-  "pa-hiero-symbols-61.woff2": {
-    "bytes": 16164,
-    "glyphs": 62,
-    "codepoints": 61
-  },
-  "perankh-hiero.woff2": {
-    "bytes": 205868,
-    "glyphs": 772,
-    "codepoints": 771
-  },
-  "noto-kufi-xb.woff": {
-    "bytes": 69844,
-    "glyphs": 729,
-    "codepoints": 299
-  }
+ "noto-naskh-var.woff2": {
+  "bytes": 67252,
+  "glyphs": 1087,
+  "codepoints": 1000
+ },
+ "gentium-translit.woff2": {
+  "bytes": 1408,
+  "glyphs": 21,
+  "codepoints": 11
+ },
+ "pa-hiero-symbols-61.woff2": {
+  "bytes": 16164,
+  "glyphs": 62,
+  "codepoints": 61
+ },
+ "perankh-hiero.woff2": {
+  "bytes": 205868,
+  "glyphs": 772,
+  "codepoints": 771
+ },
+ "noto-kufi-xb.woff": {
+  "bytes": 69844,
+  "glyphs": 729,
+  "codepoints": 299
+ },
+ "amiri-700-sub186.woff2": {
+  "bytes": 58400,
+  "glyphs": 1464,
+  "codepoints": 186
+ }
 }

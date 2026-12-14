@@ -14,8 +14,13 @@ NOISE = ('استمع لهذا القسم', 'صوت اصطناعي')
 # The keys each node may carry. A citation can only hang off a declared key, so
 # these lists are what makes "every place a reference can be attached" a finite,
 # checkable set instead of whatever the last file happened to use.
+# 'narration' is deliberately absent at file level. Only a section's narration is
+# read (render_king.py ignores the file-level field; gen_spoken.py and the checks
+# read s['narration']). A file-level copy sat beside the section text and drifted
+# from it -- 045 carried a page the page never cites and 073 held working notes --
+# so the field was removed on 2026-12-14 and an unknown key is now an error.
 TOP_KEYS = {'schema', 'number', 'slug', 'name_ar', 'name_en', 'era', 'dynasty',
-            'sections', 'references', 'narration', 'image_credits', 'open_questions',
+            'sections', 'references', 'image_credits', 'open_questions',
             'page_title', 'meta_description', 'stats', 'status', 'status_note',
             'provenance', 'order', 'era_order', 'home_card', 'source_notes',
             'dynasty_note', 'map'}

@@ -337,9 +337,10 @@ def article(rec, audio=None):
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
     refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
-        line = island(s["cit"])
+        d0 = "rtl" if re.search(r"[\u0600-\u06FF]", s["cit"]) else "ltr"
+        line = '<span dir="%s">%s</span>' % (d0, esc(s["cit"]))
         if s["meta"]:
-            line += "، " + island(s["meta"])
+            line += '<p dir="rtl">%s</p>' % esc(s["meta"])
         if s["url"]:
             host = urlsplit(s["url"]).netloc.replace("www.", "")
             line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'
@@ -368,9 +369,10 @@ def article(rec, audio=None):
     out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
     refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
-        line = island(s["cit"])
+        d0 = "rtl" if re.search(r"[\u0600-\u06FF]", s["cit"]) else "ltr"
+        line = '<span dir="%s">%s</span>' % (d0, esc(s["cit"]))
         if s["meta"]:
-            line += "، " + island(s["meta"])
+            line += '<p dir="rtl">%s</p>' % esc(s["meta"])
         if s["url"]:
             host = urlsplit(s["url"]).netloc.replace("www.", "")
             line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'

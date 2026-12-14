@@ -1,261 +1,352 @@
 {
-  "site_id": "01-hdbh-algyzh",
-  "rule_ar": "لا تُستخدم صورة إلا إذا أكّدتُ بعيني علامة موصوفة بالكلام على الأثر نفسه. اسم الملف على كومنز ليس دليلًا.",
-  "canvas": [
-    1000,
-    667
-  ],
-  "margin": 12,
-  "background": "#08131F",
-  "fit": "cover — قصّ من الأصل بدقة كاملة إلى 1000x667، وإزاحة القص محسوبة لكل صورة",
-  "photos": [
-    {
-      "section": "khufu",
-      "title": "File:Great Pyramid of Giza.jpg",
-      "author": "kallerna",
-      "license": "CC BY-SA 3.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",
-      "src": "/tmp/photos/img/khufu-0.jpg",
-      "src_size": [
-        2960,
-        1850
-      ],
-      "marker_ar": "قمة الهرم مقطوعة: منصّة صغيرة مسطّحة مكان الهرم، والقشرة الخارجية مفتوحة.",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/khufu.jpg",
-      "focus": [
-        0.45,
-        0.0
-      ],
-      "crop": {
-        "source": [
-          2960,
-          1850
-        ],
-        "source_aspect": 1.6,
-        "focus": [
-          0.45,
-          0.0
-        ],
-        "box": [
-          84,
-          0,
-          2774,
-          1850
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    },
-    {
-      "section": "khafre",
-      "title": "File:Khafre Pyramid Giza.JPG",
-      "author": "Daaaveee",
-      "license": "CC BY-SA 3.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Khafre_Pyramid_Giza.JPG",
-      "src": "/tmp/photos/img/khafre-1.jpg",
-      "src_size": [
-        2592,
-        1944
-      ],
-      "marker_ar": "غطاء الكساء الأملس باقٍ عند القمة: الوجه العلوي أملس فاتح، وباقي الوجه خشن.",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/khafre.jpg",
-      "focus": [
-        0.5,
-        0.15
-      ],
-      "crop": {
-        "source": [
-          2592,
-          1944
-        ],
-        "source_aspect": 1.333,
-        "focus": [
-          0.5,
-          0.15
-        ],
-        "box": [
-          0,
-          32,
-          2592,
-          1729
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    },
-    {
-      "section": "menkaure",
-      "title": "File:Menkaure's pyramid.jpg",
-      "author": "kallerna",
-      "license": "CC BY-SA 3.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Menkaure%27s_pyramid.jpg",
-      "src": "/tmp/photos/img/menkaure-0.jpg",
-      "src_size": [
-        3460,
-        1900
-      ],
-      "marker_ar": "أصغر الثلاثة، وعند قاعدته شريط كساء داكن من الجرانيت الأحمر، وفوقه أحجار فاتحة.",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/menkaure.jpg",
-      "focus": [
-        0.45,
-        0.0
-      ],
-      "crop": {
-        "source": [
-          3460,
-          1900
-        ],
-        "source_aspect": 1.821,
-        "focus": [
-          0.45,
-          0.0
-        ],
-        "box": [
-          275,
-          0,
-          2849,
-          1900
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    },
-    {
-      "section": "sphinx",
-      "title": "File:Great Sphinx (أبو الهول).jpg",
-      "author": "Petar Milošević",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg",
-      "src": "/tmp/photos/img/sphinx-1.jpg",
-      "src_size": [
-        5472,
-        3536
-      ],
-      "marker_ar": "الرأس بغطاء الرأس الملكي المخطّط، والأنف مكسور، والجسم منحوت في الصخر.",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/sphinx.jpg",
-      "focus": [
-        0.4,
-        0.0
-      ],
-      "crop": {
-        "source": [
-          5472,
-          3536
-        ],
-        "source_aspect": 1.548,
-        "focus": [
-          0.4,
-          0.0
-        ],
-        "box": [
-          68,
-          0,
-          5301,
-          3536
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    },
-    {
-      "section": "queens",
-      "title": "File:Queen Pyramids G1b G1c.jpg",
-      "author": "Lyn Gateley from Silicon Valley, CA, USA",
-      "license": "CC BY 2.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Queen_Pyramids_G1b_G1c.jpg",
-      "src": "/tmp/photos/img/queens-x0.jpg",
-      "src_size": [
-        1920,
-        1440
-      ],
-      "marker_ar": "هرمان صغيران بجوار بعضهما، نواتهما المدرّجة ظاهرة بعد تآكل الكساء، شرق الهرم الأكبر (G1b وG1c).",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/queens.jpg",
-      "focus": [
-        0.5,
-        0.45
-      ],
-      "crop": {
-        "source": [
-          3072,
-          2304
-        ],
-        "source_aspect": 1.333,
-        "focus": [
-          0.5,
-          0.45
-        ],
-        "box": [
-          0,
-          115,
-          3072,
-          2049
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    },
-    {
-      "section": "temples",
-      "title": "File:Taltempel des Chephren 2019-11-07c.jpg",
-      "author": "Djehouty",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Taltempel_des_Chephren_2019-11-07c.jpg",
-      "src": "/tmp/photos/img/temples-x0.jpg",
-      "src_size": [
-        1920,
-        1280
-      ],
-      "marker_ar": "قاعة معبد الوادي: أعمدة مربّعة ضخمة من الجرانيت الأحمر، والسقف مسطّح بينها.",
-      "verified": "2026-12-14",
-      "src_full": "/tmp/photos/orig/temples.jpg",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "crop": {
-        "source": [
-          5052,
-          3368
-        ],
-        "source_aspect": 1.5,
-        "focus": [
-          0.5,
-          0.5
-        ],
-        "box": [
-          2,
-          0,
-          5049,
-          3368
-        ],
-        "out": [
-          1000,
-          667
-        ]
-      }
-    }
-  ],
-  "temporary": [
-    {
-      "section": "workers",
-      "reason_ar": "مفيش صورة حرّة لمدينة العمال (هيت الغراب) على كومنز. اللي لقيتُه: صورة جوجل إيرث (مش صورة ميدانية ورخصتها مش CC BY) ورسم ١٨٣٧ لفايز عن سد جنوبي، مش مدينة العمال. المرشحان مرفوضان.",
-      "marker": "temporary — awaiting real photo",
-      "section_ar": "مدينة العمال"
-    }
-  ]
+ "site_id": "01-hdbh-algyzh",
+ "rule_ar": "لا تُستخدم صورة إلا إذا أكّدتُ بعيني علامة موصوفة بالكلام على الأثر نفسه. اسم الملف على كومنز ليس دليلًا.",
+ "canvas": [
+  1000,
+  667
+ ],
+ "margin": 12,
+ "background": "#08131F",
+ "fit": "cover — قصّ من الأصل بدقة كاملة إلى 1000x667، وإزاحة القص محسوبة لكل صورة",
+ "photos": [
+  {
+   "section": "khufu",
+   "title": "File:Great Pyramid of Giza.jpg",
+   "author": "kallerna",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",
+   "src": "/tmp/photos/img/khufu-0.jpg",
+   "src_size": [
+    2960,
+    1850
+   ],
+   "marker_ar": "قمة الهرم مقطوعة: منصّة صغيرة مسطّحة مكان الهرم، والقشرة الخارجية مفتوحة.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/khufu.jpg",
+   "focus": [
+    0.45,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     2960,
+     1850
+    ],
+    "source_aspect": 1.6,
+    "focus": [
+     0.45,
+     0.0
+    ],
+    "box": [
+     84,
+     0,
+     2774,
+     1850
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "khafre",
+   "title": "File:Khafre Pyramid Giza.JPG",
+   "author": "Daaaveee",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Khafre_Pyramid_Giza.JPG",
+   "src": "/tmp/photos/img/khafre-1.jpg",
+   "src_size": [
+    2592,
+    1944
+   ],
+   "marker_ar": "غطاء الكساء الأملس باقٍ عند القمة: الوجه العلوي أملس فاتح، وباقي الوجه خشن.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/khafre.jpg",
+   "focus": [
+    0.5,
+    0.15
+   ],
+   "crop": {
+    "source": [
+     2592,
+     1944
+    ],
+    "source_aspect": 1.333,
+    "focus": [
+     0.5,
+     0.15
+    ],
+    "box": [
+     0,
+     32,
+     2592,
+     1729
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "menkaure",
+   "title": "File:Menkaure's pyramid.jpg",
+   "author": "kallerna",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Menkaure%27s_pyramid.jpg",
+   "src": "/tmp/photos/img/menkaure-0.jpg",
+   "src_size": [
+    3460,
+    1900
+   ],
+   "marker_ar": "أصغر الثلاثة، وعند قاعدته شريط كساء داكن من الجرانيت الأحمر، وفوقه أحجار فاتحة.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/menkaure.jpg",
+   "focus": [
+    0.45,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     3460,
+     1900
+    ],
+    "source_aspect": 1.821,
+    "focus": [
+     0.45,
+     0.0
+    ],
+    "box": [
+     275,
+     0,
+     2849,
+     1900
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "sphinx",
+   "title": "File:Great Sphinx (أبو الهول).jpg",
+   "author": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg",
+   "src": "/tmp/photos/img/sphinx-1.jpg",
+   "src_size": [
+    5472,
+    3536
+   ],
+   "marker_ar": "الرأس بغطاء الرأس الملكي المخطّط، والأنف مكسور، والجسم منحوت في الصخر.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/sphinx.jpg",
+   "focus": [
+    0.4,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     5472,
+     3536
+    ],
+    "source_aspect": 1.548,
+    "focus": [
+     0.4,
+     0.0
+    ],
+    "box": [
+     68,
+     0,
+     5301,
+     3536
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "queens",
+   "title": "File:Queen Pyramids G1b G1c.jpg",
+   "author": "Lyn Gateley from Silicon Valley, CA, USA",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Queen_Pyramids_G1b_G1c.jpg",
+   "src": "/tmp/photos/img/queens-x0.jpg",
+   "src_size": [
+    1920,
+    1440
+   ],
+   "marker_ar": "هرمان صغيران بجوار بعضهما، نواتهما المدرّجة ظاهرة بعد تآكل الكساء، شرق الهرم الأكبر (G1b وG1c).",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/queens.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "crop": {
+    "source": [
+     3072,
+     2304
+    ],
+    "source_aspect": 1.333,
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "box": [
+     0,
+     115,
+     3072,
+     2049
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "temples",
+   "title": "File:Taltempel des Chephren 2019-11-07c.jpg",
+   "author": "Djehouty",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Taltempel_des_Chephren_2019-11-07c.jpg",
+   "src": "/tmp/photos/img/temples-x0.jpg",
+   "src_size": [
+    1920,
+    1280
+   ],
+   "marker_ar": "قاعة معبد الوادي: أعمدة مربّعة ضخمة من الجرانيت الأحمر، والسقف مسطّح بينها.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/temples.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "crop": {
+    "source": [
+     5052,
+     3368
+    ],
+    "source_aspect": 1.5,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "box": [
+     2,
+     0,
+     5049,
+     3368
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
+ "temporary": [
+  {
+   "section": "workers",
+   "reason_ar": "مفيش صورة حرّة لمدينة العمال (هيت الغراب) على كومنز. اللي لقيتُه: صورة جوجل إيرث (مش صورة ميدانية ورخصتها مش CC BY) ورسم ١٨٣٧ لفايز عن سد جنوبي، مش مدينة العمال. المرشحان مرفوضان.",
+   "marker": "temporary — awaiting real photo",
+   "section_ar": "مدينة العمال"
+  },
+  {
+   "section": "plateau",
+   "section_ar": "الهضبة والجبانة الملكية",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "cemeteries",
+   "section_ar": "الجبانتان الشرقية والغربية",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "private-tombs",
+   "section_ar": "المقابر الخاصة على الهضبة",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7510",
+   "section_ar": "مقبرة عنخ حاف",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7650-akhethetep-meretites",
+   "section_ar": "مقبرة أخثتب ومريت إتس",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7550-duaenhor",
+   "section_ar": "مقبرة دوا-ن-حور",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7660-kaemsekhem",
+   "section_ar": "مقبرة كا-إم-سخم",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7760-minzedef",
+   "section_ar": "مقبرة مين-زد-إف",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7837-ankhmare",
+   "section_ar": "مقبرة عنخ ماع رع",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7851-wermeru",
+   "section_ar": "مقبرة ورمرو",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-g7948-rakhefankh",
+   "section_ar": "مقبرة رع-خع-اف-عنخ",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "tomb-bebib",
+   "section_ar": "مقبرة ببيب",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  },
+  {
+   "section": "ptah",
+   "section_ar": "معبود منف: بتاح و«فتاح في جنوب جداره»",
+   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
+   "marker": "temporary — site-family card",
+   "banner": "placeholder"
+  }
+ ]
 }

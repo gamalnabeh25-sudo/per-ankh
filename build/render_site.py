@@ -207,7 +207,7 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
             for p in b["paras"]:
                 body.append('<p class="pt">%s%s%s</p>' % (badge(p.get("badge")), esc(p["t"]), sup(p.get("refs", []), sources)))
         if sec.get("items"):
-            body.append('<ul class="kcards">')
+            body.append('<ul>')
             for it in sec["items"]:
                 txt = it["text"]
                 m = re.match(r"^(.*?)(?=الأسرة|جبانة|الدولة|$)", txt)
@@ -222,9 +222,9 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
 
     body = ['<div class="pa-sec-body">' + b1 + '<div class="body">' + b2]
     if sec.get("facts"):
-        body.append('<div class="facts-in">')
+        body.append('<div class="stats">')
         for f in sec["facts"]:
-            body.append('<div class="row"><b>%s</b><span>%s</span></div>' % (esc(f["k"]), esc(f["v"])))
+            body.append('<div class="stat"><b>%s</b><span>%s</span></div>' % (esc(f["k"]), esc(f["v"])))
         body.append("</div>")
     for b in sec.get("blocks", []):
         if b.get("h3"):
@@ -234,7 +234,7 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
         for n in b.get("notes", []):
             body.append('<p class="note">%s</p>' % esc(n))
     if sec.get("link"):
-        body.append('<a class="tlink" href="%s">%s ←</a>' % (esc(sec["link"]["href"]), esc(sec["link"]["text"])))
+        body.append('<p><a href="%s">%s ←</a></p>' % (esc(sec["link"]["href"]), esc(sec["link"]["text"])))
     body.append("</div></div>")
     return ('<details class="acc pa-sec%s" id="%s"><summary class="pa-sec-head">%s'
             '<span class="pa-sec-n">%d</span><span class="pa-sec-t">%s</span><span class="pa-sec-ch"></span>'
@@ -242,13 +242,12 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
             % (kind_class, sec["id"], banner(site, sec), i, esc(sec["title"]), "".join(body)))
 
 
-def plain_panel(pid, title, inner):
-    return ('<details class="acc k6" id="%s"><summary class="nob"><span class="n">•</span><span class="t">%s</span>'
-            '</summary><div class="pa-sec-body pgb">%s</div></details>' % (pid, esc(title), inner))
-
-
-
-
+def plain_panel(pid, title, num, inner):
+    """بانر-ليس قسم، على هيكل النظام: pa-sec + pa-sec-head plain + pa-sec-n/t."""
+    return ('<details class="acc pa-sec" id="%s"><summary class="pa-sec-head plain">'
+            '<span class="pa-sec-n">%s</span><span class="pa-sec-t">%s</span></summary>'
+            '<div class="pa-sec-body">%s</div></details>'
+            % (pid, ar_num(num), esc(title), inner))
 
 def photo_credits(site):
     """Photo attribution, last thing on the page (licence condition for CC BY / CC BY-SA).
@@ -260,8 +259,9 @@ def photo_credits(site):
     d = json.load(open(path, encoding="utf-8"))
     if not d.get("photos"):
         return ""
-    titles = {x["id"]: x["title"] for x in
-              json.load(open("%s/data/sites/%s.json" % (ROOT, site), encoding="utf-8"))["sections"]}
+    secs = json.load(open("%s/data/sites/%s.json" % (ROOT, site), encoding="utf-8"))["sections"]
+    n_sec = len(secs)
+    titles = {x["id"]: x["title"] for x in secs}
     rows = []
     for p in d["photos"]:
         rows.append('<div class="cred"><span class="dot" aria-hidden="true">•</span><span class="txt">'
@@ -282,9 +282,9 @@ def photo_credits(site):
              '#photo-credits .cred .meta .lic{margin-inline-start:.6em;white-space:nowrap;opacity:.85}'
              '</style>')
     inner = (style +
-             '<p class="src-note">كل الصور برخص حرّة تسمح بالاستخدام مع نسبة المصوّر، وCC BY-SA بتفرض المشاركة بالمثل على الصورة. اسم المصوّر لينك لصفحة الملف على كومنز.</p>'
+             '<p class="note">كل الصور برخص حرّة تسمح بالاستخدام مع نسبة المصوّر، وCC BY-SA بتفرض المشاركة بالمثل على الصورة. اسم المصوّر لينك لصفحة الملف على كومنز.</p>'
              + "".join(rows))
-    return plain_panel("photo-credits", "مصادر الصور", inner)
+    return plain_panel("photo-credits", "مصادر الصور", n_sec + 3, inner)
 
 
 def article(rec, audio=None):
@@ -308,18 +308,17 @@ def article(rec, audio=None):
     for i, sec in enumerate(rec["sections"], 1):
         out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
-    out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
-    refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']
+    out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
+    refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
         line = esc(s["cit"])
         if s["meta"]:
             line += "، " + esc(s["meta"])
         if s["url"]:
             line += ' — <a href="%s" rel="noopener" target="_blank" dir="ltr">%s</a>' % (esc(s["url"]), esc(s["url"]))
-        refs.append('<li id="r%d">%s</li>' % (s["n"], line))
+        refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")
-    out.append('<details class="acc k6" id="refs"><summary class="nob"><span class="n">%d</span><span class="t">المراجع</span>'
-               '</summary><div class="pa-sec-body pgb">%s</div></details>' % (len(rec["sections"]) + 1, "".join(refs)))
+    out.append(plain_panel("refs", "المراجع", len(rec["sections"]) + 2, "".join(refs)))
 
 def article(rec, audio=None):
     site = rec["site_id"]
@@ -342,18 +341,17 @@ def article(rec, audio=None):
     for i, sec in enumerate(rec["sections"], 1):
         out.append(render_section(site, sec, i, sources, audio=audio))
     gaps = "".join("<p>%s</p>" % esc(g) for g in rec["gaps"])
-    out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", gaps))
-    refs = ['<p class="src-note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="rl">']
+    out.append(plain_panel("gaps", "ما ينقص هذه الصفحة", len(rec["sections"]) + 1, gaps))
+    refs = ['<p class="note">هذه هي المصادر التي رجعنا إليها. لا نذكر مصدرًا لم نفتحه.</p><ol class="refs" style="list-style:none;padding:0">']
     for s in sources:
         line = esc(s["cit"])
         if s["meta"]:
             line += "، " + esc(s["meta"])
         if s["url"]:
             line += ' — <a href="%s" rel="noopener" target="_blank" dir="ltr">%s</a>' % (esc(s["url"]), esc(s["url"]))
-        refs.append('<li id="r%d">%s</li>' % (s["n"], line))
+        refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")
-    out.append('<details class="acc k6" id="refs"><summary class="nob"><span class="n">%d</span><span class="t">المراجع</span>'
-               '</summary><div class="pa-sec-body pgb">%s</div></details>' % (len(rec["sections"]) + 1, "".join(refs)))
+    out.append(plain_panel("refs", "المراجع", len(rec["sections"]) + 2, "".join(refs)))
 
     out.append(photo_credits(site))
     out.append("</article>")
@@ -367,21 +365,21 @@ def ar_num(n):
 def images_line(site):
     """The «الصور» line in the page's about box must describe THIS page."""
     path = "%s/data/sites/photos-%s.json" % (ROOT, site)
-    if os.path.exists(path):
-        d = json.load(open(path, encoding="utf-8"))
-        n = len(d.get("photos") or [])
-        t = len(d.get("temporary") or [])
-        if n:
-            parts = []
-            if n:
-                parts.append("%s صور فوتوغرافية حقيقية لبانرات الأقسام من ويكيميديا كومنز برخص حرّة (<bdi dir=\"ltr\">CC BY</bdi> و<bdi dir=\"ltr\">CC BY-SA</bdi>)، منسوبة لمصوّريها في «مصادر الصور» آخر الصفحة" % ar_num(n))
-            if t:
-                names = "، ".join(x.get("section_ar") or x["section"] for x in d["temporary"])
-                parts.append("قسم واحد (%s) بلا صورة حرّة موثّقة، وبانره بطاقة «الصورة قيد الإعداد»" % names)
-            parts.append("والفن المولّد على الصفحة صورة واحدة: صورة الغلاف")
-            return "؛ ".join(parts) + "."
-    return ("بانرات الأقسام رسوم متجهة صُنعت للصفحة وليست صورًا فوتوغرافية لأثر بعينه، "
-            "وصورة الغلاف صورة توضيحية.")
+    d = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    n = len(d.get("photos") or [])
+    t = len(d.get("temporary") or [])
+    parts = []
+    if n:
+        parts.append("%s صور فوتوغرافية حقيقية لبانرات الأقسام من ويكيميديا كومنز برخص حرّة "
+                     "(<bdi dir=\"ltr\">CC BY</bdi> و<bdi dir=\"ltr\">CC BY-SA</bdi>)، "
+                     "منسوبة لمصوّريها في «مصادر الصور» آخر الصفحة" % ar_num(n))
+    if t:
+        parts.append("%s قسمًا بلا صورة حرّة موثّقة، وبانرها بطاقة من عيلة الموقع نفسها "
+                     "(كحلي وإطار ذهبي ورقم القسم و«الصورة قيد الإعداد»)" % ar_num(t))
+    if not parts:
+        parts.append("بانرات الأقسام بطاقات من عيلة الموقع «الصورة قيد الإعداد»")
+    parts.append("والفن المولّد على الصفحة صورة واحدة: صورة الغلاف")
+    return "؛ ".join(parts) + "."
 
 
 def build(rec, audio_dir=None):

@@ -248,6 +248,40 @@
      667
     ]
    }
+  },
+  {
+   "section": "cemeteries",
+   "title": "Eastern mastaba field at Giza, 4th dynasty (39+40)",
+   "author": "Schoschi",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eastern_mastaba_field_at_Giza,_4th_dynasty_(39%2B40).jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/cemeteries.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Eastern_mastaba_field_at_Giza%2C_4th_dynasty_%2839%2B40%29.jpg",
+   "marker_ar": "مصطبة كبيرة بحجارتها الجيرية المستوية ومدخلها في يسار الكادر، أمامها ساحة مفتوحة بحجارة متناثرة وسور خشبي، وفي الخلفية هرم بقمّة ملساء على اليمين (خفرع) وهرم أبعد في الوسط، وسماء زرقاء بسحاب. مفيش نص ولا تسمية محروقة جوّه الصورة.",
+   "verified": "بالعين ١٤ ديسمبر ٢٠٢٦ — مفيش نص محروق، والصورة للمصاطب فعلًا",
+   "focus": "المصطبة اليسرى والهرمان",
+   "crop": {
+    "source": "mast39_full.jpg",
+    "source_aspect": [
+     4873,
+     2349
+    ],
+    "focus": "mastaba left + both pyramids",
+    "box": [
+     1000,
+     0,
+     4523,
+     2349
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -347,6 +381,23 @@
    "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
    "marker": "temporary — site-family card",
    "banner": "placeholder"
+  }
+ ],
+ "rejected": [
+  {
+   "section": "plateau",
+   "file": "File:6. Giza-Plateau 1 C.jpg",
+   "reason_ar": "منظر للهضبة صح، لكن الألوان باهتة جدًا (سكان سينمائي قديم) — جنب ست صور مشبعة هيبان «صورة قديمة»."
+  },
+  {
+   "section": "plateau",
+   "file": "File:2008-11-10 - Giza pyramid complex - Photo 02.jpg",
+   "reason_ar": "فيها أتوبيسان سياحيان في نص الكادر، وضباب ثقيل على الأهرامات."
+  },
+  {
+   "section": "cemeteries",
+   "file": "File:Giza EasternCemetery-view G7050-7060-7070.jpg",
+   "reason_ar": "صورة أرشيفية ١٩٢٦، وفيها كابشن إنجليزي محروق «Pyramide Queen Hanutsen» وهو وسم غلط (الصورة لمصاطب مش لهرم ملكة)، وأرقام المقابر محروقة في وسط الصورة."
   }
  ]
 }

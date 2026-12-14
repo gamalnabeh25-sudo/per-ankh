@@ -3,6 +3,7 @@
   <url><loc>https://per-ankh-egypt.vercel.app/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/3d/djoser-interior/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/architecture/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/beliefs/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/afterlife/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/amduat/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/amun/</loc></url>
@@ -29,8 +30,8 @@
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/khnum/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/khonsu/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/kingship/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/beliefs/maat-judgement/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/maat/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/beliefs/maat-judgement/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/min/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/mummification/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/nephthys/</loc></url>
@@ -99,6 +100,7 @@
   <url><loc>https://per-ankh-egypt.vercel.app/eras/07-aldwlh-alhdythh/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/eras/08-alasr-alantqaly-althalth/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/eras/09-alasr-almtakhr/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/gallery/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/001-narmr/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/002-hwr-aha/</loc></url>
@@ -255,17 +257,28 @@
   <url><loc>https://per-ankh-egypt.vercel.app/kings/159-hgr-awkwrys/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/160-nfrytys-althany/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/library/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/museum/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/privacy/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/references/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/bebib/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7510/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7550-duaenhor/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7650-akhethetep-meretites/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7660-kaemsekhem/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7760-minzedef/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7837-ankhmare/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7851-wermeru/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7948-rakhefankh/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/02-sqarh/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/03-dhshwr/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/04-abw-syr/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/05-mydwm/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/06-abydws/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/07-bny-hsn/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/07-bny-hsn/tombs/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/07-bny-hsn/tombs/bh-15/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/08-tybh-alaqsr/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/09-alkrnk/</loc></url>
@@ -277,17 +290,4 @@
   <url><loc>https://per-ankh-egypt.vercel.app/sites/15-tanys/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/16-fylh/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/17-tl-qwsna/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/07-bny-hsn/tombs/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/bebib/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7650-akhethetep-meretites/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7660-kaemsekhem/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7760-minzedef/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7837-ankhmare/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7851-wermeru/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7948-rakhefankh/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/sites/01-hdbh-algyzh/tombs/g7550-duaenhor/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/gallery/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/beliefs/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/museum/</loc></url>
 </urlset>

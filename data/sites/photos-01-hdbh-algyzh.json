@@ -282,6 +282,35 @@
      667
     ]
    }
+  },
+  {
+   "section": "ptah",
+   "title": "Cult Image of the God Ptah",
+   "author": "The Metropolitan Museum of Art",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cult_Image_of_the_God_Ptah_MET_DP142956.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/ptah.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cult_Image_of_the_God_Ptah_MET_DP142956.jpg",
+   "marker_ar": "تمثال أزرق (لازورد) لبتاح واقف في الوضع المومياوي، قلنسوة ضيقة ولحية مستقيمة، اليدان خارج الكفن ماسكتان صولجان واس، على قاعدة مستطيلة. التمثال كامل في الكادر مش مقصوص، والخلفية رمادية فاتحة. مفيش نص ولا علامة محروقة.",
+   "verified": "بالعين ١٤ ديسمبر ٢٠٢٦ — الشكل هو شكل بتاح المعروف، مفيش نص محروق",
+   "focus": "التمثال في نص الكادر",
+   "crop": {
+    "source": "ptah.jpg",
+    "source_aspect": [
+     2881,
+     3842
+    ],
+    "fit": "التمثال كامل بارتفاع الكادر، والخلفية الرمادية ممدودة من عمود في حرف الصورة الأصلية، والحواف مدموجة (٧٠px)",
+    "box": null,
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -364,13 +393,6 @@
   {
    "section": "tomb-bebib",
    "section_ar": "مقبرة ببيب",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "ptah",
-   "section_ar": "معبود منف: بتاح و«فتاح في جنوب جداره»",
    "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
    "marker": "temporary — site-family card",
    "banner": "placeholder"

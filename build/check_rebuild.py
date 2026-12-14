@@ -8,14 +8,21 @@ written. So compare the rendered page against the rendered page.
     python3 build/check_rebuild.py                 # every page changed against HEAD
     python3 build/check_rebuild.py 069-rmsys-alawl # named pages
 
-The old page is read from git (HEAD:path) and the new one from disk, then four
-counts are taken on each: banner images, <details> sections, <img> elements and
-the length of the visible text.
+The old page is read from git (HEAD:path) and the new one from disk, then six
+counts are taken on each: banner images, <picture> elements, WebP sources,
+<details> sections, <img> elements and the length of the visible text.
 
-banner, details and img must come out equal. A drop in any of them fails the
-check and stops the push, naming the page and the count. The character count is
-reported, and a drop is a warning rather than a failure, because replacing prose
-is allowed to shorten it.
+banner, picture, webp, details and img must come out equal.
+
+<picture> and its WebP source are counted separately from class="bnr" because a
+banner keeps that class when it loses its responsive wrapper: a regenerated page
+rewrites <picture><source type="image/webp"> as a plain <img class="bnr">, the
+banner count never moves, and the page silently stops serving WebP. Counting the
+tag that disappears is the only way the check sees it.
+
+A drop in any of them fails the check and stops the push, naming the page and the
+count. The character count is reported, and a drop is a warning rather than a
+failure, because replacing prose is allowed to shorten it.
 """
 import os
 import re
@@ -28,6 +35,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def counts(html):
     return {
         'bnr': len(re.findall(r'class="bnr"', html)),
+        'picture': html.count('<picture'),
+        'webp': html.count('type="image/webp"'),
         'details': html.count('<details'),
         'img': html.count('<img'),
         'chars': len(re.sub(r'<[^>]+>', '', html)),
@@ -72,7 +81,7 @@ def main(argv):
             continue
         new = open(os.path.join(ROOT, path), encoding='utf-8').read()
         o, n = counts(old), counts(new)
-        drops = {k: (o[k], n[k]) for k in ('bnr', 'details', 'img') if n[k] < o[k]}
+        drops = {k: (o[k], n[k]) for k in ('bnr', 'picture', 'webp', 'details', 'img') if n[k] < o[k]}
         # a page can keep every image and still lose a section: the four counts
         # would pass and the page would be broken
         lost = sorted(section_ids(old) - section_ids(new))
@@ -86,8 +95,8 @@ def main(argv):
                 else '%s %d -> %d' % (k, v[0], v[1]) for k, v in drops.items())
             print('FAIL %-24s %s%s' % (slug, detail, grown))
         else:
-            print('ok   %-24s bnr %d, details %d, img %d%s'
-                  % (slug, n['bnr'], n['details'], n['img'], grown))
+            print('ok   %-24s bnr %d, picture %d, webp %d, details %d, img %d%s'
+                  % (slug, n['bnr'], n['picture'], n['webp'], n['details'], n['img'], grown))
     if failures:
         print('%d page(s) lose blocks. Push stops here.' % failures)
         return 1

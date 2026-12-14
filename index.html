@@ -2413,7 +2413,7 @@ window.PA_HIERO_SIGNS=hieroSigns;
  <section class="pa-hiero-pane" data-content="coptic" hidden>
   <h4>القبطية · Coptic</h4>
   <p>القبطية هي المرحلة الأخيرة المعروفة من اللغة المصرية، وتكتب بأبجدية قبطية أساسها الحروف اليونانية مع حروف إضافية ذات أصول مصرية. تختلف القيم الصوتية والإملاء بحسب اللهجة والفترة والتقليد النصي.</p>
-  <label for="paCopticDialect">اللهجة في البحث</label><select id="paCopticDialect"><option value="all">كل اللهجات / بحث عام</option><option value="sahidic">الصعيدية · Sahidic</option><option value="bohairic">البحيرية · Bohairic</option><option value="akhmimic">الأخميمية · Akhmimic</option><option value="fayyumic">الفيومية · Fayyumic</option><option value="lycopolitan">الليکوبوليتانية · Lycopolitan</option></select>
+  <label for="paCopticDialect">اللهجة في البحث</label><select id="paCopticDialect"><option value="all">كل اللهجات / بحث عام</option><option value="sahidic">الصعيدية · Sahidic</option><option value="bohairic">البحيرية · Bohairic</option><option value="akhmimic">الأخميمية · Akhmimic</option><option value="fayyumic">الفيومية · Fayyumic</option><option value="lycopolitan">الليكوبوليتانية · Lycopolitan</option></select>
   <h5>أ. جدول الحروف القبطية</h5><p>القيم الصوتية المعروضة تقريبية للتعريف، وليست بديلًا عن وصف النطق في مرجع اللهجة. بعض الحروف لها قيم أو استعمالات تختلف باختلاف السياق.</p>
   <label for="paCopticLetterSearch">ابحث عن حرف أو قيمة صوتية</label><input id="paCopticLetterSearch" type="search" placeholder="مثال: ⲁ أو sh أو ϣ" autocomplete="off">
   <div class="pa-coptic-grid" id="paCopticAlphabet"></div>
@@ -2455,7 +2455,7 @@ window.PA_HIERO_SIGNS=hieroSigns;
  copticInput.addEventListener('input',e=>{const value=e.target.value.normalize('NFC');hieroTool.querySelector('#paCopticPreview').textContent=value||'ستظهر معاينة النص هنا.';hieroTool.querySelector('#paCopticStats').textContent='عدد المحارف: '+Array.from(value).length+' · عدد الكلمات التقريبي: '+(value.trim()?value.trim().split(/\s+/).length:0);});
  hieroTool.querySelector('#paCopticLookupBtn').addEventListener('click',()=>{const q=hieroTool.querySelector('#paCopticLookup').value.trim();if(!q){hieroTool.querySelector('#paCopticLookup').focus();return;}const url='https://coptic-dictionary.org/?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer');});
  // Language names are retained as research filters; do not claim an in-app dialect parser.
- const dialectLabels={all:'كل اللهجات',sahidic:'الصعيدية',bohairic:'البحيرية',akhmimic:'الأخميمية',fayyumic:'الفيومية',lycopolitan:'الليکوبوليتانية'};
+ const dialectLabels={all:'كل اللهجات',sahidic:'الصعيدية',bohairic:'البحيرية',akhmimic:'الأخميمية',fayyumic:'الفيومية',lycopolitan:'الليكوبوليتانية'};
  hieroTool.querySelector('#paCopticDialect').addEventListener('change',e=>{const note=hieroTool.querySelector('[data-content="coptic"] > p');if(note)note.textContent='اللهجة المختارة للمراجعة: '+dialectLabels[e.target.value]+'. افتح خيارات البحث المتقدم داخل القاموس لاختيار اللهجة هناك؛ هذا المحدد لا يغيّر استعلام الموقع تلقائيًا ولا ينفّذ تحليلًا صرفيًا محليًا.';});
  // Place the hieroglyphic lab inside PER ANKH Academy, as requested.
  const academySection=document.getElementById('academy-details');
@@ -2747,7 +2747,7 @@ const note=el('div','pa-rv-card');note.append(el('b','','قواعد الاستخ
 /* Coptic Unicode desk */
 const cp=panes.coptic;cp.append(el('h5','','3) مكتب القبطية'));
 cp.append(el('p','','أدوات نصية محلية للتطبيع Unicode وفحص المحارف والبحث في المعجم الخارجي. اختلاف اللهجات والصيغ والسياق يجب أن يُراجع في المدخل المعجمي والنصوص المشفوعة ببياناتها.'));
-const ctools=el('div','pa-v3-coptic-tools'),dialect=el('select','');[['all','كل اللهجات — بحث عام'],['sahidic','الصعيدية Sahidic'],['bohairic','البحيرية Bohairic'],['akhmimic','الأخميمية Akhmimic'],['fayyumic','الفيومية Fayyumic'],['lycopolitan','الليکوبوليتانية Lycopolitan']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;dialect.append(o)});
+const ctools=el('div','pa-v3-coptic-tools'),dialect=el('select','');[['all','كل اللهجات — بحث عام'],['sahidic','الصعيدية Sahidic'],['bohairic','البحيرية Bohairic'],['akhmimic','الأخميمية Akhmimic'],['fayyumic','الفيومية Fayyumic'],['lycopolitan','الليكوبوليتانية Lycopolitan']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;dialect.append(o)});
 const ci=el('input','');ci.type='search';ci.placeholder='كلمة قبطية أو ترجمتها الإنجليزية';ci.setAttribute('aria-label','كلمة للبحث في القاموس القبطي');
 const cb=el('button','pa-rv-button','افتح البحث في Coptic Dictionary Online');cb.type='button';ctools.append(dialect,ci,cb);cp.append(ctools);
 const dialectNote=el('p','pa-rv-muted','اختيار اللهجة هنا تذكير بحثي فقط؛ لا يغيّر استعلام القاموس تلقائيًا. اختر اللهجة من خيارات البحث المتقدم داخل موقع القاموس.');cp.append(dialectNote);

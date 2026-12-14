@@ -29,20 +29,33 @@ def pages():
 
 
 def wrap(html):
-    """Wrap every digit range that is text, leaving every tag alone."""
-    out, changed = [], 0
-    for piece in SPLIT.split(html):
-        if piece is None:
-            continue
-        if piece.startswith('<'):
-            out.append(piece)
-            continue
-        new, n = RANGE.subn(lambda m: '<span dir="ltr">%s</span>' % m.group(1), piece)
+    """Wrap every digit range that is text, leaving every tag alone.
+
+    Idempotent: a range already inside <span dir="ltr"> is left as it is.
+    """
+    out, changed, pos = [], 0, 0
+    inside = False
+
+    def emit_text(seg):
+        nonlocal changed
+        if inside:
+            out.append(seg)
+            return
+        new, n = RANGE.subn(lambda m: '<span dir="ltr">%s</span>' % m.group(1), seg)
         changed += n
         out.append(new)
-    # SPLIT.split keeps the captured groups; rebuild from finditer instead
-    rebuilt = ''.join(out)
-    return rebuilt, changed
+
+    for m in SPLIT.finditer(html):
+        emit_text(html[pos:m.start()])
+        tag = m.group(0)
+        out.append(tag)
+        if tag == '<span dir="ltr">':
+            inside = True
+        elif tag == '</span>':
+            inside = False
+        pos = m.end()
+    emit_text(html[pos:])
+    return ''.join(out), changed
 
 
 def main(argv):

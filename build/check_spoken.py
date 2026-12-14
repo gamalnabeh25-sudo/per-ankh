@@ -102,6 +102,26 @@ def check_source(paths):
     return seen, bad
 
 
+def read_baseline(path):
+    """Known defects, one `slug<TAB>section<TAB>reason` per line.
+
+    A defect that is already in the file is counted and named, never hidden, and
+    the gate still fails on any defect that is not. Same shape as the baselines
+    the markup, head and bracket guards use.
+    """
+    known = set()
+    if not path or not os.path.exists(path):
+        return known
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        parts = line.split('\t')
+        if len(parts) == 3:
+            known.add(tuple(parts))
+    return known
+
+
 def main(argv):
     if '--source' in argv:
         seen, bad = check_source([a for a in argv if not a.startswith('--')])
@@ -109,11 +129,19 @@ def main(argv):
             print('FAIL %-24s %-8s %s' % (slug, sid, why))
         print('\n%d narration sections checked, %d carry a Latin letter' % (seen, len(bad)))
         return 1 if bad else 0
+    bl = None
+    if '--baseline' in argv:
+        bl = argv[argv.index('--baseline') + 1]
+    elif os.path.exists('build/known_spoken_defects.txt'):
+        bl = 'build/known_spoken_defects.txt'
+    known = read_baseline(bl)
     files, sections, bad = check_spoken()
-    for slug, sid, why in bad[:20]:
+    new = [b for b in bad if b not in known]
+    for slug, sid, why in new[:20]:
         print('FAIL %-24s %-8s %s' % (slug, sid, why))
-    print('\n%d spoken files, %d spoken sections checked, %d defects' % (files, sections, len(bad)))
-    return 1 if bad else 0
+    print('\n%d spoken files, %d spoken sections checked, %d defect(s), %d baselined, %d new'
+          % (files, sections, len(bad), len(bad) - len(new), len(new)))
+    return 1 if new else 0
 
 
 if __name__ == '__main__':

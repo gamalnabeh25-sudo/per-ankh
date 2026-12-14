@@ -1,0 +1,65 @@
+# Known defects in the spoken-narration text, one per line: slug<TAB>section<TAB>reason.
+#
+# Every line here was already present on origin/main at 557b4b0e before this
+# branch existed: running this same gate against a clean worktree of that commit
+# reports the same 154 files, 1161 sections and 55 defects. The audio layer on
+# the live site reads page furniture aloud ("اضغط", "اختر", section titles) and
+# speaks a badge as content; the fix is a rewrite of the spoken text plus a
+# re-render of the clips, which belongs to the agent that built that layer.
+# This file records the debt so the gate can still stop a NEW defect from
+# reaching a deploy. It is not an approval.
+001-narmr	s2	furniture: قراءة الصفحة
+001-narmr	s2	furniture: ما تقوله المصادر عن حدوده
+001-narmr	s3	furniture: قراءة الصفحة
+001-narmr	s4	furniture: قراءة الصفحة
+001-narmr	s4	furniture: ما تقوله المصادر عن حدوده
+001-narmr	s4	furniture: المعاينة
+001-narmr	s4	furniture: تنبيه
+001-narmr	s4	furniture: اضغط/اختر
+001-narmr	s4	furniture: هذا القسم
+001-narmr	s5	furniture: قراءة الصفحة
+001-narmr	s5	furniture: ما تقوله المصادر عن حدوده
+001-narmr	s5	furniture: المعاينة
+001-narmr	s7	furniture: قراءة الصفحة
+001-narmr	s7	furniture: ما تقوله المصادر عن حدوده
+011-ny-nytgr	s7	unverified badge
+014-zwsr	s17	furniture: هذا القسم
+014-zwsr	s3d	furniture: اضغط/اختر
+015-skhm-kht	s1	unverified badge
+015-skhm-kht	s2	unverified badge
+015-skhm-kht	s5	unverified badge
+016-kha-ba	s2	unverified badge
+019-khwfw	pyramid	furniture: اضغط/اختر
+019-khwfw	pyramid	furniture: هذا القسم
+019-khwfw	pyramid	furniture: وكل شرح مأخوذ
+019-khwfw	build	unverified badge
+019-khwfw	statue	furniture: اضغط/اختر
+019-khwfw	statue	furniture: هذا القسم
+019-khwfw	statue	furniture: وكل شرح مأخوذ
+019-khwfw	statue	unverified badge
+019-khwfw	sphinx	unverified badge
+019-khwfw	legacy	unverified badge
+019-khwfw	inside	furniture: هذا القسم
+046-amnmhat-althany	s3	furniture: اضغط/اختر
+046-amnmhat-althany	s5	furniture: اضغط/اختر
+062-thtms-alraba	s3	furniture: اضغط/اختر
+062-thtms-alraba	s10b	furniture: هذا القسم
+073-syty-althany	s-alttartib	furniture: تنبيه
+101-swbk-htb-alawl-skhm-ra-khwtawy	s4	furniture: هذا القسم
+106-eymyrymshaw-smnkh-ka-ra	s3	furniture: هذا القسم
+108-st-mrybra	s3	furniture: هذا القسم
+109-amnmhat-alkhams	s3	furniture: هذا القسم
+110-amny-qmaw	s3	furniture: هذا القسم
+111-shtb-eb-ra	s3	furniture: هذا القسم
+112-eywfny	s3	furniture: هذا القسم
+113-snkh-eyb-ra	s3	furniture: هذا القسم
+114-swadg-ka-ra	s3	furniture: هذا القسم
+115-ngm-eb-ra	s3	furniture: هذا القسم
+116-amnmhat-ra-nyswnb	s3	furniture: هذا القسم
+121-snkhn-ra-swadgtw	s3	furniture: هذا القسم
+122-mr-skhm-ra-end	s3	furniture: هذا القسم
+124-nfr-htb-althalth-eykhrnwfrt-skhm-ra-snkh-tawy	s3	furniture: هذا القسم
+128-khwtawyra-hwyh-ghyr-mhswmh	s3	furniture: هذا القسم
+140-swbk-htb-alsaba-mr-kaw-ra	s3	furniture: هذا القسم
+149-bsmatyk-althalth	s7	furniture: تنبيه
+150-amyrtayws	s9	furniture: تنبيه

@@ -1,14 +1,77 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "10-aldyr-albhry",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Templo funerario de Hatshepsut, Valle de las Reyes, Luxor, Egipto, 2022-04-03, DD 130.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_130.jpg",
+   "src": "/sites/10-aldyr-albhry/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/hatshepsut-05.webp",
+   "marker_ar": "الواجهة الكاملة للمعبد بصفوف الأعمدة والمنحدر في الوسط، والجرف خلفه؛ الطريق الأوسط هو محور المعبد. الصورة عرضية ٣:٢",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "hatshepsut-05",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s3",
+   "title": "File:Deir el-Bahari 2016-03-25d.jpg",
+   "author": "Djehouty",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Deir_el-Bahari_2016-03-25d.jpg",
+   "src": "/sites/10-aldyr-albhry/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/hatshepsut-16.webp",
+   "marker_ar": "المعبد من بعيد داخل الخليج الصخري اللي بناه فيه المعماريون، بالجرف فوقه؛ دي اللي بتوضّح إن التصميم اتاخد من شكل المكان",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "hatshepsut-16",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s1",
-  "s2",
-  "s3"
+  "s2"
  ],
  "rejected": []
 }

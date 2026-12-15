@@ -468,21 +468,6 @@ def build(rec, audio_dir=None):
     page = page.replace("<body", '<body class="pa-page"', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/pa-shell.css?v=3"><link rel="stylesheet" href="/assets/pa-standard.css?v=2">'
                          '<style>@media(max-width:600px){aside.abt{margin-bottom:64px}}'
-                         # الستارة مربوطة بعنوان القسم نفسه، مش بنسبة من ارتفاع البانر: على الموبايل
-                         # البانر ٢٢٧px والعنوان ٢٤px، فنسبة ثابتة بتاكل نص الصورة. الطول هنا =
-                         # ٤٫٤×حجم خط العنوان: من أسفل البانر لتحت العنوان عتامة كاملة، وفوق
-                         # العنوان بـ١٫٢×الخط بتدوب لصفر، وكل اللي فوقها صورة نضيفة.
-                         'summary.pa-sec-head{position:relative;isolation:isolate;--tt:clamp(17px,3.4vw,34px)}'
-                         'summary.pa-sec-head::after{content:"";position:absolute;inset-inline:0;bottom:0;'
-                         'height:calc(var(--tt) * 4.4);'
-                         'background:linear-gradient(to top,rgba(8,19,31,.97) 0,'
-                         'rgba(8,19,31,.96) calc(var(--tt) * 1.4),'
-                         'rgba(8,19,31,.90) calc(var(--tt) * 2.25),'
-                         'rgba(8,19,31,.58) calc(var(--tt) * 3),'
-                         'rgba(8,19,31,.22) calc(var(--tt) * 3.7),'
-                         'rgba(8,19,31,0) calc(var(--tt) * 4.4));'
-                         'z-index:1;pointer-events:none;border-radius:inherit}'
-                         'summary.pa-sec-head .pa-sec-t{position:relative;z-index:3!important}'
                          '</style></head>', 1)
     page = page.replace("</body>", '<script src="/assets/pa-standard.js?v=2" defer></script><script src="/assets/pa-shell.js?v=3" defer></script></body>', 1)
     if audio:

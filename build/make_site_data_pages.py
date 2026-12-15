@@ -29,9 +29,25 @@ def txt(x):
     return H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
 
 
+BASE = "4f1e522"          # the branch base: every site page is still the hand-built one there
+
+
+def legacy_html(sid):
+    """The page as it was before this work, never the page this script overwrites.
+
+    Reading the working file would read our own output on a second run: the rebuilt
+    page has a different header, so h1/sub/lead/hero come back empty."""
+    import subprocess
+    try:
+        return subprocess.run(["git", "show", "%s:sites/%s/index.html" % (BASE, sid)],
+                              cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return open("%s/sites/%s/index.html" % (ROOT, sid), encoding="utf-8").read()
+
+
 def page_bits(sid):
-    """h1 · sub · lead · hero · gallery slug, read from the page that is on disk now."""
-    s = open("%s/sites/%s/index.html" % (ROOT, sid), encoding="utf-8").read()
+    """h1 · sub · lead · hero · gallery slug, read from the page as it was."""
+    s = legacy_html(sid)
     g = dict()
     for key, pat in (("h1", r"<h1[^>]*>(.*?)</h1>"),
                      ("sub", r'<p class="sub"[^>]*>(.*?)</p>'),

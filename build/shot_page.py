@@ -81,24 +81,27 @@ D.querySelectorAll("details.acc.pa-sec").forEach(function(d){
   o[d.id]={img:R(im),title:R(t),font:t?getComputedStyle(t).fontSize:null,
            scrim:getComputedStyle(d.querySelector("summary"),"::after").height};
 });
-var e=document.createElement("div");e.className="sc";e.textContent=JSON.stringify(o);
+var e=document.createElement("div");e.className="sc";e.style.display="none";e.textContent=JSON.stringify(o);
 document.body.appendChild(e);},1500);});</script>"""
 
 
-def build_html(site, open_secs, hide_title, mobile_width=None):
+def build_html(site, open_secs, hide_title, mobile_width=None, frame_h=5000):
     s = open("%s/sites/%s/index.html" % (ROOT, site), encoding="utf-8").read()
     s = s.replace('loading="lazy"', 'loading="eager"')
     for sec in open_secs:
         s = s.replace('<details class="acc pa-sec" id="%s">' % sec,
                       '<details class="acc pa-sec" id="%s" open>' % sec)
     if hide_title:
-        s = s.replace("</head>", "<style>#%s .pa-sec-t{visibility:hidden!important}</style></head>" % hide_title)
+        # a comma-separated list hides every named section's title in one shot, so the
+        # contrast pass measures the whole page instead of one section per run
+        sel = ",".join("#%s .pa-sec-t" % t for t in hide_title.split(",") if t)
+        s = s.replace("</head>", "<style>%s{visibility:hidden!important}</style></head>" % sel)
     s = inline(s)
     if mobile_width:
         open("%s/_shot_inner.html" % ROOT, "w", encoding="utf-8").write(s)
         return ('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;'
-                'background:#071321}iframe{border:0;display:block;width:%dpx;height:5000px}</style></head>'
-                '<body><iframe src="/_shot_inner.html"></iframe></body></html>' % mobile_width), True
+                'background:#071321}iframe{border:0;display:block;width:%dpx;height:%dpx}</style></head>'
+                '<body><iframe src="/_shot_inner.html"></iframe></body></html>' % (mobile_width, frame_h)), True
     return s, False
 
 
@@ -167,7 +170,7 @@ def main():
     a = ap.parse_args()
 
     opens = tuple(x for x in a.open.split(",") if x)
-    html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None)
+    html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None, a.height)
     html = html.replace("</body>", PROBE + "</body>")
     open("%s/_shot.html" % ROOT, "w", encoding="utf-8").write(html)
     win_w = max(500, a.mobile) if framed else a.width
@@ -182,7 +185,7 @@ def main():
         for attempt in range(a.attempts):
             chrome(url, win_w, a.height, out=a.out, budget=15000 + attempt * 6000)
             dom = chrome(url, win_w, a.height, dom=True, budget=15000 + attempt * 6000)
-            m = re.search(r'<div class="sc">(.*?)</div>', dom, re.S)
+            m = re.search(r'<div class="sc"[^>]*>(.*?)</div>', dom, re.S)
             if not m:
                 continue
             geo = json.loads(m.group(1))

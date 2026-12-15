@@ -1,18 +1,236 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "07-bny-hsn",
- "photos": [],
+ "photos": [
+  {
+   "section": "site",
+   "title": "File:BeniHassan002.jpg",
+   "author": "Kurohito",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABeniHassan002.jpg",
+   "src": "/sites/07-bny-hsn/banners/site.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/site.jpg",
+   "marker_ar": "منظر من الجبانة على الوادي: حافة رملية في المقدمة، وأرض زراعية بالنخل وقرى، والنيل وخط المدينة في الضباب ورا.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:BeniHassan002.jpg",
+    "source_size": [
+     3264,
+     2448
+    ],
+    "box": [
+     0,
+     271,
+     3263,
+     2448
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "walls",
+   "title": "File:BeniHassanK.jpg",
+   "author": "Kurohito",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABeniHassanK.jpg",
+   "src": "/sites/07-bny-hsn/banners/walls.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/walls.jpg",
+   "marker_ar": "جدار مقبرة بمنظر صيد في الأحراج: رجل بحربة في يده وولده رافع اللوتس، وفوقهما صف زهر اللوتس وأسطر هيروغليفية.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:BeniHassanK.jpg",
+    "source_size": [
+     3264,
+     2448
+    ],
+    "box": [
+     0,
+     13,
+     3263,
+     2190
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "amenemhat",
+   "title": "File:Beni Hassan 11.jpg",
+   "author": "Olaf Tausch",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABeni_Hassan_11.jpg",
+   "src": "/sites/07-bny-hsn/banners/amenemhat.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/amenemhat.jpg",
+   "marker_ar": "واجهة مقبرة محفورة في الصخر بتلات فتحات بينها عمودان مربعان، والسقف مستقيم، والشبك على الفتحات، والجبل فوقها.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Beni Hassan 11.jpg",
+    "source_size": [
+     3840,
+     2881
+    ],
+    "box": [
+     0,
+     15,
+     3839,
+     2576
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "khety",
+   "title": "File:Khety offering.jpg",
+   "author": "Udimu",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKhety_offering.jpg",
+   "src": "/sites/07-bny-hsn/banners/khety.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/khety.jpg",
+   "marker_ar": "صاحب المقبرة قاعد قدام مائدة قرابين عليها خبز وأوز، وخادمان واقفين، والطلاء متآكل في الوش والكتف.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Khety offering.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     0,
+     15,
+     3839,
+     2576
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "khnumhotep",
+   "title": "File:BeniHassan005.jpg",
+   "author": "Kurohito",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABeniHassan005.jpg",
+   "src": "/sites/07-bny-hsn/banners/khnumhotep.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/khnumhotep.jpg",
+   "marker_ar": "واجهة المقبرة بعمودين وفتحة باب وسطها، وفوق الباب لوحة سوداء مقروءة «KHNEMHOTPE II»، والشبك الحديدي على الفتحات.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:BeniHassan005.jpg",
+    "source_size": [
+     2813,
+     2204
+    ],
+    "box": [
+     282,
+     257,
+     2813,
+     1945
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "private-tombs",
+   "title": "File:Exterior view of tombs of Khety and Barquet III.JPG",
+   "author": "Markh at English Wikipedia",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AExterior_view_of_tombs_of_Khety_and_Barquet_III.JPG",
+   "src": "/sites/07-bny-hsn/banners/private-tombs.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/private-tombs.jpg",
+   "marker_ar": "صفّ فتحات مقابر محفورة في سفح الجبل على خط واحد، وأشخاص ماشيين على الممر قدامها.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Exterior view of tombs of Khety and Barquet III.JPG",
+    "source_size": [
+     1840,
+     1232
+    ],
+    "box": [
+     125,
+     0,
+     1714,
+     1060
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "tomb-bh-15",
+   "title": "File:Beni Hassan 28.jpg",
+   "author": "Olaf Tausch",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABeni_Hassan_28.jpg",
+   "src": "/sites/07-bny-hsn/banners/tomb-bh-15.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/07-bny-hsn/banners/src/tomb-bh-15.jpg",
+   "marker_ar": "فتحة باب واحدة في جدار صخري عريض، وباب خشبي، ولوحة سوداء فوقه مقروءة «BAQET III».",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Beni Hassan 28.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     864,
+     592,
+     2976,
+     2000
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
-  "amenemhat",
   "count",
   "highlights",
-  "importance",
-  "khety",
-  "khnumhotep",
-  "private-tombs",
-  "site",
-  "tomb-bh-15",
-  "walls"
+  "importance"
  ],
  "rejected": []
 }

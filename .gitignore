@@ -1,1 +1,5 @@
 __pycache__/
+
+# shot_page.py writes these while it measures a page
+_shot.html
+_shot_inner.html

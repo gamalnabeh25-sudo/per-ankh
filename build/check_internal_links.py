@@ -5,10 +5,19 @@
 This is the guard that belongs in publish.sh: a page that links to a page nobody wrote
 is worse than a page with no link, because it promises and then fails.
 
-Usage: python3 tools/check-internal-links.py [--quiet]
+Every href is resolved against the page that carries it, never against the site root, and
+every miss is printed with the page and the line that points at it: a count without "who
+points here" is not evidence. Script and style bodies are blanked out first, keeping their
+newlines so line numbers stay true; a URL assembled inside JavaScript is not a link the
+browser fetches at load.
+
+Usage: python3 build/check_internal_links.py [--quiet]
 Exit 1 when anything is broken.
 """
-import os, re, sys, html
+import html
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -19,12 +28,19 @@ ATTR = re.compile(r'(?<![\w-])(?:href|src)\s*=\s*"([^"]+)"', re.I)
 NON_MARKUP = re.compile(r'(?is)<(script|style)\b.*?</\1>')
 SKIP = ('http://', 'https://', 'mailto:', 'tel:', '#', 'javascript:', 'data:', '//')
 
+
 def exists(target):
     if os.path.isfile(target):
         return True
     if os.path.isdir(target):
         return os.path.isfile(os.path.join(target, 'index.html'))
     return False
+
+
+def blank(match):
+    """Replace a script or style body with spaces, keeping its newlines."""
+    return re.sub(r'[^\n]', ' ', match.group(0))
+
 
 pages = []
 for base, dirs, files in os.walk('.'):
@@ -39,23 +55,24 @@ for page in pages:
         text = open(page, encoding='utf-8').read()
     except UnicodeDecodeError:
         continue
-    text = NON_MARKUP.sub('', text)
-    for raw in ATTR.findall(text):
-        link = html.unescape(raw.strip())
-        if not link or link.lower().startswith(SKIP):
-            continue
-        # a link built at run time by a template literal is not a link in the file
-        if any(t in link for t in ('${', "'+", "+'", '"+', '+"', '`', ' + ')):
-            continue
-        path = link.split('#')[0].split('?')[0]
-        if not path:
-            continue
-        if path.startswith('/'):
-            target = os.path.normpath('.' + path)
-        else:
-            target = os.path.normpath(os.path.join(os.path.dirname(page), path))
-        if not exists(target):
-            broken.setdefault(link, set()).add(page)
+    text = NON_MARKUP.sub(blank, text)
+    for lineno, line in enumerate(text.split('\n'), 1):
+        for raw in ATTR.findall(line):
+            link = html.unescape(raw.strip())
+            if not link or link.lower().startswith(SKIP):
+                continue
+            # a link built at run time by a template literal is not a link in the file
+            if any(t in link for t in ('${', "'+", "+'", '"+', '+"', '`', ' + ')):
+                continue
+            path = link.split('#')[0].split('?')[0]
+            if not path:
+                continue
+            if path.startswith('/'):
+                target = os.path.normpath('.' + path)
+            else:
+                target = os.path.normpath(os.path.join(os.path.dirname(page), path))
+            if not exists(target):
+                broken.setdefault(link, set()).add('%s:%d' % (page, lineno))
 
 print('pages scanned:', len(pages))
 if broken:

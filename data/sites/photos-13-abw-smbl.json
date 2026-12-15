@@ -33,13 +33,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:Abu Simbel Small temple 2.jpg",
+   "author": "Ad Meskens",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_Small_temple_2.jpg",
+   "src": "/sites/13-abw-smbl/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/13-abw-smbl/banners/src/s2.jpg",
+   "marker_ar": "المعبد الصغير في أبو سمبل: واجهته المنحوتة في الصخر بتماثيل الملك والملكة، والكادر مقصوص على الناحية اليسرى بعيد عن باب المعبد. مفيش زوار في الكادر ولا كتابة محروقة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Abu Simbel Small temple 2.jpg",
+    "source_size": [
+     1920,
+     1070
+    ],
+    "box": [
+     0,
+     60,
+     1199,
+     860
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s2",
   "s3"
  ],
  "rejected": []

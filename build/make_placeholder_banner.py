@@ -27,12 +27,23 @@ body{background:linear-gradient(180deg,#071522 0%%,#0C1F33 55%%,#10263D 100%%);
   font-family:var(--display);position:relative}
 .frame{position:absolute;inset:10px;border:1px solid #C6A15B}
 .frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(198,161,91,.35)}
+/* a cartouche behind the numeral: the one Egyptian frame that reads as deliberate at
+   360px wide without a word, so a section with no photo looks plated, not empty.
+   opacity .35 is the floor that still shows at 390 and does not compete with the numeral */
+.cart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding-bottom:74px;opacity:.35}
+.cart svg{width:236px;height:330px}
 .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:210px;font-weight:700;color:#D9BC80;line-height:1;
+  font-size:132px;font-weight:700;color:#D9BC80;line-height:1;padding-bottom:96px;
   font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.rule{position:absolute;left:0;right:0;bottom:150px;display:flex;align-items:center;justify-content:center;gap:14px}
+.rule i{display:block;width:104px;height:1px;background:rgba(198,161,91,.45)}
+.rule b{width:7px;height:7px;background:#C6A15B;transform:rotate(45deg);opacity:.85}
 </style></head><body>
 <div class="frame"></div>
+<div class="cart"><svg viewBox="0 0 100 140"><rect x="14" y="6" width="72" height="112" rx="36" ry="36" fill="none" stroke="#C6A15B" stroke-width="1.5"/><line x1="9" y1="130" x2="91" y2="130" stroke="#C6A15B" stroke-width="1.5"/></svg></div>
 <div class="num">%s</div>
+<div class="rule"><i></i><b></b><i></i></div>
 </body></html>""" % (W, H, num)
 
 

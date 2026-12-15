@@ -469,8 +469,8 @@ def build(rec, audio_dir=None):
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/pa-shell.css?v=3"><link rel="stylesheet" href="/assets/pa-standard.css?v=2">'
                          '<style>@media(max-width:600px){aside.abt{margin-bottom:64px}}'
                          'summary.pa-sec-head{position:relative;isolation:isolate}'
-                         'summary.pa-sec-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:62%;'
-                         'background:linear-gradient(180deg,rgba(8,19,31,0) 0%,rgba(8,19,31,.72) 55%,rgba(8,19,31,.96) 100%);'
+                         'summary.pa-sec-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:54%;'
+                         'background:linear-gradient(180deg,rgba(8,19,31,0) 0%,rgba(8,19,31,0) 26%,rgba(8,19,31,.55) 58%,rgba(8,19,31,.90) 84%,rgba(8,19,31,.97) 100%);'
                          'z-index:1;pointer-events:none;border-radius:inherit}'
                          'summary.pa-sec-head .pa-sec-t{position:relative;z-index:3!important}'
                          '</style></head>', 1)

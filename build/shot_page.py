@@ -95,6 +95,25 @@ var e=document.createElement("div");e.className="sc";e.style.display="none";e.te
 document.body.appendChild(e);},1500);});</script>"""
 
 
+def photo_sections(site):
+    """The sections whose banner is a photograph, from the site's photo record.
+
+    The banner-detail gate exists to catch a photo that never painted. A designed
+    card - the cartouche plate for highlights, importance, counts - is dark and flat
+    on purpose, and at 390 its few colours read as an unpainted banner: the gate
+    failed a page whose only "flat" regions were the cards. So the pixel test is
+    applied where a photograph is expected, and the cards are left alone."""
+    sid = site
+    if site.endswith(".html"):
+        parts = site.replace(os.sep, "/").split("/")
+        sid = parts[1] if len(parts) > 2 and parts[0] == "sites" else ""
+    p = os.path.join(ROOT, "data", "sites", "photos-%s.json" % sid) if sid else None
+    if not p or not os.path.exists(p):
+        return None
+    d = json.load(open(p, encoding="utf-8"))
+    return {x["section"] for x in d.get("photos", [])}
+
+
 def build_html(site, open_secs, hide_title, mobile_width=None, frame_h=5000, do_inline=True):
     # a site id means sites/<id>/index.html; anything ending in .html is a path from the
     # repo root, so an index page that is not a site (kings/) can be shot the same way
@@ -233,8 +252,10 @@ def main():
                     st = region_stats(a.out, geo[sec]["img"])
                     if st:
                         regions[sec] = st
+            photos = photo_sections(a.site)
             weak = [s for s, (mean, std, colours) in regions.items()
-                    if colours < a.min_colours or std < a.min_std]
+                    if (photos is None or s in photos)
+                    and (colours < a.min_colours or std < a.min_std)]
             if not bad and not weak:
                 break
             print("attempt %d: undecoded=%d flat=%s stats=%s" % (attempt + 1, len(bad), weak, regions), file=sys.stderr)

@@ -65,42 +65,11 @@
      667
     ]
    }
-  },
-  {
-   "section": "importance",
-   "title": "Casing stones of the Bent Pyramid",
-   "author": "Olaf Tausch",
-   "license": "CC BY 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Knickpyramide_(Dahschur)_10.jpg",
-   "src": "/sites/03-dhshwr/banners/importance.webp",
-   "src_size": [
-    1000,
-    667
-   ],
-   "src_full": "assets/gallery/img/bent-11.webp",
-   "marker_ar": "عن قرب: كساء الهرم المنحني الجيري على أرضية من الحجارة المتساقطة، ومداميك البناء ظاهرة. مفيش نص محروق.",
-   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
-   "crop": {
-    "source": "bent-11",
-    "source_size": [
-     1600,
-     1200
-    ],
-    "box": [
-     0,
-     66,
-     1600,
-     1133
-    ],
-    "out": [
-     1000,
-     667
-    ]
-   }
   }
  ],
  "temporary": [
   "highlights",
+  "importance",
   "s2"
  ],
  "rejected": []

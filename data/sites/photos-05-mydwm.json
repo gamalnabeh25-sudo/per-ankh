@@ -1,12 +1,75 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "05-mydwm",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Meidoum014.jpg",
+   "author": "Kurohito",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Meidoum014.jpg",
+   "src": "/sites/05-mydwm/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/05-mydwm/banners/src/s1.jpg",
+   "marker_ar": "واجهة مقبرة نفر ماعت (M16) في المقدّمة على اليمين، وهرم ميدوم بدرجاته التلاتة بارز في شمال الكادر خلفها، وأرض صحراوية فاضية. الهرم هو هرم ميدوم نفسه مش هرم تاني. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Meidoum014.jpg",
+    "source_size": [
+     3264,
+     2448
+    ],
+    "box": [
+     0,
+     0,
+     3263,
+     2177
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s2",
+   "title": "File:Meidoum03.jpg",
+   "author": "Kurohito",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Meidoum03.jpg",
+   "src": "/sites/05-mydwm/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/05-mydwm/banners/src/s2.jpg",
+   "marker_ar": "برج هرم ميدوم: تلات مصاطب باقية من الكساء الأصلي واقفة على كومة ردم من الحجر المتهدّل حواليها، وسحاب رمادي فوقه. ده شكل الهرم بعد ما الكساء انزل. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Meidoum03.jpg",
+    "source_size": [
+     3264,
+     2448
+    ],
+    "box": [
+     0,
+     13,
+     3263,
+     2190
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
-  "importance",
-  "s1",
-  "s2"
+  "importance"
  ],
  "rejected": []
 }

@@ -1,12 +1,75 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "04-abw-syr",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Landscape of Abusir pyramids. Egypt, North Africa.jpg",
+   "author": "Mstyslav Chernov",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Abusir_pyramids._Egypt,_North_Africa.jpg",
+   "src": "/sites/04-abw-syr/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/04-abw-syr/banners/src/s1.jpg",
+   "marker_ar": "حقل أهرامات أبو صير كله في كادر واحد: تلات أكوام هرمية على خط الأفق، ورجل واقف لوحده في النص على أرض صخرية مليانة آثار عجل، والمدينة في الضباب وراهم. الصورة واسعة ومفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Landscape of Abusir pyramids. Egypt, North Africa.jpg",
+    "source_size": [
+     4000,
+     1992
+    ],
+    "box": [
+     507,
+     0,
+     3493,
+     1991
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s2",
+   "title": "File:Animal husbandry and an agricultural scene. Wall fragment from the Sun Sanctuary Temple of Nyuserre Ini at Abu Gurob, Egypt. c. 2430 BCE. Neues Museum.jpg",
+   "author": "Osama Shukir Muhammed Amin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Animal_husbandry_and_an_agricultural_scene._Wall_fragment_from_the_Sun_Sanctuary_Temple_of_Nyuserre_Ini_at_Abu_Gurob,_Egypt._c._2430_BCE._Neues_Museum.jpg",
+   "src": "/sites/04-abw-syr/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/04-abw-syr/banners/src/s2.jpg",
+   "marker_ar": "شظية جدارية ملونة من معبد الشمس بتاع ني وسر رع في أبو غراب: ماعز وبقرة محفورين، ورجل مادّ إيده لشجرة، وخراطيش ملكية فوق. القطعة من المعبد نفسه ومتحف نيوس، مفيش كتابة محروقة على الصورة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Animal husbandry and an agricultural scene. Wall fragment from the Sun Sanctuary Temple of Nyuserre Ini at Abu Gurob, Egypt. c. 2430 BCE. Neues Museum.jpg",
+    "source_size": [
+     6016,
+     3219
+    ],
+    "box": [
+     294,
+     0,
+     5120,
+     3218
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
-  "s2",
   "s3"
  ],
  "rejected": []

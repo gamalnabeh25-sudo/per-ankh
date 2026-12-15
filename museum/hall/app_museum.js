@@ -15,7 +15,7 @@
 
   /* ---------- المقاسات: كل رقم هنا مأخوذ من صفحة مطبوعة ---------- */
   var DZ = { base: 121, ns: 109.2, hgt: 60, steps: 6, topW: 26 };
-  var KH = { base: 230.35, hgt: 146.46 };
+  var KH = { base: 230.35, hgt: 146.59 };
   var HUMAN = 1.7;
   var GAP = 40;
 
@@ -28,14 +28,14 @@
     dzBase: 'قاعدة هرم زوسر ١٢١ × ١٠٩٫٢ م، والكتلة من ست مراحل. المصدر: تيسا ديكنسون، A Landscape and Materials-based Approach to Royal Mortuary Architecture in Early Third Millennium BC Egypt، ٢٠١٤، ص144–146، نقلًا عن لوير ١٩٣٦أ.',
     dzH: 'ارتفاع هرم زوسر ٦٠ م. المصدر: ديكنسون ٢٠١٤، ص144–146، نقلًا عن لوير ١٩٣٦أ؛ وكريم لوير، La pyramide à degrés III، القاهرة ١٩٣٩، ص39–40.',
     khBase: 'متوسط أضلاع قاعدة هرم خوفو ٩٠٦٨٫٨ بوصة = ٢٣٠٫٣٥ م. المصدر: و. م. فلندرز بيترى، The Pyramids and Temples of Gizeh، لندن ١٨٨٣، ص39.',
-    khH: '١٤٦٫٤٦ م، محسوبة من القاعدة وزاوية الوجه الشمالي ٥١° ٥٠′ ٤٠″، وليست قياسًا مباشرًا. المصدر: بيترى ١٨٨٣، ص42.',
+    khH: '١٤٦٫٥٩ م، محسوبة من القاعدة وزاوية الوجه الشمالي ٥١ درجة و٥٠ دقيقة و٤٠ ثانية، وليست قياسًا مباشرًا؛ خطوات الحساب أسفل المشهد. المصدر: بيترى ١٨٨٣، ص42.',
     hum: '١٧٠ سم: علامة قياس بشرية موضوعة في المشهد، ولا تمثّل شخصًا بعينه، وليست قياسًا أثريًا فلا مصدر لها.'
   };
 
   /* ---------- الأرقام على الشاشة ---------- */
   var LABELS = [
     { id: 'khBase', mon: 'kh', txt: '٢٣٠٫٣٥ م', src: SRC.khBase, off: [0, 30], anchor: function () { return [khX, 0.6, KH.base / 2]; } },
-    { id: 'khH', mon: 'kh', txt: '١٤٦٫٤٦ م', src: SRC.khH, off: [66, -6], anchor: function () { return [khX, KH.hgt, 0]; } },
+    { id: 'khH', mon: 'kh', txt: '١٤٦٫٥٩ م', src: SRC.khH, off: [66, -6], anchor: function () { return [khX, KH.hgt, 0]; } },
     { id: 'dzBase', mon: 'dz', txt: '١٢١ × ١٠٩٫٢ م', src: SRC.dzBase, off: [0, 30], anchor: function () { return [dzX, 0.6, DZ.ns / 2]; } },
     { id: 'dzH', mon: 'dz', txt: '٦٠ م', src: SRC.dzH, off: [-58, -4], anchor: function () { return [dzX, DZ.hgt, 0]; } },
     { id: 'hum', mon: 'hum', txt: '١٧٠ سم', src: SRC.hum, off: [0, -20], anchor: function () { return [humX, HUMAN, humZ]; }, minPx: 8 }
@@ -115,7 +115,7 @@
       scene.add(m);
     }
 
-    /* ---------- خوفو: قاعدة ٢٣٠٫٣٥، ارتفاع ١٤٦٫٤٦ ---------- */
+    /* ---------- خوفو: قاعدة ٢٣٠٫٣٥، ارتفاع ١٤٦٫٥٩ ---------- */
     var khR = KH.base / Math.SQRT2;
     var khufu = new THREE.Mesh(
       new THREE.ConeGeometry(khR, KH.hgt, 4, 1),

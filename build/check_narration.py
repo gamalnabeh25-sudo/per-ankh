@@ -89,8 +89,48 @@ def narration_defects(nar):
             out.append((name, (nar[max(0, m.start() - 40):m.end() + 20]).strip()))
     return out
 
+# A parenthesis is apparatus only when it holds a number or a Latin letter:
+# «(ص24)», «(ج1 ص217)», «(Rec. Trav. XXI (1889) ص12-21)». A parenthesis that is
+# pure Arabic is a gloss the listener needs, not apparatus: «(صان الحجر)» tells
+# the listener where Tanis is today, and «(الكاب)» where Elkab is. The blanket
+# strip removed those and made the audio say less than the page. Decided by the
+# reader on 2026-12-15: the audio script must match the text, and the gloss is
+# part of the text.
+APPARATUS_PAREN = re.compile(r'[\d\u0660-\u0669A-Za-z]')
+GLOSS_EXEMPT = re.compile(r'^\s*(?:الفصل|الجزء|الباب)\b')
+
+
+def strip_citation_parens(t):
+    """Remove the parentheses that are apparatus, keep the ones that are glosses."""
+    out, buf, depth = [], [], 0
+    for ch in t:
+        if ch == '(':
+            if depth == 0:
+                buf = []
+                depth = 1
+                continue
+            depth += 1
+            buf.append(ch)
+        elif ch == ')' and depth:
+            depth -= 1
+            if depth == 0:
+                span = ''.join(buf)
+                if APPARATUS_PAREN.search(span) or GLOSS_EXEMPT.match(span):
+                    continue                      # apparatus: gone
+                out.append('(' + span + ')')      # gloss: kept with its brackets
+            else:
+                buf.append(ch)
+        elif depth:
+            buf.append(ch)
+        else:
+            out.append(ch)
+    if depth:                                     # unbalanced: put it back as it was
+        out.append('(' + ''.join(buf))
+    return ''.join(out)
+
+
 def clean(t):
-    t = strip_nested(t, '(', ')')          # (ص24), (ج1 ص217), (Rec. Trav. XXI (1889) ص12-21)
+    t = strip_citation_parens(t)           # (ص24), (ج1 ص217) go; (صان الحجر) stays
     t = strip_nested(t, '[', ']')          # bracketed notes
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r'\s+([.،؛:!؟»])', r'\1', t)

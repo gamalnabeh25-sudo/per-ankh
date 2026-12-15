@@ -54,6 +54,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
 .card h2{font-size:13.5px;color:var(--teal);margin:0 0 6px;font-weight:700}
 .card p{font-size:12.5px;line-height:1.95;color:#e6e2d6;margin:0 0 5px}
 .card p:last-child{margin:0}
+.card ol{margin:0 0 6px;padding-inline-start:19px;font-size:12.5px;line-height:1.85;color:#e6e2d6}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;color:#e8dfc9;margin:2px 0}
 .tbl th,.tbl td{padding:3px 6px;line-height:1.5;border-bottom:1px solid rgba(126,101,60,.35);text-align:right;vertical-align:top}
 .tbl th{color:var(--gold2);font-weight:700;font-size:12px}
@@ -127,9 +128,9 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
         <div id="labels"></div>
       </div>
       <div id="fb" hidden>
-        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: هرم زوسر بقاعدة ١٢١ × ١٠٩٫٢ م وارتفاع ٦٠ م، وهرم خوفو بقاعدة ٢٣٠٫٣٥ م وارتفاع ١٤٦٫٤٦ م، على مقياس واحد"></picture>
+        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: هرم زوسر بقاعدة ١٢١ × ١٠٩٫٢ م وارتفاع ٦٠ م، وهرم خوفو بقاعدة ٢٣٠٫٣٥ م وارتفاع ١٤٦٫٥٩ م، على مقياس واحد"></picture>
         <p>لا يعمل الرسم التفاعلي على هذا الجهاز، فهذه صورة ثابتة للمشهد نفسه بالأرقام نفسها. <span id="fberr"></span></p>
-        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٤٦ م. الفرق ١٫٩ × عرضًا و٢٫٤ × ارتفاعًا.</p>
+        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٥٩ م. الفرق ١٫٩ × عرضًا و٢٫٤ × ارتفاعًا.</p>
       </div>
       <div class="bar" role="group" aria-label="اختيار الإطار">
         <button type="button" data-p="both" aria-pressed="true">الاثنان</button>
@@ -146,7 +147,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
     <div class="card">
       <h2>ما يقارنه هذا المشهد</h2>
       <p>الكتلتان واقفتان على أرضية واحدة بمقياس واحد، والمسافة بينهما ٤٠ م، ولا تصغير ولا تكبير لأحدهما. الغرض قراءة الفرق في القاعدة والارتفاع، لا إعادة بناء الشكل.</p>
-      <p>الشبكة على الأرض كل ٢٥ م، وهي علامة مسافة لا ادّعاء أثري. وعلامة القياس البشرية في المشهد ١٧٠ سم، أي نحو <span class="k">١/٣٥</span> من ارتفاع زوسر.</p>
+      <p>الشبكة على الأرض كل ٥٠ م، وهي علامة مسافة لا ادّعاء أثري. وعلامة القياس البشرية في المشهد ١٧٠ سم، أي نحو <span class="k">١/٣٥</span> من ارتفاع زوسر.</p>
     </div>
 
     <div class="card">
@@ -155,18 +156,29 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
         <thead><tr><th></th><th>زوسر</th><th>خوفو</th></tr></thead>
         <tbody>
           <tr><td>القاعدة</td><td class="n">١٢١ × ١٠٩٫٢ م</td><td class="n">٢٣٠٫٣٥ م</td></tr>
-          <tr><td>الارتفاع</td><td class="n">٦٠ م</td><td class="n">١٤٦٫٤٦ م <span class="sch">محسوب</span></td></tr>
+          <tr><td>الارتفاع</td><td class="n">٦٠ م</td><td class="n">١٤٦٫٥٩ م <span class="sch">محسوب</span></td></tr>
           <tr><td>النسبة</td><td>—</td><td class="n">١٫٩ × عرضًا<br>٢٫٤ × ارتفاعًا</td></tr>
-          <tr><td>المصدر</td><td>ديكنسون ٢٠١٤، ص<span dir="ltr">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr">39–40</span></td><td>بيترى ١٨٨٣، ص39 و42</td></tr>
+          <tr><td>المصدر</td><td>ديكنسون ٢٠١٤، ص<span dir="ltr">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr">39–40</span>
+</td><td>بيترى ١٨٨٣، ص39 و42</td></tr>
         </tbody>
       </table>
-      <p>ارتفاع خوفو محسوب من القاعدة وزاوية الوجه الشمالي ٥١° ٥٠′ ٤٠"، وليس قياسًا مباشرًا في المصدر. اضغط على أي رقم في المشهد ليظهر مصدره.</p>
+      <p>ارتفاع خوفو محسوب من القاعدة وزاوية الوجه الشمالي ٥١ درجة و٥٠ دقيقة و٤٠ ثانية، وليس قياسًا مباشرًا في المصدر. اضغط على أي رقم في المشهد ليظهر مصدره.</p>
     </div>
 
     <div class="card">
       <h2>ما هو تخطيطي</h2>
       <p>مقطع درجات زوسر مرسوم بستّ درجات متساوية الارتفاع (١٠ م لكل درجة) بين القاعدة والقمة التي عرضها ٢٦ م. المصدر يعطي عدد المراحل والقاعدة والارتفاع، ولا يعطي ارتفاع كل درجة على حدة، فتوزيع الدرجات <span class="sch">تخطيطي</span>.</p>
       <p>سطح الكتلتين ليس إعادة بناء: لا كسوة ولا تفاصيل معمارية ولا ألوان أصلية. هو كتلة قياس.</p>
+    </div>
+
+    <div class="card" id="khufu-height">
+      <h2>كيف حسبنا ارتفاع خوفو؟</h2>
+      <ol>
+        <li>متوسط ضلع القاعدة عند بيترى: ٩٠٦٨٫٨ بوصة. نضرب في ٠٫٠٢٥٤ للتحويل إلى المتر فنحصل على ٢٣٠٫٣٤٧٥٢ م، ثم نقسم على اثنين: ١١٥٫١٧٣٧٦ م.</li>
+        <li>زاوية الوجه الشمالي عند بيترى: ٥١ درجة و٥٠ دقيقة و٤٠ ثانية. ظل هذه الزاوية نحو ١٫٢٧٢٨٠٣٦٨٣.</li>
+        <li>في نموذج هرم منتظم: الارتفاع = نصف ضلع القاعدة × ظل زاوية الوجه، أي نحو ١٤٦٫٥٩ م.</li>
+      </ol>
+      <p>هذا حساب القاعة من الوجه الشمالي وحده. أما بيترى فاختار زاوية أخرى أخذ فيها الوجه الجنوبي في الاعتبار، وقدّر الارتفاع بـ٥٧٧٦ بوصة بهامش ٧ بوصات، أي نحو ١٤٦٫٧١ م بهامش ٠٫١٨ م (<a href="https://archive.org/download/cu31924012038927/page/n81.jpg">ص٤٣</a>).</p>
     </div>
 
     <div class="card" id="refs">

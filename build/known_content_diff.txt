@@ -24,3 +24,19 @@ kings/034-mrn-ra-alawl/index.html	للاسم	1
 #        the section is about instead of counting its pictures.
 kings/065-smnkh-ka-ra/index.html	4ثلاث	1
 kings/065-smnkh-ka-ra/index.html	صور	1
+
+# 2026-12-15 - comparison hall: three approved numeric substitutions only.
+# Scene summary (p.fbnum): ١٤٦٫٤٦ -> ١٤٦٫٥٩ for Khufu's calculated height.
+# Height row in the comparison table: ١٤٦٫٤٦ -> ١٤٦٫٥٩, the same calculation.
+# Grid explanation: ٢٥ -> ٥٠ metres, the actual grid step in app_museum.js.
+# Half the exact base (115.17376 m) times tan(51°50′40″) = 146.5935859 m;
+# the gallery shows 146.59 m. Petrie's separate estimate remains attributed.
+museum/hall/index.html	١٤٦٫٤٦	2
+museum/hall/index.html	٢٥	1
+
+# 2026-12-15 - same angle, approved wording change (existing explanatory paragraph).
+# ٥١° -> ٥١ درجة; ٥٠′ -> ٥٠ دقيقة; ٤٠ -> و٤٠ ثانية. Each old token once.
+# These entries do not allow a change to the angle or to another quantity.
+museum/hall/index.html	٥١°	1
+museum/hall/index.html	٥٠′	1
+museum/hall/index.html	٤٠	1

@@ -284,3 +284,38 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 | `143-rmsys-alsaba` | 1 |
 | `144-rmsys-althamn` | 1 |
 | `145-rmsys-alaashr` | 1 |
+
+## 2. The printed page number is not the PDF page number, and the difference is not constant
+
+- **Where:** every reference line whose citation ends in «(PDF)», and every citation that names a
+  page of an Egyptian scholar's volume. 173 reference lines carry «(PDF)»; 93 of them sit in volumes
+  that do print a folio.
+- **What:** the PDF page and the number printed on that page differ, by a different amount in
+  different volumes and in different parts of the same volume. Measured on the rendered page image,
+  never computed:
+  - عبد الحليم نور الدين، ج1: PDF 84 prints 82 · PDF 90 prints 88 · PDF 212 prints 208 ·
+    PDF 213 prints 209 · PDF 281 prints 277. The difference is 2 in the 80s and 90s, and 4 from
+    page 212 up.
+  - سليم حسن، ج1 · ج3 · ج5 · ج10: PDF 100 prints 100.
+  - عبد العزيز صالح، ج1: PDF 100 prints 86.
+  - محمد بيومي مهران: PDF 100 prints 99.
+  - سليم حسن، ج9 (PDF 97 and 98) and ج11 (PDF 100): no folio printed at all, so PDF numbers are
+    the only ones that can be checked.
+  - سليم حسن، ج4 (PDF 100 is blank) and ج8 (PDF 100 prints one line, no folio): not measured yet.
+- **Why it is not fixed yet:** correcting it is not one command. A citation written with a printed
+  number and a reference line labelled «(PDF)» send the reader to a page four or fourteen pages
+  away, but the same citation can be right and the label wrong, or the other way round. Each volume
+  needs a sample of real citations opened at the number they name before the label is removed for
+  the whole volume.
+- **What a fix would touch:** the `references[].citation` lines of `data/kings/*.json`, and then
+  every citation inside a paragraph that names a page of that volume. The `check_cards.py` and
+  citation gates do not look at page numbers, so nothing will fail while this is wrong.
+- **Rule.** The number printed on the page is read from the page image, enlarged, one page at a
+  time. It is never derived by arithmetic from the PDF page, because the offset is not constant
+  within a single volume.
+
+## Release order: responsive images before shared CSS
+
+1. Land the performance batch on its own. Verify the deployed responsive-image changes and report the full production commit SHA before shared CSS work continues.
+2. Recut the `system/css-split` patches against that exact deployed commit, including the updated image markup. Do not apply the earlier HTML patches and resolve conflicts page by page. Compare rendered pixels for every affected page type before shipping the new CSS batch.
+3. Publish shared CSS in a separate release. Never combine the two batches: either must be reversible without undoing the other. Neither belongs to the December 15 midnight tomb and navigation batch.

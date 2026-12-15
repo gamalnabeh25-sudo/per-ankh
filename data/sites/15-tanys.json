@@ -38,7 +38,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -61,7 +62,8 @@
       "ننقل الخبر كما نشر، ولا نضيف تفاصيل لم ترد فيه."
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s3",
@@ -87,7 +89,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s4",
@@ -107,7 +110,8 @@
      "href": "/kings/087-awsrkwn-althany/",
      "text": "أوسركون الثانيالأسرة 22"
     }
-   ]
+   ],
+   "banner": "no_banner"
   },
   {
    "id": "highlights",
@@ -150,7 +154,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -175,7 +180,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   }
  ],
  "sources": [

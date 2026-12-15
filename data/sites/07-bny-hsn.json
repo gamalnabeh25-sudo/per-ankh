@@ -74,7 +74,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "walls",
@@ -100,7 +101,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "private-tombs",
@@ -121,7 +123,8 @@
    "link": {
     "href": "/sites/07-bny-hsn/tombs/",
     "text": "فهرس المقابر"
-   }
+   },
+   "banner": "image_slot"
   },
   {
    "id": "khnumhotep",
@@ -169,7 +172,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "amenemhat",
@@ -217,7 +221,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "khety",
@@ -438,7 +443,8 @@
      "k": "أبرز ما فيها",
      "v": "122 مجموعة مصارعة في خمسة صفوف، ثم مشهد اقتحام حصن"
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "count",
@@ -469,7 +475,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "base_card"
   },
   {
    "id": "tomb-bh-15",
@@ -735,7 +742,8 @@
    "link": {
     "href": "/sites/07-bny-hsn/tombs/bh-15/",
     "text": "صفحة المقبرة كاملة"
-   }
+   },
+   "banner": "image_slot"
   },
   {
    "id": "highlights",
@@ -782,7 +790,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -808,7 +817,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "kings",
@@ -864,7 +874,8 @@
      "href": "/kings/049-amnmhat-althalth/",
      "text": "أمنمحات الثالثالأسرة 12"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

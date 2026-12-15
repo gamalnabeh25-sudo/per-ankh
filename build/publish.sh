@@ -3,6 +3,7 @@
 set -e
 python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
 python3 build/check_narration.py >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
+python3 build/check_site_banners.py >/tmp/banners.out 2>&1 || { echo 'GATE FAIL: check_site_banners'; grep -m1 FAIL /tmp/banners.out; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }

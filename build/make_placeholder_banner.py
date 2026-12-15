@@ -84,6 +84,10 @@ def build(site, sec_id, num, out_dir):
     print("placeholder banner ->", os.path.join(out_dir, sec_id) + ".webp", size)
 
 if __name__ == "__main__":
-    build("01-hdbh-algyzh", sys.argv[1] if len(sys.argv) > 1 else "workers",
-          sys.argv[2] if len(sys.argv) > 2 else "9",
-          os.path.join(ROOT, "sites/01-hdbh-algyzh/banners"))
+    # site, section, numeral. The site used to be hardcoded to the Giza page, so a
+    # card for any other page landed in Giza's banners folder under the section name
+    # and the page it was meant for kept its old picture.
+    site = sys.argv[1] if len(sys.argv) > 1 else "01-hdbh-algyzh"
+    sec = sys.argv[2] if len(sys.argv) > 2 else "workers"
+    num = sys.argv[3] if len(sys.argv) > 3 else "9"
+    build(site, sec, num, os.path.join(ROOT, "sites", site, "banners"))

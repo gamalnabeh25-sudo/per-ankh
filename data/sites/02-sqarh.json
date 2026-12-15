@@ -39,7 +39,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -56,7 +57,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s4",
@@ -79,7 +81,8 @@
       "لا نستنتج من ذلك أن كل معبد في سقارة مكرّس لهم؛ الجدول يسمّي معبودات المقاطعة، لا معبود كل مبنى."
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "photos",
@@ -97,7 +100,8 @@
    "link": {
     "href": "/gallery/?m=zwsr",
     "text": "كل صور الموقع مع سجلها"
-   }
+   },
+   "banner": "image_slot"
   },
   {
    "id": "highlights",
@@ -142,7 +146,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -166,7 +171,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "s5",
@@ -190,7 +196,8 @@
      "href": "/sites/05-mydwm/",
      "text": "ميدوممحافظة بني سويف"
     }
-   ]
+   ],
+   "banner": "no_banner"
   },
   {
    "id": "kings",
@@ -231,7 +238,8 @@
      "href": "/kings/032-awsr-ka-ra/",
      "text": "أوسر كا رعالأسرة السادسة"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

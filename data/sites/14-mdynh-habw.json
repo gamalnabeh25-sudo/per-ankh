@@ -38,7 +38,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -55,7 +56,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s3",
@@ -78,7 +80,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "highlights",
@@ -124,7 +127,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -149,7 +153,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "kings",
@@ -161,7 +166,8 @@
      "href": "/kings/078-rmsys-althalth/",
      "text": "رمسيس الثالثالأسرة 20 · بانٍ المعبد"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

@@ -42,7 +42,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -59,7 +60,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s4",
@@ -79,7 +81,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "photos",
@@ -97,7 +100,8 @@
    "link": {
     "href": "/gallery/?m=luxor-temple",
     "text": "كل صور الموقع مع سجلها"
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "highlights",
@@ -142,7 +146,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -169,7 +174,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "s3",
@@ -193,7 +199,8 @@
      "href": "/sites/14-mdynh-habw/",
      "text": "مدينة هابومعبد رمسيس الثالث"
     }
-   ]
+   ],
+   "banner": "no_banner"
   },
   {
    "id": "s5",
@@ -225,7 +232,8 @@
      "href": "/kings/066-twt-ankh-amwn/",
      "text": "توت عنخ آمونالأسرة 18"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

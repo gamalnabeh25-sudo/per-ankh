@@ -39,7 +39,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -56,7 +57,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "photos",
@@ -74,7 +76,8 @@
    "link": {
     "href": "/gallery/?m=bent",
     "text": "كل صور الموقع مع سجلها"
-   }
+   },
+   "banner": "image_slot"
   },
   {
    "id": "highlights",
@@ -118,7 +121,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -144,7 +148,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "kings",
@@ -168,7 +173,8 @@
      "href": "/kings/049-amnmhat-althalth/",
      "text": "أمنمحات الثالثالأسرة الثانية عشرة"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

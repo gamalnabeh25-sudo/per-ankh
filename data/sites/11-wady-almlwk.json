@@ -42,7 +42,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -59,7 +60,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s3",
@@ -85,7 +87,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "photos",
@@ -103,7 +106,8 @@
    "link": {
     "href": "/gallery/?m=kv62",
     "text": "كل صور الموقع مع سجلها"
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "highlights",
@@ -139,7 +143,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -166,7 +171,8 @@
     ],
     "checked_on_image": true,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "kings",
@@ -202,7 +208,8 @@
      "href": "/kings/078-rmsys-althalth/",
      "text": "رمسيس الثالثالأسرة 20"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

@@ -38,7 +38,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s2",
@@ -55,7 +56,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "s3",
@@ -84,7 +86,8 @@
       }
      ]
     }
-   ]
+   ],
+   "banner": "image_slot"
   },
   {
    "id": "highlights",
@@ -127,7 +130,8 @@
     ],
     "checked_on_image": false,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "importance",
@@ -153,7 +157,8 @@
     ],
     "checked_on_image": false,
     "note": "الاقتباسات اللي اتكتب منها القسم، محفوظة للمراجعة ومش معروضة على الصفحة."
-   }
+   },
+   "banner": "base_card"
   },
   {
    "id": "kings",
@@ -177,7 +182,8 @@
      "href": "/kings/067-ay/",
      "text": "آيالأسرة 18"
     }
-   ]
+   ],
+   "banner": "no_banner"
   }
  ],
  "sources": [

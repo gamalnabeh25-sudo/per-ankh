@@ -23,6 +23,14 @@ tag that disappears is the only way the check sees it.
 A drop in any of them fails the check and stops the push, naming the page and the
 count. The character count is reported, and a drop is a warning rather than a
 failure, because replacing prose is allowed to shorten it.
+
+A number without a place is not a report. On 2026-12-15 this check and the content
+diff both said «6 tokens lost» on sites/02-sqarh; the count named no sentence, so
+it could not be judged. Reading the page showed the gallery card had been renamed
+from «صور مجموعة هرم زوسر المدرج» to «صور مجموعة زوسر»: the sentence the count was
+protecting was a heading. The number opened the question; the page answered it.
+So when a count moves, print the file and the word, then open the page and find
+the sentence before deciding whether the change is allowed.
 """
 import os
 import re

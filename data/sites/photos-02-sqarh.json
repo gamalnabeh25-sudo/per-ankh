@@ -1,13 +1,76 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "02-sqarh",
- "photos": [],
+ "photos": [
+  {
+   "section": "s2",
+   "title": "Step Pyramid of Djoser, north-east side",
+   "author": "Vincent Brown",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser_-_Flickr_-_pyramidtextsonline.jpg",
+   "src": "/sites/02-sqarh/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/zwsr-11.webp",
+   "marker_ar": "الهرم المدرج لزوسر من الشمال الشرقي، مدرّجاته الست واضحة، وأمامه أرضية المجموعة، وفي أسفل الكادر سقالات خشبية على اليسار. مفيش نص ولا تسمية محروقة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "zwsr-11",
+    "source_size": [
+     1600,
+     1003
+    ],
+    "box": [
+     48,
+     0,
+     1551,
+     1003
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "photos",
+   "title": "Step Pyramid and enclosure wall, Saqqara",
+   "author": "Holger Uwe Schmitt",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:62_Meter_hoch_ist_die_Stufenpyramide_in_Sakkara._02.jpg",
+   "src": "/sites/02-sqarh/banners/photos.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/zwsr-02.webp",
+   "marker_ar": "الهرم المدرج من الجنوب، وفي مقدّمة الكادر جدار المجموعة بحجارته الجيرية الكبيرة، وأرضية مفتوحة، وهرم صغير بعيد على اليمين. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "zwsr-02",
+    "source_size": [
+     1600,
+     1247
+    ],
+    "box": [
+     0,
+     90,
+     1600,
+     1157
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
   "s1",
-  "s2",
   "s4"
  ],
  "rejected": []

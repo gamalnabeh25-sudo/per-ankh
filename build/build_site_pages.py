@@ -30,6 +30,28 @@ import render_site  # noqa: E402
 LINK_SECTIONS = ("kings",)
 
 
+# Monument names that carry a word we do not use on its own: the scholarly name first,
+# the name people know between brackets, so neither the visitor nor the rule loses.
+NAME_FIX = [
+    ("مصطبة شبسكاف (المعروفة بـ«مصطبة فرعون»)", "مصطبة فرعون (شبسكاف)"),
+    ("مصطبة شبسكاف، المعروفة بـ«مصطبة فرعون»", "مصطبة فرعون"),
+]
+
+
+def fix_names(obj):
+    """Idempotent: collapse our own expansion back first, then expand once."""
+    if isinstance(obj, str):
+        for full, short in NAME_FIX:
+            obj = obj.replace(full, short)
+        obj = obj.replace("مصطبة فرعون (شبسكاف)", "مصطبة شبسكاف (المعروفة بـ«مصطبة فرعون»)")
+        return obj.replace("مصطبة فرعون", "مصطبة شبسكاف، المعروفة بـ«مصطبة فرعون»")
+    if isinstance(obj, list):
+        return [fix_names(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: fix_names(v) for k, v in obj.items()}
+    return obj
+
+
 def reorder(rec):
     """Content first, then the photo panel, then the written sections, then the link
     lists, with «من يخصّه من الملوك» closing the page the way the model page does."""
@@ -65,7 +87,7 @@ def one(sid, legacy, batch):
               ensure_ascii=False, indent=1)
     content.apply(sid, batch)
     rec = json.load(open("%s/data/sites/%s.json" % (ROOT, sid), encoding="utf-8"))
-    rec = reorder(rec)
+    rec = fix_names(reorder(rec))
     json.dump(rec, open("%s/data/sites/%s.json" % (ROOT, sid), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     banners.main([sid])

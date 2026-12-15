@@ -29,6 +29,56 @@ def txt(x):
     return H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
 
 
+# The Ministry page for a site, where the Ministry has one. Read at build time from the
+# fetched pages in /tmp/min_a.json + /tmp/min_b.json; nothing is written from memory.
+MINISTRY = {
+    "02-sqarh": "https://egymonuments.gov.eg/ar/archaeological-sites/saqqara/",
+    "03-dhshwr": "https://egymonuments.gov.eg/ar/archaeological-sites/dahshur/",
+    "05-mydwm": "https://egymonuments.gov.eg/ar/monuments/the-pyramid-of-meidum",
+    "08-tybh-alaqsr": "https://egymonuments.gov.eg/ar/monuments/luxor-temple",
+    "09-alkrnk": "https://egymonuments.gov.eg/ar/archaeological-sites/karnak",
+    "10-aldyr-albhry": "https://egymonuments.gov.eg/ar/archaeological-sites/deir-al-bahari",
+    "11-wady-almlwk": "https://egymonuments.gov.eg/ar/archaeological-sites/valley-of-the-kings",
+    "13-abw-smbl": "https://egymonuments.gov.eg/ar/archaeological-sites/abu-simbel",
+    "14-mdynh-habw": "https://egymonuments.gov.eg/ar/monuments/the-temple-of-medinet-habu",
+    "16-fylh": "https://egymonuments.gov.eg/ar/archaeological-sites/philae",
+}
+MINISTRY_TITLES = {
+    "02-sqarh": "سقارة", "03-dhshwr": "دهشور", "05-mydwm": "هرم ميدوم",
+    "08-tybh-alaqsr": "معبد الأقصر", "09-alkrnk": "الكرنك", "10-aldyr-albhry": "الدير البحري",
+    "11-wady-almlwk": "وادي الملوك", "13-abw-smbl": "أبو سمبل",
+    "14-mdynh-habw": "معبد مدينة هابو", "16-fylh": "فيله",
+}
+GOVERNORATES = ("الجيزة", "بنى سويف", "بني سويف", "الأقصر", "أسوان", "المنيا", "سوهاج",
+                "قنا", "الشرقية", "البحيرة", "الفيوم", "أسيوط", "دمياط", "كفر الشيخ")
+
+
+def ministry_text(sid):
+    """The Ministry's own page for this site, if we fetched it and it loaded."""
+    url = MINISTRY.get(sid)
+    if not url:
+        return ""
+    for f in ("/tmp/min_a.json", "/tmp/min_b.json"):
+        if not os.path.exists(f):
+            continue
+        try:
+            for p in json.load(open(f, encoding="utf-8")):
+                if p.get("url") == url and not p.get("error") and p.get("text"):
+                    return p["text"]
+        except Exception:
+            continue
+    return ""
+
+
+def governorate(text):
+    """The governorate the Ministry page prints under the site's picture."""
+    for line in text.split("\n"):
+        l = line.strip().strip("|").strip()
+        if l in GOVERNORATES:
+            return l
+    return ""
+
+
 BASE = "4f1e522"          # the branch base: every site page is still the hand-built one there
 
 
@@ -150,6 +200,10 @@ def build(sid, legacy):
     en = bits["sub"].split("·")[0].strip()
     period = bits["sub"].split("·", 1)[1].strip() if "·" in bits["sub"] else ""
     facts = [{"k": "الاسم بالإنجليزية", "v": en}]
+    mt = ministry_text(sid)
+    gov = governorate(mt) if mt else ""
+    if gov:
+        facts.append({"k": "الموقع", "v": gov})
     if period:
         facts.append({"k": "الفترة", "v": period})
     if not bits["hero"]:
@@ -186,6 +240,13 @@ def build(sid, legacy):
         for s, c in zip(rec["sources"], copies):
             s["url"] = c
     # (no gap line when they do not line up: that is our plumbing, not the page's content)
+    if mt and MINISTRY_TITLES.get(sid):
+        rec["sources"].append({"n": len(rec["sources"]) + 1, "lang": "arabic",
+                               "cit": "وزارة السياحة والآثار، «%s»" % MINISTRY_TITLES[sid],
+                               "meta": "صفحة الموقع الرسمي", "url": MINISTRY[sid]})
+    elif not mt:
+        gaps.append("لا صفحة للموقع على موقع وزارة السياحة والآثار وقت البناء، فالصفحة كلها من "
+                    "الكتب المرقّمة، وخانة «الموقع» سايبينها فاضية لحد ما تبقى فيه صفحة رسمية.")
     rec["gaps"] = gaps + [
         "لا نكتب في هذه الصفحة ما لا مصدر له. ما ينقص مذكور هنا حتى يُضاف بنص منسوب إلى صاحبه."]
     rec["about"] = [

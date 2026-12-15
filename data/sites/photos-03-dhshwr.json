@@ -1,12 +1,106 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "03-dhshwr",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "Bent Pyramid at Dahshur, dusk",
+   "author": "Harby6020",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bent_Pyramid_11.jpg",
+   "src": "/sites/03-dhshwr/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/bent-05.webp",
+   "marker_ar": "الهرم المنحني لسنفرو بكامله على أفق دهشور وقت الغروب، انكسار الزاوية ظاهر في النص، وأرض رملية أمامه وسحاب متدرّج فوقه. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "bent-05",
+    "source_size": [
+     1600,
+     969
+    ],
+    "box": [
+     74,
+     0,
+     1526,
+     969
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "photos",
+   "title": "Bent Pyramid with casing block in the foreground",
+   "author": "Holger Uwe Schmitt",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:104,7_Meter_war_die_Knickpyramide_urspr%C3%BCnglich_hoch._02.jpg",
+   "src": "/sites/03-dhshwr/banners/photos.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/bent-03.webp",
+   "marker_ar": "الهرم المنحني من الجنوب الغربي، وفي مقدّمة الكادر كتلة كساء جيرية ضخمة متبقية على الأرض، وأرض صخرية. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "bent-03",
+    "source_size": [
+     1600,
+     1068
+    ],
+    "box": [
+     0,
+     0,
+     1600,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "importance",
+   "title": "Casing stones of the Bent Pyramid",
+   "author": "Olaf Tausch",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Knickpyramide_(Dahschur)_10.jpg",
+   "src": "/sites/03-dhshwr/banners/importance.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/bent-11.webp",
+   "marker_ar": "عن قرب: كساء الهرم المنحني الجيري على أرضية من الحجارة المتساقطة، ومداميك البناء ظاهرة. مفيش نص محروق.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "bent-11",
+    "source_size": [
+     1600,
+     1200
+    ],
+    "box": [
+     0,
+     66,
+     1600,
+     1133
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
-  "importance",
-  "photos",
-  "s1",
   "s2"
  ],
  "rejected": []

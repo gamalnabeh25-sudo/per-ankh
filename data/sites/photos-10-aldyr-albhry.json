@@ -65,13 +65,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:Mentuhotep II Deir el-Bahari.JPG",
+   "author": "Rémih",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mentuhotep_II_Deir-el-Bahari.JPG",
+   "src": "/sites/10-aldyr-albhry/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/10-aldyr-albhry/banners/src/s2.jpg",
+   "marker_ar": "معبد منتوحتب الثاني في الدير البحري: المنصة والأعمدة الباقية تحت الجرف، وهو نفس المعبد اللي القسم بيتكلم عنه.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Mentuhotep II Deir el-Bahari.JPG",
+    "source_size": [
+     1920,
+     1440
+    ],
+    "box": [
+     0,
+     152,
+     1919,
+     1432
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
-  "s2"
+  "photos"
  ],
  "rejected": []
 }

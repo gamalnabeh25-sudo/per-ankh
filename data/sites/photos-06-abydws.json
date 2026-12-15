@@ -33,13 +33,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:King List of the Seti I Temple at Abydos (I).jpg",
+   "author": "isawnyu",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:King_List_of_the_Seti_I_Temple_at_Abydos_(I).jpg",
+   "src": "/sites/06-abydws/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/06-abydws/banners/src/s3.jpg",
+   "marker_ar": "قائمة أبيدوس الملكية على جدار معبد ستي الأول: صفوف الخراطيش المحفورة، كل خرطوش باسم ملك، والجدار نفسه هو موضوع القسم. مفيش كتابة حديثة ولا علامة مائية.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:King List of the Seti I Temple at Abydos (I).jpg",
+    "source_size": [
+     1920,
+     1440
+    ],
+    "box": [
+     0,
+     8,
+     1919,
+     1288
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "s2",
-  "s3"
+  "s2"
  ],
  "rejected": []
 }

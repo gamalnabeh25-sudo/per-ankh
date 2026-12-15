@@ -1,11 +1,43 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "16-fylh",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:The Temple of Isis from Philae, First pylon, Lake Nasser, Egypt.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Isis_from_Philae,_First_pylon,_Lake_Nasser,_Egypt.jpg",
+   "src": "/sites/16-fylh/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/16-fylh/banners/src/s1.jpg",
+   "marker_ar": "معبد إيزيس في فيلة: الصرح الأول بنقوشه والصرح الثاني خلفه والفناء الفاضي، وهو المعبد اللي القسم بيوصفه.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:The Temple of Isis from Philae, First pylon, Lake Nasser, Egypt.jpg",
+    "source_size": [
+     1920,
+     1280
+    ],
+    "box": [
+     0,
+     0,
+     1919,
+     1279
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
   "s2",
   "s3",
   "s4"

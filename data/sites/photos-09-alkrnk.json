@@ -97,6 +97,38 @@
      667
     ]
    }
+  },
+  {
+   "section": "s4",
+   "title": "File:Karnak Temple Great Hypostyle Hall 2014.jpg",
+   "author": "Tsyganov Sergey",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Karnak_Temple_Great_Hypostyle_Hall_2014.jpg",
+   "src": "/sites/09-alkrnk/banners/s4.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/09-alkrnk/banners/src/s4.jpg",
+   "marker_ar": "صالة الأعمدة الكبرى في الكرنك: أعمدة البردي المفتوحة وأجزاء السقف الباقية، سماء زرقاء، بلا ناس.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Karnak Temple Great Hypostyle Hall 2014.jpg",
+    "source_size": [
+     1920,
+     1578
+    ],
+    "box": [
+     0,
+     70,
+     1919,
+     1350
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -105,7 +137,6 @@
   "photos",
   "s2",
   "s3",
-  "s4",
   "s5"
  ],
  "rejected": []

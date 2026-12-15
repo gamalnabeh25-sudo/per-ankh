@@ -95,9 +95,9 @@ def load_baseline(argv):
     known = set()
     with open(path if os.path.isabs(path) else os.path.join(ROOT, path), encoding='utf-8') as fh:
         for line in fh:
-            line = line.split('#', 1)[0].strip()
+            line = line.split('#', 1)[0].split('|')[0].strip()
             if line:
-                known.add(os.path.normpath(line))
+                known.add(os.path.normpath(line.split()[0]))
     return known
 
 

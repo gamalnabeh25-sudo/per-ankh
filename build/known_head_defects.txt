@@ -1,3 +1,3 @@
 # Pages the head gate knows about by name, so it can fail on anything new.
 # The Google site-verification file is not a page: it is one line of text.
-google50cca9201ac901b3.html
+google50cca9201ac901b3.html  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20

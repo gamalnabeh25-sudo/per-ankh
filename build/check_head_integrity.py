@@ -23,6 +23,7 @@ Warnings (reported, do not stop the build):
   python3 build/check_head_integrity.py [--self-test] [paths...]
 """
 import glob, os, re, sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = 'per-ankh-egypt.vercel.app'
@@ -139,14 +140,57 @@ def self_test():
 
 
 def load_baseline(argv):
-    """Paths with a defect that predates the gate: listed by hand, never inferred."""
+    """Paths with a defect that predates the gate: listed by hand, never inferred.
+
+    Every line carries its owner and the date it must be fixed by:
+
+        <path>  <gate>  <symptom>  | owner: <todo-id or agent-id> | by: YYYY-MM-DD
+
+    A line without both is a defect nobody has taken: it is reported as BASELINE
+    UNOWNED on every run, and with --strict-baseline it is not a baseline at all, so
+    the gate fails on it. A line past its by date is reported as BASELINE EXPIRED and
+    is dropped from the baseline, so the gate fails on the defect it was hiding until
+    the defect is fixed or the date is renewed with a written reason in the file.
+    """
     known = set()
+    strict = '--strict-baseline' in argv
+    today = time.strftime('%Y-%m-%d')
     if '--baseline' in argv:
         p = argv[argv.index('--baseline') + 1]
         for line in open(p, encoding='utf-8'):
             line = line.strip()
-            if line and not line.startswith('#'):
-                known.add(line)
+            if not line or line.startswith('#'):
+                continue
+            head, _, meta = line.partition('|')
+            words = head.split()
+            if not words:
+                continue
+            path = words[0]
+            owner = by = renewed = ''
+            for part in meta.split('|'):
+                part = part.strip()
+                if part.startswith('owner:'):
+                    owner = part[len('owner:'):].strip()
+                elif part.startswith('by:'):
+                    by = part[len('by:'):].strip()
+                elif part.startswith('renewed:'):
+                    renewed = part[len('renewed:'):].strip()
+            if renewed:
+                rdate = renewed.split()[0] if renewed.split() else ''
+                reason = renewed[len(rdate):].strip()
+                if not reason:
+                    print('BASELINE RENEWAL WITHOUT REASON %-30s by: %s' % (path, by or '(none)'))
+                elif rdate:
+                    print('BASELINE RENEWED %-42s by: %s -> %s  reason: %s' % (path, by or '(none)', rdate, reason))
+                    by = rdate
+            if by and by < today:
+                print('BASELINE EXPIRED %-42s by: %s  owner: %s' % (path, by, owner or '(none)'))
+                continue
+            if not owner or not by:
+                print('BASELINE UNOWNED %-42s no owner/by: a defect nobody has taken' % path)
+                if strict:
+                    continue
+            known.add(path)
     return known
 
 

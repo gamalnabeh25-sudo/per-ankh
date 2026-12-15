@@ -11,9 +11,9 @@ python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity';
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
-python3 build/check_head_integrity.py --baseline build/known_head_defects.txt >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
-python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
-python3 build/check_brackets.py --baseline build/known_bracket_defects.txt >/tmp/brackets.out 2>&1 || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
+python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
+python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
+python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --strict-baseline >/tmp/brackets.out 2>&1 || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
 python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }

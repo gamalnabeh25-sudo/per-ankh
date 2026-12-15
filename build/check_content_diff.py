@@ -17,6 +17,7 @@ Exit 0 = no word lost. Exit 1 = LOST TEXT. Exit 2 = bad usage.
 """
 import argparse, html as htmllib, os, re, subprocess, sys
 from collections import Counter
+import time
 
 TAG = re.compile(r'<[^>]+>')
 # A tag that only styles a run inside a sentence is not a word boundary: <span dir="ltr">946/45
@@ -79,24 +80,63 @@ def show(tokens_lost, limit=12):
                      for w, n in list(tokens_lost.items())[:limit])
 
 
-def load_baseline(path):
+def load_baseline(path, strict=False):
     """Approved losses, one per line: page<TAB>token<TAB>count. Nothing is approved wholesale:
-    a token that starts going missing on a page is a new loss and fails."""
+    a token that starts going missing on a page is a new loss and fails.
+
+    A line may carry its owner and the date it must be fixed by, after the count:
+
+        page<TAB>token<TAB>count  | owner: <todo-id or agent-id> | by: YYYY-MM-DD
+
+    A line without both is reported as BASELINE UNOWNED on every run (and, with
+    strict=True, is not approved at all). A line past its by date is reported as
+    BASELINE EXPIRED and is not approved, so the loss it was hiding fails the gate
+    until it is fixed or the date is renewed with a written reason in the file.
+    """
     ok = {}
     if not path or not os.path.exists(path):
         return ok
+    today = time.strftime('%Y-%m-%d')
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
         if not line or line.startswith('#'):
             continue
-        page, token, n = line.split('\t')
-        ok.setdefault(page, Counter())[token] = int(n)
+        cols = line.split('\t')
+        if len(cols) < 3:
+            continue
+        page, token = cols[0], cols[1]
+        head, _, meta = '\t'.join(cols[2:]).partition('|')
+        owner = by = renewed = ''
+        for part in meta.split('|'):
+            part = part.strip()
+            if part.startswith('owner:'):
+                owner = part[len('owner:'):].strip()
+            elif part.startswith('by:'):
+                by = part[len('by:'):].strip()
+            elif part.startswith('renewed:'):
+                renewed = part[len('renewed:'):].strip()
+        if renewed:
+            rdate = renewed.split()[0] if renewed.split() else ''
+            reason = renewed[len(rdate):].strip()
+            if not reason:
+                print('BASELINE RENEWAL WITHOUT REASON %-30s %s  by: %s' % (page, token, by or '(none)'))
+            elif rdate:
+                print('BASELINE RENEWED %-42s %s  by: %s -> %s  reason: %s' % (page, token, by or '(none)', rdate, reason))
+                by = rdate
+        if by and by < today:
+            print('BASELINE EXPIRED %-42s %s  by: %s  owner: %s' % (page, token, by, owner or '(none)'))
+            continue
+        if not owner or not by:
+            print('BASELINE UNOWNED %-42s %s  no owner/by' % (page, token))
+            if strict:
+                continue
+        ok.setdefault(page, Counter())[token] = int(head.strip())
     return ok
 
 
 def cmd_check(a):
     base = a.base
-    approved = load_baseline(a.baseline)
+    approved = load_baseline(a.baseline, strict=a.strict_baseline)
     deleted = {}
     dpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deleted_pages.txt')
     if os.path.exists(dpath):
@@ -177,6 +217,8 @@ def main():
     ap.add_argument('--base', default='origin/main')
     ap.add_argument('--pages', nargs='*')
     ap.add_argument('--baseline', default='build/known_content_diff.txt')
+    ap.add_argument('--strict-baseline', action='store_true',
+                    help='a line with no owner/by is not an approval: fail on it')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     return cmd_self_test(a) if a.self_test else cmd_check(a)

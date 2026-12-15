@@ -1,4 +1,11 @@
-# Approved content-diff losses. One line per loss: page<TAB>token<TAB>count.
+# Approved content-diff losses. One line per loss: page<TAB>token<TAB>count,
+# optionally followed by  | owner: <todo-id or agent-id> | by: YYYY-MM-DD.
+# A line without both prints BASELINE UNOWNED every run; a line past its by date
+# prints BASELINE EXPIRED and stops approving the loss it was hiding.
+#
+# A line past its by date fails the gate on every run. Renewal is allowed but it is
+# written on the line itself:  renewed: YYYY-MM-DD <written reason>
+# No renewal without a written reason, and no line may pass its date in silence.
 # Nothing is approved wholesale: if a token starts going missing more often on the
 # same page, that is a new loss and the gate still fails.
 #
@@ -11,19 +18,19 @@
 #   old heading: من هو؟ ثلاث صيغ للاسم
 #   new heading: صيغ اسمه
 #   why: heading rewritten as a short noun phrase, and the count ثلاث removed with it.
-kings/034-mrn-ra-alawl/index.html	صيغ	1
-kings/034-mrn-ra-alawl/index.html	1من	1
-kings/034-mrn-ra-alawl/index.html	هو	1
-kings/034-mrn-ra-alawl/index.html	ثلاث	1
-kings/034-mrn-ra-alawl/index.html	للاسم	1
+kings/034-mrn-ra-alawl/index.html	صيغ	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/034-mrn-ra-alawl/index.html	1من	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/034-mrn-ra-alawl/index.html	هو	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/034-mrn-ra-alawl/index.html	ثلاث	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/034-mrn-ra-alawl/index.html	للاسم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 #
 # kings/065-smnkh-ka-ra/index.html - section s4 (span.pa-sec-t)
 #   old heading: ثلاث صور      (with the section number 4 in front of it)
 #   new heading: صور الموقف    (same number in front)
 #   why: the count ثلاث removed from the heading, and the heading now names what
 #        the section is about instead of counting its pictures.
-kings/065-smnkh-ka-ra/index.html	4ثلاث	1
-kings/065-smnkh-ka-ra/index.html	صور	1
+kings/065-smnkh-ka-ra/index.html	4ثلاث	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/065-smnkh-ka-ra/index.html	صور	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 
 # 2026-12-15 - comparison hall: three approved numeric substitutions only.
 # Scene summary (p.fbnum): ١٤٦٫٤٦ -> ١٤٦٫٥٩ for Khufu's calculated height.
@@ -31,12 +38,12 @@ kings/065-smnkh-ka-ra/index.html	صور	1
 # Grid explanation: ٢٥ -> ٥٠ metres, the actual grid step in app_museum.js.
 # Half the exact base (115.17376 m) times tan(51°50′40″) = 146.5935859 m;
 # the gallery shows 146.59 m. Petrie's separate estimate remains attributed.
-museum/hall/index.html	١٤٦٫٤٦	2
-museum/hall/index.html	٢٥	1
+museum/hall/index.html	١٤٦٫٤٦	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+museum/hall/index.html	٢٥	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 
 # 2026-12-15 - same angle, approved wording change (existing explanatory paragraph).
 # ٥١° -> ٥١ درجة; ٥٠′ -> ٥٠ دقيقة; ٤٠ -> و٤٠ ثانية. Each old token once.
 # These entries do not allow a change to the angle or to another quantity.
-museum/hall/index.html	٥١°	1
-museum/hall/index.html	٥٠′	1
-museum/hall/index.html	٤٠	1
+museum/hall/index.html	٥١°	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+museum/hall/index.html	٥٠′	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+museum/hall/index.html	٤٠	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20

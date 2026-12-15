@@ -23,4 +23,9 @@ python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
 python3 build/check_cards.py >/tmp/cards.out 2>&1 || { echo 'GATE FAIL: check_cards'; grep -E '^FAIL' /tmp/cards.out | head -3; exit 1; }
 python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 || { echo 'GATE FAIL: sitemap'; tail -3 /tmp/sitemap.out; exit 1; }
+# predeploy.sh holds the guards that were written and never wired: check_rebuild,
+# check_content_diff, check_letters, check_orphans and the font guards. A gate that
+# runs nowhere protects nothing.
+bash build/predeploy.sh >/tmp/predeploy.out 2>&1 || { echo 'GATE FAIL: predeploy'; tail -5 /tmp/predeploy.out; exit 1; }
+
 echo 'GATES PASS'

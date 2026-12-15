@@ -314,101 +314,20 @@
   }
  ],
  "temporary": [
-  {
-   "section": "workers",
-   "reason_ar": "مفيش صورة حرّة لمدينة العمال (هيت الغراب) على كومنز. اللي لقيتُه: صورة جوجل إيرث (مش صورة ميدانية ورخصتها مش CC BY) ورسم ١٨٣٧ لفايز عن سد جنوبي، مش مدينة العمال. المرشحان مرفوضان.",
-   "marker": "temporary — awaiting real photo",
-   "section_ar": "مدينة العمال"
-  },
-  {
-   "section": "plateau",
-   "section_ar": "الهضبة والجبانة الملكية",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "private-tombs",
-   "section_ar": "المقابر الخاصة على الهضبة",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7510",
-   "section_ar": "مقبرة عنخ حاف",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7650-akhethetep-meretites",
-   "section_ar": "مقبرة أخثتب ومريت إتس",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7550-duaenhor",
-   "section_ar": "مقبرة دوا-ن-حور",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7660-kaemsekhem",
-   "section_ar": "مقبرة كا-إم-سخم",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7760-minzedef",
-   "section_ar": "مقبرة مين-زد-إف",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7837-ankhmare",
-   "section_ar": "مقبرة عنخ ماع رع",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7851-wermeru",
-   "section_ar": "مقبرة ورمرو",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-g7948-rakhefankh",
-   "section_ar": "مقبرة رع-خع-اف-عنخ",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "tomb-bebib",
-   "section_ar": "مقبرة ببيب",
-   "reason_ar": "مفيش صورة فوتوغرافية حرّة موثّقة للقسم ده. البانر بطاقة من عيلة الموقع نفسها (كحلي + إطار ذهبي مزدوج + رقم القسم + «الصورة قيد الإعداد»)، والعنوان HTML فوقها مش محروق جوّه الصورة.",
-   "marker": "temporary — site-family card",
-   "banner": "placeholder"
-  },
-  {
-   "section": "highlights",
-   "reason_ar": "قسم تلخيصي جديد بيجمع آثار الموقع كلها في قايمة؛ مش مربوط بأثر واحد بعينه، فمفيش صورة واحدة تمثّله من غير ما تبقى مضلّلة.",
-   "marker": "temporary — awaiting real photo",
-   "section_ar": "أبرز الآثار والشواهد بالموقع"
-  },
-  {
-   "section": "importance",
-   "reason_ar": "قسم تلخيصي عن أهمية الموقع ككل، مش عن أثر محدّد؛ الصورة اللي تصلح له هي صورة الغلاف نفسها، وتكرارها في بانر قسم تزويق مش توثيق.",
-   "marker": "temporary — awaiting real photo",
-   "section_ar": "الأهمية"
-  }
+  "highlights",
+  "importance",
+  "plateau",
+  "private-tombs",
+  "tomb-bebib",
+  "tomb-g7510",
+  "tomb-g7550-duaenhor",
+  "tomb-g7650-akhethetep-meretites",
+  "tomb-g7660-kaemsekhem",
+  "tomb-g7760-minzedef",
+  "tomb-g7837-ankhmare",
+  "tomb-g7851-wermeru",
+  "tomb-g7948-rakhefankh",
+  "workers"
  ],
  "rejected": [
   {

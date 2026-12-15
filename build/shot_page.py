@@ -115,13 +115,24 @@ def chrome(url, width, height, out=None, budget=20000, dom=False):
 
 
 def region_stats(png, rect):
+    """mean, spread, and how many distinct colours the region really holds.
+
+    A photo banner and a designed card banner look nothing alike — the card is dark
+    navy with a gold numeral, so a mean-brightness test rejects it as "empty". What
+    both have and an unpainted slot does not is structure: many distinct colours.
+    """
     import numpy as np
     from PIL import Image
     a = np.asarray(Image.open(png).convert("L"), dtype=float)
+    rgb = np.asarray(Image.open(png).convert("RGB"), dtype=int)
     if rect["b"] > a.shape[0] or rect["t"] < 0:
         return None
     reg = a[rect["t"]:rect["b"], rect["l"]:rect["l"] + rect["w"]]
-    return (round(float(reg.mean()), 1), round(float(reg.std()), 1)) if reg.size else None
+    cr = rgb[rect["t"]:rect["b"], rect["l"]:rect["l"] + rect["w"]]
+    if not reg.size:
+        return None
+    colours = len(np.unique((cr // 12).reshape(-1, 3), axis=0))
+    return (round(float(reg.mean()), 1), round(float(reg.std()), 1), colours)
 
 
 def contrast(png, rect):
@@ -150,7 +161,8 @@ def main():
     ap.add_argument("--measure-contrast", action="store_true")
     ap.add_argument("--out", required=True)
     ap.add_argument("--attempts", type=int, default=6)
-    ap.add_argument("--min-mean", type=float, default=55.0)
+    ap.add_argument("--min-mean", type=float, default=55.0, help="unused; kept so old calls still parse")
+    ap.add_argument("--min-colours", type=int, default=120, help="distinct colours a painted banner holds")
     ap.add_argument("--min-std", type=float, default=12.0)
     a = ap.parse_args()
 
@@ -181,10 +193,11 @@ def main():
                     st = region_stats(a.out, geo[sec]["img"])
                     if st:
                         regions[sec] = st
-            weak = [s for s, (mean, std) in regions.items() if mean < a.min_mean or std < a.min_std]
+            weak = [s for s, (mean, std, colours) in regions.items()
+                    if colours < a.min_colours or std < a.min_std]
             if not bad and not weak:
                 break
-            print("attempt %d: undecoded=%d flat_regions=%s" % (attempt + 1, len(bad), weak), file=sys.stderr)
+            print("attempt %d: undecoded=%d flat=%s stats=%s" % (attempt + 1, len(bad), weak, regions), file=sys.stderr)
         else:
             os.path.exists(a.out) and os.remove(a.out)
             print("FAILED: no shot written. undecoded images=%s flat=%s" %

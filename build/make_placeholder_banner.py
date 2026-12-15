@@ -28,14 +28,11 @@ body{background:linear-gradient(180deg,#071522 0%%,#0C1F33 55%%,#10263D 100%%);
 .frame{position:absolute;inset:10px;border:1px solid #C6A15B}
 .frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(198,161,91,.35)}
 .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:210px;font-weight:700;color:#D9BC80;line-height:1;padding-bottom:60px;
+  font-size:210px;font-weight:700;color:#D9BC80;line-height:1;
   font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-.st{position:absolute;left:0;right:0;bottom:150px;text-align:center;
-  font-size:22px;color:#8FA3BC;letter-spacing:.02em}
 </style></head><body>
 <div class="frame"></div>
 <div class="num">%s</div>
-<div class="st">الصورة قيد الإعداد</div>
 </body></html>""" % (W, H, num)
 
 

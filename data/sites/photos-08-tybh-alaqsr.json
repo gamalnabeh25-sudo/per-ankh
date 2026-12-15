@@ -1,13 +1,76 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "08-tybh-alaqsr",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Luxor, Luxor City, Luxor, Luxor Governorate, Egypt - panoramio (236).jpg",
+   "author": "Максим Улитин",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Luxor,_Luxor_City,_Luxor,_Luxor_Governorate,_Egypt_-_panoramio_(236).jpg",
+   "src": "/sites/08-tybh-alaqsr/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/luxor-temple-16.webp",
+   "marker_ar": "المعبد من جوّه ساحته: صرح ومسلة وأعمدة والنخيل حواليه؛ منظر بيقول إن ده معبد قايم في مدينة",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "luxor-temple-16",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s2",
+   "title": "File:Luxor 2016-03-22e.jpg",
+   "author": "Djehouty",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Luxor_2016-03-22e.jpg",
+   "src": "/sites/08-tybh-alaqsr/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/luxor-temple-18.webp",
+   "marker_ar": "المعبد من النيل: الصرح والأعمدة والسوق والكورنيش في نفس الكادر، وده اللي بيوضّح مكانه في المدينة",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "luxor-temple-18",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s1",
-  "s2",
   "s4"
  ],
  "rejected": []

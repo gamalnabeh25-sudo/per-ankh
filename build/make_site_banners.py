@@ -58,7 +58,9 @@ def main(sids):
                 print("  %s %s (#%s)" % (sid, sec["id"], num))
         finally:
             srv.terminate()
-        d["temporary"] = sorted(set(d["temporary"]) | {s["id"] for _, s in todo})
+        def _sid(x):          # older records hold {"section": ...} dicts, newer ones hold ids
+            return x.get("section") if isinstance(x, dict) else x
+        d["temporary"] = sorted({_sid(x) for x in d["temporary"] if _sid(x)} | {s["id"] for _, s in todo})
         json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("%s: %d cards, %d real photos -> %s" % (sid, len(todo), len(d["photos"]), path))
 

@@ -235,3 +235,52 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
   existing `spoken` string byte for byte: `+22` entries, `-0` lines.
 - **What a fix would touch:** the generator and the stored files together. Until then, a full
   regeneration must never be committed wholesale.
+## 172 sections exist in the data and not on the page (40 pages)
+
+- **Where:** the king pages listed below. A count is the number of sections in `data/kings/<slug>.json` that the page does not render; `voices` is excluded because it is not a numbered section on any page.
+- **What:** the data is ahead of the page. This is the normal state between writing a section and rebuilding its page, not a defect in either file. The danger is that a card regenerated from the page's own markup freezes the older section list, and a rebuild then leaves the card behind.
+- **Why not fixed:** each page needs `build/render_king.py`, and `KNOWN-PAGE-ISSUES` requires the reference lists to be compared before any rebuild. That is 40 rebuilds with 40 comparisons, not a batch job.
+- **What a fix would touch:** one page per rebuild, plus its banners: a rebuilt page with more sections needs cards that do not exist yet.
+
+| page | sections in data, not on the page |
+|---|---|
+| `073-syty-althany` | 22 |
+| `077-st-nkht` | 13 |
+| `075-sabtah` | 11 |
+| `086-shwshnq-alawl` | 11 |
+| `062-thtms-alraba` | 9 |
+| `046-amnmhat-althany` | 6 |
+| `049-amnmhat-althalth` | 6 |
+| `076-tawsrt` | 6 |
+| `039-entf-althany` | 5 |
+| `045-snwsrt-alawl` | 5 |
+| `047-snwsrt-althany` | 5 |
+| `048-snwsrt-althalth` | 5 |
+| `057-thtms-alawl` | 5 |
+| `084-smnds` | 5 |
+| `042-mntwhtb-althalth` | 4 |
+| `050-amnmhat-alraba` | 4 |
+| `058-thtms-althany` | 4 |
+| `061-amnhtb-althany` | 4 |
+| `040-entf-althalth` | 3 |
+| `051-swbk-nfrw` | 3 |
+| `056-amnhtb-alawl` | 3 |
+| `067-ay` | 3 |
+| `090-shbaka` | 3 |
+| `149-bsmatyk-althalth` | 3 |
+| `150-amyrtayws` | 3 |
+| `044-amnmhat-alawl` | 2 |
+| `078-rmsys-althalth` | 2 |
+| `087-awsrkwn-althany` | 2 |
+| `091-thrqa` | 2 |
+| `092-tnwt-amwn` | 2 |
+| `096-wah-eb-ra-abrys` | 2 |
+| `014-zwsr` | 1 |
+| `037-qa-ka-ra-eby` | 1 |
+| `041-mntwhtb-althany` | 1 |
+| `043-mntwhtb-alraba` | 1 |
+| `064-akhnatwn` | 1 |
+| `085-bswsns-alawl` | 1 |
+| `143-rmsys-alsaba` | 1 |
+| `144-rmsys-althamn` | 1 |
+| `145-rmsys-alaashr` | 1 |

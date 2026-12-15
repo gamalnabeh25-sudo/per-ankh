@@ -67,8 +67,18 @@ if(F){try{D=F.contentDocument;W=F.contentWindow;}catch(e){}}
 var o={iw:W.innerWidth,imgs:[]};
 D.querySelectorAll("img").forEach(function(im){
   var cs=(im.currentSrc||im.src||"");
-  if(!cs||cs.indexOf("data:,")===0) return;   /* placeholder the page's own JS fills */
   var r=im.getBoundingClientRect();
+  /* a data:, src is a placeholder the page's own JS fills. It is harmless only while it
+     has no box to draw: every one of the 137 pages that carry it has it inside the closed
+     <dialog id="lb"> lightbox. A placeholder that IS laid out is a hole in the shot, so it
+     is reported as an undecoded image and fails the gate instead of being skipped. */
+  if(!cs||cs.indexOf("data:,")===0){
+    if(r.width>1&&r.height>1){
+      o.imgs.push({src:"data:, unfilled placeholder",complete:false,nw:0,
+                   top:Math.round(r.top+W.scrollY),h:Math.round(r.height)});
+    }
+    return;
+  }
   o.imgs.push({src:cs.slice(0,40),complete:im.complete,nw:im.naturalWidth,
                top:Math.round(r.top+W.scrollY),h:Math.round(r.height)});
 });

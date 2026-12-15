@@ -205,6 +205,12 @@ def island(t):
     return '<bdi dir="%s">%s</bdi>' % (d, "".join(out))
 
 
+def emph(t):
+    """**نص** في الداتا يبقى <b>نص</b>. التشديد بعلامة في النص، والتهريب قبله عشان
+    أي وسم في المحتوى يتعامل كنص مش كماركب."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
+
+
 def badge(b):
     if not b:
         return ""
@@ -260,9 +266,15 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
         if b.get("h3"):
             body.append("<h3>%s</h3>" % esc(b["h3"]))
         for p in b["paras"]:
-            body.append('<p class="pt">%s%s%s</p>' % (badge(p.get("badge") or sec.get("badge")), esc(p["t"]), sup(p.get("refs", []), sources)))
+            body.append('<p class="pt">%s%s%s</p>' % (badge(p.get("badge") or sec.get("badge")), emph(p["t"]), sup(p.get("refs", []), sources)))
         for n in b.get("notes", []):
             body.append('<p class="note">%s</p>' % esc(n))
+    if sec.get("items"):
+        body.append("<ul>")
+        for it in sec["items"]:
+            body.append('<li><b>%s</b> <span>%s</span>%s</li>'
+                        % (esc(it["name"]), emph(it["line"]), sup(it.get("refs", []), sources)))
+        body.append("</ul>")
     if sec.get("link"):
         body.append('<p><a href="%s">%s ←</a></p>' % (esc(sec["link"]["href"]), esc(sec["link"]["text"])))
     body.append("</div></div>")

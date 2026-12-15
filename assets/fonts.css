@@ -95,7 +95,11 @@ details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:n
 /* /architecture/: a panel whose banner picture never loaded showed a 615px black box
    (237 at 390). The live selector is .acc>summary .bnr, so a bare .bnr loses; !important
    is what makes this apply. Height and page length are unchanged. */
-.bnr{background:radial-gradient(ellipse at 50% 30%,#4a3210,#14100a 70%)!important}
+.bnr{background:#08131f!important}
+/* The banner is a placeholder for the width of one image while that image is
+   still loading. It was a brown radial gradient, so on a slow connection the
+   page showed a brown box where a photo would be and read as broken. It is now
+   the card's own navy: the space looks like the card, and the photo lands in it. */
 
 /* /eras/ pages overflow 11px at 390 with a classic scrollbar: one 42-character archive
    URL in «المصادر» with no break opportunity. The wider version of this rule (li/p/span

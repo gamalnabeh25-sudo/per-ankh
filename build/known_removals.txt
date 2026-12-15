@@ -1,0 +1,11 @@
+# Data removals that were decided, one line per removal. A removal is a paragraph that
+# left a data file or more than 200 characters that left it. Anything smaller prints a
+# warning and needs no line here.
+#
+#   <path> | paragraphs <before> -> <after> | chars <before> -> <after> | owner: <id> | by: <date> | why: <reason>
+#
+# A removal that is not in this file fails the guard. A line past its by date fails.
+# A line with no owner or no date prints UNOWNED, and fails under --strict-baseline.
+# A line whose removal no longer happens prints STALE, so an entry cannot sit here for
+# ever. Renewal is written on the line: renewed: YYYY-MM-DD <written reason>.
+data/kings/019-khwfw.json | paragraphs 235 -> 234 | chars 32706 -> 32669 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20 | why: the paragraph removed was the quiz count line «11 سؤالًا، إجاباتها من نص هذه الصفحة.» — a count of questions, not content. Removed with the quiz rebuild.

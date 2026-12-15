@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""check_data_guard.py - no paragraph and no run of text leaves a data file.
+
+Every data file is compared against the published tree (origin/main by default), not
+against HEAD. HEAD is the commit being gated, so a loss that was committed is invisible
+to a HEAD-against-disk comparison: the file with the loss is on both sides. The
+published tree is what a reader actually sees, and that is what this guard protects.
+
+  paragraph count falls at all            -> FAIL
+  characters fall by more than 200        -> FAIL
+  characters fall by 1 to 200             -> WARN, printed, does not stop the gate
+  anything grows                          -> pass
+  file not in the base (new)              -> skipped and counted
+  file in the base but gone from the disk -> skipped and counted (deleting a page is a
+                                             decision, not a loss)
+
+A deliberate removal is named in build/known_removals.txt, one line per removal:
+
+  <path> | paragraphs <before> -> <after> | chars <before> -> <after> | owner: <id> | by: <date> | why: <written reason>
+
+A removal that is not in that file fails. A line past its by date fails. A line with no
+owner or no date prints UNOWNED and fails under --strict-baseline. A line whose removal
+no longer happens prints STALE, so an entry cannot sit there for ever.
+
+A match between a page and its data is not the measure: the pages have been edited by
+hand more often than the data, so comparing them reports a difference on nearly every
+page. The count is what tells a rewrite from a loss.
+
+  python3 build/check_data_guard.py
+  python3 build/check_data_guard.py --base 110ac7ca
+Exit 0 = nothing lost. Exit 1 = a paragraph or a run of text is gone.
+"""
+import argparse
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHAR_FAIL = 200
+SKIP_NAMES = {'index.json', 'old-kingdom.json'}
+KNOWN = os.path.join(ROOT, 'build/known_removals.txt')
+
+
+def metrics(node, in_paras=False):
+    """(paragraphs, characters) for the paragraph texts in a data file."""
+    paras = chars = 0
+    if isinstance(node, dict):
+        if in_paras and isinstance(node.get('text'), str):
+            paras += 1
+            chars += len(node['text'])
+        for key, value in node.items():
+            p, c = metrics(value, in_paras or key == 'paragraphs')
+            paras += p
+            chars += c
+    elif isinstance(node, list):
+        for value in node:
+            p, c = metrics(value, in_paras)
+            paras += p
+            chars += c
+    return paras, chars
+
+
+def files():
+    out = []
+    for path in glob.glob(os.path.join(ROOT, 'data/kings/*.json')):
+        name = os.path.basename(path)
+        if name in SKIP_NAMES or '.images.' in name:
+            continue
+        out.append(path)
+    out.extend(glob.glob(os.path.join(ROOT, 'data/sites/**/*.json'), recursive=True))
+    return sorted(set(out))
+
+
+def in_base(rel, base):
+    try:
+        raw = subprocess.check_output(['git', 'show', '%s:%s' % (base, rel)], cwd=ROOT,
+                                      stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        return None
+    try:
+        return json.loads(raw.decode('utf-8'))
+    except ValueError:
+        return None
+
+
+def load_known():
+    """path -> (paras_after, chars_after, owner, by, why, renewed, line_no)"""
+    out = {}
+    if not os.path.exists(KNOWN):
+        return out
+    for n, line in enumerate(open(KNOWN, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        fields = {}
+        head, _, rest = line.partition('|')
+        path = head.strip()
+        for i, part in enumerate(rest.split('|')):
+            part = part.strip()
+            if ':' in part:
+                key, _, value = part.partition(':')
+                fields[key.strip().lower()] = value.strip()
+            elif i == 0:
+                fields['paragraphs'] = part
+            elif i == 1:
+                fields['chars'] = part
+        def nums(text):
+            got = [int(x) for x in __import__('re').findall(r'\d+', text or '')]
+            return (got[-1] if got else None)
+        out[path] = (nums(fields.get('paragraphs')), nums(fields.get('chars')),
+                     fields.get('owner', ''), fields.get('by', ''), fields.get('why', ''),
+                     fields.get('renewed', ''), n)
+    return out
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--base', default='origin/main')
+    ap.add_argument('--strict-baseline', action='store_true',
+                    help='a removal with no owner/by is not a removal: fail on it')
+    a = ap.parse_args(argv)
+
+    try:
+        base_sha = subprocess.check_output(['git', 'rev-parse', '--short', a.base], cwd=ROOT,
+                                           stderr=subprocess.DEVNULL).decode().strip()
+    except subprocess.CalledProcessError:
+        print('FAIL base %r is not a commit' % a.base)
+        return 1
+
+    known = load_known()
+    today = time.strftime('%Y-%m-%d')
+    used = set()
+    failed = False
+    for path, (_, _, owner, by, why, renewed, n) in known.items():
+        deadline = by
+        if renewed:
+            rdate = renewed.split()[0] if renewed.split() else ''
+            reason = renewed[len(rdate):].strip()
+            if not reason:
+                print('KNOWN RENEWAL WITHOUT REASON line %d %s by: %s' % (n, path, by or '(none)'))
+            elif rdate:
+                print('KNOWN RENEWED line %d %s by: %s -> %s  reason: %s' % (n, path, by, rdate, reason))
+                deadline = rdate
+        if deadline and deadline < today:
+            print('KNOWN EXPIRED line %d %s by: %s  owner: %s' % (n, path, deadline, owner or '(none)'))
+            failed = True
+        if not owner or not by:
+            print('KNOWN UNOWNED line %d %s no owner/by: a removal nobody has taken' % (n, path))
+            if a.strict_baseline:
+                failed = True
+
+    seen = compared = skipped = para_drops = char_drops = warns = 0
+    for path in files():
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        seen += 1
+        head = in_base(rel, a.base)
+        if head is None:
+            skipped += 1
+            continue
+        try:
+            disk = json.load(open(path, encoding='utf-8'))
+        except ValueError as exc:
+            print('FAIL %-44s not valid JSON: %s' % (rel, exc))
+            failed = True
+            continue
+        compared += 1
+        p0, c0 = metrics(head)
+        p1, c1 = metrics(disk)
+        drop_p = p1 < p0
+        drop_c = c1 < c0 and (c0 - c1) > CHAR_FAIL
+        if not (drop_p or drop_c):
+            if c1 < c0:
+                warns += 1
+                print('WARN %-44s characters %d -> %d (-%d)' % (rel, c0, c1, c0 - c1))
+            continue
+        entry = known.get(rel)
+        if entry and entry[0] == p1 and entry[1] == c1:
+            used.add(rel)
+            print('KNOWN %-43s paragraphs %d -> %d  characters %d -> %d  why: %s'
+                  % (rel, p0, p1, c0, c1, entry[4] or '(none)'))
+            continue
+        if drop_p:
+            para_drops += 1
+            print('FAIL %-44s paragraphs %d -> %d (-%d)' % (rel, p0, p1, p0 - p1))
+        if drop_c:
+            char_drops += 1
+            print('FAIL %-44s characters %d -> %d (-%d)' % (rel, c0, c1, c0 - c1))
+        failed = True
+
+    for path in sorted(set(known) - used):
+        print('STALE %-43s no such removal against %s: drop the line' % (path, a.base))
+
+    print('data guard: %d files · %d compared · %d skipped · %d paragraph drops · '
+          '%d char drops over %d · %d warnings · base: %s (%s)'
+          % (seen, compared, skipped, para_drops, char_drops, CHAR_FAIL, warns, a.base, base_sha))
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

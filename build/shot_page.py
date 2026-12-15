@@ -190,6 +190,10 @@ def main():
     url = "http://127.0.0.1:8399/_shot.html"
     try:
         geo = None
+        # the probe reports from a script inside the page; if it never lands (a page too
+        # heavy to settle inside the budget) the loop must end with a clean failure rather
+        # than a NameError on the first variable it never assigned
+        bad, weak, regions = None, [], {}
         for attempt in range(a.attempts):
             chrome(url, win_w, a.height, out=a.out, budget=15000 + attempt * 6000)
             dom = chrome(url, win_w, a.height, dom=True, budget=15000 + attempt * 6000)
@@ -211,8 +215,12 @@ def main():
             print("attempt %d: undecoded=%d flat=%s stats=%s" % (attempt + 1, len(bad), weak, regions), file=sys.stderr)
         else:
             os.path.exists(a.out) and os.remove(a.out)
-            print("FAILED: no shot written. undecoded images=%s flat=%s" %
-                  ([i["src"] for i in bad], weak), file=sys.stderr)
+            if bad is None:
+                print("FAILED: no shot written. the page never reported back (probe absent "
+                      "from the DOM after %d attempts)" % a.attempts, file=sys.stderr)
+            else:
+                print("FAILED: no shot written. undecoded images=%s flat=%s" %
+                      ([i["src"] for i in bad], weak), file=sys.stderr)
             return 1
     finally:
         srv.terminate()

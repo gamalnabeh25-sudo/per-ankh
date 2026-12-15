@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Card gate: every section card must say what its page says, and the page must
+say what the data says.
+
+A card is a JPEG with its section number and title burned in, so it cannot fail
+loudly: a stale card keeps rendering the old number and nobody notices. This
+gate reads the record the card was generated from (`build/cards-manifest.json`,
+written by the card renderer) and checks three links of the chain:
+
+  1. card -> page   the number and title in the manifest equal the ones the page
+                    prints beside the same image (pa-sec-n / pa-sec-t).
+  2. card -> file   the bytes of the four banner files still hash to the manifest.
+  3. page -> data   for a section that exists in the data file, the page's number
+                    (counting as build/render_king.py counts: every section but
+                    `voices`) and title equal the data's.
+
+Images with no manifest entry are real photographs and are skipped.
+
+Exit 1 on any failure. Warnings (a manifest entry no page uses) do not fail.
+"""
+import hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANIFEST = os.path.join(ROOT, "build", "cards-manifest.json")
+SPAN_N = (r'class="pa-sec-n"[^>]*>([^<]*)<', r'class="n"[^>]*>([^<]*)<')
+SPAN_T = (r'class="pa-sec-t"[^>]*>(.*?)</span>', r'class="t"[^>]*>(.*?)</span>')
+
+
+def page_rows(root):
+    """(slug, section id, banner, number, title) for every banner a page carries."""
+    rows = []
+    for dirpath, dirnames, filenames in os.walk(os.path.join(root, "kings")):
+        if "index.html" not in filenames:
+            continue
+        slug = os.path.basename(dirpath)
+        t = open(os.path.join(dirpath, "index.html"), encoding="utf-8").read()
+        for m in re.finditer(r'<details[^>]*id="([^"]*)"[^>]*>.*?</summary>', t, re.S):
+            blk = m.group(0)
+            b = re.search(r'src="banners/(b\d+)\.jpg', blk)
+            if not b:
+                continue
+            num = title = None
+            for rx in SPAN_N:
+                mm = re.search(rx, blk)
+                if mm:
+                    num = mm.group(1).strip()
+                    break
+            for rx in SPAN_T:
+                mm = re.search(rx, blk, re.S)
+                if mm:
+                    title = re.sub("<[^>]+>", "", mm.group(1)).strip()
+                    break
+            rows.append((slug, m.group(1), b.group(1), num, title))
+    return rows
+
+
+def data_sections(root, slug):
+    p = os.path.join(root, "data", "kings", "%s.json" % slug)
+    if not os.path.exists(p):
+        return None, None
+    d = json.load(open(p, encoding="utf-8"))
+    body = [s for s in d.get("sections", []) if s.get("id") != "voices"]
+    return {s["id"]: (str(i + 1), s.get("title", "").strip()) for i, s in enumerate(body)}, set(s["id"] for s in d.get("sections", []))
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    root = ROOT
+    if "--root" in sys.argv:
+        root = sys.argv[sys.argv.index("--root") + 1]
+    if not os.path.exists(MANIFEST):
+        print("FAIL: no %s" % MANIFEST)
+        return 1
+    man = json.load(open(MANIFEST, encoding="utf-8"))["cards"]
+    rows = page_rows(root)
+    fails = []
+    cards = 0
+    photos = 0
+    seen = set()
+    for slug, sid, banner, num, title in rows:
+        key = "kings/%s/banners/%s" % (slug, banner)
+        seen.add(key)
+        entry = man.get(key)
+        if entry is None:
+            photos += 1
+            continue
+        cards += 1
+        if entry["n"] != num or entry["t"] != title:
+            fails.append("card != page  %s  card(%s, %s)  page(%s, %s)"
+                         % (key, entry["n"], entry["t"], num, title))
+        for name, want in entry["sha"].items():
+            p = os.path.join(root, "kings", slug, "banners", name)
+            if not os.path.exists(p):
+                fails.append("missing file  %s" % p)
+            elif sha(p) != want:
+                fails.append("file changed  kings/%s/banners/%s" % (slug, name))
+        sec, ids = data_sections(root, slug)
+        if sec is not None and sid in sec:
+            dn, dt = sec[sid]
+            if dn != num or dt != title:
+                fails.append("page != data  %s %s  page(%s, %s)  data(%s, %s)"
+                             % (slug, sid, num, title, dn, dt))
+    dead = sorted(set(man) - seen)
+    print("cards checked: %d, photographs skipped: %d, unused manifest entries: %d"
+          % (cards, photos, len(dead)))
+    for d in dead[:5]:
+        print("WARN unused: %s" % d)
+    for f in fails[:40]:
+        print("FAIL %s" % f)
+    if len(fails) > 40:
+        print("... %d more" % (len(fails) - 40))
+    print("FAIL: %d" % len(fails) if fails else "cards OK")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

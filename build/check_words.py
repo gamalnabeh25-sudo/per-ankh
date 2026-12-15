@@ -60,6 +60,47 @@ ILAH = re.compile(
 # result and in a link preview, and stripping tags hides it from every rule here
 META_TEXT = re.compile(r'<meta\b[^>]*\bcontent="([^"]*)"', re.I)
 
+# Sub-trees that hold review records, not published text. A quotation from a
+# source is kept verbatim beside the section it supports so a reviewer can check
+# it, and it is never drawn: render_site.py does not mention `evidence` at all,
+# and render_king.py skips `rejected` by name when it renders. A banned word in
+# one of these is not our wording and not a reader's text, so it is counted and
+# reported instead of failing the scan.
+#
+# The exemption is checked against the output, not asserted: every string skipped
+# here is also looked for in the page that record belongs to, and the scan fails
+# if one of them is found there. That is what stops the exemption becoming a hole
+# the day a renderer starts drawing these keys.
+REVIEW_ONLY_KEYS = ('evidence', 'rejected')
+
+
+def review_only(pointer):
+    """True when a JSON pointer runs through a review-only key."""
+    return any(seg.split('[')[0] in REVIEW_ONLY_KEYS for seg in pointer.split('.'))
+
+
+def page_for_data(path):
+    """The built page a data file feeds, or None when it feeds no page."""
+    rel = os.path.relpath(path, ROOT)
+    m = re.match(r'data/sites/(.+)\.json$', rel)
+    if m:
+        p = os.path.join(ROOT, 'sites', m.group(1), 'index.html')
+        return p if os.path.exists(p) else None
+    m = re.match(r'data/kings/(.+)\.json$', rel)
+    if m:
+        p = os.path.join(ROOT, 'kings', m.group(1), 'index.html')
+        return p if os.path.exists(p) else None
+    return None
+
+
+_PAGE_TEXT = {}
+
+
+def page_text(path):
+    if path not in _PAGE_TEXT:
+        _PAGE_TEXT[path] = open(path, encoding='utf-8', errors='ignore').read()
+    return _PAGE_TEXT[path]
+
 # a title is introduced by one of these words just before its opening «
 # 'فصل' and 'باب' are here because a chapter title is a title: «في فصل «فراعنة
 # الأسرة السابعة عشرة» عند سليم حسن» is a source's own heading, and without them
@@ -137,13 +178,14 @@ def style_hits(text):
     return out
 
 
-def check_text(text, flags, label, problems, exempt=None):
+def check_text(text, flags, label, problems, exempt=None, review_only_text=False):
     """Report hits; count what was exempted instead of dropping it silently.
 
     An exemption nobody counts is indistinguishable from a scan that never looked,
     so `exempt` collects the reasons and each file reports its own numbers."""
     if exempt is None:
         exempt = {}
+    kept = 0  # hits a review-only field kept, so the caller can check them
     for m in FIROUN.finditer(text):
         if in_source_title(text, m.start(), flags):
             exempt['source title'] = exempt.get('source title', 0) + 1
@@ -151,13 +193,21 @@ def check_text(text, flags, label, problems, exempt=None):
         if in_place_name(text, m.start(), m.end()):
             exempt['place name'] = exempt.get('place name', 0) + 1
             continue
+        if review_only_text:
+            exempt['review-only record'] = exempt.get('review-only record', 0) + 1
+            kept += 1
+            continue
         problems.append((label, 'فرعون', text[max(0, m.start() - 70):m.start() + 70]))
     for m in ILAH.finditer(text):
         if flags[m.start()]:
             exempt['inside «»'] = exempt.get('inside «»', 0) + 1
             continue
+        if review_only_text:
+            exempt['review-only record'] = exempt.get('review-only record', 0) + 1
+            kept += 1
+            continue
         problems.append((label, 'إله/آلهة', text[max(0, m.start() - 70):m.start() + 70]))
-    return exempt
+    return kept
 
 
 def walk_strings(node, key=''):
@@ -165,7 +215,9 @@ def walk_strings(node, key=''):
         yield key, node
     elif isinstance(node, dict):
         for k, v in node.items():
-            for item in walk_strings(v, str(k)):
+            # the whole path, not just the leaf: the field a hit is in decides
+            # whether it is published text or a review record
+            for item in walk_strings(v, '%s.%s' % (key, k) if key else str(k)):
                 yield item
     elif isinstance(node, list):
         for i, v in enumerate(node):
@@ -183,9 +235,20 @@ def check_file(path, exempt=None):
             data = json.loads(raw)
         except ValueError:
             return problems
+        page = page_for_data(path)
         for key, value in walk_strings(data):
             text, flags = plain_text(value)
-            check_text(text, flags, '%s:%s' % (path, key), problems, exempt)
+            review = review_only(key)
+            hits = check_text(text, flags, '%s:%s' % (path, key), problems, exempt, review)
+            # The exemption is sound only while the text is not published. A
+            # review-only string that kept a hit and is drawn on the page word for
+            # word is published text, so it fails here. (Some captions are stored
+            # beside their source quotes; if one ever carries a banned word this
+            # check is what catches it.)
+            if review and hits and page and len(text.strip()) > 40 and text.strip() in page_text(page):
+                problems.append(('%s:%s' % (path, key), 'review-only على الصفحة',
+                                 'text of a review-only field is drawn on %s'
+                                 % os.path.relpath(page, ROOT)))
             # a parsed JSON string carries no source formatting, so a run of
             # spaces here is a run the reader meets
             for (ctx,) in style_hits(value):

@@ -166,11 +166,24 @@ EXCEPTION_CHARS = {
     0x2665: 'black heart suit',
     0x2715: 'multiplication x, close button',
     0x2726: 'black four pointed star',
+    # A name, not our prose. Transliterating a photographer's or an author's own
+    # name to please a guard is a misattribution, so the letter stays and is
+    # allowed here, counted in the report the same way Stünkel's ü is.
+    0x0107: 'Latin small letter c with acute, in a photographer\'s and an author\'s own name',
 }
+
+# Ranges allowed for the same reason as a single character above: a credit keeps
+# the name as its owner writes it. The Cyrillic faces are not bundled, so these
+# glyphs come from the reader's device - the alternative is a misspelt credit.
+EXCEPTION_RANGES = (
+    (0x0400, 0x04FF, 'Cyrillic, in a photographer\'s own name (photo credits)'),
+)
 
 
 def _excepted(cp):
-    return cp in EXCEPTION_CHARS
+    if cp in EXCEPTION_CHARS:
+        return True
+    return any(lo <= cp <= hi for lo, hi, _ in EXCEPTION_RANGES)
 
 
 def _charname(cp):

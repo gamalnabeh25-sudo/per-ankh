@@ -224,6 +224,12 @@ def main():
             return 1
     finally:
         srv.terminate()
+        # the scratch page is not part of the tree: every guard that walks *.html
+        # would read it as a page, and a leftover one blocked a publish once
+        for scratch in ('_shot.html', '_shot_inner.html'):
+            p = os.path.join(ROOT, scratch)
+            if os.path.exists(p):
+                os.remove(p)
 
     report = {"site": a.site, "viewport": geo["iw"], "shot": a.out, "regions": regions}
     if a.measure_contrast and a.hide_title:

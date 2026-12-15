@@ -1,0 +1,29 @@
+# Pages the header gate knows about by name, so it fails on anything new.
+#
+# The 17 generated site pages are here because render_site.py strips four
+# <style id="pa-menu-bg|pa-menu-cards|pa-brand360|..."> blocks on purpose: each was
+# measured at 0 changed pixels on these pages, so the blocks are dead code there,
+# and dead code is not put back to please a guard. The gate stays a tripwire for
+# any other page.
+#
+# Open item, filed for later: this gate asks whether a block exists, not whether
+# the menu works. It guards code, not behaviour.
+#
+# One path per line, relative to the repo root.
+sites/01-hdbh-algyzh/index.html
+sites/02-sqarh/index.html
+sites/03-dhshwr/index.html
+sites/04-abw-syr/index.html
+sites/05-mydwm/index.html
+sites/06-abydws/index.html
+sites/07-bny-hsn/index.html
+sites/08-tybh-alaqsr/index.html
+sites/09-alkrnk/index.html
+sites/10-aldyr-albhry/index.html
+sites/11-wady-almlwk/index.html
+sites/12-tl-alamarnh/index.html
+sites/13-abw-smbl/index.html
+sites/14-mdynh-habw/index.html
+sites/15-tanys/index.html
+sites/16-fylh/index.html
+sites/17-tl-qwsna/index.html

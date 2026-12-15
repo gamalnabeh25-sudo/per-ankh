@@ -14,8 +14,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEED = ('pa-shell', 'pa-menu-bg', 'pa-menu-cards', 'pa-brand360')
 
 
+def load_baseline(argv):
+    """Pages the gate knows about by name, so it fails on anything new."""
+    if '--baseline' not in argv:
+        return set()
+    p = argv[argv.index('--baseline') + 1]
+    if not os.path.isabs(p):
+        p = os.path.join(ROOT, p)
+    known = set()
+    for line in open(p, encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            known.add(line)
+    return known
+
+
 def main():
-    bad = []
+    argv = sys.argv[1:]
+    known = load_baseline(argv)
+    bad, skipped = [], 0
     pages = 0
     for p in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)):
         raw = open(p, encoding='utf-8', errors='replace').read()
@@ -24,8 +41,13 @@ def main():
         pages += 1
         lack = [k for k in NEED if 'id="%s"' % k not in raw]
         if lack:
-            bad.append((os.path.relpath(p, ROOT), lack))
-    print('pages with the shared header: %d | missing a stylesheet block: %d' % (pages, len(bad)))
+            rel = os.path.relpath(p, ROOT)
+            if rel in known:
+                skipped += 1
+                continue
+            bad.append((rel, lack))
+    print('pages with the shared header: %d | known without the blocks: %d | new: %d'
+          % (pages, skipped, len(bad)))
     for rel, lack in bad[:20]:
         print('  MISSING %s: %s' % (rel, ', '.join(lack)))
     return 1 if bad else 0

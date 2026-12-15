@@ -306,7 +306,7 @@ def photo_credits(site):
     titles = {x["id"]: x["title"] for x in secs}
     rows = []
     for p in d["photos"]:
-        rows.append('<div class="cred"><span class="dot" aria-hidden="true">•</span><span class="txt">'
+        rows.append('<div class="cred"><span class="dot" aria-hidden="true">·</span><span class="txt">'
                     '<b>%s</b><span class="meta" dir="ltr"><a href="%s" rel="noopener" target="_blank">%s</a><span class="lic">%s</span></span>'
                     '</span></div>'
                     % (esc(titles.get(p["section"], p["section"])), esc(p["page"]),
@@ -360,7 +360,7 @@ def article(rec, audio=None):
             line += '<p dir="rtl">%s</p>' % esc(s["meta"])
         if s["url"]:
             host = urlsplit(s["url"]).netloc.replace("www.", "")
-            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'
+            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s →</a></p>'
                      % (esc(s["url"]), esc(s["url"]), esc(host)))
         refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")
@@ -397,7 +397,7 @@ def article(rec, audio=None):
             line += '<p dir="rtl">%s</p>' % esc(s["meta"])
         if s["url"]:
             host = urlsplit(s["url"]).netloc.replace("www.", "")
-            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s ↗</a></p>'
+            line += ('<p><a href="%s" rel="noopener" target="_blank" dir="ltr" title="%s">%s →</a></p>'
                      % (esc(s["url"]), esc(s["url"]), esc(host)))
         refs.append('<li id="r%d">[%d] %s</li>' % (s["n"], s["n"], line))
     refs.append("</ol>")

@@ -15,8 +15,9 @@ ROOT = "/tmp/pa"
 W, H = 1000, 667
 CHROME = "/usr/bin/google-chrome"
 
-def build(site, sec_id, num, out_dir):
-    html = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+def html_for(num):
+    """The card's markup on its own, so a batch can render many with one server."""
+    return """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/pa-standard.css?v=2">
 <style>
@@ -36,21 +37,19 @@ body{background:linear-gradient(180deg,#071522 0%%,#0C1F33 55%%,#10263D 100%%);
 <div class="num">%s</div>
 <div class="st">الصورة قيد الإعداد</div>
 </body></html>""" % (W, H, num)
-    src = os.path.join(ROOT, "_ph_%s.html" % sec_id)
-    open(src, "w", encoding="utf-8").write(html)
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", "8041"], cwd=ROOT,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1.2)
-    png = "/tmp/ph_%s.png" % sec_id
-    try:
-        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu",
-                        "--hide-scrollbars", "--force-device-scale-factor=1",
-                        "--window-size=%d,%d" % (W, H), "--virtual-time-budget=4000",
-                        "--screenshot=%s" % png,
-                        "http://127.0.0.1:8041/%s" % os.path.basename(src)],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    finally:
-        srv.terminate()
+
+
+def shoot(src, png):
+    """One screenshot of an already-written card page."""
+    subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu",
+                    "--hide-scrollbars", "--force-device-scale-factor=1",
+                    "--window-size=%d,%d" % (W, H), "--virtual-time-budget=4000",
+                    "--screenshot=%s" % png,
+                    "http://127.0.0.1:8041/%s" % os.path.basename(src)],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+
+
+def write_sizes(png, out_dir, sec_id):
     im = Image.open(png).convert("RGB")
     if im.size != (W, H):
         im = im.resize((W, H))
@@ -58,7 +57,23 @@ body{background:linear-gradient(180deg,#071522 0%%,#0C1F33 55%%,#10263D 100%%);
     im.save(base + ".webp", "WEBP", quality=88, method=6)
     for w in (1000, 720, 400):
         im.resize((w, round(H * w / W)), Image.LANCZOS).save("%s.%d.webp" % (base, w), "WEBP", quality=88, method=6)
-    print("placeholder banner ->", base + ".webp", im.size)
+    return im.size
+
+
+def build(site, sec_id, num, out_dir):
+    html = html_for(num)
+    src = os.path.join(ROOT, "_ph_%s.html" % sec_id)
+    open(src, "w", encoding="utf-8").write(html)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", "8041"], cwd=ROOT,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.2)
+    png = "/tmp/ph_%s.png" % sec_id
+    try:
+        shoot(src, png)
+    finally:
+        srv.terminate()
+    size = write_sizes(png, out_dir, sec_id)
+    print("placeholder banner ->", os.path.join(out_dir, sec_id) + ".webp", size)
 
 if __name__ == "__main__":
     build("01-hdbh-algyzh", sys.argv[1] if len(sys.argv) > 1 else "workers",

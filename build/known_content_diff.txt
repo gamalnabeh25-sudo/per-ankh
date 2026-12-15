@@ -1,0 +1,26 @@
+# Approved content-diff losses. One line per loss: page<TAB>token<TAB>count.
+# Nothing is approved wholesale: if a token starts going missing more often on the
+# same page, that is a new loss and the gate still fails.
+#
+# 2026-12-15 - section cards rebuilt from each page's own number and title (5839f667).
+# The direction: a section heading carries no count, because a heading that says
+# "three images" is wrong the moment a fourth is added. Both entries below are
+# section headings only; no body text is approved anywhere.
+#
+# kings/034-mrn-ra-alawl/index.html - section s1 (span.pa-sec-t)
+#   old heading: من هو؟ ثلاث صيغ للاسم
+#   new heading: صيغ اسمه
+#   why: heading rewritten as a short noun phrase, and the count ثلاث removed with it.
+kings/034-mrn-ra-alawl/index.html	صيغ	1
+kings/034-mrn-ra-alawl/index.html	1من	1
+kings/034-mrn-ra-alawl/index.html	هو	1
+kings/034-mrn-ra-alawl/index.html	ثلاث	1
+kings/034-mrn-ra-alawl/index.html	للاسم	1
+#
+# kings/065-smnkh-ka-ra/index.html - section s4 (span.pa-sec-t)
+#   old heading: ثلاث صور      (with the section number 4 in front of it)
+#   new heading: صور الموقف    (same number in front)
+#   why: the count ثلاث removed from the heading, and the heading now names what
+#        the section is about instead of counting its pictures.
+kings/065-smnkh-ka-ra/index.html	4ثلاث	1
+kings/065-smnkh-ka-ra/index.html	صور	1

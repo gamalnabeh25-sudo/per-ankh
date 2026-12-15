@@ -71,5 +71,11 @@
   "highlights",
   "importance"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "s1",
+   "file": "File:Meidoum pyramide 001.jpg",
+   "reason_ar": "الملف مش موجود على كومنز بالاسم ده (الطلب رجع «missing»)."
+  }
+ ]
 }

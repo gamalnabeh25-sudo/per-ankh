@@ -232,5 +232,51 @@
   "highlights",
   "importance"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "site",
+   "file": "File:BeniHassan001.jpg",
+   "reason_ar": "سلم الصعود على الجبل، ومفيش مقبرة في الكادر خالص."
+  },
+  {
+   "section": "site",
+   "file": "File:Beni Hassan 02.jpg",
+   "reason_ar": "طلعت قبة مبنى في القرية عند مطلع الجبانة، مش مقبرة ولا منظر موقع. وصف كومنز «Gebäude am Aufgang» كان صح، والعين هي اللي مسكتها."
+  },
+  {
+   "section": "amenemhat",
+   "file": "File:Beni Hassan 12.jpg",
+   "reason_ar": "نسخة قريبة جدًا من Beni Hassan 11؛ واحدة بس عشان مفيش صورتين متشابهتين على صفحة."
+  },
+  {
+   "section": "amenemhat",
+   "file": "File:Beni Hassan 24.jpg",
+   "reason_ar": "لوحة الباب جوّاها مقروءة «KHNEMHOTPE II» — يعني المقبرة BH3 مش مقبرة أمنمحات."
+  },
+  {
+   "section": "khnumhotep",
+   "file": "File:Beni Hassan 21.jpg",
+   "reason_ar": "من سلسلة BH3 نفسها؛ اتستخدم BeniHassan005 بدالها عشان الواجهة تبان من بعيد."
+  },
+  {
+   "section": "walls",
+   "file": "File:Beny-Hasan tombs 8.jpg",
+   "reason_ar": "جدار من جوه مقبرة مش معروف أي واحدة، مش صف فتحات ولا منظر بيفسّر القسم."
+  },
+  {
+   "section": "walls",
+   "file": "File:Beny-Hasan tombs 9.jpg",
+   "reason_ar": "صفوف مناظر حياة يومية من جوه، والمقبرة مش محددة."
+  },
+  {
+   "section": "private-tombs",
+   "file": "File:BenyHasan tombs.jpg",
+   "reason_ar": "مشهد صيد وسمك، مش صف فتحات المقابر."
+  },
+  {
+   "section": "private-tombs",
+   "file": "File:Beny-Hasan tombs 3.jpg",
+   "reason_ar": "مشهد صيد في الأحراج من جوه مقبرة، مش الجبانة."
+  }
+ ]
 }

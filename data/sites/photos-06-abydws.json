@@ -1,11 +1,43 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "06-abydws",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Abydos Necropolis Excavation.jpg",
+   "author": "isawnyu",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Abydos_Necropolis_Excavation.jpg",
+   "src": "/sites/06-abydws/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/06-abydws/banners/src/s1.jpg",
+   "marker_ar": "حفريات أم القعاب: صفوف خنادق مستطيلة محفورة في الرمل، ووراها صف طويل من سلال القش فيها اللي اتلقط من الحفر. ده موقع مقابر الملوك اللي إمرى حفر فيه. اتقص الكابل اللي فوق وعمود السلك اللي تحت يمين.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Abydos Necropolis Excavation.jpg",
+    "source_size": [
+     3296,
+     2472
+    ],
+    "box": [
+     0,
+     200,
+     2899,
+     2134
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
   "s2",
   "s3"
  ],

@@ -1,12 +1,44 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "13-abw-smbl",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Abu Simbel Temple 2022.jpg",
+   "author": "Yasser.mahmoud",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Abu_Simbel_Temple_2022.jpg",
+   "src": "/sites/13-abw-smbl/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/abusimbel-great-13.webp",
+   "marker_ar": "واجهة المعبد الكبير كاملة محفورة في الكتلة الصخرية بأربعة تماثيل لرمسيس، والسما والرمل حوالين الموقع",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "abusimbel-great-13",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s1",
   "s2",
   "s3"
  ],

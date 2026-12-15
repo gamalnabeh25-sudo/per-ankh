@@ -1,18 +1,112 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "09-alkrnk",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:The vastness of ancient Egyptian pillars.jpg",
+   "author": "Sandy Gamal",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_vastness_of_ancient_Egyptian_pillars.jpg",
+   "src": "/sites/09-alkrnk/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/amun-15.webp",
+   "marker_ar": "أعمدة الكرنك من الأرض والسما وراها؛ منظر عام بيقول إن الموقع مجموعة معابد وأعمدة مش مبنى واحد",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "amun-15",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s6",
+   "title": "File:Pillars of Great Hypostyle Hall in Karnak Luxor Egypt.JPG",
+   "author": "MusikAnimal",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pillars_of_Great_Hypostyle_Hall_in_Karnak_Luxor_Egypt.JPG",
+   "src": "/sites/09-alkrnk/banners/s6.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/amun-09.webp",
+   "marker_ar": "صفوف أعمدة قاعة الأعمدة الكبرى بنقوشها الغاطسة، والنخلة باينة من الفتحة؛ الأعمدة هي الموضوع",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "amun-09",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s7",
+   "title": "File:Luxor Karnak-Tempel 2016-03-21 Große Säulenhalle 06.jpg",
+   "author": "Djehouty",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Luxor_Karnak-Tempel_2016-03-21_Gro%C3%9Fe_S%C3%A4ulenhalle_06.jpg",
+   "src": "/sites/09-alkrnk/banners/s7.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/amun-18.webp",
+   "marker_ar": "سقف ملوّن وأعتاب بنقوش وخراطيش ملوّنة فوق الأعمدة؛ دي اللي بتوضّح النصوص والمناظر",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "amun-18",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s1",
   "s2",
   "s3",
   "s4",
-  "s5",
-  "s6",
-  "s7"
+  "s5"
  ],
  "rejected": []
 }

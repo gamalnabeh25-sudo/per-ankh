@@ -1,12 +1,44 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "11-wady-almlwk",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:Tumba de Tutankamón, Valle de las Reyes, Luxor, Egipto, 2022-04-03, DD 74.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tumba_de_Tutankam%C3%B3n,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_74.jpg",
+   "src": "/sites/11-wady-almlwk/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "assets/gallery/img/kv62-02.webp",
+   "marker_ar": "تابوت توت عنخ آمون الحجري في حجرة الدفن، وجدرانها الملوّنة وراه؛ الصورة عن اللي اتدفن جوّه المقبرة",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "kv62-02",
+    "source_size": [
+     1600,
+     1067
+    ],
+    "box": [
+     0,
+     0,
+     1599,
+     1067
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s1",
   "s2",
   "s3"
  ],

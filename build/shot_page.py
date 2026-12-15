@@ -85,8 +85,13 @@ var e=document.createElement("div");e.className="sc";e.style.display="none";e.te
 document.body.appendChild(e);},1500);});</script>"""
 
 
-def build_html(site, open_secs, hide_title, mobile_width=None, frame_h=5000):
-    s = open("%s/sites/%s/index.html" % (ROOT, site), encoding="utf-8").read()
+def build_html(site, open_secs, hide_title, mobile_width=None, frame_h=5000, do_inline=True):
+    # a site id means sites/<id>/index.html; anything ending in .html is a path from the
+    # repo root, so an index page that is not a site (kings/) can be shot the same way
+    if site.endswith(".html"):
+        s = open(os.path.join(ROOT, site), encoding="utf-8").read()
+    else:
+        s = open("%s/sites/%s/index.html" % (ROOT, site), encoding="utf-8").read()
     s = s.replace('loading="lazy"', 'loading="eager"')
     for sec in open_secs:
         s = s.replace('<details class="acc pa-sec" id="%s">' % sec,
@@ -96,7 +101,8 @@ def build_html(site, open_secs, hide_title, mobile_width=None, frame_h=5000):
         # contrast pass measures the whole page instead of one section per run
         sel = ",".join("#%s .pa-sec-t" % t for t in hide_title.split(",") if t)
         s = s.replace("</head>", "<style>%s{visibility:hidden!important}</style></head>" % sel)
-    s = inline(s)
+    if do_inline:
+        s = inline(s)
     if mobile_width:
         open("%s/_shot_inner.html" % ROOT, "w", encoding="utf-8").write(s)
         return ('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;'
@@ -167,10 +173,12 @@ def main():
     ap.add_argument("--min-mean", type=float, default=55.0, help="unused; kept so old calls still parse")
     ap.add_argument("--min-colours", type=int, default=120, help="distinct colours a painted banner holds")
     ap.add_argument("--min-std", type=float, default=12.0)
+    ap.add_argument("--no-inline", dest="inline_assets", action="store_false",
+                    help="serve assets instead of inlining them; for a page with a hundred images")
     a = ap.parse_args()
 
     opens = tuple(x for x in a.open.split(",") if x)
-    html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None, a.height)
+    html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None, a.height, a.inline_assets)
     html = html.replace("</body>", PROBE + "</body>")
     open("%s/_shot.html" % ROOT, "w", encoding="utf-8").write(html)
     win_w = max(500, a.mobile) if framed else a.width

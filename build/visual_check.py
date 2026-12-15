@@ -92,7 +92,25 @@ def stable_shot(port, path, width, height, out):
     unstable capture to a baseline reports a change that did not happen, so the
     capture is taken twice and only accepted when the pair matches.
     """
-    return shoot(port, path, width, height, out)
+    # Two captures, accepted only when they agree. Even with a settled page the
+    # odd capture came out different (kings/073 at 390 changed between two
+    # refreshes of the same tree), and comparing an unstable capture to a
+    # baseline reports a change that did not happen. A page that cannot produce
+    # two matching captures fails as unstable instead of being compared.
+    a = out + '.a.png'
+    b = out + '.b.png'
+    for attempt in range(2):
+        if not shoot(port, path, width, height, a):
+            continue
+        if not shoot(port, path, width, height, b):
+            continue
+        if identical(a, b):
+            os.replace(b, out)
+            if os.path.exists(a):
+                os.remove(a)
+            return True
+        print('  unstable capture %s %dx%d (attempt %d)' % (path, width, height, attempt + 1))
+    return False
 
 
 def compare(a_path, b_path):
@@ -111,13 +129,22 @@ def compare(a_path, b_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--update', action='store_true')
+    ap.add_argument('--reason', help='why the baselines are being refreshed; required with --update')
     ap.add_argument('--out', default='/tmp/visual-out')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.update and not a.reason:
+        # Refreshing the baselines is the one move that can make this gate green
+        # without anyone looking at the page. The reason is written into the
+        # record next to the images, so a refresh is a decision with a date and
+        # a sentence, not a habit.
+        print('--update needs --reason "what changed and why it is intended"')
+        return 2
     if a.update:
         os.makedirs(BASELINE, exist_ok=True)
     httpd = serve()
     port = httpd.server_address[1]
+    changed = []
     failures = 0
     compared = 0
     try:
@@ -130,8 +157,12 @@ def main():
                     continue
                 base = os.path.join(BASELINE, name)
                 if a.update:
+                    before = open(base, 'rb').read() if os.path.exists(base) else b''
                     Image.open(fresh).save(base)
-                    print('baseline %-28s %dx%d' % (name, width, height))
+                    if open(base, 'rb').read() != before:
+                        changed.append(name)
+                    print('baseline %-28s %dx%d%s' % (name, width, height,
+                          '' if before else '  (new)'))
                     continue
                 if not os.path.exists(base):
                     print('NO BASELINE %s - run --update' % name)
@@ -151,7 +182,19 @@ def main():
     finally:
         httpd.shutdown()
     if a.update:
-        print('baselines written to %s' % os.path.relpath(BASELINE, ROOT))
+        sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
+                             capture_output=True, text=True).stdout.strip() or 'unknown'
+        record = os.path.join(BASELINE, 'README.md')
+        entry = ['## %s  base %s' % (time.strftime('%Y-%m-%d %H:%M'), sha),
+                 '',
+                 a.reason,
+                 '',
+                 'refreshed: %s' % (', '.join(sorted(changed)) if changed else 'none changed'),
+                 '']
+        old = open(record, encoding='utf-8').read() if os.path.exists(record) else \
+            '# Visual baselines\n\nEvery refresh says what changed and why. A baseline\nrefreshed to make a failing check green is a gate on paper.\n\n'
+        open(record, 'w', encoding='utf-8').write(old + '\n'.join(entry) + '\n')
+        print('baselines written to %s (%d changed)' % (os.path.relpath(BASELINE, ROOT), len(changed)))
         return 0
     print('visual: %d screenshots compared, %d failed' % (compared, failures))
     return 1 if failures else 0

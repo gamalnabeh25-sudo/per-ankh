@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Screenshot a site page — and refuse to hand back a shot that proves nothing.
+
+Why this exists: a headless Chrome capture can fire before a banner image is
+decoded, so the PNG comes back with a dark rectangle where the photo should be.
+Three separate reviews today measured such a shot before anyone noticed. The
+guard here is not a nicer screenshot; it is a hard gate that fails loudly.
+
+What it guarantees before a file is written:
+  1. every <img> the page shows reports complete && naturalWidth>0;
+  2. every banner region in the PNG has real pixel detail (mean and spread),
+     so an unpainted image cannot pass as a dark banner;
+  3. if the gate still fails after N attempts the process exits non-zero and
+     writes no file, because a missing shot is safer than an empty one.
+
+    python3 build/shot_page.py 09-alkrnk --width 1440 --open s1,s6,s7 --out /tmp/k.png
+    python3 build/shot_page.py 03-dhshwr --mobile 390 --open s1 --out /tmp/m.png
+    python3 build/shot_page.py 03-dhshwr --width 1440 --open s1 --hide-title s1 \
+        --measure-contrast --out /tmp/hidden.png
+
+Two fixes make the gate reachable: images are inlined as data URIs (no network
+race) and decoding="async" becomes decoding="sync" in the temp copy, so the
+decode is done at layout instead of whenever the compositor asks for it.
+"""
+import argparse
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MIME = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+INK = (255, 243, 208)          # the banner title colour in pa-standard.css
+
+
+def data_uri(path):
+    p = os.path.join(ROOT, path.lstrip("/"))
+    if not os.path.exists(p):
+        return None
+    return "data:%s;base64,%s" % (MIME.get(os.path.splitext(p)[1].lower(), "application/octet-stream"),
+                                  base64.b64encode(open(p, "rb").read()).decode())
+
+
+def inline(html):
+    def srcset(m):
+        out = []
+        for cand in m.group(1).split(","):
+            parts = cand.strip().split()
+            if not parts:
+                continue
+            u = data_uri(parts[0])
+            if u:
+                out.append(u + (" " + parts[1] if len(parts) > 1 else ""))
+        return 'srcset="%s"' % ", ".join(out) if out else m.group(0)
+    html = re.sub(r'srcset="([^"]+)"', srcset, html)
+    html = re.sub(r'src="(/[^"]+\.(?:webp|jpg|jpeg|png))"',
+                  lambda m: 'src="%s"' % (data_uri(m.group(1)) or m.group(1)), html)
+    return html.replace('decoding="async"', 'decoding="sync"')
+
+
+PROBE = """<script>window.addEventListener("load",function(){setTimeout(function(){
+var D=document,W=window,F=document.querySelector("iframe");
+if(F){try{D=F.contentDocument;W=F.contentWindow;}catch(e){}}
+var o={iw:W.innerWidth,imgs:[]};
+D.querySelectorAll("img").forEach(function(im){
+  var cs=(im.currentSrc||im.src||"");
+  if(!cs||cs.indexOf("data:,")===0) return;   /* placeholder the page's own JS fills */
+  var r=im.getBoundingClientRect();
+  o.imgs.push({src:cs.slice(0,40),complete:im.complete,nw:im.naturalWidth,
+               top:Math.round(r.top+W.scrollY),h:Math.round(r.height)});
+});
+D.querySelectorAll("details.acc.pa-sec").forEach(function(d){
+  var im=d.querySelector("img.bnr"); if(!im) return;
+  var t=d.querySelector(".pa-sec-t");
+  var R=function(e){if(!e)return null;var r=e.getBoundingClientRect();
+    return {t:Math.round(r.top+W.scrollY),b:Math.round(r.bottom+W.scrollY),
+            h:Math.round(r.height),l:Math.round(r.left),w:Math.round(r.width)}};
+  o[d.id]={img:R(im),title:R(t),font:t?getComputedStyle(t).fontSize:null,
+           scrim:getComputedStyle(d.querySelector("summary"),"::after").height};
+});
+var e=document.createElement("div");e.className="sc";e.textContent=JSON.stringify(o);
+document.body.appendChild(e);},1500);});</script>"""
+
+
+def build_html(site, open_secs, hide_title, mobile_width=None):
+    s = open("%s/sites/%s/index.html" % (ROOT, site), encoding="utf-8").read()
+    s = s.replace('loading="lazy"', 'loading="eager"')
+    for sec in open_secs:
+        s = s.replace('<details class="acc pa-sec" id="%s">' % sec,
+                      '<details class="acc pa-sec" id="%s" open>' % sec)
+    if hide_title:
+        s = s.replace("</head>", "<style>#%s .pa-sec-t{visibility:hidden!important}</style></head>" % hide_title)
+    s = inline(s)
+    if mobile_width:
+        open("%s/_shot_inner.html" % ROOT, "w", encoding="utf-8").write(s)
+        return ('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;'
+                'background:#071321}iframe{border:0;display:block;width:%dpx;height:5000px}</style></head>'
+                '<body><iframe src="/_shot_inner.html"></iframe></body></html>' % mobile_width), True
+    return s, False
+
+
+def chrome(url, width, height, out=None, budget=20000, dom=False):
+    cmd = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+           "--force-device-scale-factor=1", "--window-size=%d,%d" % (width, height),
+           "--run-all-compositor-stages-before-draw", "--virtual-time-budget=%d" % budget]
+    if dom:
+        cmd += ["--dump-dom", url]
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=120).stdout
+    cmd += ["--screenshot=%s" % out, url]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    return None
+
+
+def region_stats(png, rect):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(png).convert("L"), dtype=float)
+    if rect["b"] > a.shape[0] or rect["t"] < 0:
+        return None
+    reg = a[rect["t"]:rect["b"], rect["l"]:rect["l"] + rect["w"]]
+    return (round(float(reg.mean()), 1), round(float(reg.std()), 1)) if reg.size else None
+
+
+def contrast(png, rect):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(png).convert("RGB"), dtype=float)
+    box = a[rect["t"]:rect["b"], rect["l"]:rect["l"] + rect["w"]]
+
+    def lum(c):
+        c = c / 255.0
+        c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+
+    L, f = lum(box), lum(np.array(INK, dtype=float))
+    return round(float((max(f, L.max()) + 0.05) / (min(f, L.min()) + 0.05)), 2)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("site")
+    ap.add_argument("--width", type=int, default=1440)
+    ap.add_argument("--height", type=int, default=4200)
+    ap.add_argument("--mobile", type=int, default=0, help="render at this true CSS width in an iframe")
+    ap.add_argument("--open", default="")
+    ap.add_argument("--hide-title", default="")
+    ap.add_argument("--measure-contrast", action="store_true")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--attempts", type=int, default=6)
+    ap.add_argument("--min-mean", type=float, default=55.0)
+    ap.add_argument("--min-std", type=float, default=12.0)
+    a = ap.parse_args()
+
+    opens = tuple(x for x in a.open.split(",") if x)
+    html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None)
+    html = html.replace("</body>", PROBE + "</body>")
+    open("%s/_shot.html" % ROOT, "w", encoding="utf-8").write(html)
+    win_w = max(500, a.mobile) if framed else a.width
+    url = "http://127.0.0.1:%d/_shot.html" % a.port if hasattr(a, "port") else None
+
+    srv = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "serve_shot.py"),
+                            ROOT, "8399"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.2)
+    url = "http://127.0.0.1:8399/_shot.html"
+    try:
+        geo = None
+        for attempt in range(a.attempts):
+            chrome(url, win_w, a.height, out=a.out, budget=15000 + attempt * 6000)
+            dom = chrome(url, win_w, a.height, dom=True, budget=15000 + attempt * 6000)
+            m = re.search(r'<div class="sc">(.*?)</div>', dom, re.S)
+            if not m:
+                continue
+            geo = json.loads(m.group(1))
+            bad = [i for i in geo["imgs"] if not (i["complete"] and i["nw"] > 0)]
+            regions = {}
+            for sec in opens or [k for k in geo if k not in ("iw", "imgs")]:
+                if sec in geo:
+                    st = region_stats(a.out, geo[sec]["img"])
+                    if st:
+                        regions[sec] = st
+            weak = [s for s, (mean, std) in regions.items() if mean < a.min_mean or std < a.min_std]
+            if not bad and not weak:
+                break
+            print("attempt %d: undecoded=%d flat_regions=%s" % (attempt + 1, len(bad), weak), file=sys.stderr)
+        else:
+            os.path.exists(a.out) and os.remove(a.out)
+            print("FAILED: no shot written. undecoded images=%s flat=%s" %
+                  ([i["src"] for i in bad], weak), file=sys.stderr)
+            return 1
+    finally:
+        srv.terminate()
+
+    report = {"site": a.site, "viewport": geo["iw"], "shot": a.out, "regions": regions}
+    if a.measure_contrast and a.hide_title:
+        report["contrast_on_title"] = {s: contrast(a.out, geo[s]["title"])
+                                       for s in regions if geo[s].get("title")}
+    print(json.dumps(report, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

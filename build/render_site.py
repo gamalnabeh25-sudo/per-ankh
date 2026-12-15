@@ -334,10 +334,15 @@ def article(rec, audio=None):
     sources = rec["sources"]
     out = ['<article>']
     hero = rec["hero"]
+    # a section with no picture must not print an <img> at all: an empty src resolves to
+    # the document, so the element points at nothing and every page-measuring tool reads
+    # it as an undecoded image
+    _himg = (hero.get("img") or "").strip()
+    _art = ('<div class="pa-hero-art"><img src="%s" alt="%s" width="1600" height="900" fetchpriority="high" decoding="async"></div>'
+            % (esc(_himg), esc(hero["alt"]))) if _himg else ""
     out.append('<header class="pa-hero"><div class="pa-hero-txt">'
-               '<p class="pa-eyebrow">%s</p><h1>%s</h1><p class="pa-lede">%s</p></div>'
-               '<div class="pa-hero-art"><img src="%s" alt="%s" width="1600" height="900" fetchpriority="high" decoding="async"></div></header>'
-               % (esc(rec["title_en"]), esc(rec["title_ar"]), esc(rec["sub"]), esc(hero["img"]), esc(hero["alt"])))
+               '<p class="pa-eyebrow">%s</p><h1>%s</h1><p class="pa-lede">%s</p></div>%s</header>'
+               % (esc(rec["title_en"]), esc(rec["title_ar"]), esc(rec["sub"]), _art))
     out.append('<ul class="pa-stats">')
     for f in rec["facts"]:
         out.append('<li><b>%s</b><span>%s</span></li>' % (esc(f["k"]), esc(f["v"])))
@@ -366,10 +371,15 @@ def article(rec, audio=None):
     sources = rec["sources"]
     out = ['<article>']
     hero = rec["hero"]
+    # a section with no picture must not print an <img> at all: an empty src resolves to
+    # the document, so the element points at nothing and every page-measuring tool reads
+    # it as an undecoded image
+    _himg = (hero.get("img") or "").strip()
+    _art = ('<div class="pa-hero-art"><img src="%s" alt="%s" width="1600" height="900" fetchpriority="high" decoding="async"></div>'
+            % (esc(_himg), esc(hero["alt"]))) if _himg else ""
     out.append('<header class="pa-hero"><div class="pa-hero-txt">'
-               '<p class="pa-eyebrow">%s</p><h1>%s</h1><p class="pa-lede">%s</p></div>'
-               '<div class="pa-hero-art"><img src="%s" alt="%s" width="1600" height="900" fetchpriority="high" decoding="async"></div></header>'
-               % (esc(rec["title_en"]), esc(rec["title_ar"]), esc(rec["sub"]), esc(hero["img"]), esc(hero["alt"])))
+               '<p class="pa-eyebrow">%s</p><h1>%s</h1><p class="pa-lede">%s</p></div>%s</header>'
+               % (esc(rec["title_en"]), esc(rec["title_ar"]), esc(rec["sub"]), _art))
     out.append('<ul class="pa-stats">')
     for f in rec["facts"]:
         out.append('<li><b>%s</b><span>%s</span></li>' % (esc(f["k"]), esc(f["v"])))

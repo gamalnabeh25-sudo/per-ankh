@@ -311,12 +311,43 @@
     "statue_ar": "التمثال نفسه زي ما هو، بس التشبّع زاد ١.٣× — من غير تفتيح",
     "source_sha1_note": "الملف المعروض متولّد من الأصل بأمر موثّق في build/SITE-PAGES.md"
    }
+  },
+  {
+   "section": "plateau",
+   "title": "File:Great Pyramids Giza 04.jpg",
+   "author": "Ad Meskens",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Pyramids_Giza_04.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/plateau.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/plateau.jpg",
+   "marker_ar": "الهضبة من الغرب: الأهرامات الثلاثة في كادر واحد — خوفو يسارًا، خفرع في الوسط وبقايا الكساء الأملس ظاهرة على قمته، منكاورع يمينًا، والمدينة في الخلف. مفيش ناس في المقدمة ولا كتابة محروقة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Great Pyramids Giza 04.jpg",
+    "source_size": [
+     3648,
+     2736
+    ],
+    "box": [
+     1,
+     120,
+     3647,
+     2552
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "plateau",
   "private-tombs",
   "tomb-bebib",
   "tomb-g7510",

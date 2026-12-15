@@ -175,7 +175,22 @@ def main():
     ap.add_argument("--min-std", type=float, default=12.0)
     ap.add_argument("--no-inline", dest="inline_assets", action="store_false",
                     help="serve assets instead of inlining them; for a page with a hundred images")
+    ap.add_argument("--allow-standalone", action="store_true",
+                    help="shoot a page that is not part of the site (a review page, a fixture); "
+                         "such a shot says nothing about a site page")
     a = ap.parse_args()
+    # A shot is evidence about a page only when the page is the real one. A block lifted
+    # out of its page loses what the page carries beside it: the photo-credit styling is a
+    # <style> block in the body, scoped to #photo-credits, so an extracted <div class="cred">
+    # comes back with b and .meta inline and the rows glued together - a defect that was
+    # reported against the page and was not there. Shoot the page, or say --allow-standalone.
+    if a.site.endswith(".html") and not a.allow_standalone:
+        rel = os.path.relpath(os.path.join(ROOT, a.site), ROOT)
+        if not rel.startswith(("sites" + os.sep, "kings" + os.sep)):
+            print("REFUSED: %s is not a site page, so a shot of it proves nothing about one.\n"
+                  "  A page carries its own styling in the body; a piece lifted out of it does not.\n"
+                  "  Shoot sites/<id>/index.html, or pass --allow-standalone." % rel, file=sys.stderr)
+            return 2
 
     opens = tuple(x for x in a.open.split(",") if x)
     html, framed = build_html(a.site, opens, a.hide_title, a.mobile or None, a.height, a.inline_assets)

@@ -65,7 +65,6 @@
 [DEBT] 051-swbk-nfrw | s4 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 051-swbk-nfrw | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 051-swbk-nfrw | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[HELD] 053-sqnn-ra-taw | s4 | added: 2026-12-16 | reason: clip withheld by the audio side, no file to key to yet
 [HELD] 053-sqnn-ra-taw | s6 | added: 2026-12-16 | reason: clip withheld by the audio side, no file to key to yet
 [DEBT] 056-amnhtb-alawl | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 056-amnhtb-alawl | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S

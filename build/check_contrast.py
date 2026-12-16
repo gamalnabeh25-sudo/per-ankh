@@ -53,6 +53,23 @@ function measure(doc){
   for(var i=0;i<det.length;i++){ if(!det[i].open){det[i].open=true;revealed++;} }
   // A lightbox is a page a visitor opens, and the close button lives inside it: 167 of them
   // across the site were skipped by a blanket `closest('dialog')` and the gate read clean.
+  // A collapsed panel is a page the visitor opens: an accordion body, a tab, a details, a
+  // dialog. Measuring it while it is display:none measures a state nobody is looking at.
+  var openable=doc.querySelectorAll('details,.acc>.body,[role="tabpanel"],[aria-expanded],[hidden],dialog,.tab-pane,.pane');
+  for(var i=0;i<openable.length;i++){
+    var el=openable[i];
+    if(el.tagName==='DETAILS'){ el.open=true; }
+    if(el.hasAttribute&&el.hasAttribute('aria-expanded')){ el.setAttribute('aria-expanded','true'); }
+    if(el.hasAttribute&&el.hasAttribute('hidden')){ el.removeAttribute('hidden'); }
+    if(win.getComputedStyle(el).display==='none'){ el.style.display='block'; }
+    revealed++;
+  }
+  // And the reveal is pinned to the state it ends on, because the start of an animation is
+  // not a state the visitor reads.
+  var every=doc.querySelectorAll('body *');
+  for(var i=0;i<every.length;i++){
+    if(parseFloat(win.getComputedStyle(every[i]).opacity)===0){ every[i].style.opacity='1'; revealed++; }
+  }
   var dlgs=doc.querySelectorAll('dialog');
   for(var i=0;i<dlgs.length;i++){
     if(!dlgs[i].open){ dlgs[i].setAttribute('open',''); }
@@ -132,7 +149,7 @@ function measure(doc){
       if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
     return op;}
   var out=[],seen=0,unmeasured=0;
-  var WHY={norect:0,hidden_parent:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
+  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
   var els=doc.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
     var e=els[i];
@@ -147,7 +164,13 @@ function measure(doc){
       unmeasured++;
       var p2=e.parentElement, inHidden=false;
       while(p2&&p2.nodeType===1){ if(win.getComputedStyle(p2).display==='none'){inHidden=true;break;} p2=p2.parentElement; }
-      if(inHidden) WHY.hidden_parent++; else WHY.norect++;
+      if(inHidden){
+        WHY.hidden_parent++;
+        var pr=e.parentElement, resp=false;
+        while(pr&&pr.nodeType===1){ var cl=String(pr.getAttribute('class')||'');
+          if(/\bpa-cm\b|\bpa-cp\b|\bpa-cw\b|\bm-only\b|\bd-only\b/.test(cl)){resp=true;break;} pr=pr.parentElement; }
+        if(resp) WHY.responsive_other_width++; else WHY.collapsed_panel++;
+      } else WHY.norect++;
       continue;
     }
     var op=opChain(e), assumed=0;

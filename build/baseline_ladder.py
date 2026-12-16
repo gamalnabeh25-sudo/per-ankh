@@ -7,14 +7,24 @@ check_contrast:
 
     [POLICY] <key part 1> | <key part 2>
     [DEBT]   <key part 1> | <key part 2> | owner: <id> | by: YYYY-MM-DD | note: <text>
+    [HELD]   <key part 1> | <key part 2> | added: YYYY-MM-DD | reason: <text>
+
+A HELD line is a defect that cannot be fixed yet for a reason outside this tree - a clip the
+audio side has not delivered, a decision waiting on someone. It carries the date it was held,
+and it expires after HELD_DAYS days on its own, because a temporary reason that never expires
+is an exemption with better manners. Past that date the line is dropped, the defect counts as
+new, and the gate fails: fix it, or delete the line and let it fail honestly.
 
 One line covers one occurrence, so two identical defects need two lines. A line past its
 date is BASELINE EXPIRED and dropped, so the defect counts as new and the gate fails. A
 line with no owner or by is BASELINE UNOWNED, and with --strict-baseline it is dropped too.
 """
+import datetime
 import os
 import re
 import time
+
+HELD_DAYS = 7
 
 
 def load(path, strict):
@@ -27,7 +37,7 @@ def load(path, strict):
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        m = re.match(r'\[(POLICY|DEBT)\]\s+(.+)$', line)
+        m = re.match(r'\[(POLICY|DEBT|HELD)\]\s+(.+)$', line)
         if not m:
             print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
             continue
@@ -37,7 +47,28 @@ def load(path, strict):
             print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
             continue
         key = (parts[0], parts[1])
-        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
+        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by|added|reason)\s*:\s*([^|]+)', rest))
+        if kind == 'HELD':
+            added = fields.get('added', '')
+            if not added:
+                print('BASELINE HELD WITHOUT A DATE %-22s %-28s' % (key[0], key[1][:28]))
+                if strict:
+                    continue
+            else:
+                try:
+                    held_on = datetime.date.fromisoformat(added)
+                except ValueError:
+                    print('BASELINE HELD UNREADABLE DATE %-18s %-28s added: %s' % (key[0], key[1][:28], added))
+                    if strict:
+                        continue
+                    held_on = None
+                if held_on and (datetime.date.today() - held_on).days > HELD_DAYS:
+                    print('BASELINE HELD EXPIRED %-22s %-28s added: %s  %d days'
+                          % (key[0], key[1][:28], added, (datetime.date.today() - held_on).days))
+                    expired.append(key)
+                    continue
+            known.append(key)
+            continue
         if kind == 'DEBT':
             by, owner = fields.get('by', ''), fields.get('owner', '')
             if by and by < today:

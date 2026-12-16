@@ -1,13 +1,82 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "12-tl-alamarnh",
- "photos": [],
+ "photos": [
+  {
+   "section": "s3",
+   "title": "File:Amarna boundary stela U 01.JPG",
+   "author": "Einsamer Schütze",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amarna_boundary_stela_U_01.JPG",
+   "src": "/sites/12-tl-alamarnh/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/12-tl-alamarnh/banners/src/s3.jpg",
+   "marker_ar": "لوحة الحدود المنقورة في الجرف بتل العمارنة: مستطيل غاطس في الصخر، والشكلان الملكيان في أعلاه، وتحتهما صفوف هيروغليفية. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Amarna boundary stela U 01.JPG",
+    "source_size": [
+     2304,
+     3456
+    ],
+    "box": [
+     1,
+     200,
+     2303,
+     1736
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s2",
+   "title": "File:Amarna North Palace 01.JPG",
+   "author": "Einsamer Schütze",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amarna_North_Palace_01.JPG",
+   "src": "/sites/12-tl-alamarnh/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/12-tl-alamarnh/banners/src/s2.jpg",
+   "marker_ar": "أساسات من الطوب اللبن وقواعد أعمدة حجرية مستديرة في القصر الشمالي بتل العمارنة، والنخيل وجرف الصحراء في الخلفية، وأعمدة خشب رفيعة من علامات الحفر. مفيش حد في الكادر: كان فيه واحد واقف عند بالات القش على الشمال فقصّيته برّه.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Amarna North Palace 01.JPG",
+    "source_size": [
+     3456,
+     2304
+    ],
+    "box": [
+     900,
+     215,
+     3456,
+     1919
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
-  "s2",
-  "s3"
+  "s1"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "s2",
+   "file": "File:Amarna boundary stela U 02.JPG",
+   "reason_ar": "نقش قريب على لوحة الحدود من غير ما يبان إنه لوحة — يصلح تفصيلة، مش بانر لسطر عن تخطيط المدينة."
+  }
+ ]
 }

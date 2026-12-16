@@ -1,13 +1,118 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "14-mdynh-habw",
- "photos": [],
+ "photos": [
+  {
+   "section": "s1",
+   "title": "File:27392- First Pylon smiting, Mortuary temple of Ramesses III, Medinet Habu.jpg",
+   "author": "Panegyrics of Granovetter",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:27392-_First_Pylon_smiting,_Mortuary_temple_of_Ramesses_III,_Medinet_Habu.jpg",
+   "src": "/sites/14-mdynh-habw/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/14-mdynh-habw/banners/src/s1.jpg",
+   "marker_ar": "نقش بارز على واجهة الصرح الأول بمعبد مدينة هابو: الملك ماسك أسيرًا من شعره ورافع ذراعه عليه، وتحته صفّ الرؤوس والكفوف المقطوعة، وحواليه أعمدة النقش. مفيش زوار ولا كتابة مطبوعة في الكادر.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:27392- First Pylon smiting, Mortuary temple of Ramesses III, Medinet Habu.jpg",
+    "source_size": [
+     3840,
+     2560
+    ],
+    "box": [
+     420,
+     233,
+     2881,
+     1874
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s3",
+   "title": "File:Medinet Habu 8.jpg",
+   "author": "Leon petrosyan",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Medinet_Habu_8.jpg",
+   "src": "/sites/14-mdynh-habw/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/14-mdynh-habw/banners/src/s3.jpg",
+   "marker_ar": "فناء داخلي في المعبد: حيطة منقوشة عليها شكلان ملكيان وأعمدة هيروغليفية، وعمود منقوش على الشمال، والسقف الحجري فوق. مفيش زوار ولا كتابة مطبوعة في الكادر، وحواجز الحبل الحديثة اللي على الأرض برّه الكادر.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Medinet Habu 8.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     222,
+     0,
+     3628,
+     2272
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "s2",
+   "title": "File:Medinet Habu Temple R01.jpg",
+   "author": "Marc Ryckaert (MJJR)",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Medinet_Habu_Temple_R01.jpg",
+   "src": "/sites/14-mdynh-habw/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/14-mdynh-habw/banners/src/s2.jpg",
+   "marker_ar": "بوابة المدخل (الميغدول) على الشمال بشرفاتها، والسور الطوب تحتها، والصرح على اليمين، والجبل في الخلفية، والمنحدر العشبي تحت على الشمال. قصّيت الزبالة اللي كانت على المنحدر ومجموعة الزوار اللي كانت واقفة عند المدخل — الاتنين بقوا برّه الكادر من تحت.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Medinet Habu Temple R01.jpg",
+    "source_size": [
+     3732,
+     2287
+    ],
+    "box": [
+     301,
+     0,
+     2774,
+     1650
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
-  "importance",
-  "s1",
-  "s2",
-  "s3"
+  "importance"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "s1",
+   "file": "File:1st Pylon Medinet Habu R01.jpg",
+   "reason_ar": "الواجهة حلوة بس الفناء قدامها فيه عشرين زائر واقفين، والزحمة في نص الكادر — مفيش قصّة تنفع معاهم فرفضتها."
+  },
+  {
+   "section": "s3",
+   "file": "File:Thebes, Medinet Habu, Egypt, Temple of Ramesses III, First Pylon, Ancient Egypt.jpg",
+   "reason_ar": "راجل ماشي في وسط الكادر قدام البوابة، وواحد تاني جوّه الباب — والقصّ فوقهم بيقطع الصرح نفسه."
+  }
+ ]
 }

@@ -1,13 +1,51 @@
 {
  "schema": "per-ankh/site-photos/1",
  "site_id": "15-tanys",
- "photos": [],
+ "photos": [
+  {
+   "section": "s3",
+   "title": "File:Tanis 023.JPG",
+   "author": "Einsamer Schütze",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanis_023.JPG",
+   "src": "/sites/15-tanys/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/15-tanys/banners/src/s3.jpg",
+   "marker_ar": "مسلّة قايمة منقوشة في صان الحجر (تانيس)، وحواليها كتل حجرية ساقطة عليها نقش، في الرمل. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Tanis 023.JPG",
+    "source_size": [
+     2304,
+     3456
+    ],
+    "box": [
+     500,
+     1060,
+     2099,
+     2127
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
  "temporary": [
   "highlights",
   "importance",
   "s1",
-  "s2",
-  "s3"
+  "s2"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "s1",
+   "file": "File:Tanis 032.JPG",
+   "reason_ar": "رمل وجرف أكتر من الأثر، وواحد واقف على حافة الجرف. الكادر مش بيثبت إن ده موقع أثري."
+  }
+ ]
 }

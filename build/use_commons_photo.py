@@ -29,6 +29,17 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def default_verified():
+    """The day the banner was looked at, in the same wording the older records use."""
+    import datetime
+    t = datetime.date.today()
+    return "بالعين %s %s %s" % (str(t.day).translate(AR_DIGITS),
+                                AR_MONTHS[t.month - 1], str(t.year).translate(AR_DIGITS))
 W, H = 1000, 667
 
 
@@ -44,6 +55,7 @@ def main():
     ap.add_argument("--note", required=True, help="what the eye confirmed, in Arabic")
     ap.add_argument("--focus", default="")
     ap.add_argument("--box", default="", help="x0,y0,x1,y1 in source pixels")
+    ap.add_argument("--verified", default="", help="when the eye check happened, Arabic")
     ap.add_argument("--zoom", type=float, default=0.0, help="crop a centred fraction of the frame, e.g. 0.72")
     a = ap.parse_args()
 
@@ -51,6 +63,13 @@ def main():
     sw, sh = im.size
     if a.box:
         x0, y0, x1, y1 = (int(v) for v in a.box.split(","))
+        # The box is in the pixels of the file passed in --file, which is usually a
+        # thumbnail, not the original's dimensions. A box past the edge used to be
+        # cropped with black padding and shipped: one banner came out three quarters
+        # black that way. Refuse it and say what the file actually measures.
+        if x0 < 0 or y0 < 0 or x1 > sw or y1 > sh:
+            sys.exit("box %s runs outside %s (%dx%d) - give the box in this file's own "
+                     "pixels, or fetch a bigger copy" % (a.box, a.file, sw, sh))
         cw, ch = x1 - x0, y1 - y0
     else:
         if a.zoom:
@@ -100,7 +119,7 @@ def main():
         "src_size": [W, H],
         "src_full": "sites/%s/banners/src/%s.jpg" % (a.site, a.section),
         "marker_ar": a.note,
-        "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+        "verified": a.verified or default_verified(),
         "crop": {"source": a.title, "source_size": [sw, sh], "box": [x0, y0, x0 + cw, y0 + ch], "out": [W, H]},
     })
     rec["temporary"] = [s for s in rec["temporary"] if s != a.section]

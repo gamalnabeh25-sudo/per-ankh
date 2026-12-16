@@ -47,3 +47,101 @@ museum/hall/index.html	٢٥	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2
 museum/hall/index.html	٥١°	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 museum/hall/index.html	٥٠′	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 museum/hall/index.html	٤٠	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+
+# 2026-12-16 - three kinds of deliberate loss, each with its reason, none of them a
+# page getting thinner by accident:
+#   chip      the «قريبًا» / «الصوتي» / «التعليق» chips came out because they promise a
+#             clip that does not exist. A section with no clip now says nothing, and a
+#             section that says nothing is truer than one that promises sound. main
+#             promises sound on every section and has no clip on any of them.
+#   page-num  the eleven citation corrections removed page numbers that pointed at the
+#             wrong page. The number is the error, so the number is what went.
+#   wasanudif «وسنضيف ما نقرؤه عند توفر مصدر يتناوله بالاسم» is a promise about future
+#             work, not a claim about a king. 037 gave it up in s4 and s5.
+kings/014-zwsr/index.html	ص281	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/014-zwsr/index.html	ص80	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/014-zwsr/index.html	ص84	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/018-snfrw/index.html	ص234	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/022-mnkawra/index.html	ص247	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/024-awsrkaf/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/024-awsrkaf/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/024-awsrkaf/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/028-nywsr-ra-eny/index.html	ص51	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/028-nywsr-ra-eny/index.html	ص95	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/030-wnys/index.html	ص510	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/032-awsr-ka-ra/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/032-awsr-ka-ra/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/032-awsr-ka-ra/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/034-mrn-ra-alawl/index.html	ص510	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/036-mrn-ra-althany/index.html	التعليق	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/036-mrn-ra-althany/index.html	الصوتي	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/036-mrn-ra-althany/index.html	قريبًا	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	بالاسم	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	توفر	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	عند	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	ما	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	مصدر	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	نقرؤه	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	وسنضيف	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/037-qa-ka-ra-eby/index.html	يتناوله	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/043-mntwhtb-alraba/index.html	التعليق	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/043-mntwhtb-alraba/index.html	الصوتي	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/043-mntwhtb-alraba/index.html	قريبًا	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/049-amnmhat-althalth/index.html	ص43	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/053-sqnn-ra-taw/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/053-sqnn-ra-taw/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/053-sqnn-ra-taw/index.html	ص576	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/053-sqnn-ra-taw/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/055-ahms-alawl/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/055-ahms-alawl/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/055-ahms-alawl/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/059-htshbswt/index.html	ص44	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/060-thtms-althalth/index.html	ص44	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/087-awsrkwn-althany/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/087-awsrkwn-althany/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/087-awsrkwn-althany/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/094-nkhaw-althany/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/094-nkhaw-althany/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/094-nkhaw-althany/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/095-bsmatyk-althany/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/095-bsmatyk-althany/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/095-bsmatyk-althany/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/096-wah-eb-ra-abrys/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/096-wah-eb-ra-abrys/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/096-wah-eb-ra-abrys/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/097-ahms-althany-amazys/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/097-ahms-althany-amazys/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/097-ahms-althany-amazys/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/098-nkht-nbf-alawl/index.html	التعليق	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/098-nkht-nbf-alawl/index.html	الصوتي	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/098-nkht-nbf-alawl/index.html	قريبًا	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/index.html	التعليق	9  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/index.html	الصوتي	9  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/index.html	قريبًا	9  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/106-eymyrymshaw-smnkh-ka-ra/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/106-eymyrymshaw-smnkh-ka-ra/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/106-eymyrymshaw-smnkh-ka-ra/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/111-shtb-eb-ra/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/111-shtb-eb-ra/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/111-shtb-eb-ra/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/113-snkh-eyb-ra/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/113-snkh-eyb-ra/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/113-snkh-eyb-ra/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/117-swbk-htb-alkhams/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/117-swbk-htb-alkhams/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/117-swbk-htb-alkhams/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/119-mr-nfr-ra-ay/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/119-mr-nfr-ra-ay/index.html	الصوتي	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/119-mr-nfr-ra-ay/index.html	قريبًا	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/138-nb-eyraw-althany/index.html	التعليق	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/138-nb-eyraw-althany/index.html	الصوتي	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/138-nb-eyraw-althany/index.html	قريبًا	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/140-swbk-htb-alsaba-mr-kaw-ra/index.html	التعليق	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/140-swbk-htb-alsaba-mr-kaw-ra/index.html	الصوتي	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/140-swbk-htb-alsaba-mr-kaw-ra/index.html	قريبًا	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص212	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص47	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص514	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص55	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص580	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+references/index.html	ص99	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20

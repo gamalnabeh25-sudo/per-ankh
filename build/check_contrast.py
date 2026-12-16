@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""Read every word on a page the way a visitor does, and fail the ones they cannot.
+"""Read every word on a page the way a visitor does, at both widths, and fail what they cannot.
 
-A colour is only readable against what is actually painted behind it. A card or a
-box can set its own dark ink and still lose it to a section rule with a stronger
-selector, which is how the mizan al-adilla boxes on 001-narmr ended up at 1.1:1.
+A colour is only readable against what is actually painted behind it. A card or a box can
+set its own dark ink and still lose it to a section rule with a stronger selector, which is
+how the mizan al-adilla boxes on 001-narmr ended up at 1.1:1.
 
-So this walks the real page in Chrome, composites each element's background up
-through its ancestors to the colour that ends up on screen, and compares it with
-the element's own colour. Threshold 4.5:1 (WCAG AA for body text).
+So this walks the real page in Chrome, reveals what a click would reveal, composites each
+element's background up through its ancestors to the colour that ends up on screen,
+multiplies the opacity chain into the ink, and compares the two. Threshold 4.5:1 (WCAG AA
+for body text).
 
   python3 build/check_contrast.py kings/001-narmr/index.html
-  python3 build/check_contrast.py --all          # every page under kings/, sites/, etc.
+  python3 build/check_contrast.py --all
+  python3 build/check_contrast.py --all --widths=1440x900
+  python3 build/check_contrast.py --all --baseline build/known_contrast_defects.txt --strict-baseline
 
-Exit 1 if any text is below the threshold.
+Pages are measured in batches of same-origin iframes: one Chrome start per batch instead of
+one per page, which is what makes a full run fit in a publish.
+
+Four rules that came out of getting this wrong:
+  * an SVG glyph takes its ink from `fill`, not `color`;
+  * the background is composited through every ancestor, alpha and all, to the colour on screen;
+  * an element at opacity 0.4 has ink at 0.4, so the opacity chain multiplies into the ink;
+  * a page whose copy differs at 390px is a different set of words, so both widths are measured
+    and a width that measured nothing is a failure, not a pass.
+
+Exit 1 if any text is below the threshold and not on the baseline list.
 """
 import glob, json, os, re, subprocess, sys, time
 
@@ -20,153 +33,366 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = 'google-chrome'
 PORT = 8771
 THRESHOLD = 4.5
+DEFAULT_WIDTHS = ['1440x900', '390x844']
+KNOWN = os.path.join(ROOT, 'build', 'known_contrast_defects.txt')
 
-JS = r"""<script>setTimeout(function(){
-function parse(c){var m=c.match(/[\d.]+/g);if(!m)return null;return [+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]];}
-function effBg(el){var layers=[];var n=el;
-  while(n&&n.nodeType===1){var cs=getComputedStyle(n);
-    if(cs.backgroundImage&&cs.backgroundImage!=='none') return null;
-    var c=parse(cs.backgroundColor);
-    if(c&&c[3]>0){layers.push(c);if(c[3]>=0.99)break;} n=n.parentElement;}
-  var base=[255,255,255];
-  for(var i=layers.length-1;i>=0;i--){var l=layers[i];var a=l[3];
-    base=[Math.round(l[0]*a+base[0]*(1-a)),Math.round(l[1]*a+base[1]*(1-a)),Math.round(l[2]*a+base[2]*(1-a))];}
-  return base;}
-function lum(rgb){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
-  return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
-function ratio(a,b){var l1=Math.max(a,b),l2=Math.min(a,b);return (l1+0.05)/(l2+0.05);}
-// A collapsed tab is still a page a visitor opens. Reveal every hidden section and hidden
-// panel before measuring: the atlas card on / sits on a cream panel at 1.08:1 inside
-// #learning-details, which is display:none until «التعلم والاختبار» is clicked, so the gate
-// counted it as unmeasurable and reported a clean page.
-var revealed=0;
-var secs=document.querySelectorAll('.content-section');
-for(var i=0;i<secs.length;i++){
-  if(!secs[i].getClientRects().length||getComputedStyle(secs[i]).display==='none'){
-    secs[i].style.display='block';secs[i].classList.add('active-section');revealed++;}
-}
-var hid=document.querySelectorAll('[hidden]');
-for(var i=0;i<hid.length;i++){ if(!hid[i].closest('dialog')){hid[i].hidden=false;revealed++;} }
-var out=[],seen=0,unmeasured=0;
-var els=document.querySelectorAll('body *');
-for(var i=0;i<els.length;i++){
-  var e=els[i];
-  if(e.closest('script,style,noscript,dialog')) continue;
-  var own='';
-  for(var k=0;k<e.childNodes.length;k++){var c=e.childNodes[k];if(c.nodeType===3)own+=c.nodeValue;}
-  own=own.replace(/\s+/g,' ').trim();
-  if(own.length<2) continue;
-  var cs=getComputedStyle(e);
-  if(cs.visibility==='hidden'||cs.display==='none') continue;
-  // A hidden copy of the same text (a mobile variant inside a display:none parent,
-  // a collapsed section) is not what a visitor sees. Measure what is rendered.
-  if(!e.getClientRects().length){unmeasured++;continue;}
-  var op=parseFloat(cs.opacity); if(op===0) continue;
-  var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
-  var fg=parse(isSvg?(cs.fill||cs.color):cs.color);
-  var fill=cs.webkitTextFillColor||'';
-  if(!fg||fg[3]===0) {unmeasured++;continue;}
-  if(fill && /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(fill)) {unmeasured++;continue;}
-  var bg=effBg(e);
-  if(bg===null){unmeasured++;continue;}
-  var r=ratio(lum(fg),lum(bg));
-  seen++;
-  if(r<__T__){
-    var sec=(e.closest('details[id]')||{}).id||'';
-    out.push({sec:sec,tag:e.tagName,cls:String(e.className||'').slice(0,40),
-              ratio:Math.round(r*100)/100,fg:cs.color,bg:'rgb('+bg.join(',')+')',
-              dbg:(isSvg?('fill='+cs.fill+' lumFg='+lum(fg).toFixed(3)+' lumBg='+lum(bg).toFixed(3)):''),
-              text:own.slice(0,60)});
+MEASURE = r"""
+function measure(doc){
+  var win=doc.defaultView;
+  function parse(c){var m=c.match(/[\d.]+/g);if(!m)return null;return [+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]];}
+  // What a click would reveal is still a page a visitor opens.
+  var revealed=0;
+  var secs=doc.querySelectorAll('.content-section');
+  for(var i=0;i<secs.length;i++){
+    if(!secs[i].getClientRects().length||win.getComputedStyle(secs[i]).display==='none'){
+      secs[i].style.display='block';secs[i].classList.add('active-section');revealed++;}
   }
+  var hid=doc.querySelectorAll('[hidden]');
+  for(var i=0;i<hid.length;i++){ if(!hid[i].closest('dialog')){hid[i].hidden=false;revealed++;} }
+  var det=doc.querySelectorAll('details');
+  for(var i=0;i<det.length;i++){ if(!det[i].open){det[i].open=true;revealed++;} }
+  // Composite every painted layer between the element and the canvas, alpha included.
+  // A gradient or a photograph is a painted layer we cannot read a pixel of. Its own
+  // background-color, when it has an opaque one, is what shows through: that is the honest
+  // backdrop. With no colour under it the element is reported unmeasurable, and the count
+  // says so in the last line of every run, so the hole is named instead of passing as clean.
+  function effBg(el){var layers=[],n=el;
+    while(n&&n.nodeType===1){var cs=win.getComputedStyle(n);
+      var c=parse(cs.backgroundColor);
+      if(cs.backgroundImage&&cs.backgroundImage!=='none'){
+        if(c&&c[3]>=0.99){layers.push(c);break;}
+        if(c&&c[3]>0){layers.push(c);}
+        WHY.grad++; return null;
+      }
+      if(c&&c[3]>0){layers.push(c);if(c[3]>=0.99)break;} n=n.parentElement;}
+    var base=[255,255,255];
+    for(var i=layers.length-1;i>=0;i--){var l=layers[i],a=l[3];
+      base=[Math.round(l[0]*a+base[0]*(1-a)),Math.round(l[1]*a+base[1]*(1-a)),Math.round(l[2]*a+base[2]*(1-a))];}
+    return base;}
+  // SVG text does not sit on a CSS background: it sits on the shapes painted under it inside
+  // the same <svg>. The charts here paint a dark gradient rect and then gold labels on top, so
+  // reading the CSS chain says «gold on the cream card» and measures a page nobody sees. Take
+  // the last shape that covers the text's own box and read its fill instead.
+  function colourOf(v){
+    if(!v) return null;
+    var m=v.match(/^#([0-9a-f]{6})$/i);
+    if(m){return [parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16),1];}
+    m=v.match(/^#([0-9a-f]{3})$/i);
+    if(m){return [parseInt(m[1][0]+m[1][0],16),parseInt(m[1][1]+m[1][1],16),parseInt(m[1][2]+m[1][2],16),1];}
+    return parse(v);
+  }
+  function svgBackdrop(e){
+    var svg=e.ownerSVGElement; if(!svg) return null;
+    var tb; try{tb=e.getBBox();}catch(err){return null;}
+    var cx=tb.x+tb.width/2, cy=tb.y+tb.height/2, found=null;
+    var kids=svg.querySelectorAll('rect,path,polygon,circle,ellipse,use,image,foreignObject');
+    for(var i=0;i<kids.length;i++){
+      var k=kids[i];
+      if(k===e||k.contains(e)) continue;
+      var b; try{b=k.getBBox();}catch(err){continue;}
+      if(!b.width||!b.height) continue;
+      if(cx<b.x||cx>b.x+b.width||cy<b.y||cy>b.y+b.height) continue;
+      var f=k.getAttribute('fill')||win.getComputedStyle(k).fill||'';
+      if(!f||f==='none') continue;
+      var g=f.match(/url\(["']?#([^)"']+)/);
+      if(g){
+        var node=null;
+        try{node=svg.querySelector('#'+g[1])||doc.querySelector('#'+g[1]);}catch(err){node=null;}
+        if(!node) continue;
+        var st=node.querySelector('stop');
+        if(!st) continue;
+        var sc=st.getAttribute('stop-color')||win.getComputedStyle(st).stopColor;
+        var so=parseFloat(st.getAttribute('stop-opacity')||'1');
+        var cc=colourOf(sc);
+        if(!cc) continue;
+        cc[3]=cc[3]*so;
+        if(cc[3]<0.9) continue;
+        found=cc; continue;
+      }
+      var c=colourOf(f);
+      if(c&&c[3]>=0.9) found=c;
+    }
+    return found;
+  }
+  function lum(rgb){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+    return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
+  function ratio(a,b){var l1=Math.max(a,b),l2=Math.min(a,b);return (l1+0.05)/(l2+0.05);}
+  // An element at opacity 0.4 has its ink at 0.4: multiply the whole chain.
+  function opChain(el){var op=1,n=el;
+    while(n&&n.nodeType===1){var o=parseFloat(win.getComputedStyle(n).opacity);
+      if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
+    return op;}
+  var out=[],seen=0,unmeasured=0;
+  var WHY={norect:0,hidden:0,grad:0,op0:0,ink0:0,filltrans:0};
+  var els=doc.querySelectorAll('body *');
+  for(var i=0;i<els.length;i++){
+    var e=els[i];
+    if(e.closest('script,style,noscript,dialog')) continue;
+    var own='';
+    for(var k=0;k<e.childNodes.length;k++){var c=e.childNodes[k];if(c.nodeType===3)own+=c.nodeValue;}
+    own=own.replace(/\s+/g,' ').trim();
+    if(own.length<2) continue;
+    var cs=win.getComputedStyle(e);
+    if(cs.visibility==='hidden'||cs.display==='none'){WHY.hidden++;continue;}
+    if(!e.getClientRects().length){unmeasured++;WHY.norect++;continue;}
+    var op=opChain(e), assumed=0;
+    if(op===0){op=1;assumed=1;WHY.op0++;}
+    var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
+    var fg=parse(isSvg?(cs.fill||cs.color):cs.color);
+    if(!fg||fg[3]===0){unmeasured++;WHY.ink0++;continue;}
+    var fillProp=cs.webkitTextFillColor||'';
+    if(fillProp && /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(fillProp)){unmeasured++;WHY.filltrans++;continue;}
+    var bg=null;
+    if(isSvg && e.tagName.toLowerCase()==='text'){
+      var sb=svgBackdrop(e);
+      if(sb) bg=sb;
+    }
+    if(!bg) bg=effBg(e);
+    if(bg===null){unmeasured++;continue;}
+    var a=fg[3]*op;
+    var ink=[Math.round(fg[0]*a+bg[0]*(1-a)),Math.round(fg[1]*a+bg[1]*(1-a)),Math.round(fg[2]*a+bg[2]*(1-a))];
+    var r=ratio(lum(ink),lum(bg));
+    seen++;
+    if(r<4.5){
+      out.push({tag:e.tagName,cls:String(e.getAttribute('class')||'').slice(0,40),
+                ratio:Math.round(r*100)/100,op:Math.round(op*100)/100,assumed:assumed,
+                fg:isSvg?('fill '+cs.fill):cs.color,bg:'rgb('+bg.join(',')+')',
+                sec:(e.closest('details[id]')||{}).id||'',text:own.slice(0,60)});
+    }
+  }
+  return {seen:seen,unmeasured:unmeasured,revealed:revealed,why:WHY,bad:out.length,out:out.slice(0,400)};
 }
-var b1=0,b2=0,b3=0;
-for(var i=0;i<out.length;i++){if(out[i].ratio<2)b1++;else if(out[i].ratio<3)b2++;else b3++;}
-document.title='R='+JSON.stringify({seen:seen,unmeasured:unmeasured,revealed:revealed,bad:out.length,
-  bands:{under2:b1,from2to3:b2,from3to45:b3},out:out.slice(0,400)});
-},1100);</script>""".replace('__T__', str(THRESHOLD))
+"""
+
+PROBE = """<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}iframe{border:0;display:block;width:__W__px;height:__H__px;position:absolute;top:0;left:0}</style></head><body>
+__IFRAMES__
+<script>__MEASURE__
+window.addEventListener('load', function(){
+  var fs=[].slice.call(document.querySelectorAll('iframe'));
+  var done=0, res={};
+  function fin(){done++; if(done<fs.length) return; document.title='R='+JSON.stringify(res);}
+  fs.forEach(function(f){
+    var go=function(){ try{ res[f.dataset.p]=measure(f.contentDocument); }
+      catch(e){ res[f.dataset.p]={error:String(e)}; } fin(); };
+    // A scroll-then-measure pass was tried and made it worse: the reveal on this site is
+    // scroll-linked, so scrolling to the bottom put the upper half back at opacity 0. An
+    // element at opacity 0 is measured at the opacity the reveal ends on, and the finding
+    // says that it assumed it.
+    var prep=go;
+    try{
+      if(f.contentDocument && f.contentDocument.readyState==='complete') setTimeout(prep,400);
+      else f.onload=function(){ setTimeout(prep,400); };
+    }catch(e){ res[f.dataset.p]={error:String(e)}; fin(); }
+  });
+});</script></body></html>"""
 
 
-def check(page):
-    html = open(page, encoding='utf-8', errors='replace').read()
-    d = os.path.dirname(page) or '.'
-    import uuid
-    name = '_contrast_probe_%s.html' % uuid.uuid4().hex[:8]
-    probe = os.path.join(d, name)
-    open(probe, 'w', encoding='utf-8').write(html.replace('</body>', JS + '</body>', 1))
-    url = 'http://127.0.0.1:%d/%s/%s' % (PORT, d, name)
-    r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                        '--virtual-time-budget=5000', '--window-size=1200,900',
+def run_batch(pages, width, height, batch_id):
+    iframes = '\n'.join('<iframe data-p="%s" src="/%s"></iframe>' % (p, p) for p in pages)
+    html = PROBE.replace('__W__', str(width)).replace('__H__', str(height)) \
+                .replace('__IFRAMES__', iframes).replace('__MEASURE__', MEASURE)
+    probe = os.path.join(ROOT, '_contrast_probe_%s.html' % batch_id)
+    open(probe, 'w', encoding='utf-8').write(html)
+    url = 'http://127.0.0.1:%d/%s' % (PORT, os.path.basename(probe))
+    r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+                        '--virtual-time-budget=90000', '--window-size=%d,%d' % (width, height),
                         '--dump-dom', url], capture_output=True, text=True)
     os.remove(probe)
     m = re.search(r'<title>R=(.*?)</title>', r.stdout, re.S)
-    return json.loads(m.group(1)) if m else None
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
 
 
-def load_allow(path):
-    ok = set()
-    for line in open(path, encoding='utf-8'):
+def load_baseline(path, strict):
+    """Page/width/tag/ratio written down by hand, never inferred.
+
+        [POLICY] <page> | <width> | <tag> | <ratio>
+        [DEBT]   <page> | <width> | <tag> | <ratio> | owner: <id> | by: YYYY-MM-DD
+
+    One line allows one element. A [POLICY] line is a ruling (the owner said it stays), so it
+    carries no date. A [DEBT] line must carry owner and by; past its date it is reported
+    BASELINE EXPIRED and dropped, so the element counts as new and the gate fails on it.
+    """
+    lines = []
+    expired = []
+    today = time.strftime('%Y-%m-%d')
+    if not path or not os.path.exists(path):
+        return lines, expired
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        parts = line.split('|')
-        if len(parts) >= 3:
-            ok.add((parts[0], parts[1], round(float(parts[2]), 1)))
-    return ok
+        m = re.match(r'\[(POLICY|DEBT)\]\s+(.+)$', line)
+        if not m:
+            print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
+            continue
+        kind, rest = m.group(1), m.group(2)
+        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
+        head = re.split(r'\s*\|\s*owner:', rest)[0]
+        parts = [p.strip() for p in head.split('|')]
+        if len(parts) < 4:
+            print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
+            continue
+        page, w, tag, ratio = parts[0], parts[1], parts[2], parts[3]
+        try:
+            ratio = round(float(ratio), 1)
+        except ValueError:
+            print('BASELINE UNREADABLE ratio line %d: %s' % (n, line[:70]))
+            continue
+        if kind == 'DEBT':
+            by, owner = fields.get('by', ''), fields.get('owner', '')
+            if by and by < today:
+                print('BASELINE EXPIRED %-38s %s %-6s %4.1f  by: %s  owner: %s'
+                      % (page, w, tag, ratio, by, owner or '(none)'))
+                expired.append((page, w, tag, ratio))
+                continue
+            if not by or not owner:
+                print('BASELINE UNOWNED %-38s %s %-6s %4.1f  no owner/by: a defect nobody has taken'
+                      % (page, w, tag, ratio))
+                if strict:
+                    continue
+        lines.append((page, w, tag, ratio))
+    return lines, expired
 
 
 def main(argv):
-    fail_under = THRESHOLD
-    allow_path = None
+    widths = DEFAULT_WIDTHS
+    batch = 16
+    baseline_path = None
+    allow_empty = '--allow-empty' in argv
     for a in argv:
-        if a.startswith('--allow='):
-            allow_path = a.split('=', 1)[1]
-    allowed = load_allow(allow_path) if allow_path else set()
+        if a.startswith('--widths='):
+            widths = a.split('=', 1)[1].split(',')
+        elif a.startswith('--batch='):
+            batch = int(a.split('=', 1)[1])
+        elif a.startswith('--baseline='):
+            baseline_path = a.split('=', 1)[1]
+    if '--baseline' in argv:
+        i = argv.index('--baseline')
+        baseline_path = argv[i + 1] if i + 1 < len(argv) else None
+    strict = '--strict-baseline' in argv
+    known, expired = load_baseline(baseline_path, strict)
+    used = [0] * len(known)
+
+    json_out = None
     for a in argv:
-        if a.startswith('--fail-under='):
-            fail_under = float(a.split('=', 1)[1])
+        if a.startswith('--json-out='):
+            json_out = a.split('=', 1)[1]
     if '--all' in argv:
-        pages = sorted(p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
+        pages = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
                        if '/node_modules/' not in p and '/.git/' not in p)
     else:
-        pages = [a for a in argv if not a.startswith('-')]
+        skip = set(['--baseline'])
+        pages = [a for i, a in enumerate(argv)
+                 if not a.startswith('-') and not (i and argv[i - 1] in skip)]
+    pages = [p for p in pages if os.path.exists(os.path.join(ROOT, p))]
+
+    if not pages:
+        print('contrast: 0 pages to measure, so nothing was measured')
+        if allow_empty:
+            return 0
+        print('contrast: an empty page list is a failure, not a pass (use --allow-empty to mean it)')
+        return 1
+
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'],
                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
-    total_bad = 0
-    failing = 0
+    results = {}   # (page, width) -> res
+    failed_pages = 0
     try:
-        for p in pages:
-            res = check(p)
-            rel = os.path.relpath(p, ROOT)
-            if res is None:
-                print('%-46s no result' % rel)
-                continue
-            total_bad += res['bad']
-            b = res.get('bands', {})
-            if fail_under >= 4.5:
-                over = 0
-                for o in res['out']:
-                    if round(o['ratio'], 1) <= fail_under:
-                        if (rel, o['tag'], round(o['ratio'], 1)) in allowed:
-                            continue
-                        over += 1
-            elif fail_under >= 3:
-                over = b.get('under2', 0) + b.get('from2to3', 0)
-            else:
-                over = b.get('under2', 0)
-            failing += over
-            print('%-46s %3d measured, %3d unmeasurable, below %.1f:1 = %3d '
-                  '(under 2:1 = %d, 2-3 = %d, 3-4.5 = %d)'
-                  % (rel, res['seen'], res.get('unmeasured', 0), THRESHOLD, res['bad'],
-                     b.get('under2', 0), b.get('from2to3', 0), b.get('from3to45', 0)))
-            for o in res['out']:
-                print('    %s  %.2f:1  <%s class="%s">  %s  | %s'
-                      % (o['sec'] or '-', o['ratio'], o['tag'], o['cls'], o['fg'], o['text']))
+        for w in widths:
+            width, height = [int(x) for x in w.lower().split('x')]
+            for i in range(0, len(pages), batch):
+                chunk = pages[i:i + batch]
+                res = run_batch(chunk, width, height, '%s_%d' % (w, i))
+                if res is None:
+                    print('%-44s %-9s NO RESULT: the batch did not come back' % ('batch %d-%d' % (i, i + len(chunk)), w))
+                    failed_pages += len(chunk)
+                    continue
+                for p, r in res.items():
+                    if 'error' in r:
+                        print('%-44s %-9s ERROR %s' % (p, w, r['error'][:60]))
+                        failed_pages += 1
+                        continue
+                    results[(p, w)] = r
     finally:
         srv.terminate()
-    print('TOTAL below %.1f:1 = %d, below the gate (%.1f:1) = %d'
-          % (THRESHOLD, total_bad, fail_under, failing))
-    return 1 if failing else 0
+
+    total_seen = total_unmeasured = total_bad = 0
+    why_total = {}
+    new = []
+    stale_lines = set()
+    for w in widths:
+        for p in pages:
+            r = results.get((p, w))
+            if r is None:
+                continue
+            total_seen += r['seen']
+            total_unmeasured += r['unmeasured']
+            for k, v in (r.get('why') or {}).items():
+                why_total[k] = why_total.get(k, 0) + v
+            total_bad += r['bad']
+            if r['bad']:
+                print('%-44s %-9s %3d measured, %3d unmeasurable, %d revealed, below %.1f:1 = %d'
+                      % (p, w, r['seen'], r['unmeasured'], r['revealed'], THRESHOLD, r['bad']))
+            for o in r['out']:
+                key = (p, w, o['tag'], round(o['ratio'], 1))
+                hit = None
+                for j, k in enumerate(known):
+                    if k[0] == key[0] and k[2] == key[2] and abs(k[3] - key[3]) < 0.051 \
+                       and (k[1] == w or k[1] == '*'):
+                        hit = j
+                        break
+                if hit is not None:
+                    used[hit] += 1
+                    continue
+                new.append((p, w, o))
+                print('    FAIL %-38s %-9s <%s class="%s"> %.2f:1  ink %s on %s  op %s%s  %s'
+                      % (p, w, o['tag'], o['cls'], o['ratio'], o['fg'], o['bg'], o['op'],
+                         ' (assumed 1: the reveal ends there)' if o.get('assumed') else '', o['text'][:40]))
+    for j, k in enumerate(known):
+        if used[j] == 0:
+            stale_lines.add(k)
+
+    print('contrast guard: %d page(s) x %d width(s) = %d measurements | %d element(s) measured | '
+          '%d unmeasurable | %d below %.1f:1 | %d on the list (%d policy, %d debt) | %d new | %d stale%s%s'
+          % (len(pages), len(widths), len(results), total_seen, total_unmeasured, total_bad, THRESHOLD,
+             len(known), sum(1 for l in open(baseline_path, encoding='utf-8')
+                             if l.startswith('[POLICY]')) if baseline_path and os.path.exists(baseline_path) else 0,
+             sum(1 for l in open(baseline_path, encoding='utf-8')
+                 if l.startswith('[DEBT]')) if baseline_path and os.path.exists(baseline_path) else 0,
+             len(new), len(stale_lines), ' (stale fails)' if strict else '',
+             ' | %d debt expired' % len(expired) if expired else ''))
+    if why_total:
+        print('unmeasurable because: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(why_total.items(), key=lambda kv: -kv[1]) if v))
+    for k in sorted(stale_lines):
+        print('STALE %-38s %s %-6s %4.1f  no longer below the threshold: drop the line' % k)
+
+    if json_out:
+        json.dump({'pages': len(pages), 'widths': widths, 'measured': total_seen,
+                   'unmeasurable': total_unmeasured, 'bad': total_bad,
+                   'new': [{'page': p, 'width': w, 'tag': o['tag'], 'cls': o['cls'],
+                            'ratio': o['ratio'], 'fg': o['fg'], 'bg': o['bg'],
+                            'op': o['op'], 'text': o['text']} for p, w, o in new],
+                   'stale': [list(k) for k in sorted(stale_lines)],
+                   'failed_pages': failed_pages, 'expired': [list(k) for k in expired]},
+                  open(json_out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('wrote %s' % json_out)
+
+    if failed_pages:
+        print('contrast: %d page(s) produced no measurement, which is a failure' % failed_pages)
+        return 1
+    if new or (expired and not baseline_path):
+        return 1
+    if strict and stale_lines:
+        return 1
+    if expired:
+        return 1
+    return 0
 
 
 if __name__ == '__main__':

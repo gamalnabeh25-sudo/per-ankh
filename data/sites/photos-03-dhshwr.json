@@ -65,12 +65,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:Black Pyramid of Amenemhat III..JPG",
+   "author": "Tekisch",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_Pyramid_of_Amenemhat_III..JPG",
+   "src": "/sites/03-dhshwr/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/03-dhshwr/banners/src/s2.jpg",
+   "marker_ar": "الهرم الأسود لأمنمحات الثالث في دهشور: قلبه طوب لبن متآكل وطالع من الرمل، وده اللي بيميّز أهرامات الدولة الوسطى عن أهرامات الدولة القديمة الحجرية. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Black Pyramid of Amenemhat III..JPG",
+    "source_size": [
+     2829,
+     2304
+    ],
+    "box": [
+     201,
+     400,
+     2749,
+     2100
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
-  "importance",
-  "s2"
+  "importance"
  ],
  "rejected": []
 }

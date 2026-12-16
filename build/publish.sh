@@ -3,6 +3,10 @@
 set -e
 python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
 python3 build/check_narration.py --baseline build/known_narration_defects.txt --strict-baseline >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
+# Contrast at the desktop width, in batches of iframes so the whole site fits in about a
+# minute. The 390 width and the real-pixel reading run on the live site at night: a gate
+# that takes seven minutes on every publish gets routed around, and then it guards nothing.
+python3 build/check_contrast.py --all --widths=1440x900 --batch=24 --baseline build/known_contrast_defects.txt --strict-baseline >/tmp/contrast.out 2>&1 || { echo 'GATE FAIL: check_contrast'; grep -E '^FAIL|^STALE|contrast guard' /tmp/contrast.out | head -4; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
 python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
 python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }

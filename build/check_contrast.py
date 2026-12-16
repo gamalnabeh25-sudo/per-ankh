@@ -349,8 +349,13 @@ def main(argv):
                       % (p, w, r['seen'], r['unmeasured'], r['revealed'], THRESHOLD, r['bad']))
             for o in r['out']:
                 key = (p, w, o['tag'], round(o['ratio'], 1))
+                # One line allows one element: a line already spent by another element on the
+                # same page at the same ratio does not cover this one, or a page with three
+                # identical labels would pass on one line.
                 hit = None
                 for j, k in enumerate(known):
+                    if used[j]:
+                        continue
                     if k[0] == key[0] and k[2] == key[2] and abs(k[3] - key[3]) < 0.051 \
                        and (k[1] == w or k[1] == '*'):
                         hit = j
@@ -363,7 +368,7 @@ def main(argv):
                       % (p, w, o['tag'], o['cls'], o['ratio'], o['fg'], o['bg'], o['op'],
                          ' (assumed 1: the reveal ends there)' if o.get('assumed') else '', o['text'][:40]))
     for j, k in enumerate(known):
-        if used[j] == 0:
+        if used[j] == 0 and (k[1] == '*' or k[1] in widths):
             stale_lines.add(k)
 
     print('contrast guard: %d page(s) x %d width(s) = %d measurements | %d element(s) measured | '

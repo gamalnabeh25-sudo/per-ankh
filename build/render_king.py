@@ -7,6 +7,8 @@ image-credits block. No art polish, no baked text.
   python3 build/render_king.py 001-narmr
 """
 import json, os, re, sys, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wrap_number_ranges
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -494,6 +496,7 @@ def main(slug):
         out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)
     else:
         out = out.replace('</head>', '<style id="pa-standard">%s</style></head>' % CSS, 1)
+    out, _wrapped = wrap_number_ranges.wrap(out)
     open(page, 'w', encoding='utf-8').write(out)
     print('rendered', slug, 'sections', len(data['sections']), 'refs', len(data.get('references',[])), 'bytes', len(out))
 

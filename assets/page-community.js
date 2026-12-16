@@ -4,7 +4,7 @@
 
   var SUPABASE_URL = 'https://cmhxfkkxlijjvjgvqctj.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_iTQCxO9-vnDJIiksePF5Hg_yrQbcsFA';
-  var SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js';
+  var SB_SRC = '/assets/vendor/supabase.min.js';
 
   function pageId() {
     var p = location.pathname.replace(/\/index\.html?$/i, '').replace(/^\/+|\/+$/g, '');
@@ -235,10 +235,17 @@
         .then(function (r) {
           list.replaceChildren();
           if (r.error || !r.data || !r.data.length) {
-            var d = document.createElement('div');
-            d.className = 'pc-empty';
-            d.textContent = 'لا توجد تعليقات منشورة على هذه الصفحة بعد.';
-            list.appendChild(d);
+            // A visitor is not told the forum is empty. The sign-in line above
+            // already says what a visitor can do here, and «no comments yet» is a
+            // claim about a list they cannot see. A member gets the honest line.
+            sb.auth.getSession().then(function (ar) {
+              var u = ar && ar.data && ar.data.session && ar.data.session.user;
+              if (!u) return;
+              var d = document.createElement('div');
+              d.className = 'pc-empty';
+              d.textContent = 'لا توجد تعليقات منشورة على هذه الصفحة بعد.';
+              list.appendChild(d);
+            }).catch(function () {});
             return;
           }
           r.data.forEach(function (c) {

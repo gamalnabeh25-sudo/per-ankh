@@ -4,7 +4,7 @@
 
   var SUPABASE_URL = 'https://cmhxfkkxlijjvjgvqctj.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_iTQCxO9-vnDJIiksePF5Hg_yrQbcsFA';
-  var SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js';
+  var SB_SRC = '/assets/vendor/supabase.min.js';
   var TOPICS = ['ملوك', 'مواقع أثرية', 'عصور وأسر', 'معتقدات', 'عام'];
   var NUDGE_SESSION_KEY = 'perAnkhCoNudged'; // مرة واحدة في الجلسة، بعد دقيقة من الدخول
 

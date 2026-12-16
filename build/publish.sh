@@ -20,6 +20,11 @@ python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: chec
 # The number-range wrap may only add a span around digits. This runs the script over
 # every page in memory, takes the result apart again and requires the page back byte
 # for byte: a version of the script that writes a tag name as text fails here.
+# Any page generated from the data has to pass through the number-range wrap, or the wrap comes back
+# plain (dir="ltr" without the style) and the next merge conflicts on 210 pages again. This runs the
+# generator in check mode and fails if it finds a range it would have to wrap.
+python3 build/wrap_number_ranges.py --check >/tmp/wrapcheck.out 2>&1 || true
+grep -q '^0 ranges would be wrapped' /tmp/wrapcheck.out || { echo 'GATE FAIL: wrap_number_ranges'; tail -2 /tmp/wrapcheck.out; exit 1; }
 python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity'; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }

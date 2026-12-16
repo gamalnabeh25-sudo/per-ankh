@@ -1,0 +1,12 @@
+# What the publish path needs, so a new box is not a person's memory.
+#
+# build/predeploy.sh runs build/font_guard.py, which reads the woff2 files and
+# re-checks the font stacks; it needs fontTools, and fontTools needs brotli to
+# open woff2. build/publish.sh calls predeploy.sh, so a box without brotli fails
+# the gate with «GATE FAIL: predeploy / No module named brotli» — which is how
+# this file came to exist on 2026-12-16.
+#
+#   python3 -m pip install -r requirements.txt
+#
+brotli==1.2.1
+fonttools==4.65.0

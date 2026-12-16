@@ -26,7 +26,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = os.path.join(ROOT, 'build', 'wrap_number_ranges.py')
 # A wrap this script could have written: a digit or Arabic-Indic digit first, no
 # tags inside. Stripping anything else would hide a change instead of testing it.
-WRAP = re.compile(r'<span dir="ltr">([\d\u0660-\u0669][^<]*)</span>')
+# Two forms are correct: the plain one older pages carry, and the styled one that
+# keeps Arabic-Indic digits in order. Nothing else is accepted, because widening
+# this would let a wrong wrap through instead of failing it.
+WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>'
+                  r'([\d\u0660-\u0669][^<]*)</span>')
 
 
 def pages():

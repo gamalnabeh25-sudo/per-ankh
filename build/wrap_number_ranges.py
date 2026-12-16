@@ -16,14 +16,26 @@ letter, which is what would make the run part of a bigger number or a code.
 It must not touch markup. So it walks the HTML, skips tags, comments, script and
 style bodies, and wraps only digit ranges that sit in text:
 
-    <span dir="ltr">369-370</span>
+    <span dir="ltr" style="unicode-bidi:isolate-override">369-370</span>
+
+The style is not decoration. dir="ltr" alone puts Latin digits in the written
+order and leaves Arabic-Indic digits (٠-٩) reversed: they are Arabic numbers,
+the hyphen between them resolves as a right-to-left neighbour, and the two runs
+swap. Measured in Chrome and Firefox, same result in both. isolate-override
+pins the run to the element's own direction, which is what the reader sees.
 
   python3 build/wrap_number_ranges.py --check     # count what would change
   python3 build/wrap_number_ranges.py --apply     # change the pages
+  python3 build/wrap_number_ranges.py --restyle   # upgrade plain wraps in place
 """
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WRAP_OPEN = '<span dir="ltr" style="unicode-bidi:isolate-override">'
+# A wrap this script could have written, old form or new: used by --restyle and
+# by the identity gate to take the wrap apart again.
+WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>'
+                  r'([\d\u0660-\u0669][^<]*)</span>')
 RANGE = re.compile(r'(?<![\u0660-\u0669\dA-Za-z_])'
                    r'([\u0660-\u0669\d]{1,4}(?:\s*[–—-]\s*[\u0660-\u0669\d]{1,4})+)'
                    r'(?![\u0660-\u0669\dA-Za-z_])')
@@ -48,7 +60,7 @@ def wrap(html):
         if inside:
             out.append(seg)
             return
-        new, n = RANGE.subn(lambda m: '<span dir="ltr">%s</span>' % m.group(1), seg)
+        new, n = RANGE.subn(lambda m: WRAP_OPEN + m.group(1) + '</span>', seg)
         changed += n
         out.append(new)
 
@@ -56,7 +68,7 @@ def wrap(html):
         emit_text(html[pos:m.start()])
         tag = m.group(0)
         out.append(tag)
-        if tag == '<span dir="ltr">':
+        if tag in ('<span dir="ltr">', WRAP_OPEN):
             inside = True
         elif tag == '</span>':
             inside = False
@@ -66,10 +78,15 @@ def wrap(html):
 
 
 def main(argv):
-    apply_ = '--apply' in argv
+    restyle = '--restyle' in argv
+    apply_ = '--apply' in argv or restyle
     total = pages_changed = 0
     for p in pages():
         html = open(p, encoding='utf-8', errors='replace').read()
+        if restyle:
+            # Take the old plain wrap apart first, so an existing span is upgraded
+            # to the styled one instead of being left as it is.
+            html = WRAP.sub(r'\1', html)
         new, n = wrap(html)
         if n:
             pages_changed += 1

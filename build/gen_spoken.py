@@ -120,8 +120,17 @@ TRANSLATION_NOTE = re.compile(r'بترجمة عن الإنجليزية|مترج�
 # A sentence that only points at another page: «وللتفصيل راجع صفحة منكاورع.» A listener
 # cannot turn the page, so the pointer goes (owner's rule, 2026-12-15). The sentence is
 # removed whole, not its words one by one.
+# The phrasings a page uses to send the reader elsewhere. The owner widened this on 2026-12-16
+# after «فنحيل القارئ إلى صفحة «نب إيراو الأول»» reached a script: the sentence is useful to a
+# reader and useless to a listener, so the rule goes, not the page. «في هذه الصفحة» must survive --
+# it talks about the page being read, it does not send anyone anywhere.
 CROSS_PAGE = re.compile(r'(?:^|(?<=[.؟!])\s*)(?:و?للتفصيل\s+|و?للمزيد\s+)?'
-                        r'(?:راجع|انظر|اقرأ)\s+(?:أيضًا\s+|أيضا\s+)?صفحة\s+[^.؟!]*[.؟!]?')
+                        r'(?:'
+                        r'(?:راجع|انظر|اقرأ)\s+(?:أيضًا\s+|أيضا\s+)?صفحة'
+                        r'|و?ف?نحيل\s+القارئ\s+إلى\s+صفحة'
+                        r'|و?تجد\s+تفاصيله\s+في\s+صفحة'
+                        r'|في\s+صفحة'
+                        r')\s+[^.؟!]*[.؟!]?')
 CODE = re.compile(r'\b(?:UC|KV|JE|CG|EA|KIU|CK|MDAIK|ASAE|JEA|GM|SAK|BIFAO|CdE|ZÄS)\s?\.?\s?\d+[A-Za-z]?\b')
 YEAR = re.compile(r'\b(1[0-9]{3})\s?م\b')
 # A date written the way the page writes it: 1849ق.م, 1887–1849ق.م, 1837-1819.

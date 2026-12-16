@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""The renderer must be able to reproduce the page it claims to render.
+
+`build/render_king.py` reads a page, rewrites its article block from `data/kings/<slug>.json`
+and writes the page back in place. So a full rebuild of the king pages is only as safe as the
+renderer's ability to give back what it took: every picture, every banner, every section.
+
+It cannot, today. On 058 it emits one `<picture>` where the page has seven; on 059, one where
+the page has eleven. A rebuild would quietly drop the responsive images, the page would look
+right on a desktop and wrong on a phone, and nothing in the gate list would say a word.
+
+So this renders a page into a throwaway directory - never the page itself - and compares what
+comes back with what is there:
+
+  * `<picture>` count, which is the failure that started this;
+  * section ids, because a section the renderer forgets is a section that stops existing;
+  * banner count, because a banner is content, not decoration.
+
+A page whose article block the renderer refuses is reported as refused, with the reason. It is
+not a pass and it is not a failure of the page: it says the renderer has nothing to say about
+that page, which is a fact worth printing on every run.
+
+  python3 build/check_render_matches_live.py                 # 058 and 059
+  python3 build/check_render_matches_live.py 058-... 059-...  # named pages
+"""
+import importlib.util
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DEFAULT = ['058-thtms-althany', '059-htshbswt']
+
+
+def load_renderer():
+    spec = importlib.util.spec_from_file_location('render_king', os.path.join(HERE, 'render_king.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def counts(html):
+    return {
+        'picture': len(re.findall(r'<picture\b', html)),
+        'img': len(re.findall(r'<img\b', html)),
+        'sections': sorted(re.findall(r'<details[^>]*\bid="([^"]+)"', html)),
+        'banners': len(re.findall(r'class="[^"]*\bbanner\b', html)),
+    }
+
+
+def render_into_temp(rk, slug):
+    """Render slug with ROOT pointed at a copy, so the page in the tree is never written."""
+    tmp = tempfile.mkdtemp(prefix='rendercheck-')
+    try:
+        os.makedirs(os.path.join(tmp, 'data', 'kings'))
+        os.makedirs(os.path.join(tmp, 'kings', slug))
+        shutil.copy(os.path.join(ROOT, 'data', 'kings', slug + '.json'),
+                    os.path.join(tmp, 'data', 'kings', slug + '.json'))
+        shutil.copy(os.path.join(ROOT, 'kings', slug, 'index.html'),
+                    os.path.join(tmp, 'kings', slug, 'index.html'))
+        here = rk.ROOT
+        rk.ROOT = tmp
+        try:
+            rk.main(slug)
+        finally:
+            rk.ROOT = here
+        out = open(os.path.join(tmp, 'kings', slug, 'index.html'), encoding='utf-8').read()
+        return out, None
+    except SystemExit as e:
+        return None, str(e)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def known_lines(path):
+    if not path or not os.path.exists(path):
+        return set()
+    out = set()
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#')[0].strip()
+        if line:
+            out.add(line)
+    return out
+
+
+def main(argv):
+    baseline = None
+    if '--baseline' in argv:
+        i = argv.index('--baseline')
+        baseline = argv[i + 1] if i + 1 < len(argv) else None
+    skip = {argv[i + 1] for i, a in enumerate(argv[:-1]) if a == '--baseline'}
+    slugs = [a for a in argv if not a.startswith('-') and a not in skip] or DEFAULT
+    known = known_lines(baseline)
+    rk = load_renderer()
+    failures = []
+    known_hits = 0
+    for slug in slugs:
+        path = os.path.join(ROOT, 'kings', slug, 'index.html')
+        if not os.path.exists(path):
+            print('SKIP %-28s no page at kings/%s/index.html' % (slug, slug))
+            failures.append((slug, 'no page'))
+            continue
+        live = open(path, encoding='utf-8').read()
+        rendered, refused = render_into_temp(rk, slug)
+        if rendered is None:
+            print('REFUSED %-25s the renderer will not touch it: %s' % (slug, refused))
+            continue
+        a, b = counts(live), counts(rendered)
+        bad = []
+        if a['picture'] != b['picture']:
+            bad.append('picture %d live vs %d rendered' % (a['picture'], b['picture']))
+        if a['img'] != b['img']:
+            bad.append('img %d live vs %d rendered' % (a['img'], b['img']))
+        if a['banners'] != b['banners']:
+            bad.append('banner %d live vs %d rendered' % (a['banners'], b['banners']))
+        lost = [s for s in a['sections'] if s not in b['sections']]
+        added = [s for s in b['sections'] if s not in a['sections']]
+        if lost:
+            bad.append('section(s) lost: %s' % ', '.join(lost[:12]))
+        if added:
+            bad.append('section(s) the page does not have: %s' % ', '.join(added[:12]))
+        if bad:
+            line = 'FAIL %-28s %s' % (slug, ' | '.join(bad))
+            if slug in known:
+                known_hits += 1
+                print('known %-27s %s' % (slug, ' | '.join(bad)))
+            else:
+                print(line)
+                failures.append((slug, '; '.join(bad)))
+        else:
+            print('ok   %-28s picture %d · img %d · banner %d · sections %d'
+                  % (slug, a['picture'], a['img'], a['banners'], len(a['sections'])))
+    print('render guard: %d page(s) checked, %d known, %d new mismatch(es)'
+          % (len(slugs), known_hits, len(failures)))
+    if failures:
+        print('render guard: the renderer cannot reproduce the page, so a rebuild from data is a '
+              'deletion, not an edit. Do not rebuild the king pages until this is green.')
+    return 1 if failures else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

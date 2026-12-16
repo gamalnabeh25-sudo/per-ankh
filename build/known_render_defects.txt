@@ -1,0 +1,5 @@
+# The renderer cannot reproduce these pages, counted against the page that is live.
+# Each line is a page: while the numbers differ, a rebuild from data deletes the difference.
+# Remove a line only when check_render_matches_live.py prints ok for it.
+058-thtms-althany
+059-htshbswt

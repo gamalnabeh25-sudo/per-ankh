@@ -1,16 +1,15 @@
 # Prose sections drawn on a page with no key in the player's map, on this tree.
 #
-#   [DEBT] <page> | <section id> | owner: main | by: YYYY-MM-DD | note: a drawn <details> with
-#   a <p> of text, and var S never lists it: no button, no slot, any recording is buried.
+#   [DEBT] <page> | <section id> | owner: main | by: YYYY-MM-DD | note: ...
 #
 # The unit is a drawn <details> with an id holding at least one <p> with text. No character
 # minimum: a two-line section is a section a visitor opens and reads. What is not a prose
 # section is excluded by name in build/section_key_exclusions.txt, and the gate prints that
 # list in its own report.
 #
-# Owner is main: the decision is to add the keys, not to remove the sections. The date is
-# PROVISIONAL until that batch is scheduled.
+# Owner is main: the decision is to add the keys, not to remove the sections.
 [DEBT] 014-zwsr | s3d | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 024-awsrkaf | s2 | owner: main | by: 2027-01-15 | note: HELD - the audio side withheld this clip, so there is no file to key to yet
 [DEBT] 037-qa-ka-ra-eby | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
@@ -25,7 +24,9 @@
 [DEBT] 042-mntwhtb-althalth | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 042-mntwhtb-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 042-mntwhtb-althalth | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[DEBT] 043-mntwhtb-alraba | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 043-mntwhtb-alraba | s1 | owner: main | by: 2027-01-15 | note: HELD - the audio side withheld this clip, so there is no file to key to yet
+[DEBT] 043-mntwhtb-alraba | s2 | owner: main | by: 2027-01-15 | note: HELD - the audio side withheld this clip, so there is no file to key to yet
+[DEBT] 043-mntwhtb-alraba | s4 | owner: main | by: 2027-01-15 | note: HELD - the audio side withheld this clip, so there is no file to key to yet
 [DEBT] 044-amnmhat-alawl | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 044-amnmhat-alawl | s11 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 045-snwsrt-alawl | coregency-position | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S

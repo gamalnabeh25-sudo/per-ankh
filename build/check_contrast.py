@@ -61,7 +61,7 @@ function measure(doc){
     if(el.tagName==='DETAILS'){ el.open=true; }
     if(el.hasAttribute&&el.hasAttribute('aria-expanded')){ el.setAttribute('aria-expanded','true'); }
     if(el.hasAttribute&&el.hasAttribute('hidden')){ el.removeAttribute('hidden'); }
-    if(win.getComputedStyle(el).display==='none'){ el.style.display='block'; }
+    if(win.getComputedStyle(el).display==='none'){ el.style.setProperty('display','block','important'); }
     revealed++;
   }
   // The mobile menu is a panel too: on a phone the nav is display:none until the hamburger

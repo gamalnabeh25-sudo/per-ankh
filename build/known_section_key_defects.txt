@@ -13,7 +13,6 @@
 # never expires is an exemption with better manners. The gate fails on any HELD older than
 # build/section_keys.HELD_DAYS days: fix it, or delete the line and let it fail honestly.
 [DEBT] 014-zwsr | s3d | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[HELD] 024-awsrkaf | s2 | added: 2026-12-16 | reason: clip withheld by the audio side, no file to key to yet
 [DEBT] 037-qa-ka-ra-eby | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S

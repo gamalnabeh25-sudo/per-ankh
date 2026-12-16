@@ -168,7 +168,7 @@ a{color:var(--teal)}.brand{color:var(--gold)}
 body.pl-on body.pl-on .wrap{padding-bottom:130px}
 .acc{transition:border-color .2s,box-shadow .2s}.acc[open]{box-shadow:0 0 0 1px rgba(226,180,87,.35),0 10px 30px rgba(0,0,0,.45)}
 .acc summary:hover{background:rgba(226,180,87,.07)}
-.acc[open]>.body{animation:rv .28s ease-out}@keyframes rv{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc[open]>.body,.acc[open]>.pa-sec-body>.body{animation:rv .28s ease-out}@keyframes rv{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.acc[open]>.body{animation:none}.pl{transition:none}html{scroll-behavior:auto}}
 @media(min-width:768px){.facts{grid-template-columns:repeat(4,1fr)}.listen{font-size:19px}.pl .in{grid-template-columns:auto 1fr auto}.pl .ex{grid-column:auto}}
 @media(max-width:380px){.pl .ex .sp{display:none}}

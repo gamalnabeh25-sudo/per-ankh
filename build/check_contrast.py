@@ -64,12 +64,25 @@ function measure(doc){
     if(win.getComputedStyle(el).display==='none'){ el.style.display='block'; }
     revealed++;
   }
+  // The mobile menu is a panel too: on a phone the nav is display:none until the hamburger
+  // is pressed, and the links inside it are text on a background that a visitor reads every
+  // time they open the menu. So open it, the same way the panels above are opened.
+  var OPENED={panels:0,nav:0,pinned:0};
+  var navs=doc.querySelectorAll('nav,#panav,.pa-nav,[role="navigation"]');
+  for(var i=0;i<navs.length;i++){
+    if(win.getComputedStyle(navs[i]).display==='none'){ navs[i].style.display='flex'; OPENED.nav++; }
+    var links=navs[i].querySelectorAll('a,button,span');
+    for(var j=0;j<links.length;j++){
+      if(win.getComputedStyle(links[j]).display==='none'){ links[j].style.display='inline-block'; OPENED.nav++; }
+    }
+  }
   // And the reveal is pinned to the state it ends on, because the start of an animation is
   // not a state the visitor reads.
   var every=doc.querySelectorAll('body *');
   for(var i=0;i<every.length;i++){
-    if(parseFloat(win.getComputedStyle(every[i]).opacity)===0){ every[i].style.opacity='1'; revealed++; }
+    if(parseFloat(win.getComputedStyle(every[i]).opacity)===0){ every[i].style.opacity='1'; OPENED.pinned++; }
   }
+  OPENED.panels=revealed;
   var dlgs=doc.querySelectorAll('dialog');
   for(var i=0;i<dlgs.length;i++){
     if(!dlgs[i].open){ dlgs[i].setAttribute('open',''); }
@@ -198,7 +211,7 @@ function measure(doc){
                 sec:(e.closest('details[id]')||{}).id||'',text:own.slice(0,60)});
     }
   }
-  return {seen:seen,unmeasured:unmeasured,revealed:revealed,why:WHY,bad:out.length,out:out.slice(0,400)};
+  return {seen:seen,unmeasured:unmeasured,revealed:revealed,opened:OPENED,why:WHY,bad:out.length,out:out.slice(0,400)};
 }
 """
 
@@ -405,6 +418,10 @@ def main(argv):
                 why_by_width.setdefault(w, {})
                 why_by_width[w][k] = why_by_width[w].get(k, 0) + v
             total_bad += r['bad']
+            op = r.get('opened') or {}
+            if any(op.values()):
+                print('%-44s %-9s opened: panels %d, nav links %d, pinned reveal %d'
+                      % (p, w, op.get('panels', 0), op.get('nav', 0), op.get('pinned', 0)))
             if r['bad']:
                 print('%-44s %-9s %3d measured, %3d unmeasurable, %d revealed, below %.1f:1 = %d'
                       % (p, w, r['seen'], r['unmeasured'], r['revealed'], THRESHOLD, r['bad']))

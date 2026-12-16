@@ -44,6 +44,38 @@ def keys_of(page_html):
     return set(re.findall(r'"([^"]+)"\s*:', m.group(1)))
 
 
+def stack_sections(page_html, skip):
+    """The same set of ids, read with a stack instead of a regular expression.
+
+    `drawn_sections` matches a `<details>` up to the first `</details>`, so a section drawn
+    inside another section would be folded into its parent and never counted on its own -
+    silently, which is the failure mode this whole file exists to catch. The stack keeps the
+    open sections in order, so the inner one closes first and is counted where it belongs.
+
+    Today the two agree on all 155 pages (936 drawn prose sections with the exclusions applied,
+    1058 without), and 0 of the 1059 `<details>` elements in the tree are nested. The check runs anyway, because the day one
+    is nested is the day the counter above starts under-reporting and nobody would see it.
+    """
+    out = set()
+    body = re.sub(r'<(script|style)[\s\S]*?</\1>', ' ', page_html)
+    stack = []
+    for m in re.finditer(r'<details\b([^>]*)>|</details\s*>|<p\b[^>]*>([\s\S]*?)</p>', body, re.I):
+        tag = m.group(0)
+        if tag[:8].lower() == '<details':
+            mid = re.search(r'\bid="([^"]+)"', m.group(1))
+            stack.append([mid.group(1) if mid else None, 0])
+        elif tag[:9].lower() == '</details':
+            if stack:
+                sid, paras = stack.pop()
+                if paras and sid and sid not in skip:
+                    out.add(sid)
+        else:
+            text = re.sub(r'<[^>]+>', ' ', m.group(2))
+            if stack and len(re.sub(r'\s+', ' ', text).strip()) >= 2:
+                stack[-1][1] += 1
+    return out
+
+
 def drawn_sections(page_html, skip):
     """id -> paragraph count, for every drawn <details id=...> that holds a <p> with text."""
     out = {}
@@ -77,6 +109,8 @@ def main(argv):
     pages = sorted(glob.glob(os.path.join(ROOT, 'kings', '*', 'index.html')))
     found = []
     no_player = 0
+    nesting = []
+    drawn_total = 0
     for path in pages:
         slug = os.path.basename(os.path.dirname(path))
         html = open(path, encoding='utf-8', errors='replace').read()
@@ -85,6 +119,10 @@ def main(argv):
             no_player += 1
             continue
         drawn = drawn_sections(html, skip)
+        drawn_total += len(drawn)
+        stacked = stack_sections(html, skip)
+        if stacked != set(drawn):
+            nesting.append((slug, sorted(set(drawn) - stacked), sorted(stacked - set(drawn))))
         for sid in sorted(drawn):
             if sid not in keys:
                 found.append((slug, sid))
@@ -104,7 +142,14 @@ def main(argv):
           % no_player)
     print('section_keys: %d page(s) will need keys once the player component lands'
           % (len(by_page) + no_player))
-    return 1 if found else 0
+    print('nesting guard: %d drawn prose section(s), regex and stack agree on %d of %d page(s)'
+          % (drawn_total, len(pages) - len(nesting), len(pages)))
+    for slug, only_regex, only_stack in nesting:
+        print('FAIL %-28s nesting guard: %d section(s) the regex folds into a parent (%s), '
+              '%d the stack sees alone (%s)'
+              % (slug, len(only_regex), ', '.join(only_regex[:20]) or '-',
+                 len(only_stack), ', '.join(only_stack[:20]) or '-'))
+    return 1 if (found or nesting) else 0
 
 
 if __name__ == '__main__':

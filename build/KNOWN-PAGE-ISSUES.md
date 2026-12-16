@@ -319,3 +319,36 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 1. Land the performance batch on its own. Verify the deployed responsive-image changes and report the full production commit SHA before shared CSS work continues.
 2. Recut the `system/css-split` patches against that exact deployed commit, including the updated image markup. Do not apply the earlier HTML patches and resolve conflicts page by page. Compare rendered pixels for every affected page type before shipping the new CSS batch.
 3. Publish shared CSS in a separate release. Never combine the two batches: either must be reversible without undoing the other. Neither belongs to the December 15 midnight tomb and navigation batch.
+
+## Audio: three different numbers, and which question each one answers
+
+- **Where:** every `.mp3` under `kings/`, `beliefs/`, `dynasties/`, `sites/`, and the `var S`
+  map at the top of each page.
+- **What:** three counts are in circulation and they are all true, of three different things.
+  Measured on `origin/main` (`392babb2`) and identical on `baseline-owner-by`:
+  - **249 clips on disk** — `beliefs` 171 · `kings` 54 · `dynasties` 21 · `sites` 3.
+  - **249 of 249 return HTTP 200** live at `per-ankh-egypt.vercel.app` (one HEAD request each).
+    So the server is not withholding anything; "live returns 222" is not what the server does.
+  - **222 clips a page can actually ask for** — `kings` 52 · `beliefs` 170. The player builds
+    its URL from `var S`, `{id: [title, parts]}` → `/<slug>/audio/<id>-<n>.mp3`, so a clip that
+    no `S` entry names cannot be requested however well it is served.
+  - **27 clips on disk that no page can request** — `dynasties` 21 and `sites` 3, both families
+    with no player at all, plus `kings/001-narmr/audio/s4-2.mp3`,
+    `kings/001-narmr/audio/views-2.mp3` and `beliefs/divinities/audio/refs-1.mp3`. A served file
+    nobody can request has no listener, and it is not the same defect as a missing file.
+- **Why it matters to the count:** a number without its question is how 56 became 140. Ask
+  "on disk", "served", or "reachable from a page" before quoting any of the three.
+- **The other direction, not yet a gate:** `var S` on the 120 `kings` pages offers **854 slots**
+  with no file, and `beliefs` **19**. Whether a listen button appears for a slot with no file is
+  not verified; if one does, it is a button that fails when pressed, which is worse than no
+  button. A gate would compare `S` against the files on disk per page and print both directions.
+
+## 087, «تمثاله في جبيل»: «الفرعون» inside a quotation stays as written
+
+- **Where:** `data/kings/087-awsrkwn-althany.json`, section `s5`, in both places the word appears.
+- **What:** the word «الفرعون» sits inside a quoted sentence of سليم حسن (ص٢٤٢), not in our own
+  prose. The owner's ruling: it stays and is recorded as it is. The rule about naming applies to
+  what we write, not to what the source wrote, and rewriting a quotation to suit our style would
+  make it no longer a quotation.
+- **Not covered by this:** a broken or nested bracket is a page defect wherever it appears, and
+  this entry is not a reason to leave one. `build/check_brackets.py` is the gate for that.

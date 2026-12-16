@@ -48,9 +48,17 @@ function measure(doc){
       secs[i].style.display='block';secs[i].classList.add('active-section');revealed++;}
   }
   var hid=doc.querySelectorAll('[hidden]');
-  for(var i=0;i<hid.length;i++){ if(!hid[i].closest('dialog')){hid[i].hidden=false;revealed++;} }
+  for(var i=0;i<hid.length;i++){ hid[i].hidden=false;revealed++; }
   var det=doc.querySelectorAll('details');
   for(var i=0;i<det.length;i++){ if(!det[i].open){det[i].open=true;revealed++;} }
+  // A lightbox is a page a visitor opens, and the close button lives inside it: 167 of them
+  // across the site were skipped by a blanket `closest('dialog')` and the gate read clean.
+  var dlgs=doc.querySelectorAll('dialog');
+  for(var i=0;i<dlgs.length;i++){
+    if(!dlgs[i].open){ dlgs[i].setAttribute('open',''); }
+    if(win.getComputedStyle(dlgs[i]).display==='none'){ dlgs[i].style.display='block'; }
+    revealed++;
+  }
   // Composite every painted layer between the element and the canvas, alpha included.
   // A gradient or a photograph is a painted layer we cannot read a pixel of. Its own
   // background-color, when it has an opaque one, is what shows through: that is the honest
@@ -127,7 +135,7 @@ function measure(doc){
   var els=doc.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
     var e=els[i];
-    if(e.closest('script,style,noscript,dialog')) continue;
+    if(e.closest('script,style,noscript')) continue;
     var own='';
     for(var k=0;k<e.childNodes.length;k++){var c=e.childNodes[k];if(c.nodeType===3)own+=c.nodeValue;}
     own=own.replace(/\s+/g,' ').trim();

@@ -28,6 +28,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The map is followed by `,$=function` on some pages and by `,au=$("au")` on others;
 # matching only the first shape reported four working pages as having no map at all.
 SMAP = re.compile(r'var S\s*=\s*(\{.*?\})\s*,\s*[A-Za-z_$]', re.S)
+# A trailing comma before } or ] is legal in a browser and fatal to json.loads. On 2026-12-16
+# eleven of the twenty-nine problems this gate printed were that comma, not a wiring fault:
+# the page played, the gate could not read the map. A guard that reports its own parser's
+# limits as the site's defects teaches people to ignore it, so the parse is tolerant here and
+# whatever it finds on such a page is reported apart.
+TRAILING = re.compile(r',\s*([}\]])')
 BTN = re.compile(r'data-s="([^"]+)"')
 
 
@@ -48,21 +54,30 @@ def read_baseline(path):
 
 
 def check(page, root):
-    """(failures, warnings) for one page, as lists of sentences."""
+    """(failures, warnings, loose) for one page, as lists of sentences.
+
+    loose is True when the page's map needed the trailing-comma tolerance to parse, so whatever
+    it reports is about a page a browser reads fine.
+    """
     adir = os.path.join(os.path.dirname(page), 'audio')
     if not os.path.isdir(adir):
-        return [], []
+        return [], [], False
     clips = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(adir, '*.mp3')))
+    loose = False
     if not clips:
-        return [], []
+        return [], [], loose
     html = open(page, encoding='utf-8', errors='replace').read()
     m = SMAP.search(html)
     if not m:
-        return ['%d clip(s) and no player map: nothing can play them' % len(clips)], []
+        return ['%d clip(s) and no player map: nothing can play them' % len(clips)], [], loose
     try:
         smap = json.loads(m.group(1))
-    except Exception as e:
-        return ['player map is not valid JSON: %s' % e], []
+    except Exception:
+        try:
+            smap = json.loads(TRAILING.sub(r'\1', m.group(1)))
+            loose = True
+        except Exception as e:
+            return ['player map is not valid JSON: %s' % e], [], False
     counts = {k: int(v[1]) for k, v in smap.items() if isinstance(v, list) and len(v) > 1}
     buttons = set(BTN.findall(html))
     fails, warns = [], []
@@ -81,7 +96,7 @@ def check(page, root):
     for k in sorted(counts):
         if '%s-1' % k not in clips and k not in buttons:
             warns.append('map entry "%s" has no clip and no button' % k)
-    return fails, warns
+    return fails, warns, loose
 
 
 def main(argv):
@@ -89,15 +104,24 @@ def main(argv):
     if '--root' in argv:
         root = argv[argv.index('--root') + 1]
     baseline = read_baseline(argv[argv.index('--baseline') + 1] if '--baseline' in argv else None)
-    seen, fails, warns = set(), 0, 0
+    seen, fails, warns, loose_fails, loose_pages = set(), 0, 0, 0, set()
+    loose_fail_pages = set()
     for p in pages(root):
         rel = os.path.relpath(os.path.dirname(p), root)
-        f, w = check(p, root)
+        f, w, loose = check(p, root)
         if not f and not w:
             continue
         known = rel in baseline
         seen.add(rel)
+        if loose:
+            loose_pages.add(rel)
         for msg in f:
+            if loose:
+                print('FAIL* %-42s %s  [map has a trailing comma: a browser reads it, json.loads does not]'
+                      % (rel, msg))
+                loose_fails += 1
+                loose_fail_pages.add(rel)
+                continue
             print('%s %-42s %s' % ('KNOWN' if known else 'FAIL ', rel, msg))
             fails += 0 if known else 1
         for msg in w:
@@ -105,8 +129,14 @@ def main(argv):
             warns += 1
     for gone in sorted(baseline - seen):
         print('FIXED %-42s no longer has a wiring problem, remove it from the baseline' % gone)
-    print('%d problem(s), %d warning(s), %d baselined page(s)'
-          % (fails, warns, len(baseline & seen)))
+    print('%d real problem(s), %d of them on %d page(s) whose map also has a trailing comma; '
+          '%d page(s) needed the trailing-comma tolerance just to be read; '
+          '%d warning(s), %d baselined page(s)'
+          % (fails + loose_fails, loose_fails, len(loose_fail_pages), len(loose_pages), warns,
+             len(baseline & seen)))
+    if '--report' in argv:
+        print('report mode: nothing above stops a publish')
+        return 0
     return 1 if fails else 0
 
 

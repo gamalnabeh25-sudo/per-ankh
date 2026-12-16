@@ -25,6 +25,16 @@ Four rules that came out of getting this wrong:
   * a page whose copy differs at 390px is a different set of words, so both widths are measured
     and a width that measured nothing is a failure, not a pass.
 
+What is opened before measuring, and why (the rule, not a list that drifts):
+
+  * a panel the visitor reaches by an action and reads text in - an accordion, a tab, a
+    details, a dialog, the sign-in and sign-up screens, the detail overlay, the gallery
+    lightbox - is opened and measured;
+  * an internal admin interface is not: it is an [EXCEPTION] with its name, a date and a
+    reason, because a number buried in a total hides it;
+  * the mobile menu is opened only at the width where it is the mechanism (390), so its
+    links are counted once, at the width a visitor reads them.
+
 Exit 1 if any text is below the threshold and not on the baseline list.
 """
 import glob, json, os, re, subprocess, sys, time
@@ -55,7 +65,7 @@ function measure(doc){
   // across the site were skipped by a blanket `closest('dialog')` and the gate read clean.
   // A collapsed panel is a page the visitor opens: an accordion body, a tab, a details, a
   // dialog. Measuring it while it is display:none measures a state nobody is looking at.
-  var openable=doc.querySelectorAll('details,.acc>.body,[role="tabpanel"],[aria-expanded],[hidden],dialog,.tab-pane,.pane');
+  var openable=doc.querySelectorAll('details,.acc>.body,[role="tabpanel"],[aria-expanded],[hidden],dialog,.tab-pane,.pane,#authModal,#authSignedIn,#signupNameWrap,#detailOverlay,#galleryModal');
   for(var i=0;i<openable.length;i++){
     var el=openable[i];
     if(el.tagName==='DETAILS'){ el.open=true; }
@@ -68,7 +78,8 @@ function measure(doc){
   // is pressed, and the links inside it are text on a background that a visitor reads every
   // time they open the menu. So open it, the same way the panels above are opened.
   var OPENED={panels:0,nav:0,pinned:0};
-  var navs=doc.querySelectorAll('nav,#panav,.pa-nav,[role="navigation"]');
+  var narrow=(win.innerWidth||1440)<=600;
+  var navs=narrow?doc.querySelectorAll('nav,#panav,.pa-nav,[role="navigation"]'):[];
   for(var i=0;i<navs.length;i++){
     if(win.getComputedStyle(navs[i]).display==='none'){ navs[i].style.display='flex'; OPENED.nav++; }
     var links=navs[i].querySelectorAll('a,button,span');
@@ -162,7 +173,7 @@ function measure(doc){
       if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
     return op;}
   var out=[],seen=0,unmeasured=0;
-  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,stillzero:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
+  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,admin_shell:0,stillzero:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
   var els=doc.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
     var e=els[i];
@@ -182,7 +193,11 @@ function measure(doc){
         var pr=e.parentElement, resp=false;
         while(pr&&pr.nodeType===1){ var cl=String(pr.getAttribute('class')||'');
           if(/\bpa-cm\b|\bpa-cp\b|\bpa-cw\b|\bm-only\b|\bd-only\b/.test(cl)){resp=true;break;} pr=pr.parentElement; }
-        if(resp) WHY.responsive_other_width++; else WHY.collapsed_panel++;
+        var adm=e.parentElement, inAdmin=false;
+        while(adm&&adm.nodeType===1){ if(adm.id==='adminShell'){inAdmin=true;break;} adm=adm.parentElement; }
+        if(inAdmin) WHY.admin_shell++;
+        else if(resp) WHY.responsive_other_width++;
+        else WHY.collapsed_panel++;
       } else WHY.norect++;
       continue;
     }

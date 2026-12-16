@@ -1,0 +1,83 @@
+{
+ "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+ "recorded_at": "2026-12-16T15:08:00+02:00",
+ "voice": "Achird",
+ "format": "mp3 24kHz mono 48kbps",
+ "source": "page text 2026-12-16, generator with citation+year patches applied",
+ "sections": [
+  {
+   "section": "s1",
+   "heading": "من هو؟",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s1-1.mp3",
+   "text_sha256": "e5be906daa1bcd028d407eb5cc2ea959c71e423576515876615ab535a6f0d580",
+   "text_chars": 768,
+   "duration_s": 48.96,
+   "mp3_bytes": 294285
+  },
+  {
+   "section": "s2",
+   "heading": "أسرته",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s2-1.mp3",
+   "text_sha256": "e23eee6f327420b515cf11d7e2443c027331e925ce833b52b5d33b72633e9853",
+   "text_chars": 747,
+   "duration_s": 53.68,
+   "mp3_bytes": 322653
+  },
+  {
+   "section": "s3",
+   "heading": "تماثيله",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s3-1.mp3",
+   "text_sha256": "5a5329edab197d89e42805716a1ac0d2b943961aa0e527afa12d36fa9e70c429",
+   "text_chars": 474,
+   "duration_s": 32.88,
+   "mp3_bytes": 197805
+  },
+  {
+   "section": "s4",
+   "heading": "مبانيه",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s4-1.mp3",
+   "text_sha256": "86085ac6cfe45b1085b0bb8b7f4b65c4cccc91256529ba5e7ad76c73a8b8c9ef",
+   "text_chars": 410,
+   "duration_s": 28.0,
+   "mp3_bytes": 168573
+  },
+  {
+   "section": "s5",
+   "heading": "الكاب",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s5-1.mp3",
+   "text_sha256": "4dead5e4cc54f857a1a91f873f69d35c728ef35f2b3ff846884798e9895b2a3f",
+   "text_chars": 476,
+   "duration_s": 32.16,
+   "mp3_bytes": 193485
+  },
+  {
+   "section": "s6",
+   "heading": "مدة الحكم",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s6-1.mp3",
+   "text_sha256": "8897ab46b00ba4994768c99f8cb5665b8e0910a04053c12f76f51f7a0bb0ed20",
+   "text_chars": 276,
+   "duration_s": 20.24,
+   "mp3_bytes": 122061
+  },
+  {
+   "section": "s7",
+   "heading": "أختام قائد الطاقم",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s7-1.mp3",
+   "text_sha256": "6979b83ae251ace40c8e5b64955bd22365bba959570f17531ed6278361e8986b",
+   "text_chars": 443,
+   "duration_s": 32.56,
+   "mp3_bytes": 195933
+  },
+  {
+   "section": "s8",
+   "heading": "ما لا نعرفه",
+   "file": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s8-1.mp3",
+   "text_sha256": "8177d38171844667d384007e14578cb487731a9066cc673212407cf29ff6bda8",
+   "text_chars": 509,
+   "duration_s": 36.0,
+   "mp3_bytes": 216525
+  }
+ ],
+ "total_duration_s": 284.48,
+ "sections_count": 8
+}

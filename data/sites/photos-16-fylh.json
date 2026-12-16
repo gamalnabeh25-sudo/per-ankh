@@ -33,12 +33,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:The Kiosk of Trajan, Philae, Egypt (49812286008).jpg",
+   "author": "Carole Raddato",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Kiosk_of_Trajan,_Philae,_Egypt_(49812286008).jpg",
+   "src": "/sites/16-fylh/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/16-fylh/banners/src/s2.jpg",
+   "marker_ar": "مقصورة تراجان: أربعتاشر عمود بتيجان مختلفة الأشكال، والسقف الحجري فوقهم من غير سقف ما بينهم، والسماء من ورا. قصّيت الجزء اللي فيه الزوار تحت — الكادر بيقف فوق روسهم. مفيش حد ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:The Kiosk of Trajan, Philae, Egypt (49812286008).jpg",
+    "source_size": [
+     3840,
+     2502
+    ],
+    "box": [
+     975,
+     231,
+     3303,
+     1784
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "s2",
   "s3",
   "s4"
  ],

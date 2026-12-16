@@ -33,13 +33,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:Thebes, Egypt, Al Qurn peak.jpg",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Thebes,_Egypt,_Al_Qurn_peak.jpg",
+   "src": "/sites/11-wady-almlwk/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/11-wady-almlwk/banners/src/s2.jpg",
+   "marker_ar": "قمة القرن (الأورن) الهرمية الشكل اللي بتطل على وادي الملوك، وشقّ الدرب اللي بيطلع عليها باين على جنبها. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Thebes, Egypt, Al Qurn peak.jpg",
+    "source_size": [
+     3072,
+     2048
+    ],
+    "box": [
+     400,
+     200,
+     2199,
+     1400
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s2",
   "s3"
  ],
  "rejected": []

@@ -70,7 +70,8 @@ function measure(doc){
       if(cs.backgroundImage&&cs.backgroundImage!=='none'){
         if(c&&c[3]>=0.99){layers.push(c);break;}
         if(c&&c[3]>0){layers.push(c);}
-        WHY.grad++; return null;
+        if(/url\(/.test(cs.backgroundImage)) WHY.bgurl++; else WHY.grad++;
+        return null;
       }
       if(c&&c[3]>0){layers.push(c);if(c[3]>=0.99)break;} n=n.parentElement;}
     var base=[255,255,255];
@@ -131,7 +132,7 @@ function measure(doc){
       if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
     return op;}
   var out=[],seen=0,unmeasured=0;
-  var WHY={norect:0,hidden:0,grad:0,op0:0,ink0:0,filltrans:0};
+  var WHY={norect:0,hidden_parent:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
   var els=doc.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
     var e=els[i];
@@ -142,7 +143,13 @@ function measure(doc){
     if(own.length<2) continue;
     var cs=win.getComputedStyle(e);
     if(cs.visibility==='hidden'||cs.display==='none'){WHY.hidden++;continue;}
-    if(!e.getClientRects().length){unmeasured++;WHY.norect++;continue;}
+    if(!e.getClientRects().length){
+      unmeasured++;
+      var p2=e.parentElement, inHidden=false;
+      while(p2&&p2.nodeType===1){ if(win.getComputedStyle(p2).display==='none'){inHidden=true;break;} p2=p2.parentElement; }
+      if(inHidden) WHY.hidden_parent++; else WHY.norect++;
+      continue;
+    }
     var op=opChain(e), assumed=0;
     if(op===0){op=1;assumed=1;WHY.op0++;}
     var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
@@ -413,6 +420,15 @@ def main(argv):
              ' | %d debt expired' % len(expired) if expired else ''))
     if why_total:
         print('unmeasurable because: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(why_total.items(), key=lambda kv: -kv[1]) if v))
+        ceilings = dict(((r, w2), (a, m)) for (r, w2), (a, m, _o, _b) in exceptions.items())
+        if ceilings:
+            for w2 in widths:
+                rows2 = [(r, why_by_width.get(w2, {}).get(r, 0), a, m) for (r, w3), (a, m) in ceilings.items() if w3 in (w2, '*')]
+                if not rows2:
+                    continue
+                print('  %-9s %-9s %s' % ('kind', w2, 'measured / allowed on the list'))
+                for r, got, a, m in sorted(rows2):
+                    print('  %-9s %-9s %6d / %d%s' % (r, w2, got, a, ' (+%d noise)' % m if m else ''))
     for k in sorted(stale_lines):
         print('STALE %-38s %s %-6s %4.1f  no longer below the threshold: drop the line' % k)
 

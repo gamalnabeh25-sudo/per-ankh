@@ -1,21 +1,36 @@
 # Prose sections drawn on a page with no key in the player's map, on this tree.
 #
-#   
+#   [DEBT] <page> | <section id> | owner: main | by: YYYY-MM-DD | note: a drawn <details> with
+#   a <p> of text, and var S never lists it: no button, no slot, any recording is buried.
+#
+# The unit is a drawn <details> with an id holding at least one <p> with text. No character
+# minimum: a two-line section is a section a visitor opens and reads. What is not a prose
+# section is excluded by name in build/section_key_exclusions.txt, and the gate prints that
+# list in its own report.
+#
+# Owner is main: the decision is to add the keys, not to remove the sections. The date is
+# PROVISIONAL until that batch is scheduled.
 [DEBT] 014-zwsr | s3d | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 037-qa-ka-ra-eby | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 039-entf-althany | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 039-entf-althany | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 040-entf-althalth | s4b | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 040-entf-althalth | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 040-entf-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 041-mntwhtb-althany | shatt-elrigal | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 042-mntwhtb-althalth | s4 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 042-mntwhtb-althalth | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 042-mntwhtb-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 042-mntwhtb-althalth | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 043-mntwhtb-alraba | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 044-amnmhat-alawl | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 044-amnmhat-alawl | s11 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 045-snwsrt-alawl | coregency-position | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 045-snwsrt-alawl | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 045-snwsrt-alawl | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 045-snwsrt-alawl | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 045-snwsrt-alawl | s99 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 046-amnmhat-althany | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
@@ -26,29 +41,37 @@
 [DEBT] 046-amnmhat-althany | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 047-snwsrt-althany | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 047-snwsrt-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 047-snwsrt-althany | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 047-snwsrt-althany | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 047-snwsrt-althany | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 048-snwsrt-althalth | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 048-snwsrt-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 048-snwsrt-althalth | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 048-snwsrt-althalth | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 048-snwsrt-althalth | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 049-amnmhat-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 049-amnmhat-althalth | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 049-amnmhat-althalth | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 049-amnmhat-althalth | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 049-amnmhat-althalth | s98 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 050-amnmhat-alraba | monument | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 050-amnmhat-alraba | s4 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[DEBT] 050-amnmhat-alraba | sources | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 050-amnmhat-alraba | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 051-swbk-nfrw | s4 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 051-swbk-nfrw | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 051-swbk-nfrw | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 056-amnhtb-alawl | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 056-amnhtb-alawl | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 056-amnhtb-alawl | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 057-thtms-alawl | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 057-thtms-alawl | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 057-thtms-alawl | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 057-thtms-alawl | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 057-thtms-alawl | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 058-thtms-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 058-thtms-althany | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 058-thtms-althany | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 058-thtms-althany | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 061-amnhtb-althany | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 061-amnhtb-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 061-amnhtb-althany | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
@@ -66,13 +89,13 @@
 [DEBT] 067-ay | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 067-ay | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 067-ay | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 069-rmsys-alawl | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 069-rmsys-alawl | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[DEBT] 070-syty-alawl | s-status | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 070-syty-alawl | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 070-syty-alawl | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 070-syty-alawl | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 070-syty-alawl | s8 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 070-syty-alawl | s9 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[DEBT] 071-rmsys-althany | s-status | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 073-syty-althany | s10 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 073-syty-althany | s11 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 073-syty-althany | s12 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
@@ -136,7 +159,6 @@
 [DEBT] 087-awsrkwn-althany | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 090-shbaka | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 090-shbaka | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
-[DEBT] 090-shbaka | sources | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 091-thrqa | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 091-thrqa | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 092-tnwt-amwn | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
@@ -144,6 +166,8 @@
 [DEBT] 096-wah-eb-ra-abrys | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 096-wah-eb-ra-abrys | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 143-rmsys-alsaba | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 144-rmsys-althamn | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
+[DEBT] 145-rmsys-alaashr | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 149-bsmatyk-althalth | s5 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 149-bsmatyk-althalth | s6 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S
 [DEBT] 149-bsmatyk-althalth | s7 | owner: main | by: 2027-01-15 | note: drawn with prose and no key in var S

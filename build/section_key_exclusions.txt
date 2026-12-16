@@ -1,0 +1,13 @@
+# Section ids that are not prose a visitor listens to, excluded by name, never by length.
+#
+# A section with two lines of text is still a section a visitor opens and reads, so there is
+# no character minimum anywhere: a 195-character section is prose, and a length rule would
+# let it pass while it cannot be heard.
+#
+# This list is printed in the gate's own report, because a gate that excludes something
+# without saying what, hides its own work within a month.
+refs        # the references list: citations, not narration
+sources     # a source list, same as refs
+voices      # a list of historians' names and quotes, not a narrative section
+s-status    # a status line about the page, not the subject
+two-figures # a figure pair caption

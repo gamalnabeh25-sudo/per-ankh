@@ -34,11 +34,20 @@ def has_audio(page):
 
 
 def fix(html):
-    """The page with the player hidden and disabled, plus the «coming soon» button."""
-    html = PL.sub(lambda m: m.group().replace('<div class="pl" id="pl"',
-                                              '<div class="pl" id="pl" hidden style="display:none"', 1), html, count=1)
-    html = PP.sub(lambda m: m.group().replace('<button class="pp" id="pp"',
-                                              '<button class="pp" id="pp" disabled aria-disabled="true"', 1), html, count=1)
+    """The page with the player hidden and disabled, plus the «coming soon» button.
+
+    Idempotent: a page that already carries the attribute is left alone. Without these
+    two guards a second --apply appends `hidden style="display:none"` a second time and
+    `disabled` again, which is how --check came to report 121 pages that needed nothing.
+    """
+    m = PL.search(html)
+    if m and 'hidden' not in m.group(0):
+        html = PL.sub(lambda m: m.group().replace('<div class="pl" id="pl"',
+                                                  '<div class="pl" id="pl" hidden style="display:none"', 1), html, count=1)
+    m = PP.search(html)
+    if m and 'disabled' not in m.group(0):
+        html = PP.sub(lambda m: m.group().replace('<button class="pp" id="pp"',
+                                                  '<button class="pp" id="pp" disabled aria-disabled="true"', 1), html, count=1)
     if 'التعليق الصوتي قريبًا' not in html:
         k = html.find('<div class="tools">')
         if k >= 0:

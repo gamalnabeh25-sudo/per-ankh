@@ -5,6 +5,7 @@ python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: v
 python3 build/check_narration.py >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
 python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
+python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
 # The number-range wrap may only add a span around digits. This runs the script over
 # every page in memory, takes the result apart again and requires the page back byte
 # for byte: a version of the script that writes a tag name as text fails here.

@@ -65,12 +65,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s1",
+   "title": "File:Central City Amarna (I).jpg",
+   "author": "isawnyu",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Central_City_Amarna_(I).jpg",
+   "src": "/sites/12-tl-alamarnh/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/12-tl-alamarnh/banners/src/s1.jpg",
+   "marker_ar": "أساسات المدينة المركزية في تل العمارنة (آخت أتون) من الطوب اللبن، والعاصمة اللي أسسها أمنحتب الرابع حوالين المعبد. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Central City Amarna (I).jpg",
+    "source_size": [
+     3296,
+     2472
+    ],
+    "box": [
+     101,
+     100,
+     3199,
+     2167
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
-  "importance",
-  "s1"
+  "importance"
  ],
  "rejected": [
   {

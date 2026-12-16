@@ -65,12 +65,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:Agilkia 01.jpg",
+   "author": "Olaf Tausch",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Agilkia_01.jpg",
+   "src": "/sites/16-fylh/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/16-fylh/banners/src/s3.jpg",
+   "marker_ar": "مجموعة فيله من على المية وهي قايمة على جزيرة أجيليكيا اللي اتنقلت عليها في حملة الإنقاذ. في ناس صغيرة واقفة على الرصيف على اليمين، ومفيش كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Agilkia 01.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     1,
+     240,
+     3839,
+     2800
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "s3",
   "s4"
  ],
  "rejected": []

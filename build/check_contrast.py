@@ -187,15 +187,15 @@ window.addEventListener('load', function(){
     // element at opacity 0 is measured at the opacity the reveal ends on, and the finding
     // says that it assumed it.
     // A fixed delay measures a page that is still loading, and then the count moves between
-    // runs. Wait for the DOM to go quiet instead: six polls of 100ms with no change.
+    // runs. Wait until the document reports complete, with a short settle, and no longer:
+    // a quiet-DOM wait never settles on a page with a ticking clock, and waiting on every
+    // image never settles either because the ones below the fold never load in an iframe.
     var prep=function(){
       try{
-        var d=f.contentDocument, last=-1, quiet=0, t0=Date.now();
+        var d=f.contentDocument, t0=Date.now();
         (function poll(){
-          var sig = d.body ? d.body.innerHTML.length : 0;
-          if(sig===last){quiet++;} else {quiet=0; last=sig;}
-          if(quiet>=6 || Date.now()-t0>9000){ go(); return; }
-          setTimeout(poll,100);
+          if(d.readyState==='complete' || Date.now()-t0>2500){ setTimeout(go,350); return; }
+          setTimeout(poll,80);
         })();
       }catch(e){ go(); }
     };

@@ -196,6 +196,13 @@ def main():
         open(record, 'w', encoding='utf-8').write(old + '\n'.join(entry) + '\n')
         print('baselines written to %s (%d changed)' % (os.path.relpath(BASELINE, ROOT), len(changed)))
         return 0
+    # Every report says what it did not look at. A green gate that stays quiet
+    # about its own frame reads as "nothing changed", and on this site the
+    # changes that matter most sit below the first screen or inside a closed
+    # panel: the king index lives in a section with display:none.
+    print('visual: %d screenshots of the first screen of %d pages; anything below'
+          ' the first screen or inside a closed panel is out of scope'
+          % (compared, len(PAGES)))
     print('visual: %d screenshots compared, %d failed' % (compared, failures))
     return 1 if failures else 0
 

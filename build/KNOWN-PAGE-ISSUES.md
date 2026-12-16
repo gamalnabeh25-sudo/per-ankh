@@ -319,3 +319,11 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 1. Land the performance batch on its own. Verify the deployed responsive-image changes and report the full production commit SHA before shared CSS work continues.
 2. Recut the `system/css-split` patches against that exact deployed commit, including the updated image markup. Do not apply the earlier HTML patches and resolve conflicts page by page. Compare rendered pixels for every affected page type before shipping the new CSS batch.
 3. Publish shared CSS in a separate release. Never combine the two batches: either must be reversible without undoing the other. Neither belongs to the December 15 midnight tomb and navigation batch.
+
+## Six section titles carry a count
+
+- **Where:** six sections across the king pages: `086-shwshnq-alawl` s8 «الأقواس التسعة ومتن إدفو», `093-bsmatyk-alawl` s2 «مانيتون وثمانية ملوك», `050-amnmhat-alraba` monument «نقشان على قاعدة واحدة», `129-snkht-en-ra-thwt-aa` s2 «ملكان أم ثلاثة باسم تاعا؟», `018-snfrw` s6 «ثلاثة أو أربعة أهرام؟», `148-eywbwt-althany` s2 «ملك واحد أم اثنان؟».
+- **What:** a title that states a number is a claim about the section's content. Add a fourth image and «ثلاث صور» becomes false without anyone editing the title. The count is in the heading and, where the section carries a card, burned into a picture as well.
+- **Why not fixed:** three of the six already announce the uncertainty in the title itself («أو»): they do not become false when the evidence moves, they say the number is not settled. The other three are three headings, three cards, a baseline entry and a card regeneration before a publish window, for a defect that has not happened yet.
+- **What a fix would touch:** the heading in the page, the title in `data/kings/<slug>.json`, the card for that section, and `build/cards-manifest.json`. Any of the three is a content decision, not a mechanical one.
+- **How to notice it:** this entry was found by scanning every section title for a number word or a digit (20 hits in 1293 titles, 14 of them not counts: years, dynasty numbers, measures, a catalogue number, the god Seth, and «واحد» meaning "the same"). A rebuild that changes a section's body should re-read its title against the new body.

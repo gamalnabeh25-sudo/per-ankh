@@ -104,5 +104,11 @@
   "importance",
   "s1"
  ],
- "rejected": []
+ "rejected": [
+  {
+   "section": "s1",
+   "file": "File:Sekhemkhet pyramid at Saqqara.jpg",
+   "reason_ar": "أصغر صورة حرة للهرم نفسه ٦٠٠×٤٠٠، متكفّيش بانر ١٠٠٠. اللي في تصنيف الهرم على كومنز كله مخططات بكتابة مطبوعة."
+  }
+ ]
 }

@@ -45,3 +45,38 @@ the hash cannot be, because a commit is its parents and its time as well as its 
    it, or export it, before it matters.
 4. When a tree has to be rebuilt, prove it with numbers against the remote, not with
    a memory of what it contained.
+
+## 2026-12-16: "CSS is 63% of the page" was the homepage's JPEG share
+
+**What happened.** The CSS-extraction batch was scheduled for the next morning on the strength of
+one sentence: CSS is 63% of a page's weight, so pulling it out of every page is the lever. The
+number was repeated for half a day of planning, and it was measuring something else. **63% is the
+JPEG share of the homepage**, not the CSS share of anything.
+
+The real split, as measured for the 17 Dec window:
+
+- `001-narmr`: 1,055,454 bytes total · **webp 882,382 (84%)** · woff2 142,716 (14%) ·
+  **css 10,665 (1%)**.
+- homepage: 5,555,113 bytes total · **jpg 3,348,092 (63%)** · webp 1,621,398 (31%) ·
+  **css 24,285 (0.4%)**.
+- the CSS is inline, and inline CSS is a real share of the HTML file: on the homepage the
+  `<style>` blocks are **196,063 raw bytes of a 1,247,840-byte file (15.7%)**, which is about the
+  24,285 the table above counts once compressed. So extraction saves ~196 KB raw and ~24 KB
+  compressed per page. A real saving. **Not the lever. The images are the lever.**
+
+**How it surfaced.** The measurements above were taken while checking the claim instead of
+repeating it, one day before the batch would have started.
+
+**What changed.** The 17 Dec 09:00 CSS extraction was cancelled and replaced with the weight-budget
+bundle (`perf/budget`) in the 00:00 window. The CSS work returns on the day the image work ends.
+
+**Rules.**
+
+- **A percentage is quoted with its numerator and its denominator**, or it is not quoted. "63%"
+  alone survived a whole planning cycle because nobody asked "63% of what".
+- **Compressed and raw bytes are different units** and do not sit in the same table without a
+  column that says which is which. The css line above is compressed; the webp and jpg lines are
+  not, because images do not gzip.
+- **One visual change and one structural change never ship in the same week.** When a page looks
+  wrong afterwards, the cause has to be findable, and two batches in one week is how it stops
+  being.

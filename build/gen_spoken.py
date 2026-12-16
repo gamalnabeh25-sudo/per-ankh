@@ -109,6 +109,19 @@ HEADING = re.compile(r'[^.؟!]{0,40}(?:يستند إلى|ما تقوله الم�
 # volume (ج1), a papyrus column and fragment (العمود 7، الشظية 79-80), an English
 # citation. None of it is narration.
 CITATION = re.compile(r'\((?:[^()]*(?:ص|ج|Ibid|No|op\.|cit\.|العمود|الشظية|الأسطر|السطر|اللوح)\s*[\d\u0660-\u0669][^()]*)\)')
+# A scholarly citation written as names and years: «(دانهام 1978)», «(جاردنر وبيت 1952، جيفون
+# 1974)». The CITATION rule above only sees a page, a volume or a catalogue code, so these
+# survived into the narration and the listener heard a bibliography. A parenthetical that
+# carries a four-digit year is a citation, unless it is a translation note -- the owner
+# ruled on 2026-12-16 that a translation note is spoken, because it tells the listener the
+# words are translated.
+CITATION_YEAR = re.compile(r'\((?:[^()]|[\(][^()]*[\)])*?[\d\u0660-\u0669]{4}[^()]*\)')
+TRANSLATION_NOTE = re.compile(r'بترجمة عن الإنجليزية|مترجمة عن الإنجليزية|العبارة مترجمة')
+# A sentence that only points at another page: «وللتفصيل راجع صفحة منكاورع.» A listener
+# cannot turn the page, so the pointer goes (owner's rule, 2026-12-15). The sentence is
+# removed whole, not its words one by one.
+CROSS_PAGE = re.compile(r'(?:^|(?<=[.؟!])\s*)(?:و?للتفصيل\s+|و?للمزيد\s+)?'
+                        r'(?:راجع|انظر|اقرأ)\s+(?:أيضًا\s+|أيضا\s+)?صفحة\s+[^.؟!]*[.؟!]?')
 CODE = re.compile(r'\b(?:UC|KV|JE|CG|EA|KIU|CK|MDAIK|ASAE|JEA|GM|SAK|BIFAO|CdE|ZÄS)\s?\.?\s?\d+[A-Za-z]?\b')
 YEAR = re.compile(r'\b(1[0-9]{3})\s?م\b')
 # A date written the way the page writes it: 1849ق.م, 1887–1849ق.م, 1837-1819.
@@ -319,6 +332,8 @@ def spoken(text):
         t = re.sub(pat, rep, t)
     t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
     t = CITATION.sub(' ', t)
+    t = CITATION_YEAR.sub(lambda m: ' ' if not TRANSLATION_NOTE.search(m.group(0)) else m.group(0), t)
+    t = CROSS_PAGE.sub(' ', t)
     t = strip_latin_spans(t)
     t = BADGE_LABEL.sub(' ', t)
     t = BADGE_QUOTED.sub(' ', t)

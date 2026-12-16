@@ -1,0 +1,220 @@
+# What these two gates find on this tree today, written down so a new one fails the publish.
+#
+#   [POLICY] <key> | <why>            a ruling, no date
+#   [DEBT]   <key> | <why> | owner: <id> | by: YYYY-MM-DD | note: <text>
+#
+# One line covers one occurrence. The owner here is main: the fix is content work
+# (references that have to be corrected in the data, sentences that have to be rewritten
+# before they are recorded), not a build change. The date is PROVISIONAL until main
+# schedules that batch.
+
+[DEBT] 001-narmr/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s2 | ends on a dangling word: بـ | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s3 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s3 | word repeated: موقع | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s3 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | ends on a dangling word: بصيغة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | a colon or a stop with nothing in front of it | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s4 | about the page, not the subject: في الشرح المصاحب | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s5 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s7 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s7 | about the page, not the subject: قراءة الصفحة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s7 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s9 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s9 | ends on a dangling word: ثم | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/s9 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 001-narmr/views | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 005-dn/s2 | word repeated: ثلاثة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 006-angb/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 014-zwsr/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 018-snfrw/s13 | ends on a dangling word: لا | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/intro | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/intro | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/intro | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/intro | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/family | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/family | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/reign | word repeated: مجلة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/reign | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/pyramid | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/build | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/build | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/workers | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/ship | word repeated: مجلة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/merer | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/sinai | word repeated: مجلة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/secrets | word repeated: بي | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/secrets | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/secrets | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 019-khwfw/legacy | a report with no speaker: يرى أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 022-mnkawra/s3 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 022-mnkawra/s13 | ends on a dangling word: لا | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 022-mnkawra/s13 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 026-nfr-er-ka-ra-kakay/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 027-nfr-ef-ra/s1 | word repeated: وتماثيل | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 027-nfr-ef-ra/s5 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 028-nywsr-ra-eny/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 029-gd-ka-ra-esyzy/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 029-gd-ka-ra-esyzy/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 030-wnys/s2 | a report with no speaker: يقول أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 030-wnys/s2 | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 033-byby-alawl/s3 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 033-byby-alawl/s7 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 034-mrn-ra-alawl/s2 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 035-byby-althany/s2 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 035-byby-althany/s4 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 040-entf-althalth/s4b | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 040-entf-althalth/s4b | too short to be a sentence (1 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 040-entf-althalth/s4b | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 041-mntwhtb-althany/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 041-mntwhtb-althany/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 042-mntwhtb-althalth/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 042-mntwhtb-althalth/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 044-amnmhat-alawl/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 044-amnmhat-alawl/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 045-snwsrt-alawl/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 045-snwsrt-alawl/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 048-snwsrt-althalth/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 048-snwsrt-althalth/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 048-snwsrt-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 048-snwsrt-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 052-swbk-htb-alraba/s4 | a report with no speaker: يذكر أن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s1 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 054-kams/s5 | ends on a dangling word: من | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 059-htshbswt/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 059-htshbswt/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 060-thtms-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 060-thtms-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 060-thtms-althalth/s8 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 060-thtms-althalth/s8 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 061-amnhtb-althany/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 061-amnhtb-althany/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s3 | word repeated: واحدة | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s10b | ends on a dangling word: عن | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s10 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s10 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s7 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 062-thtms-alraba/s7 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 063-amnhtb-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 063-amnhtb-althalth/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 064-akhnatwn/s7 | word repeated: نفر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 065-smnkh-ka-ra/s1 | word repeated: نفر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 065-smnkh-ka-ra/s2 | word repeated: نفر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 065-smnkh-ka-ra/s6 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 065-smnkh-ka-ra/s6 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 068-hwrmhb/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-man-huwa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-man-huwa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-alttartib | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-alttartib | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-alttartib | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-nass-altaasis | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-nass-altaasis | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-tamathil | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-tamathil | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-qabruhu | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-qabruhu | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-qabruhu | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-qabruhu | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-mabad-janazi | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-mabad-janazi | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-kahana-mahwy | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-kahana-mahwy | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-kahana-mahwy | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-kahana-mahwy | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-ghilal | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-ghilal | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-ghilal | ends on a dangling word: لا | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-ghilal | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-thaqafa | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 073-syty-althany/s-status | ends on a dangling word: على | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 074-amnmsh/s4 | ends on a dangling word: لا | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 075-sabtah/s3 | word repeated: تصرف | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 075-sabtah/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 075-sabtah/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 075-sabtah/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 075-sabtah/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 077-st-nkht/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 077-st-nkht/s3 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 077-st-nkht/s15 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 078-rmsys-althalth/s6 | ends on a dangling word: لا | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 079-rmsys-alraba/s3 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 079-rmsys-alraba/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 081-rmsys-alsads/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 081-rmsys-alsads/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 082-rmsys-altasa/s3 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 082-rmsys-altasa/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 086-shwshnq-alawl/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 086-shwshnq-alawl/s5 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 086-shwshnq-alawl/s10 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 086-shwshnq-alawl/s9 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 086-shwshnq-alawl/s9 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 089-bankhy/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 089-bankhy/s2 | too short to be a sentence (1 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 089-bankhy/s2 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 090-shbaka/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 092-tnwt-amwn/s1 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 093-bsmatyk-alawl/s1 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 099-tyws/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 100-nkht-nbf-althany/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 118-wah-eb-ra-ebyaw/s2 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 120-mr-htb-ra-eny/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 127-mr-khbrw-ra/s2 | ends on a dangling word: عند | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 131-antf-alsads/s1 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 131-antf-alsads/s6 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 132-antf-alsaba/s1 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 132-antf-alsaba/s2 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 132-antf-alsaba/s3 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 132-antf-alsaba/s4 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 132-antf-alsaba/s4 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 137-nb-eyraw-alawl/s6 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 141-entf-althamn-skhm-ra-hr-hr-maat/s1 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 141-entf-althamn-skhm-ra-hr-hr-maat/s1 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 141-entf-althamn-skhm-ra-hr-hr-maat/s5 | word repeated: حر | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 144-rmsys-althamn/s3 | word repeated: وأوزير | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 146-awsrkwn-althalth/s5 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 146-awsrkwn-althalth/s7 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 149-bsmatyk-althalth/s3 | too short to be a sentence (3 words) | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 149-bsmatyk-althalth/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 149-bsmatyk-althalth/s6 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 150-amyrtayws/s4 | unbalanced quotation marks | owner: main | by: 2027-01-15 | note: rewritten before recording
+[DEBT] 150-amyrtayws/s5 | too short to be a sentence (2 words) | owner: main | by: 2027-01-15 | note: rewritten before recording

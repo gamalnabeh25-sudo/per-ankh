@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from sentence_rules import problems, split_sentences  # noqa: E402
+from baseline_ladder import load, report
 
 SPOKEN = os.path.join(ROOT, 'data/narration/spoken')
 
@@ -67,6 +68,17 @@ def main(argv):
     for label, why, sentence in bad:
         print('FAIL\t%s\t%s\t%s' % (label, why, sentence[:200]))
     print('%s, %d sentence(s) unfit to record' % (what, len(bad)))
+    baseline = None
+    for a in argv:
+        if a.startswith('--baseline='):
+            baseline = a.split('=', 1)[1]
+    if '--baseline' in argv:
+        i = argv.index('--baseline')
+        baseline = argv[i + 1] if i + 1 < len(argv) else None
+    if baseline:
+        known, expired = load(baseline, '--strict-baseline' in argv)
+        return report(known, [0] * len(known), [(l, w) for l, w, _ in bad], expired,
+                      'sentence_complete', '--strict-baseline' in argv, '%s | %s')
     return 1 if bad else 0
 
 

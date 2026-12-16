@@ -17,6 +17,7 @@ difference is reported with both sides, and the run fails.
   python3 build/check_page_vs_data.py
 """
 import glob, json, os, re, sys
+from baseline_ladder import load, report
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LI = re.compile(r'<li id="(r\d+)">(.*?)</li>', re.S)
@@ -32,6 +33,7 @@ def norm(t):
 
 def main(argv):
     bad = ok = 0
+    found = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'kings/*/index.html'))):
         slug = os.path.basename(os.path.dirname(path))
         data_path = os.path.join(ROOT, 'data/kings/%s.json' % slug)
@@ -60,6 +62,7 @@ def main(argv):
                 ok += 1
                 continue
             bad += 1
+            found.append((slug, rid))
             print('FAIL %-24s [%s]' % (slug, rid))
             if not same_cite:
                 print('     page: %s' % page_cite[:110])
@@ -68,6 +71,17 @@ def main(argv):
                 print('     page link: %s' % (page_url or '(none)'))
                 print('     data link: %s' % (data_url or '(none)'))
     print('%d reference(s) match their data, %d do not' % (ok, bad))
+    baseline = None
+    for a in argv:
+        if a.startswith('--baseline='):
+            baseline = a.split('=', 1)[1]
+    if '--baseline' in argv:
+        i = argv.index('--baseline')
+        baseline = argv[i + 1] if i + 1 < len(argv) else None
+    if baseline:
+        known, expired = load(baseline, '--strict-baseline' in argv)
+        return report(known, [0] * len(known), found, expired, 'page_vs_data',
+                      '--strict-baseline' in argv, '%s | %s')
     # Not in publish.sh yet, on purpose: 134 references diverge today and the data has
     # to catch up with the pages before this can stop a push. Run it by hand before any
     # re-render, which is the case it exists for.

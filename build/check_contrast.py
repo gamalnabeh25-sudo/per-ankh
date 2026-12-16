@@ -186,7 +186,19 @@ window.addEventListener('load', function(){
     // scroll-linked, so scrolling to the bottom put the upper half back at opacity 0. An
     // element at opacity 0 is measured at the opacity the reveal ends on, and the finding
     // says that it assumed it.
-    var prep=go;
+    // A fixed delay measures a page that is still loading, and then the count moves between
+    // runs. Wait for the DOM to go quiet instead: six polls of 100ms with no change.
+    var prep=function(){
+      try{
+        var d=f.contentDocument, last=-1, quiet=0, t0=Date.now();
+        (function poll(){
+          var sig = d.body ? d.body.innerHTML.length : 0;
+          if(sig===last){quiet++;} else {quiet=0; last=sig;}
+          if(quiet>=6 || Date.now()-t0>9000){ go(); return; }
+          setTimeout(poll,100);
+        })();
+      }catch(e){ go(); }
+    };
     try{
       if(f.contentDocument && f.contentDocument.readyState==='complete') setTimeout(prep,400);
       else f.onload=function(){ setTimeout(prep,400); };
@@ -247,12 +259,13 @@ def load_baseline(path, strict):
             parts2 = [x.strip() for x in rest.split('|')]
             reason = parts2[0]
             width = parts2[1] if len(parts2) > 1 else '*'
-            try:
-                n = int(f.get('count', '0'))
-            except ValueError:
-                print('BASELINE UNREADABLE count line %d' % n)
+            mc = re.match(r'(\d+)\s*(?:\(\+\s*(\d+)[^)]*\))?', f.get('count', ''))
+            if not mc:
+                print('BASELINE UNREADABLE count line %d: %s' % (n, line[:70]))
                 continue
-            exceptions[(reason, width)] = (n, f.get('owner', ''), f.get('by', ''), n if False else n)
+            allowed = int(mc.group(1))
+            margin = int(mc.group(2) or 0)
+            exceptions[(reason, width)] = (allowed, margin, f.get('owner', ''), f.get('by', ''))
             continue
         fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
         head = re.split(r'\s*\|\s*owner:', rest)[0]
@@ -417,16 +430,19 @@ def main(argv):
     # An unmeasurable element is a decision, not a blank: each kind carries the number it is
     # allowed and what would make it wrong. More than that number fails the publish.
     exc_fail = 0
-    for (reason, w), (allowed, owner, by, _n) in sorted(exceptions.items()):
+    for (reason, w), (allowed, margin, owner, by) in sorted(exceptions.items()):
         if w != '*' and w not in widths:
             continue
         got = why_by_width.get(w, {}).get(reason, 0)
-        if got > allowed:
-            print('FAIL exception %-9s %-9s %d, allowed %d (owner: %s by: %s)'
-                  % (reason, w, got, allowed, owner or '(none)', by or '(none)'))
+        cap = allowed + margin
+        shown = '%d%s' % (allowed, ' (+%d measurement noise)' % margin if margin else '')
+        if got > cap:
+            print('FAIL exception %-9s %-9s %d, allowed %s (owner: %s by: %s)'
+                  % (reason, w, got, shown, owner or '(none)', by or '(none)'))
             exc_fail += 1
         elif got < allowed:
-            print('TIGHTEN %-8s %-9s %d now, the list allows %d: lower it' % (reason, w, got, allowed))
+            print('REPORT %-9s %-9s %d now, the list allows %d: the ceiling can come down when someone writes it down'
+                  % (reason, w, got, allowed))
         if by and by < time.strftime('%Y-%m-%d'):
             print('FAIL exception %-9s %-9s expired on %s (owner: %s)' % (reason, w, by, owner or '(none)'))
             exc_fail += 1

@@ -194,6 +194,10 @@ def main(argv):
 
     for path in sorted(set(known) - used):
         print('STALE %-43s no such removal against %s: drop the line' % (path, a.base))
+        # A line that matches nothing means the list no longer describes the tree,
+        # and the first real removal in that file would pass without a word. Deleting
+        # the line costs nothing, so a stale entry stops the gate.
+        failed = True
 
     expired = 0
     for path, (_, _, owner, by, why, renewed, n) in known.items():

@@ -145,3 +145,42 @@ references/index.html	ص514	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2
 references/index.html	ص55	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 references/index.html	ص580	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 references/index.html	ص99	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+
+# 2026-12-16 - the last thirty-one, and the two reasons behind them:
+#   030-wnys    the approved citation correction 0c0fa81e: «نور الدين (ص510)» became
+#               «يُكتب اسمه أيضًا», «ونيس أو» came out, and a page number read 10 where
+#               it should read 08. An isnad correction, not an edit of the subject.
+#   nine pages  the nine section titles that changed and have no banner card. They stay:
+#               they are the improvement that costs nothing, and each is waiting for a
+#               card to be drawn before it can be published with one.
+kings/030-wnys/index.html	أو	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/030-wnys/index.html	الدين	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/030-wnys/index.html	ونور	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/030-wnys/index.html	ونيس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/039-entf-althany/index.html	7ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/039-entf-althany/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/039-entf-althany/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/040-entf-althalth/index.html	6ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/040-entf-althalth/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/040-entf-althalth/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/045-snwsrt-alawl/index.html	12ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/045-snwsrt-alawl/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/045-snwsrt-alawl/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/047-snwsrt-althany/index.html	7ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/047-snwsrt-althany/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/047-snwsrt-althany/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/061-amnhtb-althany/index.html	5ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/061-amnhtb-althany/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/061-amnhtb-althany/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/062-thtms-alraba/index.html	6ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/062-thtms-alraba/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/062-thtms-alraba/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/064-akhnatwn/index.html	8ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/064-akhnatwn/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/064-akhnatwn/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/067-ay/index.html	5ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/067-ay/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/067-ay/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/084-smnds/index.html	6ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/084-smnds/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+kings/084-smnds/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20

@@ -33,12 +33,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s1",
+   "title": "File:Tanis 012.JPG",
+   "author": "Einsamer Schütze",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanis_012.JPG",
+   "src": "/sites/15-tanys/banners/s1.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/15-tanys/banners/src/s1.jpg",
+   "marker_ar": "بقايا تماثيل ضخمة من الجرانيت على أرض الموقع في صان الحجر (تانيس)، وواحد منها مقلوب على جنبه. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Tanis 012.JPG",
+    "source_size": [
+     3456,
+     2304
+    ],
+    "box": [
+     201,
+     150,
+     3349,
+     2250
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
   "s2"
  ],
  "rejected": [

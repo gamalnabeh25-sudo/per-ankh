@@ -161,13 +161,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:White Chapel of Senusret I in Karnak Open Air Museum 01.jpg",
+   "author": "Marsupium",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White_Chapel_of_Senusret_I_in_Karnak_Open_Air_Museum_01.jpg",
+   "src": "/sites/09-alkrnk/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/09-alkrnk/banners/src/s2.jpg",
+   "marker_ar": "مقصورة سنوسرت الأول البيضاء (الدولة الوسطى) في متحف الكرنك المفتوح، قايمة على قاعدتها في الفناء. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:White Chapel of Senusret I in Karnak Open Air Museum 01.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     101,
+     300,
+     3399,
+     2500
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
   "photos",
-  "s2",
   "s3"
  ],
  "rejected": []

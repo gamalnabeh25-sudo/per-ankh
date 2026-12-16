@@ -65,12 +65,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s2",
+   "title": "File:Enceinte de khasekhemouy.jpg",
+   "author": "Soutekh67",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Enceinte_de_khasekhemouy.jpg",
+   "src": "/sites/06-abydws/banners/s2.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/06-abydws/banners/src/s2.jpg",
+   "marker_ar": "سور خع سخموي (شونيت الزبيب) من الطوب اللبن عند أبيدوس، بجداره المتراص والمداخل الغاطسة، والصحرا حواليه. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Enceinte de khasekhemouy.jpg",
+    "source_size": [
+     1024,
+     683
+    ],
+    "box": [
+     2,
+     2,
+     1019,
+     681
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
-  "importance",
-  "s2"
+  "importance"
  ],
  "rejected": []
 }

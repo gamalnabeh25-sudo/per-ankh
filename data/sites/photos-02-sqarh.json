@@ -65,13 +65,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s4",
+   "title": "File:Serapeum in Saqqara 5.jpg",
+   "author": "Leon petrosyan",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Serapeum_in_Saqqara_5.jpg",
+   "src": "/sites/02-sqarh/banners/s4.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/02-sqarh/banners/src/s4.jpg",
+   "marker_ar": "تابوت من البازلت في سراديب السرابيوم بسقارة، اللي دُفن فيها العجل أبيس. الكادر جوّه النفق، مفيش حد ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Serapeum in Saqqara 5.jpg",
+    "source_size": [
+     3840,
+     2880
+    ],
+    "box": [
+     621,
+     200,
+     3679,
+     2240
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "s1",
-  "s4"
+  "s1"
  ],
  "rejected": []
 }

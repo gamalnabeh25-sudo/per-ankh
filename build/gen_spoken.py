@@ -147,6 +147,17 @@ REPAIRS = [
     # «وU16175» loses the code letter and leaves «و 16175»: a catalogue number with a
     # conjunction in front of it, which is not a sentence.
     (r'(?:^|\s)و\s+\d{4,6}(?=[\s،.]|$)', ' '),
+    # A tomb or catalogue code is apparatus and is removed, and «رقم» was left
+    # standing where the code had been: «في وادي الملوك، رقم.» on 12 pages. The
+    # phrase «دون رقم» is Arabic and stays, so it is shielded while the orphan goes.
+    (r'دون رقم', 'دون رقمٍ'),
+    (r'\s*(?:ب)?رقم\s*(?=[.،])', ''),
+    (r'دون رقمٍ', 'دون رقم'),
+    # «وتصفه الموسوعة البريطانية بـ.» — the quoted term after «بـ» was removed and
+    # the preposition stayed (001-narmr s2). «يقول به د.» — the name after «د.» went
+    # with the parenthetical that followed it (same section).
+    (r'\s*بـ\s*(?=[.،])', ''),
+    (r'\s*د\.\s*(?=[.،])', ''),
 ]
 # The page's own furniture, said aloud. The audio narrates the content, not the
 # interface: box titles, labels and hints belong on the screen only. On 2026-12-13

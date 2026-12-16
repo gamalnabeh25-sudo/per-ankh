@@ -19,7 +19,7 @@ import csv, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from sentence_rules import problems, split_sentences  # noqa: E402
+from sentence_rules import problems, split_sentences, section_problems  # noqa: E402
 from baseline_ladder import load, report
 
 SPOKEN = os.path.join(ROOT, 'data/narration/spoken')
@@ -37,8 +37,13 @@ def check_text(label, text, bad):
     sentence is fine passes, and one whose previous sentence has no speaker does not.
     """
     previous_ok = False
-    for sentence in split_sentences(text):
-        why = problems(sentence)
+    sentences = split_sentences(text)
+    # The quotation is judged over the section, not the sentence: a quoted passage opens in
+    # one sentence and closes in the next, and the script is read as a whole section.
+    for index, reason in section_problems(sentences):
+        bad.append((label, reason, sentences[index] if index is not None else ' '.join(sentences)[:120]))
+    for sentence in sentences:
+        why = problems(sentence, check_quotes=False)
         if why and why[0].startswith('a report with no speaker') and sentence.startswith(CONTINUATION) and previous_ok:
             why = why[1:]
         previous_ok = not any(w.startswith('a report with no speaker') for w in why)

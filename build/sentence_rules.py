@@ -38,14 +38,50 @@ TERMINATORS = '.؟!'
 AR = re.compile(r'[\u0621-\u064a]')
 WORD = re.compile(r'\S+')
 
+# «سخم رع حر حر ماعت» is a king's name, not a word written twice. The exception is a list
+# of names taken from the data itself, never a general rule: a repeat outside those names
+# still fails.
+_KING_PAIRS = None
+
+
+def king_pairs():
+    global _KING_PAIRS
+    if _KING_PAIRS is not None:
+        return _KING_PAIRS
+    import glob, json, os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    pairs = set()
+    for path in glob.glob(os.path.join(root, 'data/kings/*.json')):
+        try:
+            d = json.load(open(path, encoding='utf-8'))
+        except (ValueError, IOError):
+            continue
+        if not isinstance(d, dict):
+            continue
+        names = [d.get('name_ar') or '', d.get('page_title') or '']
+        for sec in d.get('sections') or []:
+            names.append(sec.get('title') or '')
+        for name in names:
+            w = WORD.findall(name)
+            for a, b in zip(w, w[1:]):
+                if a == b:
+                    pairs.add((a, b))
+    _KING_PAIRS = pairs
+    return pairs
+
 
 def split_sentences(text):
     parts = re.split(r'(?<=[.؟!])\s+', (text or '').strip())
     return [p for p in parts if p.strip()]
 
 
-def problems(sentence):
-    """Every reason this sentence cannot be read aloud, as short names."""
+def problems(sentence, check_quotes=True):
+    """Every reason this sentence cannot be read aloud, as short names.
+
+    The quotation check belongs to the section, not to the sentence: a quoted passage
+    opens in one sentence and closes in the next, and a script is read as a whole
+    section. Pass check_quotes=False and let section_problems judge the pair.
+    """
     s = (sentence or '').strip()
     out = []
     if not s:
@@ -57,11 +93,12 @@ def problems(sentence):
         out.append('ends on a dangling word: %s' % last)
     if s.startswith(':') or ':.' in s or '.:' in s or re.search(r'\.\s*\.', s):
         out.append('a colon or a stop with nothing in front of it')
+    names = king_pairs()
     for a, b in zip(words, words[1:]):
-        if a == b and len(a) > 1 and a not in ('لا',):
+        if a == b and len(a) > 1 and a not in ('لا',) and (a, b) not in names:
             out.append('word repeated: %s' % a)
             break
-    if s.count('«') != s.count('»'):
+    if check_quotes and s.count('«') != s.count('»'):
         out.append('unbalanced quotation marks')
     for verb in REPORT:
         if re.match(r'^(?:و)?%s\s+(?:أن|إن)\b' % verb, s):
@@ -71,6 +108,22 @@ def problems(sentence):
         if phrase in s:
             out.append('about the page, not the subject: %s' % phrase)
             break
-    if len(words) < 4:
-        out.append('too short to be a sentence (%d words)' % len(words))
+    # A short sentence is not a defect: «مينا هو نارمر.» is complete and «الأسرة الأولى.»
+    # is a label. The real fault is a sentence that stops on a fragment, which is what the
+    # dangling-word rule above and the single-letter rule below catch.
+    if re.search(r'(?:^|\s)[\u0621-\u064a]\s*[.،]?$', s):
+        out.append('ends on a single letter')
+    return out
+
+
+def section_problems(sentences):
+    """Faults that only a section can show, as (sentence index, reason) pairs."""
+    out = []
+    joined = ' '.join(sentences)
+    if joined.count('«') != joined.count('»'):
+        out.append((None, 'the section opens a quotation and does not close it'))
+    for i in range(len(sentences) - 1):
+        here, nxt = sentences[i].strip(), sentences[i + 1].strip()
+        if re.search(r'«\S+\.\s*$', here) and re.match(r'^\S+»', nxt):
+            out.append((i, 'a name split by a full stop: %s / %s' % (here[-24:], nxt[:24])))
     return out

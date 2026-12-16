@@ -127,6 +127,55 @@ RANGE = re.compile(r'(' + DIG + r'{3,4})' + ALT + r'\s*[–—-]\s*(' + DIG + r'
 SLASH_PAIR = re.compile(r'(' + DIG + r'{3,4})\s*/\s*(' + DIG + r'{1,4})(?![\d\u0660-\u0669])')
 BC_GLUED = re.compile(r'(' + DIG + r'{3,4})' + ALT + BC_MARK)
 BARE_YEAR_PAREN = re.compile(r'\(\s*\d{3,4}\s*\)')
+# A number pair is only a date when the sentence says so. The rule, set by the owner
+# on 2026-12-16: expand a slash only when the pair is followed by «قبل الميلاد» or
+# led by «في نحو» / «حوالي» / «نحو», and never after «ملف» / «ص» / «صفحة». Anything
+# else is a file number, a page range or a catalogue number, and expanding it turned
+# Rieholt's «ملف 17/6» into the year «1997 أو 6» and «ص395-396» into «صمن 395 إلى 396».
+BC_MARK_RE = re.compile(BC_MARK)
+DATE_LEAD = re.compile(r'(?:في\s+نحو|حوالي|نحو)\s*$')
+APPARATUS_LEAD = re.compile(r'(?:ملف|صفحة|ص)\s*$')
+# One number pair, or a dash range of two of them, as a single unit.
+NUM_PAIR_UNIT = re.compile(r'\d{1,4}\s*/\s*\d{1,4}(?:\s*[–—-]\s*\d{1,4}\s*/\s*\d{1,4})?'
+                           r'|\d{1,4}\s*[–—-]\s*\d{1,4}')
+
+
+def protect_non_dates(t):
+    """Hold back every number pair that the sentence does not present as a date.
+
+    The date transforms below rewrite whatever they see, and they saw file numbers.
+    A pair is kept as written unless «قبل الميلاد» follows it or «في نحو» /
+    «حوالي» / «نحو» leads it, and never when «ملف» / «ص» / «صفحة» leads it.
+    """
+    kept, out, last = [], [], 0
+    for m in NUM_PAIR_UNIT.finditer(t):
+        before = t[max(0, m.start() - 24):m.start()]
+        after = t[m.end():m.end() + 16]
+        if APPARATUS_LEAD.search(before):
+            keep = True          # a file number or a page range, whatever its shape
+        elif '/' in m.group(0):
+            # Only a slash carries an alternate reading, so only a slash can invent a
+            # year. It is a date when «قبل الميلاد» follows or «في نحو» / «حوالي» /
+            # «نحو» leads it.
+            keep = not (bool(BC_MARK_RE.match(after)) or bool(DATE_LEAD.search(before)))
+        else:
+            # A plain dash range is a reading, not an expansion: «1920-1921» is read
+            # «من 1920 إلى 1921» whatever the sentence is about.
+            keep = False
+        if not keep:
+            continue
+        kept.append(m.group(0))
+        out.append(t[last:m.start()])
+        out.append('\x00%d\x00' % (len(kept) - 1))
+        last = m.end()
+    out.append(t[last:])
+    return ''.join(out), kept
+
+
+def restore_non_dates(t, kept):
+    if not kept:
+        return t
+    return re.sub(r'\x00(\d+)\x00', lambda m: kept[int(m.group(1))], t)
 
 # Named repairs. Each one is a sentence the rules above broke in a way only a
 # reader would notice, and each was reported by the reader before it was added.
@@ -300,15 +349,33 @@ def spoken(text):
     t = re.sub(r'(?<![A-Za-zÀ-ÿ])[A-Za-z](?![A-Za-zÀ-ÿ])', ' ', t)
     for r, ar in ROMAN.items():
         t = re.sub(r'(?<![A-Za-z])' + r + r'(?![A-Za-z])', ar, t)
+    t, _kept_pairs = protect_non_dates(t)
+
+    def _full(num, alt):
+        """The alternate reading written out in full: «1134/32» is 1134 or 1132.
+
+        The source abbreviates the alternate to its last digits, and spoken as
+        «1134 أو 32» the second number is not a year. The century comes back from
+        the first number. It only holds while the two share their hundreds, which
+        is what the abbreviation means: when the source writes «1103/1099» the
+        alternate is already whole and is left alone.
+        """
+        if not alt:
+            return num
+        if len(alt) >= len(num):
+            return alt
+        return num[:-len(alt)] + alt
+
     def _end(num, alt):
-        return '%s أو %s' % (num, alt) if alt else num
+        return '%s أو %s' % (num, _full(num, alt)) if alt else num
     t = RANGE_BC.sub(lambda m: 'من %s إلى %s قبل الميلاد'
                      % (_end(m.group(1), m.group(2)), _end(m.group(3), m.group(4))), t)
     t = BC_GLUED.sub(lambda m: '%s قبل الميلاد' % _end(m.group(1), m.group(2)), t)
     t = re.sub(r'قبل\s+الميلاد\s+قبل\s+الميلاد', 'قبل الميلاد', t)
     t = RANGE.sub(lambda m: 'من %s إلى %s'
                   % (_end(m.group(1), m.group(2)), _end(m.group(3), m.group(4))), t)
-    t = SLASH_PAIR.sub(lambda m: '%s أو %s' % (m.group(1), m.group(2)), t)
+    t = SLASH_PAIR.sub(lambda m: '%s أو %s' % (m.group(1), _full(m.group(1), m.group(2))), t)
+    t = restore_non_dates(t, _kept_pairs)
     t = BARE_YEAR_PAREN.sub(' ', t)
     t = YEAR.sub(lambda m: '%s ميلاديًا' % m.group(1), t)
     t = METRE.sub(r'\1 مترًا', t)

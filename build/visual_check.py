@@ -84,7 +84,11 @@ def identical(a_path, b_path):
     return share is not None and share == 0
 
 
-def stable_shot(port, path, width, height, out):
+def stable_shot(port, path, width, height, out, single=False):
+    """single=True is for --update: a baseline is being written, not compared,
+    so the second capture has nothing to protect. It halves the run time."""
+    if single:
+        return shoot(port, path, width, height, out)
     """A screenshot only counts when two captures of the same page agree.
 
     Chrome's headless capture alternates: the same page, same tree, gave one run
@@ -152,7 +156,7 @@ def main():
             for width, height in VIEWPORTS:
                 name = slug(path, width)
                 fresh = os.path.join(a.out, name)
-                if not stable_shot(port, path, width, height, fresh):
+                if not stable_shot(port, path, width, height, fresh, single=a.update):
                     failures += 1
                     continue
                 base = os.path.join(BASELINE, name)

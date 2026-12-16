@@ -43,3 +43,15 @@ height 146.46 m -> 146.59 m, the ground grid 25 m -> 50 m, and the page-number
 ranges were wrapped in dir="ltr" so they read in order (bc71d67f, 549a367e).
 Two captures of the same tree agree, so this is the page changing, not the
 capture racing. `sites` at 1440 also moved, under the 0.5% threshold.
+## 2026-12-17 00:31  base cbe097ca
+
+after the 16 Dec midnight batch (audio wiring): first screens re-measured on b6f37cd1
+
+refreshed: none changed
+
+## 2026-12-17 00:32  base cbe097ca
+
+same batch, desktop width: 0 or small changes expected after the audio wiring
+
+refreshed: none changed
+

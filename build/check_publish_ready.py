@@ -11,7 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINGDIR = os.path.join(ROOT, 'data', 'kings')
 NONARABIC = 'پچژگڤ'
 CAT_NAMES = {
-    'non_arabic_letter': 'حرف مش عربي',
+    'non_arabic_ours': 'حرف مش عربي في كلامنا',
+    'non_arabic_quote': 'حرف المصدر داخل اقتباس',
     'duplicate_title': 'عنوانان متطابقان',
     'unnamed_source': 'مصدر بلا اسم',
     'fa_al_proper': '«فالـ» قبل اسم علم',
@@ -51,8 +52,10 @@ def scan(path):
     # ١) حروف مش عربية
     for sid, _t, texts in secs:
         for tx in texts:
+            spans = [(m.start(), m.end()) for m in re.finditer('«[^»]*»', tx)]
             for m in re.finditer('[' + NONARABIC + ']', tx):
-                rows.append((slug, sid, 'non_arabic_letter',
+                inq = any(a <= m.start() < b for a, b in spans)
+                rows.append((slug, sid, 'non_arabic_quote' if inq else 'non_arabic_ours',
                              tx[max(0, m.start() - 30):m.start() + 30].replace('\n', ' ')))
 
     # ٢) عنوانان متطابقان في صفحة واحدة
@@ -120,7 +123,9 @@ def main():
     pages = {}
     for r in allrows:
         pages.setdefault(r[2], set()).add(r[0])
-    print('\n# ملاحظات: %d في %d صفحة' % (len(allrows), len({r[0] for r in allrows})))
+    import datetime
+    print('\n# تشغيل: %s | الصفحات المفحوصة: %d' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), len(files)))
+    print('# ملاحظات: %d في %d صفحة' % (len(allrows), len({r[0] for r in allrows})))
     for k in CAT_NAMES:
         print('#   %-22s %4d ملاحظة في %3d صفحة' % (CAT_NAMES[k], c.get(k, 0), len(pages.get(k, ()))))
     letters = Counter()

@@ -164,6 +164,30 @@ EXTRA_CSS = """
 """
 
 
+# How a source is shown. The owner has not decided between a source line beside the
+# paragraph and a bibliography at the foot of the page, so both live behind one switch
+# instead of two builds of the site:
+#
+#   refs   the [n] superscripts and the المراجع panel - what the pages carry today
+#   both   the same, plus a «المصدر: …» line under every paragraph that has a reference
+#
+#   python3 build/render_site.py 06-abydws            (SITE_SOURCES=both for the other)
+#   SITE_SOURCES=both python3 build/render_site.py 06-abydws
+SOURCES = os.environ.get("SITE_SOURCES", "refs")
+
+
+def src_line(refs, sources):
+    """The source line that sits under a paragraph, when the switch asks for it."""
+    if SOURCES != "both" or not refs:
+        return ""
+    parts = []
+    for n in refs:
+        src = sources[n - 1]
+        cit = esc(src["cit"] + ("، " + src["meta"] if src.get("meta") else ""))
+        parts.append('<a href="#r%d">%s</a>' % (n, cit))
+    return '<p class="src-line">المصدر: %s</p>' % " · ".join(parts)
+
+
 def esc(t):
     return H.escape(t, quote=False)
 
@@ -241,7 +265,9 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
             if b.get("h3"):
                 body.append("<h3>%s</h3>" % esc(b["h3"]))
             for p in b["paras"]:
-                body.append('<p class="pt">%s%s%s</p>' % (badge(p.get("badge")), esc(p["t"]), sup(p.get("refs", []), sources)))
+                body.append('<p class="pt">%s%s%s</p>%s' % (badge(p.get("badge")), esc(p["t"]),
+                                                           sup(p.get("refs", []), sources),
+                                                           src_line(p.get("refs", []), sources)))
         if sec.get("items"):
             body.append('<ul>')
             for it in sec["items"]:
@@ -266,7 +292,9 @@ def render_section(site, sec, i, sources, kind_class="", audio=None):
         if b.get("h3"):
             body.append("<h3>%s</h3>" % esc(b["h3"]))
         for p in b["paras"]:
-            body.append('<p class="pt">%s%s%s</p>' % (badge(p.get("badge") or sec.get("badge")), emph(p["t"]), sup(p.get("refs", []), sources)))
+            body.append('<p class="pt">%s%s%s</p>%s' % (badge(p.get("badge") or sec.get("badge")), emph(p["t"]),
+                                                        sup(p.get("refs", []), sources),
+                                                        src_line(p.get("refs", []), sources)))
         for n in b.get("notes", []):
             body.append('<p class="note">%s</p>' % esc(n))
     if sec.get("items"):
@@ -477,6 +505,7 @@ def build(rec, audio_dir=None):
         page = re.sub(r'<style id="%s">.*?</style>' % _id, "", page, flags=re.S)
     page = page.replace("<body", '<body class="pa-page"', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="/assets/pa-shell.css?v=3"><link rel="stylesheet" href="/assets/pa-standard.css?v=2">'
+                         '<style>.src-line{font-size:.86em;color:#9FB0C4;margin:-6px 0 14px;line-height:1.7}'
                          '<style>@media(max-width:600px){aside.abt{margin-bottom:64px}}'
                          '</style></head>', 1)
     page = page.replace("</body>", '<script src="/assets/pa-standard.js?v=2" defer></script><script src="/assets/pa-shell.js?v=3" defer></script></body>', 1)

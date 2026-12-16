@@ -95,7 +95,7 @@ var e=document.createElement("div");e.className="sc";e.style.display="none";e.te
 document.body.appendChild(e);},1500);});</script>"""
 
 
-def photo_sections(site):
+def photo_sections(site, site_id=""):
     """The sections whose banner is a photograph, from the site's photo record.
 
     The banner-detail gate exists to catch a photo that never painted. A designed
@@ -103,8 +103,8 @@ def photo_sections(site):
     on purpose, and at 390 its few colours read as an unpainted banner: the gate
     failed a page whose only "flat" regions were the cards. So the pixel test is
     applied where a photograph is expected, and the cards are left alone."""
-    sid = site
-    if site.endswith(".html"):
+    sid = site_id or site
+    if not site_id and site.endswith(".html"):
         parts = site.replace(os.sep, "/").split("/")
         sid = parts[1] if len(parts) > 2 and parts[0] == "sites" else ""
     p = os.path.join(ROOT, "data", "sites", "photos-%s.json" % sid) if sid else None
@@ -204,6 +204,8 @@ def main():
     ap.add_argument("--min-std", type=float, default=12.0)
     ap.add_argument("--no-inline", dest="inline_assets", action="store_false",
                     help="serve assets instead of inlining them; for a page with a hundred images")
+    ap.add_argument("--site-id", default="",
+                    help="the site a standalone copy came from, so its photo record is still found")
     ap.add_argument("--allow-standalone", action="store_true",
                     help="shoot a page that is not part of the site (a review page, a fixture); "
                          "such a shot says nothing about a site page")
@@ -252,7 +254,7 @@ def main():
                     st = region_stats(a.out, geo[sec]["img"])
                     if st:
                         regions[sec] = st
-            photos = photo_sections(a.site)
+            photos = photo_sections(a.site, a.site_id)
             weak = [s for s, (mean, std, colours) in regions.items()
                     if (photos is None or s in photos)
                     and (colours < a.min_colours or std < a.min_std)]

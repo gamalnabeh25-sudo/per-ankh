@@ -193,13 +193,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:Karnak Khonsu Temple R01.jpg",
+   "author": "Marc Ryckaert (MJJR)",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Karnak_Khonsu_Temple_R01.jpg",
+   "src": "/sites/09-alkrnk/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/09-alkrnk/banners/src/s3.jpg",
+   "marker_ar": "معبد خنسو في الطرف الجنوبي من الكرنك، بصليبه وتماثيل أبو الهول قدامه، على المحور اللي بيربط معبد آمون بمعبد موت. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Karnak Khonsu Temple R01.jpg",
+    "source_size": [
+     3461,
+     2369
+    ],
+    "box": [
+     2,
+     1,
+     3460,
+     2308
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
-  "s3"
+  "photos"
  ],
  "rejected": []
 }

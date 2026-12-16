@@ -65,13 +65,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:Interior of the Great Temple of Abu Simbel - panoramio (1606).jpg",
+   "author": "turizm-art",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Great_Temple_of_Abu_Simbel_-_panoramio_(1606).jpg",
+   "src": "/sites/13-abw-smbl/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/13-abw-smbl/banners/src/s3.jpg",
+   "marker_ar": "قاعة الأعمدة الكبرى جوّه معبد أبو سمبل الكبير: تماثيل رمسيس الثاني واقفة على الجانبين والسقف بألوانه، وهي الجزء اللي اتقص واتنقل في حملة الإنقاذ. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Interior of the Great Temple of Abu Simbel - panoramio (1606).jpg",
+    "source_size": [
+     2800,
+     1968
+    ],
+    "box": [
+     2,
+     1,
+     2799,
+     1867
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
-  "s3"
+  "photos"
  ],
  "rejected": [
   {

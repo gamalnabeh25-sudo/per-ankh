@@ -129,6 +129,38 @@
      667
     ]
    }
+  },
+  {
+   "section": "s5",
+   "title": "File:Karnak temple complex 12.jpg",
+   "author": "Hamerani",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_12.jpg",
+   "src": "/sites/09-alkrnk/banners/s5.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/09-alkrnk/banners/src/s5.jpg",
+   "marker_ar": "الصرح الأول بمدخله، وقدّامه طريق الكباش براس كبش اللي بيرمز لآمون، على محور المعبد الشرقي-الغربي. مفيش حد في الكادر ولا كتابة مطبوعة.",
+   "verified": "بالعين ١٦ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Karnak temple complex 12.jpg",
+    "source_size": [
+     3840,
+     2564
+    ],
+    "box": [
+     218,
+     140,
+     3621,
+     2410
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -136,8 +168,7 @@
   "importance",
   "photos",
   "s2",
-  "s3",
-  "s5"
+  "s3"
  ],
  "rejected": []
 }

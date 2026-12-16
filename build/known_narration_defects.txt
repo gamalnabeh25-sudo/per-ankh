@@ -1,0 +1,48 @@
+# Narration that is not the paragraph text minus the apparatus: the debt we
+# have, written down so the gate can stop anything new.
+#
+#   [POLICY] <file>                          a source-policy paragraph, not a defect
+#   [DEBT]   <file> | owner: <id> | by: <date>  a real difference, with a deadline
+#
+# A file that differs and is not on this list fails the publish. A [DEBT] line past
+# its date fails. A [POLICY] line carries no date because it is not a debt: the
+# references section narrates its own policy sentence on purpose.
+#
+# The 12 [POLICY] files differ only in the «refs» section. The 22 [DEBT] files
+# differ in body sections and are the real backlog.
+
+[POLICY] 002-hwr-aha.json
+[POLICY] 003-gr.json
+[POLICY] 004-gt.json
+[POLICY] 005-dn.json
+[POLICY] 006-angb.json
+[POLICY] 007-smrkt.json
+[POLICY] 008-qa-aa.json
+[POLICY] 009-htb-skhmwy.json
+[POLICY] 010-ra-nb.json
+[POLICY] 011-ny-nytgr.json
+[POLICY] 012-br-eb-sn.json
+[POLICY] 013-kha-skhmwy.json
+
+[DEBT] 019-khwfw.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 031-tyty.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 036-mrn-ra-althany.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 038-entf-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 041-mntwhtb-althany.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 042-mntwhtb-althalth.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 050-amnmhat-alraba.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 052-swbk-htb-alraba.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 069-rmsys-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 070-syty-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 073-syty-althany.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 085-bswsns-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 087-awsrkwn-althany.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 096-wah-eb-ra-abrys.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 127-mr-khbrw-ra.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 130-antf-alkhams.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 133-swbk-em-saf-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 149-bsmatyk-althalth.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 156-nfrytys-alawl.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15
+[DEBT] 157-mwts.json | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15

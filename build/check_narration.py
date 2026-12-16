@@ -13,9 +13,21 @@ Differences are reported, not failed, because a paragraph is sometimes
 deliberately left out of the narration (a note about which pages were read
 aloud, for instance). Read the list; do not assume it is clean.
 
+With --baseline, the list is a contract instead of a report:
+
+  python3 build/check_narration.py --baseline build/known_narration_defects.txt
+
+  [POLICY] <file>                             a policy paragraph, not a defect
+  [DEBT]   <file> | owner: <id> | by: <date>  a real difference, with a deadline
+
+A file that differs and is not on the list FAILS. A [DEBT] line past its date FAILS.
+A line whose file no longer differs prints STALE and can be deleted. Without --baseline
+the script keeps its old behaviour: report and exit 0 unless the narration itself has
+apparatus in it.
+
   python3 build/check_narration.py [--strict] [--self-test] [paths...]
 """
-import glob, json, os, re, sys
+import glob, json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIN_LEN = 40   # shorter fragments match by accident and prove nothing
@@ -185,11 +197,69 @@ def self_test():
         ok = ok and got == want
     return 0 if ok else 1
 
+KNOWN = os.path.join(ROOT, 'build', 'known_narration_defects.txt')
+
+
+def load_baseline(path, strict):
+    """Files whose narration differs, written down by hand, never inferred.
+
+        [POLICY] <file>
+        [DEBT]   <file> | owner: <todo-id or agent-id> | by: YYYY-MM-DD
+
+    A [POLICY] line is a source-policy paragraph, not a defect, so it carries no date.
+    A [DEBT] line is a real difference and must carry both owner and by. A [DEBT] line
+    past its by date is reported BASELINE EXPIRED and dropped, so the file counts as new
+    and the gate fails on it. A [DEBT] line without owner or by is BASELINE UNOWNED and,
+    with --strict-baseline, dropped the same way.
+    """
+    known = {}
+    expired = {}
+    today = time.strftime('%Y-%m-%d')
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        m = re.match(r'\[(POLICY|DEBT)\]\s+(\S+)(.*)$', line)
+        if not m:
+            print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
+            continue
+        kind, name, rest = m.group(1), m.group(2), m.group(3)
+        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
+        owner, by = fields.get('owner', ''), fields.get('by', '')
+        if kind == 'DEBT':
+            if by and by < today:
+                print('BASELINE EXPIRED %-42s by: %s  owner: %s' % (name, by, owner or '(none)'))
+                expired[name] = by
+                continue
+            if not owner or not by:
+                print('BASELINE UNOWNED %-42s no owner/by: a defect nobody has taken' % name)
+                if strict:
+                    continue
+        known[name] = (kind, owner, by, n)
+    return known, expired
+
+
 def main(argv):
     if '--self-test' in argv:
         return self_test()
     strict = '--strict' in argv
-    paths = [a for a in argv if not a.startswith('--')]
+    baseline = None
+    rest = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == '--baseline':
+            baseline = argv[i + 1] if i + 1 < len(argv) else None
+            i += 2
+            continue
+        if argv[i].startswith('--baseline='):
+            baseline = argv[i].split('=', 1)[1]
+            i += 1
+            continue
+        rest.append(argv[i])
+        i += 1
+    strict_base = '--strict-baseline' in argv
+    known, expired_debt = load_baseline(baseline, strict_base) if baseline else ({}, {})
+    paths = [a for a in rest if not a.startswith('--')]
     if not paths:
         paths = sorted(p for p in glob.glob(os.path.join(ROOT, 'data/kings/*.json'))
                        if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
@@ -214,7 +284,31 @@ def main(argv):
             print('       section %-5s %-26s %s' % (sid, kind, frag[:90]))
     print('\n%d sections checked, %d files with a narration that is not the paragraph text minus the apparatus, '
           '%d files with apparatus still spoken' % (total, flagged, len(hard)))
-    return 1 if hard or (strict and flagged) else 0
+
+    if not baseline:
+        return 1 if hard or (strict and flagged) else 0
+
+    # The contract: the debt is written down, anything new stops the publish.
+    flagged_names = set(name for name, _, _ in rows)
+    new_files = sorted(flagged_names - set(known) - set(expired_debt))
+    stale = sorted(set(known) - flagged_names)
+    for name in new_files:
+        print('FAIL %-40s narration differs and is not on the baseline list' % name)
+    for name in sorted(set(expired_debt) & flagged_names):
+        print('FAIL %-40s [DEBT] expired on %s: fix it or renew the date' % (name, expired_debt[name]))
+    for name in stale:
+        print('STALE %-39s no longer differs: drop the line' % name)
+    print('narration guard: %d files differ | %d on the list (%d policy, %d debt) | %d new | %d stale%s'
+          % (len(flagged_names), len(known),
+             sum(1 for v in known.values() if v[0] == 'POLICY'),
+             sum(1 for v in known.values() if v[0] == 'DEBT'),
+             len(new_files), len(stale), ' (stale fails)' if strict_base else '')
+          + (' | %d debt expired' % len(set(expired_debt) & flagged_names) if expired_debt else ''))
+    if hard or new_files or (set(expired_debt) & flagged_names):
+        return 1
+    if strict_base and stale:
+        return 1
+    return 0
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

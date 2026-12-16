@@ -8,3 +8,4 @@
 # A line with no owner or no date prints UNOWNED, and fails under --strict-baseline.
 # A line whose removal no longer happens prints STALE, so an entry cannot sit here for
 # ever. Renewal is written on the line: renewed: YYYY-MM-DD <written reason>.
+data/kings/037-qa-ka-ra-eby.json | paragraphs 15 -> 14 | chars 2979 -> 2865 | owner: main | by: 2027-01-15 | why: the content agent title patch merged s5 into s4. The paragraph that left is the shorter duplicate of s4 first paragraph; the longer one took its place, and every word of the short one is inside it. 114 characters, no claim lost.

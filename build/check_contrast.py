@@ -162,7 +162,7 @@ function measure(doc){
       if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
     return op;}
   var out=[],seen=0,unmeasured=0;
-  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
+  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,stillzero:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
   var els=doc.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
     var e=els[i];
@@ -186,8 +186,25 @@ function measure(doc){
       } else WHY.norect++;
       continue;
     }
+    // The reveal is two mechanisms here: an animation that starts at 0 and ends at 1, and
+    // elements parked at opacity 0 until something reveals them. Both are pinned at the
+    // moment of measurement: animation off, transition off, opacity 1 on the element and on
+    // every ancestor that is at 0, then the chain is read again. If it is still 0 after that
+    // it is counted as still zero, and that number is the proof the pin worked or did not.
     var op=opChain(e), assumed=0;
-    if(op===0){op=1;assumed=1;WHY.op0++;}
+    if(op===0){
+      e.style.animation='none'; e.style.transition='none'; e.style.opacity='1';
+      var anc=e.parentElement;
+      while(anc&&anc.nodeType===1){
+        if(parseFloat(win.getComputedStyle(anc).opacity)===0){
+          anc.style.animation='none'; anc.style.transition='none'; anc.style.opacity='1';
+        }
+        anc=anc.parentElement;
+      }
+      op=opChain(e);
+      if(op===0){ WHY.stillzero++; unmeasured++; continue; }
+      assumed=1; WHY.op0++;
+    }
     var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
     var fg=parse(isSvg?(cs.fill||cs.color):cs.color);
     if(!fg||fg[3]===0){unmeasured++;WHY.ink0++;continue;}

@@ -150,9 +150,14 @@ def convert_page(rel, dry_run):
         if any(a <= pos < b for a, b in guards):
             stats['skipped_guard'] += 1
             continue
-        # already inside a <picture> we wrote
+        # Already inside a <picture> we wrote. Asked of the document, not of a
+        # 200-character window: a <source> carrying three widths is longer than that
+        # window, so the old test missed the picture and wrapped the img again, once
+        # per run. Three runs left three nested <picture> elements on a king page.
         before = html[max(0, pos - 400):pos]
-        if before.rstrip().endswith('>') and '<picture' in before[-200:]:
+        last_open = html.rfind('<picture', 0, pos)
+        last_close = html.rfind('</picture>', 0, pos)
+        if last_open > last_close:
             # Already wrapped. The widths a rule asks for can grow later (400w was
             # added after the first pass), so top the srcset up instead of skipping:
             # a skip here is how every existing picture kept a srcset the rule no

@@ -1,0 +1,11 @@
+# Markup that is allowed to leave a page, one line per page. Not content: a repair
+# that removes markup the page should never have had. Every line names the page, the
+# count that moves, who owns it, when it stops being valid, and why.
+#
+#   <path> | <token> -<n> [| <token> -<n>] | owner: <id> | by: <date> | why: <reason>
+#
+# Tokens are the ones check_rebuild counts: bnr, picture, webp, details, img.
+# A drop bigger than the line allows still fails. A line whose drop no longer
+# happens prints STALE and can be deleted; it does not fail the check, because the
+# repair is expected to be committed and then no longer be a change at all.
+kings/001-narmr/index.html | picture -3 | webp -3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: three <picture><source> wrappers sat inside three more, left by three runs of responsive_images.py before its "already inside a picture" test was fixed. Collapsed to one wrapper per image: same image, same WebP, same srcset, less markup.

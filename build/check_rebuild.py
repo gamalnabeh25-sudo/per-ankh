@@ -75,12 +75,38 @@ def changed_pages():
     return sorted(slugs)
 
 
+SANCTIONS = os.path.join(ROOT, 'build', 'known_markup_losses.txt')
+
+
+def sanctions():
+    """Markup a page is allowed to lose, per build/known_markup_losses.txt."""
+    out = {}
+    if not os.path.exists(SANCTIONS):
+        return out
+    for line in open(SANCTIONS, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        path = parts[0]
+        allow = {}
+        for x in parts[1:]:
+            m = re.match(r'^(bnr|picture|webp|details|img)\s+-\s*(\d+)$', x)
+            if m:
+                allow[m.group(1)] = int(m.group(2))
+        if allow:
+            out[path] = allow
+    return out
+
+
 def main(argv):
     slugs = argv or changed_pages()
     if not slugs:
         print('no page changed against HEAD')
         return 0
     failures = 0
+    allowed = sanctions()
+    used = set()
     for slug in slugs:
         path = 'kings/%s/index.html' % slug
         old = committed(path)
@@ -96,6 +122,15 @@ def main(argv):
         if lost:
             drops['sections'] = (len(section_ids(old)), len(lost))
         grown = ' chars %d -> %d' % (o['chars'], n['chars']) if o['chars'] != n['chars'] else ''
+        sanctioned = {}
+        for k in list(drops):
+            cap = allowed.get(path, {}).get(k, 0)
+            if cap and o[k] - n[k] <= cap:
+                sanctioned[k] = o[k] - n[k]
+                del drops[k]
+                used.add((path, k))
+        if sanctioned:
+            grown += ' (sanctioned: %s)' % ', '.join('%s -%d' % kv for kv in sorted(sanctioned.items()))
         if drops:
             failures += 1
             detail = ', '.join(
@@ -105,6 +140,11 @@ def main(argv):
         else:
             print('ok   %-24s bnr %d, picture %d, webp %d, details %d, img %d%s'
                   % (slug, n['bnr'], n['picture'], n['webp'], n['details'], n['img'], grown))
+    for path, allow in allowed.items():
+        for k in allow:
+            if (path, k) not in used:
+                print('STALE sanction: %s %s -%d no longer happens; delete the line'
+                      % (path, k, allow[k]))
     if failures:
         print('%d page(s) lose blocks. Push stops here.' % failures)
         return 1

@@ -227,18 +227,33 @@ def load_baseline(path, strict):
     """
     lines = []
     expired = []
+    exceptions = {}
     today = time.strftime('%Y-%m-%d')
     if not path or not os.path.exists(path):
-        return lines, expired
+        return lines, expired, exceptions
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
         line = line.strip()
         if not line or line.startswith('#'):
             continue
-        m = re.match(r'\[(POLICY|DEBT)\]\s+(.+)$', line)
+        m = re.match(r'\[(POLICY|DEBT|EXCEPTION)\]\s+(.+)$', line)
         if not m:
             print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
             continue
         kind, rest = m.group(1), m.group(2)
+        if kind == 'EXCEPTION':
+            # [EXCEPTION] <reason> | <width> | count: N | owner: .. | by: .. | why: .. | wrong-if: ..
+            f = dict((k, v.strip()) for k, v in re.findall(r'(count|owner|by)\s*:\s*([^|]+)', rest))
+            head = rest.split('|')[0].strip()
+            parts2 = [x.strip() for x in rest.split('|')]
+            reason = parts2[0]
+            width = parts2[1] if len(parts2) > 1 else '*'
+            try:
+                n = int(f.get('count', '0'))
+            except ValueError:
+                print('BASELINE UNREADABLE count line %d' % n)
+                continue
+            exceptions[(reason, width)] = (n, f.get('owner', ''), f.get('by', ''), n if False else n)
+            continue
         fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
         head = re.split(r'\s*\|\s*owner:', rest)[0]
         parts = [p.strip() for p in head.split('|')]
@@ -264,7 +279,7 @@ def load_baseline(path, strict):
                 if strict:
                     continue
         lines.append((page, w, tag, ratio))
-    return lines, expired
+    return lines, expired, exceptions
 
 
 def main(argv):
@@ -283,7 +298,7 @@ def main(argv):
         i = argv.index('--baseline')
         baseline_path = argv[i + 1] if i + 1 < len(argv) else None
     strict = '--strict-baseline' in argv
-    known, expired = load_baseline(baseline_path, strict)
+    known, expired, exceptions = load_baseline(baseline_path, strict)
     used = [0] * len(known)
 
     json_out = None
@@ -332,6 +347,7 @@ def main(argv):
 
     total_seen = total_unmeasured = total_bad = 0
     why_total = {}
+    why_by_width = {}
     new = []
     stale_lines = set()
     for w in widths:
@@ -343,6 +359,8 @@ def main(argv):
             total_unmeasured += r['unmeasured']
             for k, v in (r.get('why') or {}).items():
                 why_total[k] = why_total.get(k, 0) + v
+                why_by_width.setdefault(w, {})
+                why_by_width[w][k] = why_by_width[w].get(k, 0) + v
             total_bad += r['bad']
             if r['bad']:
                 print('%-44s %-9s %3d measured, %3d unmeasurable, %d revealed, below %.1f:1 = %d'
@@ -395,6 +413,23 @@ def main(argv):
                    'failed_pages': failed_pages, 'expired': [list(k) for k in expired]},
                   open(json_out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('wrote %s' % json_out)
+
+    # An unmeasurable element is a decision, not a blank: each kind carries the number it is
+    # allowed and what would make it wrong. More than that number fails the publish.
+    exc_fail = 0
+    for (reason, w), (allowed, owner, by, _n) in sorted(exceptions.items()):
+        if w != '*' and w not in widths:
+            continue
+        got = why_by_width.get(w, {}).get(reason, 0)
+        if got > allowed:
+            print('FAIL exception %-9s %-9s %d, allowed %d (owner: %s by: %s)'
+                  % (reason, w, got, allowed, owner or '(none)', by or '(none)'))
+            exc_fail += 1
+        elif got < allowed:
+            print('TIGHTEN %-8s %-9s %d now, the list allows %d: lower it' % (reason, w, got, allowed))
+        if by and by < time.strftime('%Y-%m-%d'):
+            print('FAIL exception %-9s %-9s expired on %s (owner: %s)' % (reason, w, by, owner or '(none)'))
+            exc_fail += 1
 
     if failed_pages:
         print('contrast: %d page(s) produced no measurement, which is a failure' % failed_pages)

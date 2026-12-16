@@ -453,3 +453,32 @@
 [DEBT] sites/01-hdbh-algyzh/tombs/g7510/index.html | 390x844 | text | 4.4 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: the chart has no dark rect behind it
 [DEBT] sites/01-hdbh-algyzh/tombs/g7837-ankhmare/index.html | 1440x900 | text | 4.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: the chart has no dark rect behind it
 [DEBT] sites/01-hdbh-algyzh/tombs/g7837-ankhmare/index.html | 390x844 | text | 4.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: the chart has no dark rect behind it
+
+# ---------------------------------------------------------------------------
+# Elements the gate could not measure, by kind. One line per kind, not per element:
+# the number is what this tree has, and more than it fails the publish.
+#
+#   [EXCEPTION] <kind> | <width> | count: N | owner: <id> | by: <date> | why: ... | wrong-if: ...
+#
+# op0     the element's opacity chain is 0. The reveal here starts at 0 and ends at 1, so the
+#         gate measures it at 1 and says so in the finding. WRONG-IF: the reveal never runs
+#         (a JS error, prefers-reduced-motion, an element the IntersectionObserver never saw),
+#         and then the text is not low-contrast, it is invisible. build/check_reveal.py samples
+#         pages after a real scroll to check that it does reach 1; one page that stays at 0 is
+#         its own, more serious, item.
+# grad    a gradient with no opaque background-color under it. WRONG-IF: treated as clean. It
+#         is unmeasured, and the pixel gate on the live site at night is what measures it.
+# norect  no box at all: inside a parent that is still display:none after the reveal pass.
+#         WRONG-IF: the parent is never opened, so that copy is not on the page at all.
+# hidden  visibility:hidden or display:none on the element itself.
+# ink0    no ink to read (a transparent fill, or webkit-text-fill-color transparent).
+[EXCEPTION] op0 | 1440x900 | count: 8379 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: the reveal starts at 0 and ends at 1, so it is measured at 1 | wrong-if: the reveal never runs and the text stays invisible
+[EXCEPTION] op0 | 390x844 | count: 8329 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: the reveal starts at 0 and ends at 1, so it is measured at 1 | wrong-if: the reveal never runs and the text stays invisible
+[EXCEPTION] grad | 1440x900 | count: 8156 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20 | why: a gradient with no opaque colour under it | wrong-if: treated as clean, it is unmeasured
+[EXCEPTION] grad | 390x844 | count: 8026 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20 | why: a gradient with no opaque colour under it | wrong-if: treated as clean, it is unmeasured
+[EXCEPTION] norect | 1440x900 | count: 4274 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: inside a parent still display:none after the reveal pass | wrong-if: that parent is never opened
+[EXCEPTION] norect | 390x844 | count: 7447 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: inside a parent still display:none after the reveal pass | wrong-if: that parent is never opened
+[EXCEPTION] hidden | 1440x900 | count: 790 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: visibility:hidden or display:none on the element itself | wrong-if: it is meant to be shown
+[EXCEPTION] hidden | 390x844 | count: 366 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: visibility:hidden or display:none on the element itself | wrong-if: it is meant to be shown
+[EXCEPTION] ink0 | 1440x900 | count: 256 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: transparent fill or transparent webkit-text-fill-color | wrong-if: the text is meant to be visible
+[EXCEPTION] ink0 | 390x844 | count: 254 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: transparent fill or transparent webkit-text-fill-color | wrong-if: the text is meant to be visible

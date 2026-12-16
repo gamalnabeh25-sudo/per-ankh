@@ -111,8 +111,9 @@ def load_known():
         def nums(text):
             got = [int(x) for x in __import__('re').findall(r'\d+', text or '')]
             return (got[-1] if got else None)
+        expiry = fields.get('by') or fields.get('expiry') or ''
         out[path] = (nums(fields.get('paragraphs')), nums(fields.get('chars')),
-                     fields.get('owner', ''), fields.get('by', ''), fields.get('why', ''),
+                     fields.get('owner', ''), expiry, fields.get('why', ''),
                      fields.get('renewed', ''), n)
     return out
 
@@ -194,9 +195,15 @@ def main(argv):
     for path in sorted(set(known) - used):
         print('STALE %-43s no such removal against %s: drop the line' % (path, a.base))
 
+    expired = 0
+    for path, (_, _, owner, by, why, renewed, n) in known.items():
+        deadline = renewed.split()[0] if renewed.split() else by
+        if deadline and deadline < today:
+            expired += 1
     print('data guard: %d files · %d compared · %d skipped · %d paragraph drops · '
-          '%d char drops over %d · %d warnings · base: %s (%s)'
-          % (seen, compared, skipped, para_drops, char_drops, CHAR_FAIL, warns, a.base, base_sha))
+          '%d char drops over %d · %d warnings · %d named removal%s (%d expired) · base: %s (%s)'
+          % (seen, compared, skipped, para_drops, char_drops, CHAR_FAIL, warns,
+             len(known), '' if len(known) == 1 else 's', expired, a.base, base_sha))
     return 1 if failed else 0
 
 

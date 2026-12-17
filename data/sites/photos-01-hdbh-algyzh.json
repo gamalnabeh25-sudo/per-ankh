@@ -343,6 +343,38 @@
      667
     ]
    }
+  },
+  {
+   "section": "tomb-g7760-minzedef",
+   "title": "File:Sarcophagus of Mindjedef MET 54.80a-b EGDP015826.jpg",
+   "author": "The Metropolitan Museum of Art",
+   "license": "CC0",
+   "page": "https://www.metmuseum.org/art/collection/search/552235",
+   "src": "/sites/01-hdbh-algyzh/banners/tomb-g7760-minzedef.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/tomb-g7760-minzedef.jpg",
+   "marker_ar": "تابوت مين-زد-إف الجرانيت الأحمر كامل بالغطا، من حجرة الدفن بيْت B في مقبرته G 7760 بالجبانة الشرقية بالجيزة (بعثة هارفارد–بوسطن ١٩٢٩)، محفوظ في متحف المتروبوليتان رقم 54.80a,b. التحقق: صفحة المتحف وDigital Giza بيثبتوا المصدر G 7760 B. بصّيت على الصورة وحوافها: مفيش ناس ومفيش كتابة مطبوعة — خلفيتها رمادية استوديو (صورة متحف مش موقع)، والكابشن بيقول كده. القصّة الضيّقة الأولى كانت بتخلّي الوش يبان حيطة جرانيت، فوسّعتها للإطار كامل.",
+   "verified": "١٧ ديسمبر ١٢:٠٩، بالعين على الإطار كامل وحوافه الأربعة وبعدين على البانر النهائي",
+   "crop": {
+    "source": "File:Sarcophagus of Mindjedef MET 54.80a-b EGDP015826.jpg",
+    "source_size": [
+     3840,
+     2560
+    ],
+    "box": [
+     1,
+     0,
+     3839,
+     2560
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -354,7 +386,6 @@
   "tomb-g7550-duaenhor",
   "tomb-g7650-akhethetep-meretites",
   "tomb-g7660-kaemsekhem",
-  "tomb-g7760-minzedef",
   "tomb-g7837-ankhmare",
   "tomb-g7851-wermeru",
   "tomb-g7948-rakhefankh",

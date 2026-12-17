@@ -65,13 +65,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s4",
+   "title": "File:Colosos de Memnón, Luxor, Egipto, 2022-04-03, DD 131.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Colosos_de_Memn%C3%B3n,_Luxor,_Egipto,_2022-04-03,_DD_131.jpg",
+   "src": "/sites/08-tybh-alaqsr/banners/s4.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/08-tybh-alaqsr/banners/src/s4.jpg",
+   "marker_ar": "بصّيت على الصورة: تمثالا ممنون (معبد أمنحتب الثالث الجنائزي) على البر الغربي بطيبة، وجرف طيبة وراهم، ونخلة على الحد الشمالي. **في زوّار صغار في الكادر** بين التمثالين وعلى اليمين تحت — مكتوبين في الكابشن ومش مخفيين. مفيش كتابة مطبوعة على الصورة.",
+   "verified": "١٧ ديسمبر ٩:٤٨، بالعين على الإطار كامل وحوافه الأربعة",
+   "crop": {
+    "source": "File:Colosos de Memnón, Luxor, Egipto, 2022-04-03, DD 131.jpg",
+    "source_size": [
+     3840,
+     1816
+    ],
+    "box": [
+     559,
+     0,
+     3281,
+     1816
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
-  "s4"
+  "photos"
  ],
  "rejected": []
 }

@@ -65,13 +65,44 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:Entrance wall of Ramses IV tomb in the Valley of the Kings (KV2).jpg",
+   "author": "Strike28",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Entrance_wall_of_Ramses_IV_tomb_in_the_Valley_of_the_Kings_(KV2).jpg",
+   "src": "/sites/11-wady-almlwk/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/11-wady-almlwk/banners/src/s3.jpg",
+   "marker_ar": "بصّيت على الصورة والقصّة: حوائط مقبرة رمسيس الرابع (KV2) جوّه وادي الملوك — سجلّات نصوص وكوبرا مجنّحة وخراطيش، ألوان سليمة. مفيش ناس ومفيش كتابة مطبوعة على الصورة. القصّة مزحّلقة يمين عشان تتجنّب فتحة تخريب كبيرة على الشمال.",
+   "verified": "١٧ ديسمبر ٩:٥٠، بالعين على الإطار كامل وحوافه الأربعة وبعدين على البانر النهائي",
+   "crop": {
+    "source": "File:Entrance wall of Ramses IV tomb in the Valley of the Kings (KV2).jpg",
+    "source_size": [
+     1920,
+     2560
+    ],
+    "box": [
+     537,
+     0,
+     1803,
+     845
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
   "importance",
-  "photos",
-  "s3"
+  "photos"
  ],
  "rejected": []
 }

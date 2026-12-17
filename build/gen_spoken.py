@@ -86,6 +86,25 @@ ROMAN = {'III': 'الثالث', 'XIV': 'الرابع عشر', 'XXI': 'الحاد
 # First person only. «لم يظهر عليها إلا خمسة ملوك» is the page's finding, not the
 # editor talking about his own work, and an earlier version of this pattern deleted
 # that whole sentence and left 084-smnds s4c with nothing to say.
+# The verification words the page prints as a label above or inside a paragraph:
+# «انتبه.», «موثّق:», «محل خلاف:», «لم يتحقق منه.». They tell a reader how sure the
+# editor is; a listener hears a word with no referent and a warning about nothing.
+# Owner's rule, 2026-12-17: these go. «حدود المعرفة» is NOT one of them -- it is a
+# real section heading and it is spoken, so it must survive this rule.
+_LABEL_WORD = r'(?:انتبه|موثّق|موثق|محل خلاف|لم يتحقق منه|لم يُتحقق منه)'
+# A label followed by a colon is a label wherever it stands, and they stack
+# («انتبه: محل خلاف: قراءة اسم المعبودة»).
+APPARATUS_WORD_COLON = re.compile(r'(?:^|[\s،؛.؟!])' + _LABEL_WORD + r'\s*[:：]\s*')
+# The same word standing at the start of a sentence and closed by a full stop.
+APPARATUS_WORD_HEAD = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD + r'\s*[.،]\s*')
+# The badge as the page writes it: a span holding the word, then the sentence it
+# labels, with no punctuation after it («موثّق ويصف سليم حسن…»). At the head of a
+# sentence the word is the label; in the middle it is a word («وهو محل خلاف بينهم»).
+APPARATUS_WORD_BADGE = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD + r'\s+(?=[\u0621-\u064a])')
+# A source list read aloud: «المصدر: E. A. W. Budge, The Gods of the Egyptians…».
+# The whole sentence is apparatus, not only its Latin letters.
+SOURCE_LINE = re.compile(r'(?:^|(?<=[.؟!]\s))المصدر\s*:.*?'
+                         r'(?=(?:[.؟!]\s*[\u0621-\u064a])|$)')
 EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
 # The page talking about its own widgets: «اضغط على أي رقم»، «اختر وجه اللوحة»،
 # «الأرقام تقريبية الموضع»، «المعاينة المباشرة»، «هذا القسم مضاف». A listener is
@@ -337,6 +356,7 @@ def name_the_opinions(src, paragraphs):
 
 def spoken(text):
     t = text or ''
+    t = SOURCE_LINE.sub(' ', t)     # before any rule that eats the word «المصدر» and leaves the citation
     for pat, rep in FURNITURE:
         t = re.sub(pat, rep, t)
     t = re.sub(r'\[\s*\d+\s*\]', ' ', t)
@@ -349,6 +369,10 @@ def spoken(text):
     t = LABEL_HEAD.sub(r'\1', t)          # keep the full stop that ends the sentence before the label
     t = LABEL.sub(' ', t)
     t = HEADING.sub(' ', t)
+    for _ in range(4):            # labels stack, and one pass leaves the second
+        t = APPARATUS_WORD_COLON.sub(' ', t)
+        t = APPARATUS_WORD_HEAD.sub(' ', t)
+        t = APPARATUS_WORD_BADGE.sub(' ', t)
     t = EDITOR.sub(' ', t)
     t = WIDGET.sub(' ', t)
     t = UNVERIFIED.sub(' ', t)

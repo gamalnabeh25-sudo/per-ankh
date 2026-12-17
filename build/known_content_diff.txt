@@ -247,3 +247,4 @@ kings/041-mntwhtb-althany/index.html	ص244	1 | owner: main | by: 2026-12-19 | wh
 kings/041-mntwhtb-althany/index.html	ص511	1 | owner: main | by: 2026-12-19 | why: رقم صفحة نور الدين اتصحح: ص511 ← ص509 (رقعة nour-507-509).
 beliefs/hour-02/index.html	أولها	1 | owner: main | by: 2026-12-19 | why: «أولها» بقت «أولاها» لتطابق التسجيل؛ فرع الليلة كان فيه «أولاها» أصلًا وفرع ١٨/١٢ كان ناقصها.
 beliefs/hour-03/index.html	أولها	1 | owner: main | by: 2026-12-19 | why: نفس التصحيح: «أولها» ← «أولاها».
+beliefs/hour-07/index.html	هيا	1 | owner: main | by: 2026-12-19 | why: main 2026-12-18: «التي تواجه الثعبان هيا» بقيت «حيا»، كلمة في جملة مش اسم علم.

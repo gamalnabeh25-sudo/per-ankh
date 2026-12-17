@@ -15,6 +15,7 @@ guessed at.
   python3 build/gen_spoken.py [--report /path.csv] [--check]
 """
 import glob, json, os, re, sys
+from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data/narration/spoken')
@@ -441,6 +442,107 @@ def spoken(text):
     return t
 
 
+# ---------------------------------------------------------------- beliefs pages
+# The beliefs pages are static HTML with the sections in <details> and the audio
+# index in a `var S` object. Their apparatus is markup, not prose: a verification
+# badge is a <span class="bdg">, the warning is an <h3>انتبه</h3>, and a source list
+# is a whole section. A heading is content even when its words look like a label:
+# «حدود المعرفة» and «ما لم يتحقق منه» are section titles and they are spoken.
+WARN_HEAD = {'انتبه'}
+
+
+class _Sections(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.sec = None; self.out = {}; self.mode = None; self.buf = []
+        self.skip = 0; self.sum = False; self.in_title = False; self.tbuf = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs); cls = a.get('class') or ''
+        if tag == 'details' and a.get('id'):
+            self.sec = a['id']; self.out.setdefault(self.sec, [])
+        elif self.sec is None:
+            return
+        elif tag == 'summary':
+            self.sum = True
+        elif tag == 'span' and self.sum and 't' in cls.split():
+            self.in_title = True; self.tbuf = []
+        elif tag in ('h3', 'h4'):
+            self.mode = 'h'; self.buf = []
+        elif tag == 'p':
+            self.mode = 'p'; self.buf = []
+        elif tag == 'span' and 'bdg' in cls:
+            self.skip += 1
+        elif tag == 'sup':
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        if tag == 'summary':
+            self.sum = False
+        elif tag == 'span' and self.in_title:
+            t = re.sub(r'\s+', ' ', ''.join(self.tbuf)).strip()
+            if t:
+                self.out[self.sec].append(('h', t))
+            self.in_title = False; self.tbuf = []
+        elif tag in ('h3', 'h4', 'p') and self.mode:
+            t = re.sub(r'\s+', ' ', ''.join(self.buf)).strip()
+            if t:
+                self.out[self.sec].append((self.mode, t))
+            self.mode = None; self.buf = []
+        elif tag in ('span', 'sup') and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, d):
+        if self.in_title:
+            self.tbuf.append(d)
+        elif not self.skip and self.mode:
+            self.buf.append(d)
+
+
+def _var_s(html):
+    i = html.find('var S=')
+    if i < 0:
+        return {}
+    j = html.find('{', i); depth = 0; k = j
+    while k < len(html):
+        c = html[k]
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                break
+        elif c == '"':
+            k += 1
+            while k < len(html) and html[k] != '"':
+                if html[k] == '\\':
+                    k += 1
+                k += 1
+        k += 1
+    try:
+        return json.loads(html[j:k + 1])
+    except Exception:
+        return {}
+
+
+def beliefs_text(items):
+    """The section's text in the order the page reads it, apparatus out.
+
+    A heading belongs where the page puts it. Hoisting every heading to the front
+    glued «الصفات» and «الأصل» into one phrase and read a sub-heading before the
+    section's opening sentence.
+    """
+    parts = []
+    for kind, t in items:
+        if kind == 'h':
+            if t.strip(' .:') in WARN_HEAD:
+                continue
+            parts.append(t.strip().rstrip('.') + '.')
+        else:
+            parts.append(t)
+    return ' '.join(parts)
+
+
 def build(check_only=False):
     report, written = [], 0
     if not check_only:
@@ -489,6 +591,38 @@ def build(check_only=False):
         if not check_only:
             json.dump({'slug': slug, 'sections': sections},
                       open(os.path.join(OUT, slug + '.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+            written += 1
+    # ---- beliefs: the same layer, from the pages' own HTML
+    bout = os.path.join(ROOT, 'data/narration/spoken-beliefs')
+    if not check_only:
+        os.makedirs(bout, exist_ok=True)
+    for p in sorted(glob.glob(os.path.join(ROOT, 'beliefs/*/index.html'))):
+        slug = p.split(os.sep)[-2]
+        html = open(p, encoding='utf-8').read()
+        idx = _var_s(html)
+        if not idx:
+            continue
+        par = _Sections(); par.feed(html)
+        sections = []
+        for sid in idx:
+            items = par.out.get(sid) or []
+            src = beliefs_text(items)
+            if not src.strip():
+                report.append({'file': slug, 'section': sid, 'latin_left': '',
+                               'removed_chars': 0, 'review': 'empty', 'spoken': ''})
+                continue
+            sp = re.sub(r'\s{2,}', ' ', spoken(src)).strip()
+            latin = LATIN.findall(sp)
+            sections.append({'id': sid, 'spoken': sp})
+            if latin:
+                report.append({'file': slug, 'section': sid,
+                               'latin_left': ''.join(sorted(set(latin))),
+                               'removed_chars': len(src) - len(sp),
+                               'review': '', 'spoken': sp[:200]})
+        if not check_only:
+            json.dump({'slug': slug, 'sections': sections},
+                      open(os.path.join(bout, slug + '.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
             written += 1
     return written, report

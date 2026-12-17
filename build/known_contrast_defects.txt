@@ -13,37 +13,6 @@
 # this list grew from 218: the community and hieroglyph panels were never measured before,
 # and their text is read by a visitor who opens them.
 
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.6 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.7 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.7 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.7 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.7 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.7 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 1.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 2.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 2.8 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] architecture/index.html | 1440x900 | text | 2.8 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Two sections on one page saying the same thing: a list to read, never an automatic cut.
+
+The owner's rule: two similar sections can be intended (a claim and its rebuttal), so this
+gate prints pairs and removes nothing.
+
+Measure: for each pair of sections on a page, how much of the SHORTER section is already
+said in the longer one. A sentence counts as said when a sentence in the other section
+matches it at SENTENCE_RATIO or better. The pair is reported when that share reaches
+--threshold, so the threshold is the share of the shorter section that adds nothing.
+
+  python3 build/check_duplicate_sections.py                 # pairs at 0.80 and above
+  python3 build/check_duplicate_sections.py --threshold 0.5 # widen the net
+  python3 build/check_duplicate_sections.py --selftest      # the measure itself must work
+"""
+import difflib, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SENTENCE_RATIO = 0.80
+MIN_SENTENCES = 3          # قسم من جملتين مش كفاية للحكم عليه
+
+
+def sentences(text):
+    return [x.strip() for x in re.split(r'(?<=[.؟!])\s+', text) if len(x.strip()) > 15]
+
+
+def section_texts(page_html):
+    out = []
+    for m in re.finditer(r'<details class="acc pa-sec" id="([^"]+)"[^>]*>(.*?)</details>', page_html, re.S):
+        title = re.search(r'pa-sec-t">([^<]*)', m.group(2))
+        body = re.sub(r'<summary.*?</summary>', ' ', m.group(2), flags=re.S)
+        body = re.sub(r'<[^>]+>', ' ', body)
+        out.append((m.group(1), title.group(1) if title else '', re.sub(r'\s+', ' ', body).strip()))
+    for i, m in enumerate(re.finditer(r'<div class="kp-sec">(.*?)(?=<div class="kp-sec">|</section>|$)', page_html, re.S)):
+        title = re.search(r'kp-t">([^<]*)', m.group(1))
+        body = re.sub(r'<[^>]+>', ' ', m.group(1))
+        out.append(('kp%d' % i, title.group(1) if title else '', re.sub(r'\s+', ' ', body).strip()))
+    return out
+
+
+def said_in(sentence, others):
+    return any(difflib.SequenceMatcher(None, sentence, o).ratio() >= SENTENCE_RATIO for o in others)
+
+
+def share_said(a, b):
+    """كم من الأقصر مذكور في الأطول."""
+    sa, sb = sentences(a), sentences(b)
+    short, long_ = (sa, sb) if len(sa) <= len(sb) else (sb, sa)
+    if len(short) < MIN_SENTENCES:
+        return None
+    return sum(1 for s in short if said_in(s, long_)) / len(short)
+
+
+def scan(root=ROOT):
+    rows = []
+    for path in sorted(glob.glob(os.path.join(root, '**/index.html'), recursive=True)):
+        if 'node_modules' in path:
+            continue
+        secs = section_texts(open(path, encoding='utf-8').read())
+        toks = [set(re.findall(r'[\u0621-\u064a]+', x[2])) for x in secs]
+        for i in range(len(secs)):
+            for j in range(i + 1, len(secs)):
+                # فلتر رخيص الأول: تقاطع كلمات الأقسام. دونه مفيش داعي للمقارنة جملة بجملة.
+                if not toks[i] or not toks[j]:
+                    continue
+                jac = len(toks[i] & toks[j]) / len(toks[i] | toks[j])
+                if jac < 0.30:
+                    continue
+                sh = share_said(secs[i][2], secs[j][2])
+                if sh is None:
+                    continue
+                rows.append((os.path.relpath(path, root), secs[i][0], secs[i][1],
+                             secs[j][0], secs[j][1], sh))
+    return rows
+
+
+def main(argv):
+    if '--selftest' in argv:
+        return selftest()
+    th = float(argv[argv.index('--threshold') + 1]) if '--threshold' in argv else 0.80
+    rows = [r for r in scan() if r[5] >= th]
+    rows.sort(key=lambda r: -r[5])
+    pages = len({r[0] for r in rows})
+    print('pairs at or above %.2f: %d on %d page(s)' % (th, len(rows), pages))
+    for r in rows[:40]:
+        print('  %.2f  %s  %s (%s)  ×  %s (%s)' % (r[5], r[0], r[1], r[2][:28], r[3], r[4][:28]))
+    return 0
+
+
+def selftest():
+    ok = True
+    a = 'لا نعرف من الآثار موظفًا يحمل لقب الوزير في عهد هذا الملك. وقد دُفن باي في وادي الملوك. وهذه أعلى صورة يبلغها موظف.'
+    b = 'لا نعرف من الآثار موظفًا يحمل لقب الوزير في عهد هذا الملك. وقد دُفن باي في وادي الملوك. وهذه أعلى صورة يبلغها موظف.'
+    c = 'الحجر الجيري هو مادة البناء الأساسية في هذه المقبرة. والنقوش تغطي الجدران الداخلية كلها. والسقف مبني على شكل جمالون.'
+    if share_said(a, b) != 1.0:
+        ok = False; print('FAIL: نص مطابق لازم يطلع 1.00، طلع %r' % share_said(a, b))
+    if (share_said(a, c) or 0) > 0.0:
+        ok = False; print('FAIL: نصين مختلفين لازم يطلعوا 0.00، طلع %r' % share_said(a, c))
+    # قسم من جملتين ميتحكمش عليه
+    if share_said('جملة واحدة طويلة هنا تُكتب لتجاوز الحد الأدنى للطول.', 'جملة واحدة طويلة هنا تُكتب لتجاوز الحد الأدنى للطول.') is not None:
+        ok = False; print('FAIL: قسم أقل من %d جمل لازم يترجع None' % MIN_SENTENCES)
+    print('selftest: %s' % ('PASS' if ok else 'FAIL'))
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

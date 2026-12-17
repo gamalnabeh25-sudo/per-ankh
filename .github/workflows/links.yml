@@ -1,0 +1,23 @@
+# Walks the live site every week: every page in sitemap.xml, every link and asset it serves.
+#
+# The tree guards read files. A file can be in the tree and still missing from what
+# the site serves: a derivative named in a srcset before it was uploaded answers 404
+# in production while the tree is perfect. That is the defect this job exists for.
+# External links are counted and classified, never fatal: a government site being
+# down is not this repo's bug, and a bot wall is not a broken citation.
+name: links
+
+on:
+  schedule:
+    - cron: '20 5 * * 1'   # Mondays 05:20 UTC, 07:20 Cairo
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: walk the live site
+        run: python3 build/check_live_links.py

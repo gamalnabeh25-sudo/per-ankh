@@ -220,3 +220,9 @@ kings/138-nb-eyraw-althany/index.html	القسمصوت	3 | owner: main | by: 202
 kings/138-nb-eyraw-althany/index.html	اصطناعي	3 | owner: main | by: 2026-12-17 | why: نفس لافتة زرار الصوت («صوت اصطناعي») اللي اتشالت مع قفل الصوت.
 kings/138-nb-eyraw-althany/index.html	سواچنرع	3 | owner: main | by: 2026-12-17 | why: غلطة إملاء اتصلحت: «سواچنرع» بقت «سواز إن رع» (Sewadjenre) بالصيغة العربية المطبوعة.
 kings/138-nb-eyraw-althany/index.html	چحوتي	1 | owner: main | by: 2026-12-17 | why: بقايا نقل قديم: «چحوتي» بقت «جحوتي» بالحرف العربي.
+
+# 2026-12-17 - the four page texts main dictated before their re-recording (hour-02, 03, 06, 07).
+# hour-06 gains words, the other three replace one word; each line names its own token.
+beliefs/hour-02/index.html	أولها	1 | owner: main | by: 2026-12-17 | why: main fixed the word on 2026-12-17: the leading boat is written «أولاها».
+beliefs/hour-03/index.html	أولها	1 | owner: main | by: 2026-12-17 | why: main fixed the word on 2026-12-17: same correction as hour-02.
+beliefs/hour-07/index.html	هيا	1 | owner: main | by: 2026-12-17 | why: main fixed the word on 2026-12-17: the hour is «التي تواجه الثعبان حيا» — the serpent is alive, not «هيا».

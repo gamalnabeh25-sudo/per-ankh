@@ -457,6 +457,36 @@
    "section": "tomb-g7510",
    "file": "File:Buste van prins Ankhaf 3 4, GDE002634.jpg",
    "reason_ar": "تمثال عنخ حاف، Public domain، ٥٨٤٠×٥١٢٠ — بس اللي في الوصف إنها «glasdia 100×85 mm» من مجموعة EuroPhot بتاعة جامعة لوفين، مصوّر مجهول، ومفيش متحف مذكور ومفيش ما يثبت إنها التمثال الأصلي مش قالب. كمان هي لقى مش المقبرة. مش هستخدمها في قسم عن المقبرة بكابشن مش متأكد منه."
+  },
+  {
+   "section": "tomb-g7550",
+   "file": "File:Duaenhor G7550.jpg",
+   "reason_ar": "الصورة الوحيدة الحرة لمقبرة دوا-ن-حور (G 7550) هي دي، ٥٥٣×٣٩٤ Public domain — أصغر من بانر ١٠٠٠ بأكثر من النص. مش هتكبيرها."
+  },
+  {
+   "section": "tomb-g7660",
+   "file": "File:Kaemsechem CG 1789.jpg",
+   "reason_ar": "تمثال كا-إم-سخم في المتحف المصري (CG 1789)، ٦٥٢×٥٦٩ Public domain — صغيرة على بانر، وكمان هي تمثال مش المقبرة."
+  },
+  {
+   "section": "tomb-g7837",
+   "file": "(بحث) Ankhmare / G 7837",
+   "reason_ar": "بحث بالاسم «Ankhmare Giza tomb» رجع صفر (بحث شغّال مش busy)، وبالرقم G.7837 بيرجع ليتوغرافات وألبومات من كتالوج مطبوعات فرنسي مش مقبرة. تصنيف Category:Giza East Field مفيهوش تصنيف للمقبرة، وMET API مفيهوش أوبجكت بالرقم ده."
+  },
+  {
+   "section": "tomb-g7851",
+   "file": "(بحث) Wermeru / G 7851",
+   "reason_ar": "بحث «Wermeru Giza» رجع صفر، وبالرقم G.7851 بيرجع «Fantassin G.7851» (كتالوج مطبوعات) وإحداثيات ملهاش علاقة. مفيش تصنيف مقبرة ولا أوبجكت في MET."
+  },
+  {
+   "section": "tomb-g7948",
+   "file": "(بحث) Rakhefankh / G 7948",
+   "reason_ar": "بحث «Rakhefankh» رجع صفر، وبالرقم G.7948 بيرجع «Ah Séductrice… N°25 G.7948» — ليتوغراف من نفس كتالوج المطبوعات. مفيش صورة للمقبرة."
+  },
+  {
+   "section": "tomb-bebib",
+   "file": "(بحث) Bebib mastaba Giza",
+   "reason_ar": "بحث «Bebib mastaba Giza» رجع صفر (بحث شغّال). مفيش صورة حرة للمقبرة ولا أوبجكت موثّق بمصدرها في MET."
   }
  ]
 }

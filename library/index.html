@@ -406,4 +406,66 @@ lb.addEventListener('click',function(){cur=cur==='ar'?'en':'ar';try{localStorage
 <script src="/assets/page-community.js" defer></script>
 <script src="/assets/listen.js?v=1"></script><script src="/assets/gate.js?v=1" defer></script>
 </main>
+<script>
+/* A number range reads in the order it was written, left to right. The cards on
+   this page are built from window.__LIB by JavaScript, so a pass over the HTML
+   cannot reach their text: the range has to be wrapped when it is drawn.
+   dir="ltr" alone leaves Arabic-Indic digits reversed; the style is what holds
+   the order. URL text is left alone, and a wrapped range is never wrapped again. */
+(function(){
+  var R=/[0-9\u0660-\u0669]{1,4}[\u2013\u2014-][0-9\u0660-\u0669]{1,4}/g;
+  function wrapNode(node){
+    var t=node.nodeValue; R.lastIndex=0;
+    if(!R.test(t)) return;
+    R.lastIndex=0;
+    var frag=document.createDocumentFragment(), last=0, m;
+    while((m=R.exec(t))){
+      if(m.index>last) frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var sp=document.createElement('span');
+      sp.setAttribute('dir','ltr');
+      sp.setAttribute('style','unicode-bidi:isolate-override');
+      sp.textContent=m[0];
+      frag.appendChild(sp);
+      last=m.index+m[0].length;
+    }
+    if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  }
+  function walk(root){
+    if(!root) return;
+    // Collect first, then replace: replacing a node while a TreeWalker sits on it
+    // ends the walk, which is how the first attempt wrapped one range and stopped.
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n, list=[];
+    while((n=w.nextNode())){
+      var pe=n.parentElement;
+      if(!pe) continue;
+      if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.tagName)) continue;
+      var a=pe.closest('a');
+      if(a){ var at=a.textContent.trim();
+        if(/^https?:\/\//.test(at)||/^[\w.-]+\.[a-z]{2,}\//i.test(at)) continue; }
+      if(pe.closest('span[dir="ltr"]')) continue;
+      if(R.test(n.nodeValue)) list.push(n);
+    }
+    for(var i=0;i<list.length;i++) wrapNode(list[i]);
+  }
+  function walkAll(){ try{ walk(document.body); }catch(e){ window.__ltErr=String(e&&e.stack||e); } }
+  window.__ltWrapAll=walkAll;
+  walkAll();
+  document.addEventListener('DOMContentLoaded', walkAll);
+  window.addEventListener('load', walkAll);
+  setTimeout(walkAll, 300);
+  setTimeout(walkAll, 1200);
+  new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){
+      var added=list[i].addedNodes;
+      for(var j=0;j<added.length;j++){
+        var nd=added[j];
+        if(nd.nodeType===1) walk(nd);
+        else if(nd.nodeType===3 && nd.parentElement && !nd.parentElement.closest('a')
+                && !nd.parentElement.closest('span[dir="ltr"]')) wrapNode(nd);
+      }
+    }
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>

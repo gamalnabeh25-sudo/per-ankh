@@ -31,6 +31,61 @@ def norm(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+
+AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+PAGENUM = re.compile(r'\(ص\s*([0-9٠-٩]+)')
+
+
+def _ascii(t):
+    return ''.join(str(AR_DIGITS.index(c)) if c in AR_DIGITS else c for c in t)
+
+
+def body_numbers(text):
+    return [_ascii(m.group(1)) for m in PAGENUM.finditer(text)]
+
+
+def page_sections(html):
+    out = {}
+    for m in re.finditer(r'<details class="acc pa-sec" id="([^"]+)"[^>]*>(.*?)</details>', html, re.S):
+        body = re.sub(r'<summary.*?</summary>', ' ', m.group(2), flags=re.S)
+        out[m.group(1)] = norm(body)
+    for i, m in enumerate(re.finditer(r'<div class="kp-sec">(.*?)(?=<div class="kp-sec">|</section>|$)', html, re.S)):
+        out['kp%d' % i] = norm(m.group(1))
+    return out
+
+
+def check_body_numbers(slug, html, d):
+    """أرقام الصفحات في المتن: كل (صN) في الصفحة لازم تساوي (صN) في مكانها في الداتا.
+
+    البنود بتحمي الإحالة، ودي بتحمي الرقم اللي القارئ بيقراه في السطر. الاتنين مشكلة واحدة:
+    صفحة بتوعد برقم والصفحة اللي جنبها بتقول رقم تاني.
+    """
+    secs = d if isinstance(d, list) else d.get('sections') or []
+    ps = page_sections(html)
+    same = diff = unpaired = 0
+    out = []
+    for s in secs:
+        if not isinstance(s, dict):
+            continue
+        sid = s.get('id')
+        dt = []
+        for p in s.get('paragraphs') or []:
+            dt += body_numbers(p.get('text') or '')
+        pt = body_numbers(ps.get(sid, '')) if sid in ps else []
+        if not dt and not pt:
+            continue
+        if len(dt) != len(pt):
+            unpaired += 1
+            out.append((slug, sid, '(count)', '%d numbers' % len(pt), '%d numbers' % len(dt)))
+            continue
+        for a, b in zip(pt, dt):
+            if a == b:
+                same += 1
+            else:
+                diff += 1
+                out.append((slug, sid, a, b, ''))
+    return same, diff, unpaired, out
+
 def main(argv):
     bad = ok = 0
     found = []
@@ -71,6 +126,26 @@ def main(argv):
                 print('     page link: %s' % (page_url or '(none)'))
                 print('     data link: %s' % (data_url or '(none)'))
     print('%d reference(s) match their data, %d do not' % (ok, bad))
+    bsame = bdiff = bunp = 0
+    bfound = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'kings/*/index.html'))):
+        slug = os.path.basename(os.path.dirname(path))
+        data_path = os.path.join(ROOT, 'data/kings/%s.json' % slug)
+        if not os.path.exists(data_path):
+            continue
+        d = json.load(open(data_path, encoding='utf-8'))
+        same, diff, unpaired, out = check_body_numbers(slug, open(path, encoding='utf-8', errors='replace').read(), d)
+        bsame += same
+        bdiff += diff
+        bunp += unpaired
+        bfound += out
+    print('in-body page numbers: %d match their data, %d differ, %d section(s) unpaired'
+          % (bsame, bdiff, bunp))
+    for slug, sid, a, b, note in bfound[:60]:
+        print('  BODY %-24s %-5s page=%-6s data=%-6s %s' % (slug, sid, a, b, note))
+    if len(bfound) > 60:
+        print('  ... %d more' % (len(bfound) - 60))
+    bad += bdiff + bunp
     baseline = None
     for a in argv:
         if a.startswith('--baseline='):

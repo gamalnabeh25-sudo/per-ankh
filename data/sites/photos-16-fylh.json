@@ -97,12 +97,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s4",
+   "title": "File:Reliefs on the walls of the Temple of Arensnuphis depicting Ptolemy IV Philopator and Ptolemy V Epiphanes with Isis, Horus and other gods, Philae, Egypt (49812292913).jpg",
+   "author": "Carole Raddato",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Reliefs_on_the_walls_of_the_Temple_of_Arensnuphis_depicting_Ptolemy_IV_Philopator_and_Ptolemy_V_Epiphanes_with_Isis,_Horus_and_other_gods,_Philae,_Egypt_(49812292913).jpg",
+   "src": "/sites/16-fylh/banners/s4.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/16-fylh/banners/src/s4.jpg",
+   "marker_ar": "نقوش على حوائط معبد أرنسنوفيس في فيله، بتمثّل بطليموس الرابع وبطليموس الخامس مع إيزيس وحورس وغيرهم، والعنوان نفسه بيسمّي الملوك. القسم بيتكلم عن إن مباني فيله بطلمية ورومانية وإن مفيش ملوك مصريين هنا — والنقش ده بيوريهم على الحوائط. بصّيت على الإطار وحوافه: مفيش ناس ومفيش كتابة مطبوعة.",
+   "verified": "١٧ ديسمبر ١٢:١٩، بالعين على الإطار كامل وحوافه الأربعة",
+   "crop": {
+    "source": "File:Reliefs on the walls of the Temple of Arensnuphis depicting Ptolemy IV Philopator and Ptolemy V Epiphanes with Isis, Horus and other gods, Philae, Egypt (49812292913).jpg",
+    "source_size": [
+     1920,
+     1272
+    ],
+    "box": [
+     6,
+     0,
+     1913,
+     1272
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
-  "importance",
-  "s4"
+  "importance"
  ],
  "rejected": []
 }

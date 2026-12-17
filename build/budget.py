@@ -6,12 +6,20 @@ section. Nothing stopped the next change from putting it back, and a page that
 doubles in weight does not fail any existing guard: the markup is valid, the
 links resolve, the fonts are covered. It is just slow.
 
-    python3 build/budget.py            # measure and compare, exit 1 over budget
-    python3 build/budget.py --write --note "why these numbers moved"
+    python3 build/budget.py                        # measure and compare
+    python3 build/budget.py --only /               # one page
+    python3 build/budget.py --write --note "why"   # record new measurements
 
-The unit is bytes transferred at 390x844 DPR2 with cache off, on the profile
-named in build/budget.json. Two numbers per page: what a visitor pays before the
-page is usable (first load) and what it costs if they read it (full scroll).
+build/budget.json holds MEASUREMENTS. The cap is the measurement times the
+headroom in the same file, computed here, never stored as if it were the
+measurement: a line that says 3.3 MB and a line that says 3.6 MB must not both
+claim to be the same number.
+
+A page may name its own profile. The home page does not finish loading on slow
+3G inside two minutes, so weighing it there measures the timeout, not the page.
+
+A page may also carry named components: a URL pattern with its own measurement,
+so the line item that matters can move on its own.
 """
 import argparse
 import json
@@ -25,73 +33,104 @@ BUDGET = os.path.join(ROOT, 'build', 'budget.json')
 MEASURE = os.path.join(ROOT, 'build', 'measure_weight.js')
 
 
-def measure(paths, profile, base):
+def measure(paths, profile, base, components=None):
     env = dict(os.environ)
     env['PROFILE'] = profile
     env['BASE_URL'] = base
+    env['COMPONENTS'] = json.dumps(components or [])
     env.setdefault('CHROME_PATH', '/usr/bin/google-chrome')
     r = subprocess.run(['node', MEASURE] + paths, capture_output=True, text=True,
-                       env=env, timeout=900)
+                       env=env, timeout=1800)
     if r.returncode != 0:
         print(r.stderr[-800:])
         raise SystemExit('measurement failed')
     return json.loads(r.stdout)
 
 
+def components_of(pages, targets):
+    out = []
+    for t in targets:
+        for name, c in (pages.get(t) or {}).get('components', {}).items():
+            out.append({'name': name, 'pattern': c['pattern']})
+    return out
+
+
+def run(rows, pages, headroom):
+    over = 0
+    for r in rows:
+        entry = pages[r['path']]
+        print('  %-26s [%s]' % (r['path'], entry.get('profile') or 'file default'))
+        m = entry['measured']
+        for key, label in (('first_load_bytes', 'first load'), ('full_scroll_bytes', 'full scroll')):
+            got, was = r[key], m[key]
+            cap = int(was * headroom)
+            flag = ''
+            if got > cap:
+                flag = '  OVER'; over += 1
+            print('      %-13s measured %9d  was %9d  cap %9d (%3.0f%%)%s'
+                  % (label, got, was, cap, 100.0 * got / cap, flag))
+        for name, c in (entry.get('components') or {}).items():
+            got = (r.get('components') or {}).get(name, 0)
+            cap = int(c['measured_bytes'] * headroom)
+            flag = ''
+            if got > cap:
+                flag = '  COMPONENT OVER'; over += 1
+            print('      %-13s measured %9d  was %9d  cap %9d (%3.0f%%)%s  <- %s'
+                  % ('component', got, c['measured_bytes'], cap, 100.0 * got / cap, flag, name))
+    return over
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--note')
-    ap.add_argument('--base', default='https://per-ankh-egypt.vercel.app')
+    ap.add_argument('--only', help='measure only this page path')
+    ap.add_argument('--base')
     a = ap.parse_args()
 
-    cfg = {}
-    if os.path.exists(BUDGET):
-        cfg = json.load(open(BUDGET, encoding='utf-8'))
-    profile = cfg.get('profile', 'slow3g')
-    pages = cfg.get('pages') or {}
+    cfg = json.load(open(BUDGET, encoding='utf-8'))
+    base = a.base or cfg['base']
+    headroom = cfg.get('headroom', 1.10)
+    if isinstance(headroom, str):
+        headroom = 1.10
+    pages = cfg['pages']
+    targets = [a.only] if a.only else sorted(pages)
+    comps = components_of(pages, targets)
+
+    groups = {}
+    for t in targets:
+        groups.setdefault(pages[t].get('profile') or cfg['profile'], []).append(t)
 
     if a.write:
         if not a.note:
             print('--write needs --note "why these numbers moved"')
             return 2
-        rows = measure(sorted(pages), profile, a.base)
+        rows = []
+        for prof, group in groups.items():
+            rows += measure(group, prof, base, comps)
         for r in rows:
-            pages[r['path']] = {
-                'first_load_bytes': int(r['first_load_bytes'] * 1.10),
-                'full_scroll_bytes': int(r['full_scroll_bytes'] * 1.10),
-            }
-        cfg = {
-            'profile': profile,
-            'measured_on': time.strftime('%Y-%m-%d'),
-            'base': a.base,
-            'note': a.note,
-            'headroom': '10% over the measurement of that date',
-            'pages': pages,
-        }
+            entry = pages[r['path']]
+            entry['measured'] = {'first_load_bytes': r['first_load_bytes'],
+                                 'full_scroll_bytes': r['full_scroll_bytes']}
+            for name, c in (entry.get('components') or {}).items():
+                c['measured_bytes'] = (r.get('components') or {}).get(name, 0)
+        cfg['measured_on'] = time.strftime('%Y-%m-%d')
+        cfg['note'] = a.note
         json.dump(cfg, open(BUDGET, 'w', encoding='utf-8'), indent=1, sort_keys=True)
-        print('budget.json written for %d page(s), profile %s, %s' % (len(pages), profile, cfg['measured_on']))
+        print('budget.json written: %d page(s) measured on %s' % (len(rows), cfg['measured_on']))
         for r in rows:
-            print('  %-26s first %8d  full %8d' % (r['path'], r['first_load_bytes'], r['full_scroll_bytes']))
+            print('  %-26s first %9d  full %9d' % (r['path'], r['first_load_bytes'], r['full_scroll_bytes']))
+            for name, v in (r.get('components') or {}).items():
+                print('      %-40s %9d' % (name, v))
         return 0
 
-    if not pages:
-        print('no budget to check: build/budget.json is empty')
-        return 2
-    rows = measure(sorted(pages), profile, a.base)
-    over = 0
-    print('budget: profile %s, measured %s, base %s' % (profile, cfg.get('measured_on'), a.base))
-    for r in rows:
-        b = pages[r['path']]
-        f, fb = r['first_load_bytes'], b['first_load_bytes']
-        s, sb = r['full_scroll_bytes'], b['full_scroll_bytes']
-        flag = ''
-        if f > fb:
-            flag += '  FIRST OVER'; over += 1
-        if s > sb:
-            flag += '  FULL OVER'; over += 1
-        print('  %-26s first %8d of %8d (%3.0f%%)   full %8d of %8d (%3.0f%%)%s'
-              % (r['path'], f, fb, 100.0 * f / fb, s, sb, 100.0 * s / sb, flag))
+    rows = []
+    for prof, group in groups.items():
+        rows += measure(group, prof, base, comps)
+    print('budget: measured %s against %s' % (time.strftime('%Y-%m-%d'), cfg['measured_on']))
+    print('        cap = measurement + %d%% headroom; a page may name its own profile'
+          % round((headroom - 1) * 100))
+    over = run(rows, pages, headroom)
     print('budget: %d page(s), %d over' % (len(rows), over))
     return 1 if over else 0
 

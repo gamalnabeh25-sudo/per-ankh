@@ -1,20 +1,40 @@
 {
  "base": "https://per-ankh-egypt.vercel.app",
- "headroom": "10% over the measurement of that date",
+ "headroom": 1.1,
  "measured_on": "2026-12-16",
- "note": "first budget: measured on the live site before the banner 640w step ships, so the pages start at 91% of their allowance",
+ "note": "first budget, measured on the live site on 16 Dec before the banner 640w step ships",
  "pages": {
+  "/": {
+   "components": {
+    "king cards in a hidden panel": {
+     "measured_bytes": 3348092,
+     "pattern": "kings/.*card"
+    }
+   },
+   "measured": {
+    "first_load_bytes": 5550466,
+    "full_scroll_bytes": 5555113
+   },
+   "profile": "none",
+   "profile_reason": "on slow 3G the home page does not reach load inside two minutes, so weighing it there measures the timeout"
+  },
   "/beliefs/ra/": {
-   "first_load_bytes": 719352,
-   "full_scroll_bytes": 783627
+   "measured": {
+    "first_load_bytes": 653956,
+    "full_scroll_bytes": 717035
+   }
   },
   "/kings/001-narmr/": {
-   "first_load_bytes": 1209041,
-   "full_scroll_bytes": 1214153
+   "measured": {
+    "first_load_bytes": 1099128,
+    "full_scroll_bytes": 1103775
+   }
   },
   "/kings/073-syty-althany/": {
-   "first_load_bytes": 264276,
-   "full_scroll_bytes": 328551
+   "measured": {
+    "first_load_bytes": 240251,
+    "full_scroll_bytes": 298683
+   }
   }
  },
  "profile": "slow3g"

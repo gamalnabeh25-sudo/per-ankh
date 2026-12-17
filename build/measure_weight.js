@@ -51,7 +51,10 @@ const PROFILES = {
         window.scrollTo(0, document.body.scrollHeight);
         await new Promise((r) => setTimeout(r, 2000));
       });
-      const full = await page.evaluate(() => {
+      // Named components: a URL pattern and the bytes it accounts for, so a line
+      // item like the hidden king cards can be watched on its own.
+      const components = JSON.parse(process.env.COMPONENTS || '[]');
+      const full = await page.evaluate((components) => {
         const nav = performance.getEntriesByType('navigation')[0] || {};
         const res = performance.getEntriesByType('resource');
         const by = {};
@@ -59,8 +62,13 @@ const PROFILES = {
           const k = (r.name.match(/\.(webp|jpe?g|png|woff2?|css|js)(\?|$)/) || [, 'other'])[1];
           by[k] = (by[k] || 0) + (r.transferSize || 0);
         }
-        return { total: (nav.transferSize || 0) + res.reduce((a, r) => a + (r.transferSize || 0), 0), by, requests: res.length };
-      });
+        const comps = {};
+        for (const c of components) {
+          const re = new RegExp(c.pattern);
+          comps[c.name] = res.filter((r) => re.test(r.name)).reduce((a, r) => a + (r.transferSize || 0), 0);
+        }
+        return { total: (nav.transferSize || 0) + res.reduce((a, r) => a + (r.transferSize || 0), 0), by, requests: res.length, comps };
+      }, components);
       out.push({
         path, profile,
         first_load_bytes: first.doc + first.res,
@@ -69,6 +77,7 @@ const PROFILES = {
         full_scroll_bytes: full.total,
         full_scroll_requests: full.requests,
         by_type: full.by,
+        components: full.comps,
       });
       await page.close();
     }

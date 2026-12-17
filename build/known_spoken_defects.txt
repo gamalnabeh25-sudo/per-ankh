@@ -8,19 +8,14 @@
 # re-render of the clips, which belongs to the agent that built that layer.
 # This file records the debt so the gate can still stop a NEW defect from
 # reaching a deploy. It is not an approval.
-001-narmr	s2	furniture: قراءة الصفحة
 001-narmr	s2	furniture: ما تقوله المصادر عن حدوده
-001-narmr	s3	furniture: قراءة الصفحة
-001-narmr	s4	furniture: قراءة الصفحة
 001-narmr	s4	furniture: ما تقوله المصادر عن حدوده
 001-narmr	s4	furniture: المعاينة
 001-narmr	s4	furniture: تنبيه
 001-narmr	s4	furniture: اضغط/اختر
 001-narmr	s4	furniture: هذا القسم
-001-narmr	s5	furniture: قراءة الصفحة
 001-narmr	s5	furniture: ما تقوله المصادر عن حدوده
 001-narmr	s5	furniture: المعاينة
-001-narmr	s7	furniture: قراءة الصفحة
 001-narmr	s7	furniture: ما تقوله المصادر عن حدوده
 011-ny-nytgr	s7	unverified badge
 014-zwsr	s17	furniture: هذا القسم

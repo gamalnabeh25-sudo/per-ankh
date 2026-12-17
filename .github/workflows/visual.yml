@@ -1,0 +1,54 @@
+# Renders the pages a change is most likely to break and fails when one of them
+# no longer looks like its baseline.
+#
+# Why a workflow and not a text guard: a generator change wrote a stray <source>
+# tag into the <head> of 198 pages. Every text guard passed; the pages were
+# visibly broken. Text guards read files, they cannot see a page.
+#
+# puppeteer-core drives the Chrome the runner already has, so nothing downloads
+# a browser: no Chromium, no npm dependency inside the site's build.
+name: visual
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: puppeteer-core, outside the repo
+        run: npm install --prefix "$RUNNER_TEMP/npm" puppeteer-core@23
+
+      - name: pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: compare every page against its baseline
+        env:
+          NODE_PATH: ${{ runner.temp }}/npm/node_modules
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python3 build/visual_check.py --out "$RUNNER_TEMP/visual"
+
+      - name: keep the screenshots when something moved
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-out
+          path: ${{ runner.temp }}/visual
+          retention-days: 14
+
+      - name: say how to accept a deliberate change
+        if: failure()
+        run: |
+          echo "A page no longer matches .github/visual-baseline."
+          echo "Look at the screenshots in the visual-out artifact."
+          echo "If the change is intended: python3 build/visual_check.py --update, then commit the baselines."

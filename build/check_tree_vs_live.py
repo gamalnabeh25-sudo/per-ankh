@@ -48,6 +48,12 @@ def pages(root=ROOT):
     return sorted(out)
 
 
+def is_stub(path):
+    """A page that sends the reader elsewhere is not a page of its own: 142-amnmsw is 074."""
+    html = open(path, encoding="utf-8", errors="replace").read()
+    return "noindex" in html and "rel=\"canonical\"" in html and "index.html" in html.split("rel=\"canonical\"")[1][:200]
+
+
 def url_for(path, base):
     rel = os.path.relpath(os.path.dirname(path), ROOT).replace(os.sep, '/')
     if rel == '.':
@@ -150,7 +156,7 @@ def main():
     ap.add_argument('--limit', type=int, default=20)
     a = ap.parse_args()
 
-    all_pages = pages()
+    all_pages = [p for p in pages() if not is_stub(p)]
     bad_pages = []
     if a.only in (None, 'pages'):
         rels = [os.path.relpath(p, ROOT) for p in all_pages]

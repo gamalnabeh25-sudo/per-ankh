@@ -53,3 +53,12 @@
 [DEBT] 149-bsmatyk-althalth.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 156-nfrytys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 4 | chars: 360
 [DEBT] 157-mwts.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+
+# 2026-12-17 - kings/001-narmr, section views: both clips on disk are recorded for an older text
+# and neither is the current one. Transcribed and compared against the section (1835 characters,
+# 209 words): views-1.mp3 (112s) shares 98 of its 153 words with the section and covers 47% of it;
+# views-2.mp3 (121s) shares 110 of 166 and covers 53%, and it carries a passage that is not in this
+# section at all but in another one. So this is not "keep the newer take": the section is
+# re-recorded from the current text and both clips are removed with this reason. They are listed in
+# known_orphan_clips.txt, which is the file that can name an mp3; a line here would read as a stale
+# data entry and fail the gate.

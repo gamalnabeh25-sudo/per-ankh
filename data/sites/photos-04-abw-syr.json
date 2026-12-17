@@ -65,12 +65,43 @@
      667
     ]
    }
+  },
+  {
+   "section": "s3",
+   "title": "File:Desert animals. Wall fragment from the Sun Sanctuary Temple of Nyuserre Ini at Abu Gurob, Egypt. c. 2430 BCE. Neues Museum.jpg",
+   "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Desert_animals._Wall_fragment_from_the_Sun_Sanctuary_Temple_of_Nyuserre_Ini_at_Abu_Gurob,_Egypt._c._2430_BCE._Neues_Museum.jpg",
+   "src": "/sites/04-abw-syr/banners/s3.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/04-abw-syr/banners/src/s3.jpg",
+   "marker_ar": "شظية حوائط ملوّنة من معبد الشمس بتاع ني وسر رع في أبو غراب (الأسرة الخامسة، حوالي ٢٤٣٠ ق.م)، محفوظة في متحف برلين الجديد: حيوانات الصحراء والنباتات وشريط أزرق فوق. بصّيت على الإطار وحوافه الأربعة: مفيش ناس ومفيش كتابة مطبوعة جوّه الصورة. **متحف مش موقع** — الكابشن بيقول كده.",
+   "verified": "١٧ ديسمبر ١٠:٠٠، بالعين على الإطار كامل وحوافه الأربعة",
+   "crop": {
+    "source": "File:Desert animals. Wall fragment from the Sun Sanctuary Temple of Nyuserre Ini at Abu Gurob, Egypt. c. 2430 BCE. Neues Museum.jpg",
+    "source_size": [
+     3840,
+     2562
+    ],
+    "box": [
+     0,
+     0,
+     3840,
+     2561
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
   "highlights",
-  "importance",
-  "s3"
+  "importance"
  ],
  "rejected": [
   {

@@ -15,3 +15,10 @@ mistakes that already cost a wrong frame.
 7. **Every rejection is recorded with its reason** in `data/sites/photos-<site>.json` under `rejected[]`.
 8. **A Commons search that returns nothing is not evidence of absence.** `cf.search` returns `[]` on the
    API's `cirrussearch-too-busy-error`; check the raw response before recording "no free photo exists".
+9. **A tomb number in a file name is not the tomb.** `G.7510`, `G.7650`, `G.7837`, `G.7851`, `G.7948`
+   are also catalogue numbers in a French print collection: searching Commons by tomb number returns
+   19th-century caricature lithographs and albums. Search by the tomb owner's name, or list the
+   category (`Category:Giza East Field`, `Category:Giza West Field`) and take a tomb category.
+10. **A museum object from the tomb is allowed when its provenance is documented** (Met object page,
+   Digital Giza). Say in the caption that it is in a museum, not at the site. Without documented
+   provenance it is a guess, and a guess does not go on a page.

@@ -375,6 +375,38 @@
      667
     ]
    }
+  },
+  {
+   "section": "tomb-g7650-akhethetep-meretites",
+   "title": "File:Antico regno, IV dinastia, rilievo parietale dalla tomba di akhethotep, 2640-2520 ac ca, da mastaba G 7650 a giza.jpg",
+   "author": "Sailko",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antico_regno,_IV_dinastia,_rilievo_parietale_dalla_tomba_di_akhethotep,_2640-2520_ac_ca,_da_mastaba_G_7650_a_giza.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/tomb-g7650-akhethetep-meretites.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/tomb-g7650-akhethetep-meretites.jpg",
+   "marker_ar": "نقش حوائط من الحجر الجيري من مقبرة أخثتب (مصطبة G 7650 بالجيزة، الأسرة الرابعة، حوالي ٢٦٤٠–٢٥٢٠ ق.م)، فيه رأس راجل وأعمدة نصوص وطير، محفوظ في متحف بارّاتشو بروما. الاسم والمصدر في عنوان الملف نفسه (da mastaba G 7650 a giza) وفي وصف المتحف. بصّيت على الإطار وحوافه: مفيش ناس ومفيش كتابة مطبوعة — بس هو **متحف مش موقع**، والكابشن بيقول كده. أول قصّة كانت فوق الرأس وطلعت نقش باهت من غير وش، فنزّلتها تشمله.",
+   "verified": "١٧ ديسمبر ١٢:١٣، بالعين على الإطار كامل وحوافه الأربعة وبعدين على البانر",
+   "crop": {
+    "source": "File:Antico regno, IV dinastia, rilievo parietale dalla tomba di akhethotep, 2640-2520 ac ca, da mastaba G 7650 a giza.jpg",
+    "source_size": [
+     1920,
+     2355
+    ],
+    "box": [
+     160,
+     380,
+     1239,
+     1100
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
   }
  ],
  "temporary": [
@@ -384,7 +416,6 @@
   "tomb-bebib",
   "tomb-g7510",
   "tomb-g7550-duaenhor",
-  "tomb-g7650-akhethetep-meretites",
   "tomb-g7660-kaemsekhem",
   "tomb-g7837-ankhmare",
   "tomb-g7851-wermeru",

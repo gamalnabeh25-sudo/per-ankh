@@ -108,7 +108,7 @@ APPARATUS_WORD_BADGE = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD +
 # The whole sentence is apparatus, not only its Latin letters.
 SOURCE_LINE = re.compile(r'(?:^|(?<=[.؟!]\s))المصدر\s*:.*?'
                          r'(?=(?:[.؟!]\s*[\u0621-\u064a])|$)')
-EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
+EDITOR = re.compile(r'[^.؟!]*(?:لم أقرأ|لم أفتح|لم نفتح|لم أحسم|لم نحسم|لم أصل|لم نصل|لم أتحقق|لم نتحقق|لم أجد في مصادري|لم نجد في مصادرنا|لم أستطع)[^.؟!]*[.؟!]')
 # The page talking about its own widgets: «اضغط على أي رقم»، «اختر وجه اللوحة»،
 # «الأرقام تقريبية الموضع»، «المعاينة المباشرة»، «هذا القسم مضاف». A listener is
 # not clicking anything, and a sentence about the interface is not narration.

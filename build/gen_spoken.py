@@ -111,7 +111,7 @@ EDITOR = re.compile(r'[^.؟!]*(?:لم أفتح|لم نفتح|لم أحسم|لم 
 # The page talking about its own widgets: «اضغط على أي رقم»، «اختر وجه اللوحة»،
 # «الأرقام تقريبية الموضع»، «المعاينة المباشرة»، «هذا القسم مضاف». A listener is
 # not clicking anything, and a sentence about the interface is not narration.
-WIDGET = re.compile(r'[^.؟!]*(?:اضغط|اختر|لترى ما تقوله|الأرقام تقريبية|المعاينة المباشرة|'
+WIDGET = re.compile(r'[^.؟!]*(?:(?<![\u0621-\u064a])(?:اضغط|اختر)(?![\u0621-\u064a])|لترى ما تقوله|الأرقام تقريبية|المعاينة المباشرة|'
                     r'هذا القسم|هذه الصفحة|وكل شرح مأخوذ|الشرح مأخوذ)[^.؟!]*[.؟!]')
 # Labels that are headings on the page and apparatus in the ear.
 LABEL = re.compile(r'[^.؟!:]{0,45}(?:ما تقوله المصادر عن حدوده|خلاصة قراءة الصفحة|تنبيه|'
@@ -356,7 +356,7 @@ def name_the_opinions(src, paragraphs):
     return src
 
 
-def spoken(text):
+def spoken(text, labels=True):
     t = text or ''
     t = SOURCE_LINE.sub(' ', t)     # before any rule that eats the word «المصدر» and leaves the citation
     for pat, rep in FURNITURE:
@@ -371,10 +371,11 @@ def spoken(text):
     t = LABEL_HEAD.sub(r'\1', t)          # keep the full stop that ends the sentence before the label
     t = LABEL.sub(' ', t)
     t = HEADING.sub(' ', t)
-    for _ in range(4):            # labels stack, and one pass leaves the second
-        t = APPARATUS_WORD_COLON.sub(' ', t)
-        t = APPARATUS_WORD_HEAD.sub(' ', t)
-        t = APPARATUS_WORD_BADGE.sub(' ', t)
+    if labels:
+        for _ in range(4):        # labels stack, and one pass leaves the second
+            t = APPARATUS_WORD_COLON.sub(' ', t)
+            t = APPARATUS_WORD_HEAD.sub(' ', t)
+            t = APPARATUS_WORD_BADGE.sub(' ', t)
     t = EDITOR.sub(' ', t)
     t = WIDGET.sub(' ', t)
     t = UNVERIFIED.sub(' ', t)
@@ -537,10 +538,12 @@ def beliefs_text(items):
         if kind == 'h':
             if t.strip(' .:') in WARN_HEAD:
                 continue
-            parts.append(t.strip().rstrip('.') + '.')
+            # A heading keeps its own words: «محل خلاف وحدود المعرفة» is a title, and
+            # stripping its first word left a dangling «وحدود المعرفة».
+            parts.append(spoken(t.strip().rstrip('.') + '.', labels=False))
         else:
-            parts.append(t)
-    return ' '.join(parts)
+            parts.append(spoken(t))
+    return ' '.join(x for x in parts if x and x.strip())
 
 
 def build(check_only=False):
@@ -612,7 +615,7 @@ def build(check_only=False):
                 report.append({'file': slug, 'section': sid, 'latin_left': '',
                                'removed_chars': 0, 'review': 'empty', 'spoken': ''})
                 continue
-            sp = re.sub(r'\s{2,}', ' ', spoken(src)).strip()
+            sp = re.sub(r'\s{2,}', ' ', src).strip()
             latin = LATIN.findall(sp)
             sections.append({'id': sid, 'spoken': sp})
             if latin:

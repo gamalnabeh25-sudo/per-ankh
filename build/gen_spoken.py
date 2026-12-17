@@ -102,7 +102,8 @@ APPARATUS_WORD_HEAD = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD + r'\s*
 # The badge as the page writes it: a span holding the word, then the sentence it
 # labels, with no punctuation after it («موثّق ويصف سليم حسن…»). At the head of a
 # sentence the word is the label; in the middle it is a word («وهو محل خلاف بينهم»).
-APPARATUS_WORD_BADGE = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD + r'\s+(?=[\u0621-\u064a])')
+APPARATUS_WORD_BADGE = re.compile(r'(?:^|(?<=[.؟!]\s))\s*' + _LABEL_WORD +
+                                  r'\s+(?=[\u0621-\u064a])(?!و[\u0621-\u064a])')
 # A source list read aloud: «المصدر: E. A. W. Budge, The Gods of the Egyptians…».
 # The whole sentence is apparatus, not only its Latin letters.
 SOURCE_LINE = re.compile(r'(?:^|(?<=[.؟!]\s))المصدر\s*:.*?'

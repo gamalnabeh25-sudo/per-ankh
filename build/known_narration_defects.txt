@@ -17,38 +17,38 @@
 # The 12 [POLICY] files differ only in the «refs» section. The 22 [DEBT] files
 # differ in body sections and are the real backlog.
 
-[POLICY] 002-hwr-aha.json
-[POLICY] 003-gr.json
-[POLICY] 004-gt.json
-[POLICY] 005-dn.json
-[POLICY] 006-angb.json
-[POLICY] 007-smrkt.json
-[POLICY] 008-qa-aa.json
-[POLICY] 009-htb-skhmwy.json
-[POLICY] 010-ra-nb.json
-[POLICY] 011-ny-nytgr.json
-[POLICY] 012-br-eb-sn.json
-[POLICY] 013-kha-skhmwy.json
+[POLICY] 002-hwr-aha.json | paragraphs: 2 | chars: 156
+[POLICY] 003-gr.json | paragraphs: 2 | chars: 156
+[POLICY] 004-gt.json | paragraphs: 2 | chars: 156
+[POLICY] 005-dn.json | paragraphs: 2 | chars: 156
+[POLICY] 006-angb.json | paragraphs: 2 | chars: 156
+[POLICY] 007-smrkt.json | paragraphs: 2 | chars: 156
+[POLICY] 008-qa-aa.json | paragraphs: 2 | chars: 156
+[POLICY] 009-htb-skhmwy.json | paragraphs: 2 | chars: 156
+[POLICY] 010-ra-nb.json | paragraphs: 2 | chars: 156
+[POLICY] 011-ny-nytgr.json | paragraphs: 2 | chars: 156
+[POLICY] 012-br-eb-sn.json | paragraphs: 2 | chars: 156
+[POLICY] 013-kha-skhmwy.json | paragraphs: 2 | chars: 156
 
-[DEBT] 019-khwfw.json | owner: main | by: 2027-01-15
-[DEBT] 031-tyty.json | owner: main | by: 2027-01-15
-[DEBT] 036-mrn-ra-althany.json | owner: main | by: 2027-01-15
-[DEBT] 038-entf-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 041-mntwhtb-althany.json | owner: main | by: 2027-01-15
-[DEBT] 042-mntwhtb-althalth.json | owner: main | by: 2027-01-15
-[DEBT] 050-amnmhat-alraba.json | owner: main | by: 2027-01-15
-[DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15
-[DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 073-syty-althany.json | owner: main | by: 2027-01-15
-[DEBT] 085-bswsns-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 087-awsrkwn-althany.json | owner: main | by: 2027-01-15
-[DEBT] 096-wah-eb-ra-abrys.json | owner: main | by: 2027-01-15
-[DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: main | by: 2027-01-15
-[DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: main | by: 2027-01-15
-[DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15
-[DEBT] 130-antf-alkhams.json | owner: main | by: 2027-01-15
-[DEBT] 133-swbk-em-saf-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 149-bsmatyk-althalth.json | owner: main | by: 2027-01-15
-[DEBT] 156-nfrytys-alawl.json | owner: main | by: 2027-01-15
-[DEBT] 157-mwts.json | owner: main | by: 2027-01-15
+[DEBT] 019-khwfw.json | owner: main | by: 2027-01-15 | paragraphs: 46 | chars: 4108
+[DEBT] 031-tyty.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 036-mrn-ra-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 038-entf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 041-mntwhtb-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 042-mntwhtb-althalth.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 050-amnmhat-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
+[DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 26 | chars: 2327
+[DEBT] 073-syty-althany.json | owner: main | by: 2027-01-15 | paragraphs: 10 | chars: 900
+[DEBT] 085-bswsns-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
+[DEBT] 087-awsrkwn-althany.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
+[DEBT] 096-wah-eb-ra-abrys.json | owner: main | by: 2027-01-15 | paragraphs: 16 | chars: 1339
+[DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
+[DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
+[DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
+[DEBT] 130-antf-alkhams.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
+[DEBT] 133-swbk-em-saf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
+[DEBT] 149-bsmatyk-althalth.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
+[DEBT] 156-nfrytys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 4 | chars: 360
+[DEBT] 157-mwts.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90

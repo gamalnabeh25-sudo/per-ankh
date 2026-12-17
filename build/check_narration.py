@@ -224,8 +224,12 @@ def load_baseline(path, strict):
             print('BASELINE UNREADABLE line %d: %s' % (n, line[:70]))
             continue
         kind, name, rest = m.group(1), m.group(2), m.group(3)
-        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
+        fields = dict((k, v.strip()) for k, v in re.findall(r'(owner|by|paragraphs|chars)\s*:\s*([^|]+)', rest))
         owner, by = fields.get('owner', ''), fields.get('by', '')
+        def num(key):
+            v = fields.get(key, '')
+            return int(v) if v.isdigit() else None
+        paras, chars = num('paragraphs'), num('chars')
         if kind == 'DEBT':
             if by and by < today:
                 print('BASELINE EXPIRED %-42s by: %s  owner: %s' % (name, by, owner or '(none)'))
@@ -235,7 +239,7 @@ def load_baseline(path, strict):
                 print('BASELINE UNOWNED %-42s no owner/by: a defect nobody has taken' % name)
                 if strict:
                     continue
-        known[name] = (kind, owner, by, n)
+        known[name] = (kind, owner, by, n, paras, chars)
     return known, expired
 
 
@@ -285,26 +289,57 @@ def main(argv):
     print('\n%d sections checked, %d files with a narration that is not the paragraph text minus the apparatus, '
           '%d files with apparatus still spoken' % (total, flagged, len(hard)))
 
+    if '--write-counts' in argv:
+        # The gate writes its own numbers, so the baseline is never filled in by a second parser
+        # that could disagree with the one that reads it.
+        for name, sections, bad in sorted(rows):
+            print('%s|%d|%d' % (name, len(bad), sum(len(t) for _, _, t in bad)))
+        return 0
+
     if not baseline:
         return 1 if hard or (strict and flagged) else 0
 
     # The contract: the debt is written down, anything new stops the publish.
+    #
+    # A file name alone is a counter, not a guard: a file already on the list could grow a
+    # hundred more differing paragraphs and the gate would still say «on the list». So the
+    # line carries the count it was written with, and a file that grew fails even though its
+    # name is on the list. A file that shrank prints STALE-SMALLER: improvement is allowed,
+    # silence about it is not.
     flagged_names = set(name for name, _, _ in rows)
+    measured = {name: (len(bad), sum(len(t) for _, _, t in bad)) for name, _, bad in rows}
     new_files = sorted(flagged_names - set(known) - set(expired_debt))
     stale = sorted(set(known) - flagged_names)
+    grew = []
+    shrank = []
+    for name in sorted(flagged_names & set(known)):
+        _, _, _, _, paras, chars = known[name]
+        now_p, now_c = measured[name]
+        if paras is not None and now_p > paras:
+            grew.append((name, paras, now_p, chars, now_c))
+        elif chars is not None and now_c > chars:
+            grew.append((name, paras if paras is not None else 0, now_p, chars, now_c))
+        elif paras is not None and now_p < paras:
+            shrank.append((name, paras, now_p))
     for name in new_files:
         print('FAIL %-40s narration differs and is not on the baseline list' % name)
+    for name, was, now, was_c, now_c in grew:
+        print('FAIL %-40s grew: %d -> %d differing paragraphs, %d -> %d characters'
+              % (name, was, now, was_c or 0, now_c))
+    for name, was, now in shrank:
+        print('SMALLER %-37s %d differing paragraphs now, the list says %d: renew the line'
+              % (name, now, was))
     for name in sorted(set(expired_debt) & flagged_names):
         print('FAIL %-40s [DEBT] expired on %s: fix it or renew the date' % (name, expired_debt[name]))
     for name in stale:
         print('STALE %-39s no longer differs: drop the line' % name)
-    print('narration guard: %d files differ | %d on the list (%d policy, %d debt) | %d new | %d stale%s'
+    print('narration guard: %d files differ | %d on the list (%d policy, %d debt) | %d new | %d grew | %d stale%s'
           % (len(flagged_names), len(known),
              sum(1 for v in known.values() if v[0] == 'POLICY'),
              sum(1 for v in known.values() if v[0] == 'DEBT'),
-             len(new_files), len(stale), ' (stale fails)' if strict_base else '')
+             len(new_files), len(grew), len(stale), ' (stale fails)' if strict_base else '')
           + (' | %d debt expired' % len(set(expired_debt) & flagged_names) if expired_debt else ''))
-    if hard or new_files or (set(expired_debt) & flagged_names):
+    if hard or new_files or grew or (set(expired_debt) & flagged_names):
         return 1
     if strict_base and stale:
         return 1

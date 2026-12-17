@@ -84,8 +84,9 @@ def scan(root=ROOT):
         for s in d.get('sections', []):
             hits = []
             for i, p in enumerate(s.get('paragraphs', [])):
-                for off, verb, who in glue_spans(p.get('text') or ''):
-                    hits.append((i, verb, who))
+                t = p.get('text') or ''
+                for off, verb, who in glue_spans(t):
+                    hits.append((i, verb, who, off, t[:off][-70:]))
             if not hits:
                 continue
             pp = page_paragraphs(page, s['id'])
@@ -93,7 +94,7 @@ def scan(root=ROOT):
             if pp is not None:
                 for i, p in enumerate(pp):
                     for off, verb, who in glue_spans(p):
-                        page_hits.append((i, verb, who))
+                        page_hits.append((i, verb, who, off, p[:off][-70:]))
             rows.append({'slug': d['slug'], 'section': s['id'], 'data': hits,
                          'page': page_hits, 'page_found': pp is not None})
     return rows
@@ -115,12 +116,14 @@ def main(argv):
     if '--tsv' in argv:
         path = argv[argv.index('--tsv') + 1]
         with open(path, 'w', encoding='utf-8') as fh:
-            fh.write('slug\tsection\twhere\tparagraph\tverb\tspeaker\n')
+            fh.write('slug\tsection\twhere\tpara_index\tchars_before\tverb\tspeaker\tbefore\n')
             for r in rows:
-                for i, verb, who in r['data']:
-                    fh.write('%s\t%s\tdata\t%d\t%s\t%s\n' % (r['slug'], r['section'], i, verb, who))
-                for i, verb, who in r['page']:
-                    fh.write('%s\t%s\tpage\t%d\t%s\t%s\n' % (r['slug'], r['section'], i, verb, who))
+                for i, verb, who, off, before in r['data']:
+                    fh.write('%s\t%s\tdata\t%d\t%d\t%s\t%s\t%s\n'
+                             % (r['slug'], r['section'], i, off, verb, who, before.replace('\t', ' ')))
+                for i, verb, who, off, before in r['page']:
+                    fh.write('%s\t%s\tpage\t%d\t%d\t%s\t%s\t%s\n'
+                             % (r['slug'], r['section'], i, off, verb, who, before.replace('\t', ' ')))
         print('written: %s' % path)
     return 0
 

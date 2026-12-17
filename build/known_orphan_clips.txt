@@ -7,22 +7,22 @@
 # a template gap, not a data one. 138 switched its buttons off on purpose while the text
 # changed under the clips. 001-narmr has two second-halves carried from an abandoned branch
 # (2026-12-15) that the page map does not declare.
-dynasties/01-alasrh-alawla | files: 3 | orphan: s1-1.mp3,s3-1.mp3,s4-1.mp3 | why: (see header)
-dynasties/02-alasrh-althanyh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/03-alasrh-althalthh | files: 1 | orphan: s3-1.mp3 | why: (see header)
-dynasties/04-alasrh-alraabh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/05-alasrh-alkhamsh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/06-alasrh-alsadsh | files: 2 | orphan: s1-1.mp3,s2-1.mp3 | why: (see header)
-dynasties/07-alasrh-alsabgh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/11-alasrh-alhadyh-ashrh | files: 1 | orphan: s5-1.mp3 | why: (see header)
-dynasties/12-alasrh-althanyh-ashrh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/13-alasrh-althalthh-ashrh | files: 2 | orphan: s1-1.mp3,s2-1.mp3 | why: (see header)
-dynasties/15-alasrh-alkhamsh-ashrh | files: 1 | orphan: s6-1.mp3 | why: (see header)
-dynasties/16-alasrh-alsadsh-ashrh | files: 1 | orphan: s3-1.mp3 | why: (see header)
-dynasties/17-alasrh-alsabgh-ashrh | files: 3 | orphan: s1-1.mp3,s2-1.mp3,s4-1.mp3 | why: (see header)
-dynasties/19-alasrh-altasgh-ashrh | files: 1 | orphan: s1-1.mp3 | why: (see header)
-dynasties/21-alasrh-alhadyh-walashrun | files: 1 | orphan: s2-1.mp3 | why: (see header)
-kings/001-narmr | files: 17 | orphan: s4-2.mp3,views-2.mp3 | why: (see header)
-sites/09-alkrnk | files: 1 | orphan: s6-1.mp3 | why: (see header)
-sites/10-aldyr-albhry | files: 1 | orphan: s1-1.mp3 | why: (see header)
-sites/13-abw-smbl | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/01-alasrh-alawla  |  files: 3  |  orphan: s1-1.mp3,s3-1.mp3,s4-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/02-alasrh-althanyh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/03-alasrh-althalthh  |  files: 1  |  orphan: s3-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/04-alasrh-alraabh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/05-alasrh-alkhamsh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/06-alasrh-alsadsh  |  files: 2  |  orphan: s1-1.mp3,s2-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/07-alasrh-alsabgh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/11-alasrh-alhadyh-ashrh  |  files: 1  |  orphan: s5-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/12-alasrh-althanyh-ashrh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/13-alasrh-althalthh-ashrh  |  files: 2  |  orphan: s1-1.mp3,s2-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/15-alasrh-alkhamsh-ashrh  |  files: 1  |  orphan: s6-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/16-alasrh-alsadsh-ashrh  |  files: 1  |  orphan: s3-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/17-alasrh-alsabgh-ashrh  |  files: 3  |  orphan: s1-1.mp3,s2-1.mp3,s4-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/19-alasrh-altasgh-ashrh  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+dynasties/21-alasrh-alhadyh-walashrun  |  files: 1  |  orphan: s2-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+kings/001-narmr  |  files: 17  |  orphan: s4-2.mp3,views-2.mp3  | why: two clips carried from the abandoned branch on 2026-12-15 that the map does not declare; the map says 1 part for s4 and views.
+sites/09-alkrnk  |  files: 1  |  orphan: s6-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+sites/10-aldyr-albhry  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.
+sites/13-abw-smbl  |  files: 1  |  orphan: s1-1.mp3  | why: the page template draws no player block at all (no audio tag, no var S), so nothing can claim the file. One template fix opens all of them.

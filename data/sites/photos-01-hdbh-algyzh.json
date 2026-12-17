@@ -383,8 +383,8 @@
   },
   {
    "section": "workers",
-   "file": "(بحث) Heit el-Ghurab / workers village / pyramid town / مقابر بناة الأهرام",
-   "reason_ar": "دورت على كومنز: تصنيفات Heit el-Ghurab و Workers village at Giza و Tombs of the pyramid builders كلها فاضية، والبحث بأسماء المدينة والجبانة رجع صفر صورة حرة للمكان."
+   "file": "(بحث) Heit el-Ghurab / workers village / pyramid town",
+   "reason_ar": "بحث مبدئي في تصنيفات كومنز رجع فاضي، **بس الـAPI كان بيرجّع cirrussearch-too-busy-error في نفس الفترة، فالصفر ده مش دليل غياب**. لازم يتعاد البحث لما الـAPI يبقى متاح قبل ما يتكتب «مفيش صورة حرة». الرفض البصري لصورة «Tombs of the builders of the pyramids» قايم لوحده ومش معتمد على البحث."
   }
  ]
 }

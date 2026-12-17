@@ -188,6 +188,19 @@ def contrast(png, rect):
     return round(float((max(f, L.max()) + 0.05) / (min(f, L.min()) + 0.05)), 2)
 
 
+def undecoded(imgs):
+    """The images that did not decode. The one rule this tool turns on, in one place.
+
+    A `data:,` placeholder with no box never reaches this list, because the probe does not
+    report it at all: that is the shape 137 pages carry inside a closed lightbox. Everything
+    else counts only when it decoded, so a 404 and a laid-out placeholder are both here.
+
+    It lives in a function so the test can call the tool's rule instead of writing its own
+    copy of it: a test that reimplements the rule tests the copy.
+    """
+    return [i for i in imgs if not (i.get("complete") and i.get("nw", 0) > 0)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("site")
@@ -247,7 +260,7 @@ def main():
             if not m:
                 continue
             geo = json.loads(m.group(1))
-            bad = [i for i in geo["imgs"] if not (i["complete"] and i["nw"] > 0)]
+            bad = undecoded(geo["imgs"])
             regions = {}
             for sec in opens or [k for k in geo if k not in ("iw", "imgs")]:
                 if sec in geo:

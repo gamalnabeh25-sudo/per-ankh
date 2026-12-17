@@ -55,6 +55,7 @@ ENGLISH = [
 # with no Arabic form on the site is KEPT AS IT IS and listed for review.
 SITE_AR = {
     'UCL': 'جامعة لندن',            # the site's own words, 205 times
+    'UCLA': 'جامعة كاليفورنيا',      # the site's own words: «موسوعة جامعة كاليفورنيا لعلم المصريات»
     'NMEC': 'المتحف القومي للحضارة المصرية',  # the site's own words, 29 times
     'Reuters': 'رويترز',            # 3 times
     'ScanPyramids': 'سكان بيراميدز',  # 2 times

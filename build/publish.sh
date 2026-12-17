@@ -45,4 +45,10 @@ python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 || { echo 'GATE FAIL
 # runs nowhere protects nothing.
 bash build/predeploy.sh >/tmp/predeploy.out 2>&1 || { echo 'GATE FAIL: predeploy'; tail -5 /tmp/predeploy.out; exit 1; }
 
+# The content diff compares the tree against the published branch, so it can only be honest after
+# the merge: before it, every page the published tree carries and this one has not reads as lost.
+# It used to live in a file nobody called, which is a gate on the shelf. Here it is mandatory, and
+# a tree that has not merged origin/main fails instead of publishing over the top of it.
+bash build/postmerge.sh >/tmp/postmerge.out 2>&1 || { echo 'GATE FAIL: postmerge (content diff against origin/main)'; tail -5 /tmp/postmerge.out; exit 1; }
+
 echo 'GATES PASS'

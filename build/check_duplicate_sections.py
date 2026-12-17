@@ -20,6 +20,23 @@ SENTENCE_RATIO = 0.80
 MIN_SENTENCES = 3          # قسم من جملتين مش كفاية للحكم عليه
 
 
+# جمل الجهاز: علامات إحالة لوحدها، أو نص زر/مشغّل. مش محتوى، ومش تكرار محتوى.
+DEVICE = re.compile(r'^[\[\]\w\s.،]{0,40}$|التعليق الصوتي|استمع|اضغط|اختبر نفسك|قريبًا|فتح المصدر|أضف صور|بلا مصدر \(|^\[\d+\]')
+
+
+BADGE = re.compile(r'^(?:\s*(?:\[\w+\]|محل خلاف|موثّق|لم يُتحقق منه|بلا مصدر|التعليق الصوتي قريبًا|استمع لهذا القسم صوت اصطناعي))*\s*')
+
+
+def strip_markers(sentence):
+    """يشيل علامات الإحالة والشارات من أول الجملة، ويسيب نصها."""
+    return BADGE.sub('', sentence).strip()
+
+
+def is_device(sentence):
+    core = strip_markers(sentence)
+    return bool(DEVICE.match(core)) or len(re.findall(r'[\u0621-\u064a]', core)) < 6
+
+
 def sentences(text):
     return [x.strip() for x in re.split(r'(?<=[.؟!])\s+', text) if len(x.strip()) > 15]
 
@@ -74,6 +91,22 @@ def scan(root=ROOT):
     return rows
 
 
+def shared_sentences(secs):
+    """(i, j, sentence) لكل جملة محتوى بتتكرر في قسمين — بعد استبعاد جمل الجهاز."""
+    out = []
+    for i in range(len(secs)):
+        for j in range(i + 1, len(secs)):
+            sa = [x for x in sentences(secs[i][2]) if not is_device(x)]
+            sb = [x for x in sentences(secs[j][2]) if not is_device(x)]
+            if len(sa) < MIN_SENTENCES or len(sb) < MIN_SENTENCES:
+                continue
+            for y in sb:
+                cy = strip_markers(y)
+                if any(difflib.SequenceMatcher(None, cy, strip_markers(x)).ratio() >= SENTENCE_RATIO for x in sa):
+                    out.append((i, j, cy))
+    return out
+
+
 def main(argv):
     if '--selftest' in argv:
         return selftest()
@@ -84,6 +117,18 @@ def main(argv):
     print('pairs at or above %.2f: %d on %d page(s)' % (th, len(rows), pages))
     for r in rows[:40]:
         print('  %.2f  %s  %s (%s)  ×  %s (%s)' % (r[5], r[0], r[1], r[2][:28], r[3], r[4][:28]))
+    # الجمل المشتركة بين الأقسام: نفس الجملة في قسمين، بعد استبعاد جمل الجهاز.
+    sh = []
+    for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+        if 'node_modules' in path:
+            continue
+        secs = section_texts(open(path, encoding='utf-8').read())
+        for i, j, sentence in shared_sentences(secs):
+            sh.append((os.path.relpath(path, ROOT), secs[i][0], secs[j][0], sentence))
+    print('shared content sentences between two sections of one page: %d on %d page(s)'
+          % (len(sh), len({x[0] for x in sh})))
+    for r in sh:
+        print('  %s  %s × %s  | %s' % (r[0], r[1], r[2], r[3][:110]))
     return 0
 
 

@@ -14,6 +14,11 @@ python3 build/check_sentence_complete.py --baseline build/known_sentence_defects
 python3 build/check_render_matches_live.py --baseline build/known_render_defects.txt >/tmp/render.out 2>&1 || { echo 'GATE FAIL: render_matches_live'; grep -E '^FAIL|render guard' /tmp/render.out | head -4; exit 1; }
 python3 build/check_section_keys.py --baseline build/known_section_key_defects.txt --strict-baseline >/tmp/seckeys.out 2>&1 || { echo 'GATE FAIL: check_section_keys'; grep -E '^FAIL|^STALE|guard' /tmp/seckeys.out | head -4; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
+# A count typed by hand drifts from the array it describes, and the drift hides whenever the
+# totals agree: 07-virtual-museum.json had 41 records twice, split two different ways. The
+# summary prints counters, conflicts and unchecked separately, because a counter with nothing
+# to compare against has not passed. content/sections-data joins this list once it is on main.
+python3 build/check_counts.py data audio build/cards-manifest.json || { echo 'GATE FAIL: check_counts'; exit 1; }
 python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
 python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
 python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: check_idempotent'; grep -E '^FAIL' /tmp/idem.out | head -3; exit 1; }

@@ -22,3 +22,9 @@ mistakes that already cost a wrong frame.
 10. **A museum object from the tomb is allowed when its provenance is documented** (Met object page,
    Digital Giza). Say in the caption that it is in a museum, not at the site. Without documented
    provenance it is a guess, and a guess does not go on a page.
+11. **Read the file's own categories before you caption it.** `prop=categories` says what the uploader
+    thinks the file is. `File:Tanis 019.JPG` looked exactly like the staircase down into the royal
+    necropolis; its categories are `Nilometers in Tanis`. A filename plus a one-word description
+    ("Tanis") is not identification.
+12. **"Restored view" in a description means a drawing.** A reconstruction can be a figure inside the
+    body text; it is never the banner of a section about a monument.

@@ -43,5 +43,13 @@
    "beliefs/hour-12/audio/h3-1.mp3"
   ],
   "reason": "the twelve sections are identical after cleaning"
- }
+ },
+ "deviations": [
+  {
+   "section": "hour-04/h4",
+   "page_text": "بينما يقسم كل قسم من قبل إلى ثلاثة أشرطة",
+   "spoken_text": "بَيْنَمَا يَقْسِمُ كُلُّ قِسْمٍ مِنْ قَبْلُ إِلَى ثَلَاثَةِ أَشْرِطَةٍ",
+   "why": "the cleaned script says يَقْسِمُ; an earlier draft of the vocalised text had يَنْقَسِمُ and was corrected to the page word. Recorded here so any difference between page and script is written down, not implied."
+  }
+ ]
 }

@@ -27,7 +27,9 @@ TOP_KEYS = {'schema', 'number', 'slug', 'name_ar', 'name_en', 'era', 'dynasty',
 SEC_KEYS = {'id', 'title', 'banner', 'images', 'paragraphs', 'narration',
             'banner_slot', 'image_slot', 'narration_chars', 'embed_src',
             'embed_title', 'embed_ratio'}
-PARA_KEYS = {'text', 'badge', 'refs'}
+# 'holder': اسم صاحب الرأي على الفقرة، مكتوب في الداتا عشان يعيش بعد إعادة بناء
+# الصفحة (كان في رأس الكرت في الماركب بس، وأول بناء بيمسحه).
+PARA_KEYS = {'text', 'badge', 'refs', 'holder'}
 STAT_KEYS = {'label', 'value', 'refs'}
 REF_KEYS = {'id', 'citation', 'url', 'anchor'}
 

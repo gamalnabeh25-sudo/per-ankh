@@ -58,7 +58,7 @@ def cards_of(slug):
 
 def main(argv):
     apply_ = '--apply' in argv
-    total_named = total_skipped = 0
+    total_named = total_skipped = total_have = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'data/kings/*.json'))):
         if path.endswith(('index.json', 'old-kingdom.json')) or '.images.' in path:
             continue
@@ -66,12 +66,18 @@ def main(argv):
         cards = cards_of(slug)
         if not cards:
             continue
+        raw_before = open(path, encoding='utf-8').read()
         d = json.load(open(path, encoding='utf-8'))
+        indent_of = next((i for i in (1, 2, 4)
+                          if json.dumps(d, ensure_ascii=False, indent=i) == raw_before), 1)
         changed = 0
         for s in d.get('sections') or []:
             for q in s.get('paragraphs') or []:
                 raw = q.get('text') or ''
                 if not OPINION.match(raw.strip()):
+                    continue
+                if q.get('holder'):
+                    total_have += 1        # مكتوب بالفعل: --check يعدّ اللي فاضل، مش اللي اتعمل
                     continue
                 w = words(OPINION.sub('', raw.strip()))
                 hits = [name for name, body in cards if words(body) == w]
@@ -85,8 +91,9 @@ def main(argv):
                     total_skipped += 1
                     print('  SKIP %-12s %d match(es) for: %s' % (slug, len(hits), ' '.join(w)))
         if apply_ and changed:
-            json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    print('%d paragraph(s) get a holder, %d left without one' % (total_named, total_skipped))
+            open(path, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=indent_of))
+    print('%d paragraph(s) get a holder, %d already named, %d left without one'
+          % (total_named, total_have, total_skipped))
     return 0
 
 

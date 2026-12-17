@@ -220,3 +220,30 @@ kings/138-nb-eyraw-althany/index.html	القسمصوت	3 | owner: main | by: 202
 kings/138-nb-eyraw-althany/index.html	اصطناعي	3 | owner: main | by: 2026-12-17 | why: نفس لافتة زرار الصوت («صوت اصطناعي») اللي اتشالت مع قفل الصوت.
 kings/138-nb-eyraw-althany/index.html	سواچنرع	3 | owner: main | by: 2026-12-17 | why: غلطة إملاء اتصلحت: «سواچنرع» بقت «سواز إن رع» (Sewadjenre) بالصيغة العربية المطبوعة.
 kings/138-nb-eyraw-althany/index.html	چحوتي	1 | owner: main | by: 2026-12-17 | why: بقايا نقل قديم: «چحوتي» بقت «جحوتي» بالحرف العربي.
+#
+# 2026-12-17 - the 18 December branch (release/1218): the four patches plus two word fixes.
+# The 22 lines below are WRITTEN WITH THEIR REASONS AND NOT YET APPROVED: they carry no
+# owner/by on purpose, so the gate prints BASELINE UNOWNED and still fails. The owner's
+# approval line goes on them before the 18 Dec 12:00 window, and not before.
+kings/014-zwsr/index.html	ص212	2 | why: رقم صفحة نور الدين اتصحح في وصف قاعات القاشاني: ص212 ← ص208 (صفحة القاشاني عند نور الدين).
+kings/014-zwsr/index.html	ص63	2 | why: رقم صفحة حواس اتصحح: ص63 ← ص62.
+kings/014-zwsr/index.html	ونور	2 | why: جملة إمحوتب اتقسمت لجملتين بعد تصحيح صفحة حواس، وبقت «ويقول نور الدين (ص208) إنه «الطبيب صاحب المواهب المتعددة»» بنص منقول.
+kings/014-zwsr/index.html	وأن	2 | why: نفس تقسيم جملة إمحوتب: «وأن إمحوتب كان كاهنا» بقت «إن إمحوتب لم يكن معماريا فقط بل كان كاهنا».
+kings/014-zwsr/index.html	نحو	2 | why: نفس الجملة: «نحو ذلك» اتشالت لأن النقل بقى بنصه مش بالإحالة.
+kings/014-zwsr/index.html	ذلك	2 | why: نفس الجملة: «نحو ذلك» اتشالت. الصفحة كبرت 2649 ← 2691 كلمة، فمفيش حاجة ضاعت من القارئ.
+kings/015-skhm-kht/index.html	لم	1 | why: مكان «() لم يُتحقق منه: رقم الصفحة» اتحول لرقم مؤكد (ص209) — العلامة اتشالت لأن الصفحة اتحققت. العلامة التانية على (ص213) لسه موجودة.
+kings/015-skhm-kht/index.html	يُتحقق	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/015-skhm-kht/index.html	منه	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/015-skhm-kht/index.html	رقم	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/015-skhm-kht/index.html	الصفحة	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/016-kha-ba/index.html	لم	1 | why: مكان «() لم يُتحقق منه: رقم الصفحة» اتحول لرقم مؤكد (ص209) في نسبة «هرم الطبقات» لنور الدين.
+kings/016-kha-ba/index.html	يُتحقق	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/016-kha-ba/index.html	منه	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/016-kha-ba/index.html	رقم	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/016-kha-ba/index.html	الصفحة	1 | why: نفس العلامة: «() لم يُتحقق منه: رقم الصفحة» ← (ص209).
+kings/030-wnys/index.html	ص509	2 | why: رقم صفحة نور الدين اتصحح في موضعين: ص509 ← ص507 (رقعة nour-507-509).
+kings/037-qa-ka-ra-eby/index.html	ص216	2 | why: رقم صفحة صالح اتصحح في موضعين: ص216 ← ص201 (رقعة 0072).
+kings/041-mntwhtb-althany/index.html	ص244	1 | why: رقم صفحة صالح اتصحح: ص244 ← ص229 (رقعة 0072).
+kings/041-mntwhtb-althany/index.html	ص511	1 | why: رقم صفحة نور الدين اتصحح: ص511 ← ص509 (رقعة nour-507-509).
+beliefs/hour-02/index.html	أولها	1 | why: «أولها» بقت «أولاها» لتطابق التسجيل؛ فرع الليلة كان فيه «أولاها» أصلًا وفرع ١٨/١٢ كان ناقصها.
+beliefs/hour-03/index.html	أولها	1 | why: نفس التصحيح: «أولها» ← «أولاها».

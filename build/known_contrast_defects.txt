@@ -13,7 +13,6 @@
 # this list grew from 218: the community and hieroglyph panels were never measured before,
 # and their text is read by a visitor who opens them.
 
-[DEBT] architecture/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
 [DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] architecture/index.html | 1440x900 | text | 1.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
@@ -45,50 +44,6 @@
 [DEBT] architecture/index.html | 1440x900 | text | 2.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] architecture/index.html | 1440x900 | text | 2.8 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] architecture/index.html | 1440x900 | text | 2.8 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
-[DEBT] beliefs/afterlife/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/amduat/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/amun/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/anubis/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/atum/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/creation/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/divinities/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/geb/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hathor/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/horus/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-01/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-02/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-03/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-04/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-05/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-06/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-07/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-08/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-09/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-10/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-11/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/hour-12/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/isis/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/khnum/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/khonsu/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/kingship/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/maat-judgement/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/maat/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/min/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/mummification/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/nephthys/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/nut/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/osiris/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/ptah/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/scholars/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/sebek/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/sekhmet/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/set/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/shu-tefnut/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/temple/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/texts/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] beliefs/thoth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] daily-life/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] dynasties/11-alasrh-alhadyh-ashrh/index.html | 1440x900 | text | 1.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
@@ -512,129 +467,6 @@
 [DEBT] index.html | 1440x900 | TH | 4.0 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | TH | 4.0 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | TH | 4.0 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
-[DEBT] kings/001-narmr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/002-hwr-aha/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/003-gr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/004-gt/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/005-dn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/006-angb/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/007-smrkt/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/008-qa-aa/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/009-htb-skhmwy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/010-ra-nb/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/011-ny-nytgr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/012-br-eb-sn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/013-kha-skhmwy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/014-zwsr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/015-skhm-kht/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/016-kha-ba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/017-hwny/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/018-snfrw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/019-khwfw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/020-gdf-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/021-khfra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/022-mnkawra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/023-shbskaf/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/024-awsrkaf/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/025-sahw-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/026-nfr-er-ka-ra-kakay/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/027-nfr-ef-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/028-nywsr-ra-eny/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/029-gd-ka-ra-esyzy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/030-wnys/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/031-tyty/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/032-awsr-ka-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/033-byby-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/034-mrn-ra-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/035-byby-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/036-mrn-ra-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/037-qa-ka-ra-eby/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/038-entf-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/039-entf-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/040-entf-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/041-mntwhtb-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/042-mntwhtb-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/043-mntwhtb-alraba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/044-amnmhat-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/045-snwsrt-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/046-amnmhat-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/047-snwsrt-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/048-snwsrt-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/049-amnmhat-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/050-amnmhat-alraba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/051-swbk-nfrw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/052-swbk-htb-alraba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/053-sqnn-ra-taw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/054-kams/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/055-ahms-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/056-amnhtb-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/057-thtms-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/058-thtms-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/059-htshbswt/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/060-thtms-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/061-amnhtb-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/062-thtms-alraba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/063-amnhtb-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/064-akhnatwn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/065-smnkh-ka-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/066-twt-ankh-amwn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/067-ay/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/068-hwrmhb/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/069-rmsys-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/070-syty-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/071-rmsys-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/072-mrnbtah/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/073-syty-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/074-amnmsh/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/075-sabtah/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/076-tawsrt/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/077-st-nkht/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/078-rmsys-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/079-rmsys-alraba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/080-rmsys-alkhams/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/081-rmsys-alsads/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/082-rmsys-altasa/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/083-rmsys-alhady-ashr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/084-smnds/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/085-bswsns-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/086-shwshnq-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/087-awsrkwn-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/089-bankhy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/090-shbaka/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/091-thrqa/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/092-tnwt-amwn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/093-bsmatyk-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/094-nkhaw-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/095-bsmatyk-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/096-wah-eb-ra-abrys/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/097-ahms-althany-amazys/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/098-nkht-nbf-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/099-tyws/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/100-nkht-nbf-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/101-swbk-htb-alawl-skhm-ra-khwtawy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/103-nfr-htb-alawl-kha-skhm-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/104-swbk-htb-althany-kha-ankh-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/105-khndgr-wsr-ka-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/106-eymyrymshaw-smnkh-ka-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/111-shtb-eb-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/113-snkh-eyb-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/117-swbk-htb-alkhams/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/118-wah-eb-ra-ebyaw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/119-mr-nfr-ra-ay/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/120-mr-htb-ra-eny/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/128-khwtawyra-hwyh-ghyr-mhswmh/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/137-nb-eyraw-alawl/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/138-nb-eyraw-althany/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/140-swbk-htb-alsaba-mr-kaw-ra/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/142-amnmsw/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/143-rmsys-alsaba/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/144-rmsys-althamn/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/145-rmsys-alaashr/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/149-bsmatyk-althalth/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] kings/150-amyrtayws/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] library/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
-[DEBT] references/index.html | 1440x900 | BUTTON | 1.9 | owner: main | by: 2026-12-17 | why: lightbox close button, white on gold: lightbox-button.css in the 18:00 window
 [DEBT] sites/01-hdbh-algyzh/tombs/g7510/index.html | 1440x900 | text | 4.4 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [DEBT] sites/01-hdbh-algyzh/tombs/g7837-ankhmare/index.html | 1440x900 | text | 4.2 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-17 | why: svg chart label on the cream accordion body: nothing dark is painted behind it inside the svg
 [EXCEPTION] op0 | 1440x900 | count: 8379 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: the reveal starts at 0 and ends at 1, so it is measured at 1 | wrong-if: the reveal never runs and the text stays invisible

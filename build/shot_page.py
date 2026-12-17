@@ -152,6 +152,21 @@ def chrome(url, width, height, out=None, budget=20000, dom=False):
     return None
 
 
+def unpainted(stats, min_colours, min_std):
+    """Is this region a slot nobody painted?
+
+    Two signals have to agree, because either one alone condemns a real picture. A desert
+    photograph at 390 is smooth: it came back with 109 distinct colours and was rejected by a
+    flat count of 120 while the page was perfectly fine. A designed card banner is the other
+    way round: dark navy with a gold numeral, so it holds few colours but a real spread.
+
+    What an unpainted slot has is neither: one or two colours and no spread at all. So the
+    region is unpainted only when the count is under the floor AND the spread is under it too.
+    """
+    mean, std, colours = stats
+    return colours < min_colours and std < min_std
+
+
 def region_stats(png, rect):
     """mean, spread, and how many distinct colours the region really holds.
 
@@ -213,7 +228,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--attempts", type=int, default=6)
     ap.add_argument("--min-mean", type=float, default=55.0, help="unused; kept so old calls still parse")
-    ap.add_argument("--min-colours", type=int, default=120, help="distinct colours a painted banner holds")
+    ap.add_argument("--min-colours", type=int, default=24,
+                    help="distinct colours below which a banner counts as flat; it only condemns a region together with a flat spread (a desert photo at 390 holds 109)")
     ap.add_argument("--min-std", type=float, default=12.0)
     ap.add_argument("--no-inline", dest="inline_assets", action="store_false",
                     help="serve assets instead of inlining them; for a page with a hundred images")
@@ -268,9 +284,9 @@ def main():
                     if st:
                         regions[sec] = st
             photos = photo_sections(a.site, a.site_id)
-            weak = [s for s, (mean, std, colours) in regions.items()
+            weak = [s for s, st in regions.items()
                     if (photos is None or s in photos)
-                    and (colours < a.min_colours or std < a.min_std)]
+                    and unpainted(st, a.min_colours, a.min_std)]
             if not bad and not weak:
                 break
             print("attempt %d: undecoded=%d flat=%s stats=%s" % (attempt + 1, len(bad), weak, regions), file=sys.stderr)

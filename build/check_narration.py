@@ -297,7 +297,8 @@ def main(argv):
         return 0
 
     if not baseline:
-        return 1 if hard or (strict and flagged) else 0
+        # No baseline means nothing is approved: a file that differs is a failure, not a note.
+        return 1 if (hard or flagged) else 0
 
     # The contract: the debt is written down, anything new stops the publish.
     #

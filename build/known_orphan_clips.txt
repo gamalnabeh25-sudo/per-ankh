@@ -1,0 +1,28 @@
+# Clips on disk that no slot on their own page claims, written down so the gate can
+# stop anything new. One line per page: page | files: N | orphan: a.mp3,b.mp3 | why: ...
+# A page whose orphan count grows is a new orphan and fails the gate.
+#
+# Why these exist (2026-12-17, measured): the 15 dynasty pages and 3 site pages carry the
+# clips but their template has no player block at all, so nothing can claim them. That is
+# a template gap, not a data one. 138 switched its buttons off on purpose while the text
+# changed under the clips. 001-narmr has two second-halves carried from an abandoned branch
+# (2026-12-15) that the page map does not declare.
+dynasties/01-alasrh-alawla | files: 3 | orphan: s1-1.mp3,s3-1.mp3,s4-1.mp3 | why: (see header)
+dynasties/02-alasrh-althanyh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/03-alasrh-althalthh | files: 1 | orphan: s3-1.mp3 | why: (see header)
+dynasties/04-alasrh-alraabh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/05-alasrh-alkhamsh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/06-alasrh-alsadsh | files: 2 | orphan: s1-1.mp3,s2-1.mp3 | why: (see header)
+dynasties/07-alasrh-alsabgh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/11-alasrh-alhadyh-ashrh | files: 1 | orphan: s5-1.mp3 | why: (see header)
+dynasties/12-alasrh-althanyh-ashrh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/13-alasrh-althalthh-ashrh | files: 2 | orphan: s1-1.mp3,s2-1.mp3 | why: (see header)
+dynasties/15-alasrh-alkhamsh-ashrh | files: 1 | orphan: s6-1.mp3 | why: (see header)
+dynasties/16-alasrh-alsadsh-ashrh | files: 1 | orphan: s3-1.mp3 | why: (see header)
+dynasties/17-alasrh-alsabgh-ashrh | files: 3 | orphan: s1-1.mp3,s2-1.mp3,s4-1.mp3 | why: (see header)
+dynasties/19-alasrh-altasgh-ashrh | files: 1 | orphan: s1-1.mp3 | why: (see header)
+dynasties/21-alasrh-alhadyh-walashrun | files: 1 | orphan: s2-1.mp3 | why: (see header)
+kings/001-narmr | files: 17 | orphan: s4-2.mp3,views-2.mp3 | why: (see header)
+sites/09-alkrnk | files: 1 | orphan: s6-1.mp3 | why: (see header)
+sites/10-aldyr-albhry | files: 1 | orphan: s1-1.mp3 | why: (see header)
+sites/13-abw-smbl | files: 1 | orphan: s1-1.mp3 | why: (see header)

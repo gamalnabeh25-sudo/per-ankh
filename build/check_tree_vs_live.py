@@ -13,6 +13,12 @@ fail on every page it is supposed to welcome. It runs after the deploy, on the l
   python3 build/check_tree_vs_live.py
   python3 build/check_tree_vs_live.py --base https://example.test --limit 20
   python3 build/check_tree_vs_live.py --only audio
+
+It also runs the other direction, on the tree alone: a clip on disk that no slot on its own
+page claims is a file nobody can reach. That is how 19 pages shipped audio with no player at
+all — the sound was there, the page had no way to offer it.
+
+  python3 build/check_tree_vs_live.py --only orphans
 """
 import argparse
 import json
@@ -22,6 +28,10 @@ import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import check_audio_slots as cas  # the same slot reader the audio guard uses
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_BASE = 'https://per-ankh-egypt.vercel.app'
@@ -66,6 +76,45 @@ def clips_for(path):
     return out
 
 
+def orphan_clips():
+    """Clips on disk that the page's own player map never claims."""
+    out = {}
+    for page in pages():
+        audir = os.path.join(os.path.dirname(page), 'audio')
+        if not os.path.isdir(audir):
+            continue
+        files = sorted(f for f in os.listdir(audir) if f.endswith('.mp3'))
+        if not files:
+            continue
+        html = open(page, encoding='utf-8', errors='replace').read()
+        slots = cas.slots_of(html)
+        bad = []
+        for f in files:
+            key, _, part = f[:-4].rpartition('-')
+            want = slots.get(key, (None, 0))[1]
+            if key not in slots or int(part or 0) > want:
+                bad.append(f)
+        if bad:
+            out[os.path.relpath(os.path.dirname(page), ROOT)] = bad
+    return out
+
+
+def load_known(path):
+    known = {}
+    if not os.path.exists(path):
+        return known
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or '|' not in line:
+            continue
+        page, rest = line.split('|', 1)
+        files = ''
+        for part in rest.split('|'):
+            if part.strip().startswith('orphan:'):
+                files = part.split(':', 1)[1].strip()
+        known[page.strip()] = set(x.strip() for x in files.split(',') if x.strip())
+    return known
+
+
 def head(url):
     req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'per-ankh-gate/1'})
     try:
@@ -96,7 +145,8 @@ def check(items, base, label, limit, workers=16):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default=DEFAULT_BASE)
-    ap.add_argument('--only', choices=['pages', 'audio'])
+    ap.add_argument('--only', choices=['pages', 'audio', 'orphans'])
+    ap.add_argument('--allow-orphans', default=os.path.join(HERE, 'known_orphan_clips.txt'))
     ap.add_argument('--limit', type=int, default=20)
     a = ap.parse_args()
 
@@ -114,9 +164,26 @@ def main():
         clips = sorted(set(clips))
         bad_clips = check(clips, a.base, 'promised clips', a.limit)
 
-    if bad_pages or bad_clips:
-        print('tree-vs-live: FAIL - %d page(s) and %d clip(s) in the tree do not answer on %s'
-              % (len(bad_pages), len(bad_clips), a.base))
+    new_orphans = {}
+    if a.only in (None, 'orphans'):
+        found = orphan_clips()
+        known = load_known(a.allow_orphans)
+        for page, files in sorted(found.items()):
+            extra = [f for f in files if f not in known.get(page, set())]
+            if extra:
+                new_orphans[page] = extra
+        total = sum(len(v) for v in found.values())
+        print('orphan clips: %d on disk with no slot on their page | %d page(s) | %d new'
+              % (total, len(found), len(new_orphans)))
+        for page, files in list(new_orphans.items())[:a.limit]:
+            print('  NEW ORPHAN %-52s %s' % (page, ','.join(files[:6])))
+        if not found:
+            print('  every clip on disk has a slot')
+
+    if bad_pages or bad_clips or new_orphans:
+        print('tree-vs-live: FAIL - %d page(s) and %d clip(s) in the tree do not answer on %s; '
+              '%d page(s) with a clip no slot claims'
+              % (len(bad_pages), len(bad_clips), a.base, len(new_orphans)))
         return 1
     print('tree-vs-live: pass - %d page(s) and every promised clip answer on %s'
           % (len(all_pages), a.base))

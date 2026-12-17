@@ -184,3 +184,39 @@ kings/067-ay/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV 
 kings/084-smnds/index.html	6ما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/084-smnds/index.html	لا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/084-smnds/index.html	نعرفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
+
+# 2026-12-17 - the content fixes merged into baseline-owner-by (2e9ea672, 62f555fa, c0df0408).
+# Every line names its own token; nothing here approves a whole page or a wildcard.
+# The reasons are written in words because this file is the only place a later reader
+# can learn that the text was removed on purpose.
+kings/024-awsrkaf/index.html	في	1 | owner: main | by: 2026-12-17 | why: الجملة «اسمه مشوه في نسختنا (جردسلوف؟)» اتشالت بقرار (main 2026-12-17): الصفحة ما تحملش شكّنا في اسم محرّف بين قوسين، والقارئ بيتبعت للمصدر بدلها.
+kings/024-awsrkaf/index.html	اسمه	1 | owner: main | by: 2026-12-17 | why: نفس الجملة اللي اتشالت: «اسمه مشوه في نسختنا (جردسلوف؟)».
+kings/024-awsrkaf/index.html	مشوه	1 | owner: main | by: 2026-12-17 | why: نفس الجملة اللي اتشالت: «اسمه مشوه في نسختنا (جردسلوف؟)».
+kings/024-awsrkaf/index.html	نسختنا	1 | owner: main | by: 2026-12-17 | why: نفس الجملة اللي اتشالت: «اسمه مشوه في نسختنا (جردسلوف؟)».
+kings/024-awsrkaf/index.html	جردسلوف	1 | owner: main | by: 2026-12-17 | why: نفس الجملة اللي اتشالت: «اسمه مشوه في نسختنا (جردسلوف؟)».
+kings/053-sqnn-ra-taw/index.html	الذي	1 | owner: main | by: 2026-12-17 | why: جملة اللصوص كانت مكتوبة مرتين في نفس القسم؛ اتشالت النسخة المكررة كلها (main 2026-12-17)، والنص الأصلي باقي مرة واحدة.
+kings/053-sqnn-ra-taw/index.html	وإن	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	الملكي	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	اللصوص	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	انتزعوا	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	الذهب	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	لكنهم	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	تحاشوا	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	لمس	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	الجزء	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	يغطي	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	الصل	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	ورءوس	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	الصقور	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	والعقاب	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	واسم	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	المعبود	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	بتاح	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	سكر	1 | owner: main | by: 2026-12-17 | why: نفس جملة اللصوص المكررة اللي اتشالت.
+kings/053-sqnn-ra-taw/index.html	أپپي/أپوفيس	1 | owner: main | by: 2026-12-17 | why: الكتابة بالـ«پ» اتبدلت بالحرف العربي «ب» حسب قاعدة الإملاء في الموقع (main 2026-12-17): «أببي/أبوفيس».
+kings/138-nb-eyraw-althany/index.html	استمع	3 | owner: main | by: 2026-12-17 | why: لافتة زرار الصوت اتشالت من الأقسام التلاتة لأن الصوت اتقفل على الصفحة (الكليبس بتقرا النص القديم)؛ بترجع لما التسجيل يتعمل.
+kings/138-nb-eyraw-althany/index.html	لهذا	3 | owner: main | by: 2026-12-17 | why: نفس لافتة زرار الصوت اللي اتشالت مع قفل الصوت.
+kings/138-nb-eyraw-althany/index.html	القسمصوت	3 | owner: main | by: 2026-12-17 | why: نفس لافتة زرار الصوت («استمع لهذا القسم» + «صوت اصطناعي») اللي اتشالت مع قفل الصوت.
+kings/138-nb-eyraw-althany/index.html	اصطناعي	3 | owner: main | by: 2026-12-17 | why: نفس لافتة زرار الصوت («صوت اصطناعي») اللي اتشالت مع قفل الصوت.
+kings/138-nb-eyraw-althany/index.html	سواچنرع	3 | owner: main | by: 2026-12-17 | why: غلطة إملاء اتصلحت: «سواچنرع» بقت «سواز إن رع» (Sewadjenre) بالصيغة العربية المطبوعة.
+kings/138-nb-eyraw-althany/index.html	چحوتي	1 | owner: main | by: 2026-12-17 | why: بقايا نقل قديم: «چحوتي» بقت «جحوتي» بالحرف العربي.

@@ -1,0 +1,32 @@
+# Weighs the live site every morning against build/budget.json.
+#
+# The guards in predeploy.sh check that a page is correct, not that it is light.
+# 1.37 MB came off the king pages and 2.0 MB off the beliefs section this week,
+# and nothing was stopping the next change from putting it back: valid markup,
+# working links, covered fonts, twice the bytes.
+name: budget
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # 06:00 UTC, 08:00 Cairo
+  workflow_dispatch:
+
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: puppeteer-core, outside the repo
+        run: npm install --prefix "$RUNNER_TEMP/npm" puppeteer-core@23
+
+      - name: weigh the live site against the budget
+        env:
+          NODE_PATH: ${{ runner.temp }}/npm/node_modules
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python3 build/budget.py

@@ -1,0 +1,21 @@
+{
+ "base": "https://per-ankh-egypt.vercel.app",
+ "headroom": "10% over the measurement of that date",
+ "measured_on": "2026-12-16",
+ "note": "first budget: measured on the live site before the banner 640w step ships, so the pages start at 91% of their allowance",
+ "pages": {
+  "/beliefs/ra/": {
+   "first_load_bytes": 719352,
+   "full_scroll_bytes": 783627
+  },
+  "/kings/001-narmr/": {
+   "first_load_bytes": 1209041,
+   "full_scroll_bytes": 1214153
+  },
+  "/kings/073-syty-althany/": {
+   "first_load_bytes": 264276,
+   "full_scroll_bytes": 328551
+  }
+ },
+ "profile": "slow3g"
+}

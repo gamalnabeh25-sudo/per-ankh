@@ -16,7 +16,7 @@ difference is reported with both sides, and the run fails.
 
   python3 build/check_page_vs_data.py
 """
-import glob, json, os, re, sys
+import glob, html, json, os, re, sys
 from baseline_ladder import load, report
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,9 +26,18 @@ NUM = re.compile(r'^\s*\[\d+\]\s*')
 
 
 def norm(t):
+    # A gate that fails on punctuation is a gate nobody reads. The first version of
+    # this function left &#x27; undecoded (its entity rule only matched &name;), kept
+    # «ص 215» apart from «ص215», and treated «2022 :» and «2022:» as different
+    # citations. Punctuation and spacing are not content; digits and words are, and
+    # the two proofs below keep them strict: 217 -> 218 fails, الفصل 15 -> 16 fails.
+    t = html.unescape(t)
     t = re.sub(r'<[^>]+>', ' ', t)
-    t = re.sub(r'&[a-z]+;', ' ', t)
-    return re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\s*([،:.؛\-–—])\s*', r'\1', t)
+    t = re.sub(r'(?<=[صج])\s+(?=[\d٠-٩])', '', t)
+    t = re.sub(r'\s+و\s*', ' و', t)
+    return re.sub(r'\s+', ' ', t).strip(' :—-.')
 
 
 def main(argv):

@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}iframe{border:0;display:block;width:1440px;height:900px;position:absolute;top:0;left:0}</style></head><body>
+<iframe data-p="sites/12-tl-alamarnh/index.html" src="/sites/12-tl-alamarnh/index.html"></iframe>
+<iframe data-p="sites/13-abw-smbl/index.html" src="/sites/13-abw-smbl/index.html"></iframe>
+<iframe data-p="sites/14-mdynh-habw/index.html" src="/sites/14-mdynh-habw/index.html"></iframe>
+<iframe data-p="sites/15-tanys/index.html" src="/sites/15-tanys/index.html"></iframe>
+<iframe data-p="sites/16-fylh/index.html" src="/sites/16-fylh/index.html"></iframe>
+<iframe data-p="sites/17-tl-qwsna/index.html" src="/sites/17-tl-qwsna/index.html"></iframe>
+<iframe data-p="sites/index.html" src="/sites/index.html"></iframe>
+<script>
+function measure(doc){
+  var win=doc.defaultView;
+  function parse(c){var m=c.match(/[\d.]+/g);if(!m)return null;return [+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]];}
+  // What a click would reveal is still a page a visitor opens.
+  var revealed=0;
+  var secs=doc.querySelectorAll('.content-section');
+  for(var i=0;i<secs.length;i++){
+    if(!secs[i].getClientRects().length||win.getComputedStyle(secs[i]).display==='none'){
+      secs[i].style.display='block';secs[i].classList.add('active-section');revealed++;}
+  }
+  var hid=doc.querySelectorAll('[hidden]');
+  for(var i=0;i<hid.length;i++){ hid[i].hidden=false;revealed++; }
+  var det=doc.querySelectorAll('details');
+  for(var i=0;i<det.length;i++){ if(!det[i].open){det[i].open=true;revealed++;} }
+  // A lightbox is a page a visitor opens, and the close button lives inside it: 167 of them
+  // across the site were skipped by a blanket `closest('dialog')` and the gate read clean.
+  // A collapsed panel is a page the visitor opens: an accordion body, a tab, a details, a
+  // dialog. Measuring it while it is display:none measures a state nobody is looking at.
+  var openable=doc.querySelectorAll('details,.acc>.body,[role="tabpanel"],[aria-expanded],[hidden],dialog,.tab-pane,.pane');
+  for(var i=0;i<openable.length;i++){
+    var el=openable[i];
+    if(el.tagName==='DETAILS'){ el.open=true; }
+    if(el.hasAttribute&&el.hasAttribute('aria-expanded')){ el.setAttribute('aria-expanded','true'); }
+    if(el.hasAttribute&&el.hasAttribute('hidden')){ el.removeAttribute('hidden'); }
+    if(win.getComputedStyle(el).display==='none'){ el.style.setProperty('display','block','important'); }
+    revealed++;
+  }
+  // The mobile menu is a panel too: on a phone the nav is display:none until the hamburger
+  // is pressed, and the links inside it are text on a background that a visitor reads every
+  // time they open the menu. So open it, the same way the panels above are opened.
+  var OPENED={panels:0,nav:0,pinned:0};
+  var navs=doc.querySelectorAll('nav,#panav,.pa-nav,[role="navigation"]');
+  for(var i=0;i<navs.length;i++){
+    if(win.getComputedStyle(navs[i]).display==='none'){ navs[i].style.display='flex'; OPENED.nav++; }
+    var links=navs[i].querySelectorAll('a,button,span');
+    for(var j=0;j<links.length;j++){
+      if(win.getComputedStyle(links[j]).display==='none'){ links[j].style.display='inline-block'; OPENED.nav++; }
+    }
+  }
+  // And the reveal is pinned to the state it ends on, because the start of an animation is
+  // not a state the visitor reads.
+  var every=doc.querySelectorAll('body *');
+  for(var i=0;i<every.length;i++){
+    if(parseFloat(win.getComputedStyle(every[i]).opacity)===0){ every[i].style.opacity='1'; OPENED.pinned++; }
+  }
+  OPENED.panels=revealed;
+  var dlgs=doc.querySelectorAll('dialog');
+  for(var i=0;i<dlgs.length;i++){
+    if(!dlgs[i].open){ dlgs[i].setAttribute('open',''); }
+    if(win.getComputedStyle(dlgs[i]).display==='none'){ dlgs[i].style.display='block'; }
+    revealed++;
+  }
+  // Composite every painted layer between the element and the canvas, alpha included.
+  // A gradient or a photograph is a painted layer we cannot read a pixel of. Its own
+  // background-color, when it has an opaque one, is what shows through: that is the honest
+  // backdrop. With no colour under it the element is reported unmeasurable, and the count
+  // says so in the last line of every run, so the hole is named instead of passing as clean.
+  function effBg(el){var layers=[],n=el;
+    while(n&&n.nodeType===1){var cs=win.getComputedStyle(n);
+      var c=parse(cs.backgroundColor);
+      if(cs.backgroundImage&&cs.backgroundImage!=='none'){
+        if(c&&c[3]>=0.99){layers.push(c);break;}
+        if(c&&c[3]>0){layers.push(c);}
+        if(/url\(/.test(cs.backgroundImage)) WHY.bgurl++; else WHY.grad++;
+        return null;
+      }
+      if(c&&c[3]>0){layers.push(c);if(c[3]>=0.99)break;} n=n.parentElement;}
+    var base=[255,255,255];
+    for(var i=layers.length-1;i>=0;i--){var l=layers[i],a=l[3];
+      base=[Math.round(l[0]*a+base[0]*(1-a)),Math.round(l[1]*a+base[1]*(1-a)),Math.round(l[2]*a+base[2]*(1-a))];}
+    return base;}
+  // SVG text does not sit on a CSS background: it sits on the shapes painted under it inside
+  // the same <svg>. The charts here paint a dark gradient rect and then gold labels on top, so
+  // reading the CSS chain says «gold on the cream card» and measures a page nobody sees. Take
+  // the last shape that covers the text's own box and read its fill instead.
+  function colourOf(v){
+    if(!v) return null;
+    var m=v.match(/^#([0-9a-f]{6})$/i);
+    if(m){return [parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16),1];}
+    m=v.match(/^#([0-9a-f]{3})$/i);
+    if(m){return [parseInt(m[1][0]+m[1][0],16),parseInt(m[1][1]+m[1][1],16),parseInt(m[1][2]+m[1][2],16),1];}
+    return parse(v);
+  }
+  function svgBackdrop(e){
+    var svg=e.ownerSVGElement; if(!svg) return null;
+    var tb; try{tb=e.getBBox();}catch(err){return null;}
+    var cx=tb.x+tb.width/2, cy=tb.y+tb.height/2, found=null;
+    var kids=svg.querySelectorAll('rect,path,polygon,circle,ellipse,use,image,foreignObject');
+    for(var i=0;i<kids.length;i++){
+      var k=kids[i];
+      if(k===e||k.contains(e)) continue;
+      var b; try{b=k.getBBox();}catch(err){continue;}
+      if(!b.width||!b.height) continue;
+      if(cx<b.x||cx>b.x+b.width||cy<b.y||cy>b.y+b.height) continue;
+      var f=k.getAttribute('fill')||win.getComputedStyle(k).fill||'';
+      if(!f||f==='none') continue;
+      var g=f.match(/url\(["']?#([^)"']+)/);
+      if(g){
+        var node=null;
+        try{node=svg.querySelector('#'+g[1])||doc.querySelector('#'+g[1]);}catch(err){node=null;}
+        if(!node) continue;
+        var st=node.querySelector('stop');
+        if(!st) continue;
+        var sc=st.getAttribute('stop-color')||win.getComputedStyle(st).stopColor;
+        var so=parseFloat(st.getAttribute('stop-opacity')||'1');
+        var cc=colourOf(sc);
+        if(!cc) continue;
+        cc[3]=cc[3]*so;
+        if(cc[3]<0.9) continue;
+        found=cc; continue;
+      }
+      var c=colourOf(f);
+      if(c&&c[3]>=0.9) found=c;
+    }
+    return found;
+  }
+  function lum(rgb){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+    return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
+  function ratio(a,b){var l1=Math.max(a,b),l2=Math.min(a,b);return (l1+0.05)/(l2+0.05);}
+  // An element at opacity 0.4 has its ink at 0.4: multiply the whole chain.
+  function opChain(el){var op=1,n=el;
+    while(n&&n.nodeType===1){var o=parseFloat(win.getComputedStyle(n).opacity);
+      if(!isNaN(o)) op*=o; if(op===0) return 0; n=n.parentElement;}
+    return op;}
+  var out=[],seen=0,unmeasured=0;
+  var WHY={norect:0,hidden_parent:0,collapsed_panel:0,responsive_other_width:0,stillzero:0,hidden:0,grad:0,bgurl:0,op0:0,ink0:0,filltrans:0,imgpending:0};
+  var els=doc.querySelectorAll('body *');
+  for(var i=0;i<els.length;i++){
+    var e=els[i];
+    if(e.closest('script,style,noscript')) continue;
+    var own='';
+    for(var k=0;k<e.childNodes.length;k++){var c=e.childNodes[k];if(c.nodeType===3)own+=c.nodeValue;}
+    own=own.replace(/\s+/g,' ').trim();
+    if(own.length<2) continue;
+    var cs=win.getComputedStyle(e);
+    if(cs.visibility==='hidden'||cs.display==='none'){WHY.hidden++;continue;}
+    if(!e.getClientRects().length){
+      unmeasured++;
+      var p2=e.parentElement, inHidden=false;
+      while(p2&&p2.nodeType===1){ if(win.getComputedStyle(p2).display==='none'){inHidden=true;break;} p2=p2.parentElement; }
+      if(inHidden){
+        WHY.hidden_parent++;
+        var pr=e.parentElement, resp=false;
+        while(pr&&pr.nodeType===1){ var cl=String(pr.getAttribute('class')||'');
+          if(/\bpa-cm\b|\bpa-cp\b|\bpa-cw\b|\bm-only\b|\bd-only\b/.test(cl)){resp=true;break;} pr=pr.parentElement; }
+        if(resp) WHY.responsive_other_width++; else WHY.collapsed_panel++;
+      } else WHY.norect++;
+      continue;
+    }
+    // The reveal is two mechanisms here: an animation that starts at 0 and ends at 1, and
+    // elements parked at opacity 0 until something reveals them. Both are pinned at the
+    // moment of measurement: animation off, transition off, opacity 1 on the element and on
+    // every ancestor that is at 0, then the chain is read again. If it is still 0 after that
+    // it is counted as still zero, and that number is the proof the pin worked or did not.
+    var op=opChain(e), assumed=0;
+    if(op===0){
+      e.style.animation='none'; e.style.transition='none'; e.style.opacity='1';
+      var anc=e.parentElement;
+      while(anc&&anc.nodeType===1){
+        if(parseFloat(win.getComputedStyle(anc).opacity)===0){
+          anc.style.animation='none'; anc.style.transition='none'; anc.style.opacity='1';
+        }
+        anc=anc.parentElement;
+      }
+      op=opChain(e);
+      if(op===0){ WHY.stillzero++; unmeasured++; continue; }
+      assumed=1; WHY.op0++;
+    }
+    var isSvg=(e.namespaceURI==='http://www.w3.org/2000/svg');
+    var fg=parse(isSvg?(cs.fill||cs.color):cs.color);
+    if(!fg||fg[3]===0){unmeasured++;WHY.ink0++;continue;}
+    var fillProp=cs.webkitTextFillColor||'';
+    if(fillProp && /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(fillProp)){unmeasured++;WHY.filltrans++;continue;}
+    var bg=null;
+    if(isSvg && e.tagName.toLowerCase()==='text'){
+      var sb=svgBackdrop(e);
+      if(sb) bg=sb;
+    }
+    if(!bg) bg=effBg(e);
+    if(bg===null){unmeasured++;continue;}
+    var a=fg[3]*op;
+    var ink=[Math.round(fg[0]*a+bg[0]*(1-a)),Math.round(fg[1]*a+bg[1]*(1-a)),Math.round(fg[2]*a+bg[2]*(1-a))];
+    var r=ratio(lum(ink),lum(bg));
+    seen++;
+    if(r<4.5){
+      out.push({tag:e.tagName,cls:String(e.getAttribute('class')||'').slice(0,40),
+                ratio:Math.round(r*100)/100,op:Math.round(op*100)/100,assumed:assumed,
+                fg:isSvg?('fill '+cs.fill):cs.color,bg:'rgb('+bg.join(',')+')',
+                sec:(e.closest('details[id]')||{}).id||'',text:own.slice(0,60)});
+    }
+  }
+  return {seen:seen,unmeasured:unmeasured,revealed:revealed,opened:OPENED,why:WHY,bad:out.length,out:out.slice(0,400)};
+}
+
+window.addEventListener('load', function(){
+  var fs=[].slice.call(document.querySelectorAll('iframe'));
+  var done=0, res={};
+  function fin(){done++; if(done<fs.length) return; document.title='R='+JSON.stringify(res);}
+  fs.forEach(function(f){
+    var go=function(){ try{ res[f.dataset.p]=measure(f.contentDocument); }
+      catch(e){ res[f.dataset.p]={error:String(e)}; } fin(); };
+    // A scroll-then-measure pass was tried and made it worse: the reveal on this site is
+    // scroll-linked, so scrolling to the bottom put the upper half back at opacity 0. An
+    // element at opacity 0 is measured at the opacity the reveal ends on, and the finding
+    // says that it assumed it.
+    // A fixed delay measures a page that is still loading, and then the count moves between
+    // runs. Wait until the document reports complete, with a short settle, and no longer:
+    // a quiet-DOM wait never settles on a page with a ticking clock, and waiting on every
+    // image never settles either because the ones below the fold never load in an iframe.
+    var prep=function(){
+      try{
+        var d=f.contentDocument, t0=Date.now();
+        (function poll(){
+          if(d.readyState==='complete' || Date.now()-t0>2500){ setTimeout(go,350); return; }
+          setTimeout(poll,80);
+        })();
+      }catch(e){ go(); }
+    };
+    try{
+      if(f.contentDocument && f.contentDocument.readyState==='complete') setTimeout(prep,400);
+      else f.onload=function(){ setTimeout(prep,400); };
+    }catch(e){ res[f.dataset.p]={error:String(e)}; fin(); }
+  });
+});</script></body></html>

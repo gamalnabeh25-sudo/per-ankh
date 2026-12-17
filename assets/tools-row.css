@@ -1,0 +1,39 @@
+/* ============================================================
+   Per Ankh: the .tools button row
+   Scope: the 4 pages where a .lbtn sits inside .tools:
+          /architecture/ /daily-life/ /references/ /library/
+   .tools also exists on 43 belief pages, but they hold only the two
+   toggles and no .lbtn, so every rule here is written
+   `.tools:has(> .lbtn)` and cannot reach them. Measured both ways
+   on 18 Dec 2026: the belief pages are 358x54 / 924x54 at 390 and
+   1440 before and after, unchanged.
+   ------------------------------------------------------------
+   1) the stray margin on .lbtn
+      .lbtn carries margin: 2px 0 12px. Inside the flex row it makes
+      the audio button 2px lower at the top and 12px short at the
+      bottom, and it is what inflated the whole row to 84px: the
+      toggles stretch to the row height, so their 84 was not their
+      own size but the lbtn's 70 plus its margins.
+      1440 before: row 84, lbtn 190x70 (top +2 / bottom -12 against
+                   the toggles), toggles 190x84 stretched
+      1440 after : row 70, all three 190x70, tops and bottoms equal
+   2) the row at phone width
+      With three buttons and flex-wrap:nowrap every label breaks at
+      its min-content width, so the pills become ellipses (radius
+      999px on a ~107x119 box) and the toggles do not match the same
+      toggles on the belief pages.
+      390 before: row 358x119, lbtn 108x105 (3 lines), toggles
+                  107x119 (2 lines), every label broken
+      390 after : lbtn 358x54 on its own line, toggles 172x54 each
+                  (the belief-page shape), no label broken
+      The squeeze clears by itself at 512px, so the wrap is scoped to
+      <=511px: 511 is still broken and 512 is clean, measured, not
+      estimated. If the button font or size changes, re-measure it.
+   ============================================================ */
+
+.tools:has(> .lbtn) > .lbtn { margin: 0 }
+
+@media (max-width: 511px) {
+  .tools:has(> .lbtn) { flex-wrap: wrap }
+  .tools:has(> .lbtn) > .lbtn { flex: 1 0 100%; max-width: none }
+}

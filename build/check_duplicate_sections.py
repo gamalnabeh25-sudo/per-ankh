@@ -24,6 +24,20 @@ MIN_SENTENCES = 3          # قسم من جملتين مش كفاية للحكم
 DEVICE = re.compile(r'^[\[\]\w\s.،]{0,40}$|التعليق الصوتي|استمع|اضغط|اختبر نفسك|قريبًا|فتح المصدر|أضف صور|بلا مصدر \(|^\(?\s*قسم ما لا نعرفه|^\[\d+\]')
 
 
+# أزواج مقررة بيد المالك: التكرار فيها مقصود، فبتتستثنى من العدّ ويبقى سببها مكتوب.
+# الرقم اللي بتطبعه البوابة معناه «غير مفسَّر»، مش «مفيش».
+KEPT = {
+    ('kings/041-mntwhtb-althany/index.html', 's2', 's8'):
+        'نفس مقطع صالح بيبني التوحيد في s2 والشهرة في s8 — قرار المالك 17/12: يفضل في الاتنين',
+    ('kings/017-hwny/index.html', 's2', 's4'):
+        'نفس ورقة سليم حسن: موضوع القسم في s4، ودليل على قلة آثاره في s2 — قرار المالك 17/12',
+    ('kings/040-entf-althalth/index.html', 's1', 's2'):
+        'قائمة نور الدين: الاسم الحوري ومدة الحكم في s1، والتعارض مع سليم حسن في s2 — قرار المالك 17/12',
+    ('kings/075-sabtah/index.html', 's4', 's14'):
+        '٨ من ٩ جمل جديدة، والتشابه ٠٫١٢٩، والجملة المشتركة افتتاحية فقط — قياس 17/12',
+}
+
+
 BADGE = re.compile(r'^(?:\s*(?:\[\w+\]|محل خلاف|موثّق|لم يُتحقق منه|بلا مصدر|التعليق الصوتي قريبًا|استمع لهذا القسم صوت اصطناعي))*\s*')
 
 
@@ -123,10 +137,15 @@ def main(argv):
         if 'node_modules' in path:
             continue
         secs = section_texts(open(path, encoding='utf-8').read())
+        rel = os.path.relpath(path, ROOT)
         for i, j, sentence in shared_sentences(secs):
-            sh.append((os.path.relpath(path, ROOT), secs[i][0], secs[j][0], sentence))
+            key = (rel, secs[i][0], secs[j][0])
+            if key in KEPT or (rel, secs[j][0], secs[i][0]) in KEPT:
+                continue
+            sh.append((rel, secs[i][0], secs[j][0], sentence))
     print('shared content sentences between two sections of one page: %d on %d page(s)'
           % (len(sh), len({x[0] for x in sh})))
+    print('kept by decision (not counted): %d' % len(KEPT))
     for r in sh:
         print('  %s  %s × %s  | %s' % (r[0], r[1], r[2], r[3][:110]))
     return 0

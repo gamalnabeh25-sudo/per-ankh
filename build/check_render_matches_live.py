@@ -125,14 +125,37 @@ def main(argv):
     if '--baseline' in argv:
         i = argv.index('--baseline')
         baseline = argv[i + 1] if i + 1 < len(argv) else None
-    skip = {argv[i + 1] for i, a in enumerate(argv[:-1]) if a == '--baseline'}
+    regenerated = None
+    if '--regenerated' in argv:
+        i = argv.index('--regenerated')
+        regenerated = argv[i + 1] if i + 1 < len(argv) else None
+    skip = {argv[i + 1] for i, a in enumerate(argv[:-1]) if a in ('--baseline', '--regenerated')}
     slugs = [a for a in argv if not a.startswith('-') and a not in skip] or DEFAULT
     known = known_lines(baseline)
     rk = load_renderer()
     failures = []
     refused_pages = []
     known_hits = 0
+    # A page this build did not regenerate from data cannot be compared against the data:
+    # the renderer's output for it is a hypothetical, not a change. Those pages are
+    # reported as not applicable and stay out of the denominator. A page that was
+    # regenerated is compared whole — quiz included — and any difference is a failure.
+    regen = None
+    if regenerated is not None:
+        regen = set()
+        if os.path.exists(regenerated):
+            for line in open(regenerated, encoding='utf-8'):
+                line = line.split('#')[0].strip()
+                if line:
+                    regen.add(line.split('/')[1] if line.startswith('kings/') else line)
+    not_applicable = []
+    compared = 0
     for slug in slugs:
+        if regen is not None and slug not in regen:
+            print('N/A  %-28s not regenerated in this build' % slug)
+            not_applicable.append(slug)
+            continue
+        compared += 1
         path = os.path.join(ROOT, 'kings', slug, 'index.html')
         if not os.path.exists(path):
             print('SKIP %-28s no page at kings/%s/index.html' % (slug, slug))
@@ -181,10 +204,25 @@ def main(argv):
         else:
             print('ok   %-28s picture %d · img %d · banner %d · sections %d'
                   % (slug, a['picture'], a['img'], a['banners'], len(a['sections'])))
-    rebuilt = len(slugs) - len(refused_pages) - len(failures)
-    print('render guard: %d checked \u00b7 %d rebuilt \u00b7 %d refused (no <article>) \u00b7 '
-          '%d known \u00b7 %d new mismatch(es)'
-          % (len(slugs), rebuilt, len(refused_pages), known_hits, len(failures)))
+    rebuilt = compared - len(refused_pages) - len(failures)
+    if regen is not None:
+        print('render guard: regenerated: %d \u00b7 compared: %d \u00b7 not applicable: %d \u00b7 '
+              'refused: %d \u00b7 known: %d \u00b7 failures: %d'
+              % (len(regen), compared, len(not_applicable), len(refused_pages), known_hits,
+                 len(failures)))
+        if not regen:
+            print('render guard: this build regenerated no king page from data, so there is '
+                  'nothing to compare against the data. %d page(s) are listed above as not '
+                  'applicable, not passed.' % len(not_applicable))
+        elif not_applicable:
+            shown = not_applicable[:30]
+            more = len(not_applicable) - len(shown)
+            print('render guard: not applicable, by name: %s%s'
+                  % (' '.join(shown), (' … and %d more' % more) if more else ''))
+    else:
+        print('render guard: %d checked \u00b7 %d rebuilt \u00b7 %d refused (no <article>) \u00b7 '
+              '%d known \u00b7 %d new mismatch(es)'
+              % (compared, rebuilt, len(refused_pages), known_hits, len(failures)))
     if failures:
         print('render guard: the renderer cannot reproduce the page, so a rebuild from data is a '
               'deletion, not an edit. Do not rebuild the king pages until this is green.')

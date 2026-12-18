@@ -1,4 +1,7 @@
 #!/bin/sh
+# Stamp the run, so the last gate can say whether anything rewrote a king page.
+STAMP=$(mktemp /tmp/publish-stamp.XXXXXX)
+touch "$STAMP"
 # The publish gate. Any failing check stops the push; nothing here warns.
 set -e
 python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
@@ -29,9 +32,12 @@ python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.
 # is held. It reads pages only; it does not touch the data.
 python3 build/check_duplicate_sections.py >/tmp/dupsections.out 2>&1 || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
 python3 build/check_sentence_complete.py --baseline build/known_sentence_defects.txt --strict-baseline >/tmp/sentence.out 2>&1 || { echo 'GATE FAIL: check_sentence_complete'; grep -E '^FAIL|^STALE|guard' /tmp/sentence.out | head -4; exit 1; }
-# A prose section drawn on a page with no key in the player's map is a section a visitor
-# reads and cannot hear: anything recorded for it has no button and no slot.
-python3 build/check_render_matches_live.py --baseline build/known_render_defects.txt >/tmp/render.out 2>&1 || { echo 'GATE FAIL: render_matches_live'; grep -E '^FAIL|render guard' /tmp/render.out | head -4; exit 1; }
+# The render guard is not here: it lives in build/stage-render.sh, in front of the thing
+# that writes a king page. This file writes nothing — 31 python3 lines, 29 of them
+# check_/validate_, the other two --check — so a guard against the renderer here could
+# only ever print «not applicable», and a gate that always says that is furniture.
+# What this file can prove is that the build it just gated did not rewrite a page:
+python3 build/check_nothing_regenerated.py --stamp "$STAMP" >/tmp/noregen.out 2>&1 || { echo 'GATE FAIL: nothing_regenerated'; tail -3 /tmp/noregen.out; exit 1; }
 python3 build/check_section_keys.py --baseline build/known_section_key_defects.txt --strict-baseline >/tmp/seckeys.out 2>&1 || { echo 'GATE FAIL: check_section_keys'; grep -E '^FAIL|^STALE|guard' /tmp/seckeys.out | head -4; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
 # A count typed by hand drifts from the array it describes, and the drift hides whenever the

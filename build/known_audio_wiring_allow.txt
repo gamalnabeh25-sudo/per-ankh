@@ -1,3 +1,6 @@
+# 18 pages wait on the player wiring (todo-01MA57QGX2MDWRAQX0T02W1SCE);
+# clips are on disk, the var S map and the buttons are missing.
+# measured 2026-12-18: 0 of 18 have au/lbtn/data-s.
 # remaining: 2026-12-18 18 · moved: map is hand-written per page; 18 pages have none
 # remaining: 2026-12-22 18 · moved: scripts 23 of 24 done; manifest committed; var S has no generator (decision: generate it)
 # Audio wiring: pages whose clips are known to be unreachable, with the day the
@@ -9,21 +12,21 @@
 #
 # The 34 warnings the gate prints are not here on purpose: the gate itself calls
 # them "the page simply has no audio there", which is not a defect.
-dynasties/01-alasrh-alawla | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/02-alasrh-althanyh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/03-alasrh-althalthh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/04-alasrh-alraabh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/05-alasrh-alkhamsh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/06-alasrh-alsadsh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/07-alasrh-alsabgh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/11-alasrh-alhadyh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/12-alasrh-althanyh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/13-alasrh-althalthh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/15-alasrh-alkhamsh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/16-alasrh-alsadsh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/17-alasrh-alsabgh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/19-alasrh-altasgh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-dynasties/21-alasrh-alhadyh-walashrun | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-sites/09-alkrnk | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-sites/10-aldyr-albhry | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
-sites/13-abw-smbl | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/01-alasrh-alawla | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/02-alasrh-althanyh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/03-alasrh-althalthh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/04-alasrh-alraabh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/05-alasrh-alkhamsh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/06-alasrh-alsadsh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/07-alasrh-alsabgh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/11-alasrh-alhadyh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/12-alasrh-althanyh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/13-alasrh-althalthh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/15-alasrh-alkhamsh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/16-alasrh-alsadsh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/17-alasrh-alsabgh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/19-alasrh-altasgh-ashrh | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/21-alasrh-alhadyh-walashrun | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/09-alkrnk | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/10-aldyr-albhry | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/13-abw-smbl | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)

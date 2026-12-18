@@ -300,7 +300,7 @@ sites/15-tanys/index.html                    1440x900  opened: panels 2, nav lin
 sites/16-fylh/index.html                     1440x900  opened: panels 2, nav links 11, pinned reveal 0
 sites/17-tl-qwsna/index.html                 1440x900  opened: panels 2, nav links 11, pinned reveal 0
 sites/index.html                             1440x900  opened: panels 1, nav links 11, pinned reveal 0
-contrast guard: 295 page(s) x 1 width(s) = 295 measurements | 42035 element(s) measured | 10127 unmeasurable | 425 below 4.5:1 | 425 on the list (0 policy, 425 debt) | 0 new | 0 stale (stale fails)
+contrast guard: 295 page(s) x 1 width(s) = 295 measurements | 42036 element(s) measured | 10127 unmeasurable | 425 below 4.5:1 | 425 on the list (0 policy, 425 debt) | 0 new | 0 stale (stale fails)
 unmeasurable because: grad 8223, op0 1543, hidden_parent 1477, collapsed_panel 1123, responsive_other_width 354, ink0 256, hidden 218, norect 171
   kind      1440x900  measured / allowed on the list
   grad      1440x900    8223 / 8236

@@ -69,6 +69,12 @@ def run(rows, pages, headroom):
                 flag = '  OVER'; over += 1
             print('      %-13s measured %9d  was %9d  cap %9d (%3.0f%%)%s'
                   % (label, got, was, cap, 100.0 * got / cap, flag))
+        if not entry.get('note') and r['full_scroll_bytes'] - r['first_load_bytes'] < 8000:
+            print('      note          full scroll is within %d B of first load: the scroll '
+                  'step adds almost nothing here, so this line is a floor'
+                  % (r['full_scroll_bytes'] - r['first_load_bytes']))
+        if entry.get('note'):
+            print('      note          %s' % entry['note'])
         for name, c in (entry.get('components') or {}).items():
             got = (r.get('components') or {}).get(name, 0)
             cap = int(c['measured_bytes'] * headroom)

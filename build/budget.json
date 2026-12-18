@@ -28,7 +28,8 @@
    "measured": {
     "first_load_bytes": 1099128,
     "full_scroll_bytes": 1103775
-   }
+   },
+   "note": "full scroll lands either on first load or 4,647 B above it, run to run: one small request sometimes arrives after the snapshot. The scroll step adds nothing on this page, so the full-scroll line is a floor, not a separate measurement"
   },
   "/kings/073-syty-althany/": {
    "measured": {

@@ -178,7 +178,7 @@ def main():
                 if first[0] in (404, 410):
                     recovered.append((url, first[0], second[0]))
                 continue
-            down.append((url, second[0]))
+            down.append((url, first[0], second[0]))
 
     for label, rows in (('page in the sitemap did not answer 200', broken_pages),
                         ('internal link or asset missing', missing),
@@ -194,25 +194,29 @@ def main():
           '%d still not answering (not fatal: a government site being down is not this repo\'s bug)'
           % (asked, len(recovered), len(down)))
 
-    def klass(st):
-        if st in (404, 410):
+    def klass(first, second):
+        # A candidate needs BOTH looks to say 404 or 410. One look saying 403 is a
+        # bot wall, not a dead page: a site that answers a browser user-agent with
+        # 403 and a plain one with 404 is telling the checker nothing about the
+        # page a reader would see.
+        if first in (404, 410) and second in (404, 410):
             return 'candidate dead (404/410 on both looks)'
-        if st in (401, 403, 429):
+        if 401 in (first, second) or 403 in (first, second) or 429 in (first, second):
             return 'blocked by a bot wall'
-        if st == 0:
+        if first == 0 or second == 0:
             return 'unreachable (timeout, DNS or a TLS reset)'
-        if st >= 500:
+        if max(first, second) >= 500:
             return 'server error'
-        return 'other %d' % st
-    for name, n in collections.Counter(klass(st) for _u, st in down).most_common():
+        return 'other %d/%d' % (first, second)
+    for name, n in collections.Counter(klass(f, s2) for _u, f, s2 in down).most_common():
         print('    %-44s %d' % (name, n))
     for url, a1, a2 in recovered:
         print('    recovered on the second look: %s -> %s  %s' % (a1, a2, url))
-    cand = [(u, st) for u, st in down if st in (404, 410)]
+    cand = [(u, f, s2) for u, f, s2 in down if f in (404, 410) and s2 in (404, 410)]
     if cand:
         print('    candidates, not verdicts. Check one in a browser before anyone edits a '
               'citation: a checker with no JavaScript and no session can be wrong.')
-        for url, _st in cand[:40]:
+        for url, _f, _s in cand[:40]:
             print('      %s' % url)
 
     fatal = len(broken_pages) + len(missing) + len(soft)

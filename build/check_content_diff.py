@@ -61,9 +61,41 @@ def tokens(html):
     return out
 
 
+PAGE_TOKEN = re.compile(r'^\u0635[\u0660-\u06690-9]+$')
+
+
 def lost(base_html, tree_html):
     b, t = tokens(base_html), tokens(tree_html)
     return b - t
+
+
+def gained(base_html, tree_html):
+    b, t = tokens(base_html), tokens(tree_html)
+    return t - b
+
+
+def page_number_edits(base_html, tree_html):
+    """(lost_page, gained_page) when a loss is nothing but page numbers being corrected.
+
+    «ص206» -> «ص288» is an edit: the number moved to the page the data carries, and
+    check_page_numbers is the gate that judges whether the new number is right. «ص206»
+    -> «» is a loss. Anything else on the page that also changed makes this None, and
+    the ordinary loss report stands. Four conditions, all of them:
+
+      every lost token is a page token, every gained token is a page token,
+      the two counts are equal, and nothing else was gained.
+    """
+    gone = lost(base_html, tree_html)
+    came = gained(base_html, tree_html)
+    if not gone:
+        return None
+    if not all(PAGE_TOKEN.match(k) for k in gone):
+        return None
+    if not all(PAGE_TOKEN.match(k) for k in came):
+        return None
+    if sum(gone.values()) != sum(came.values()):
+        return None
+    return sorted(gone), sorted(came)
 
 
 def git(*args):
@@ -192,7 +224,15 @@ def cmd_check(a):
             bad_pages += 1
             bad_tokens += n
             continue
-        got = lost(old.stdout, open(p, encoding='utf-8', errors='replace').read())
+        now = open(p, encoding='utf-8', errors='replace').read()
+        edits = page_number_edits(old.stdout, now)
+        if edits:
+            was, isnow = edits
+            n = sum(1 for _ in was)
+            print('%-52s %s -> %s (%d page-number edit(s), 0 content tokens lost)'
+                  % (p, ' '.join(was[:3]), ' '.join(isnow[:3]), n))
+            continue
+        got = lost(old.stdout, now)
         if got and p in approved:
             got -= approved[p]
             got = +got

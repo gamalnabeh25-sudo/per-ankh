@@ -350,7 +350,9 @@ def main(slug):
     # the pages already rendered put one in the summary. A page that is read back
     # in only one shape loses every picture it has.
     for m in re.finditer(r'<details class="acc[^"]*"[^>]*id="([^"]+)"[^>]*>(.*?)</details>', orig, re.S):
-        bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
+        bm = re.search(r'<picture>\s*<source[^>]*type="image/webp"[^>]*>\s*<img[^>]*class="bnr"[^>]*>\s*</picture>', m.group(2), re.S)
+        if not bm:
+            bm = re.search(r'<img[^>]*class="bnr"[^>]*>', m.group(2))
         if not bm:
             bm = re.search(r'<img[^>]*src="banners/[^"]*"[^>]*>', m.group(2))
         if bm and m.group(1) not in orig_banners:

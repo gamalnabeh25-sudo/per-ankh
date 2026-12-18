@@ -126,6 +126,7 @@ def load_baseline(argv):
     the defect is fixed or the date is renewed with a written reason in the file.
     """
     known = set()
+    declared = set()
     strict = '--strict-baseline' in argv
     today = time.strftime('%Y-%m-%d')
     if '--baseline' in argv:
@@ -139,6 +140,9 @@ def load_baseline(argv):
             if not words:
                 continue
             path = words[0]
+            # Two formats live in this file: «path  gate  symptom | owner: .. | by: ..»
+            # and the older «path  check_rebuild  stray </article> ...». The path is the
+            # first word in both, so a line without owner/by still declares a defect.
             owner = by = renewed = ''
             for part in meta.split('|'):
                 part = part.strip()
@@ -163,8 +167,9 @@ def load_baseline(argv):
                 print('BASELINE UNOWNED %-42s no owner/by: a defect nobody has taken' % path)
                 if strict:
                     continue
+            declared.add(path)
             known.add(path)
-    return known
+    return known, declared
 
 
 def main(argv):
@@ -176,15 +181,29 @@ def main(argv):
     if not paths:
         paths = [p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
                  if '/node_modules/' not in p and '/.git/' not in p]
-    known = load_baseline(argv)
-    paths = [p for p in paths if os.path.relpath(p, ROOT) not in known]
+    known, declared = load_baseline(argv)
+    # Every page is scanned. The baseline used to be subtracted from the scan and from
+    # the count, so the line read «290 pages checked, 0 with a tag that does not close»
+    # while five pages were broken: the summary removed the very pages it was about.
     seen, broken = scan(sorted(paths))
+    broken_rel = set()
+    known_n = new_n = 0
     for p, ds in broken:
         rel = os.path.relpath(p, ROOT) if os.path.isabs(p) else p
+        broken_rel.add(rel)
+        if rel in known:
+            known_n += 1
+            print('KNOWN %-42s %-18s %s' % (rel, ds[0][0], ds[0][1]))
+            continue
+        new_n += 1
         for kind, detail in ds[:3]:
             print('FAIL %-42s %-18s %s' % (rel, kind, detail))
-    print('\n%d pages checked, %d with a tag that does not close' % (seen, len(broken)))
-    return 1 if broken else 0
+    stale = sorted(declared - broken_rel)
+    for rel in stale:
+        print('STALE %-42s listed as broken, no longer is: remove the line' % rel)
+    print('\n%d checked \u00b7 %d known \u00b7 %d new%s'
+          % (seen, known_n, new_n, (' \u00b7 %d stale' % len(stale)) if stale else ''))
+    return 1 if (new_n or stale) else 0
 
 
 if __name__ == '__main__':

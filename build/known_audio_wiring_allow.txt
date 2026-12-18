@@ -1,3 +1,4 @@
+# remaining: 2026-12-18 18
 # Audio wiring: pages whose clips are known to be unreachable, with the day the
 # debt comes due. This is not a baseline. A baseline says "this defect is
 # allowed"; this says "this defect is known and it has a last day". Past that day

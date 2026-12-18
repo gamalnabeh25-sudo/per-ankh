@@ -120,6 +120,26 @@ def read_allow(path):
     return out
 
 
+
+def read_remaining(path):
+    """[(date, count)] from «# remaining: <date> <N>» lines, in file order.
+
+    An allowlist with a date is still an allowlist: if every renewal carries the same
+    number, the date is a formality and the defect is permanent. Each renewal records
+    how many pages were still broken on that day, and the series must fall.
+    """
+    out = []
+    if not path or not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if not line.startswith('# remaining:'):
+            continue
+        parts = line[len('# remaining:'):].split()
+        if len(parts) >= 2 and parts[1].isdigit():
+            out.append((parts[0], int(parts[1])))
+    return out
+
 def check(page, root):
     """(failures, warnings, loose) for one page, as lists of sentences.
 
@@ -222,6 +242,19 @@ def main(argv):
     if allow:
         still = sum(1 for k, (by, _) in allow.items() if by and by >= today)
         print('allowlist: %d page(s) still allowed, %d expired today' % (still, expired))
+        series = read_remaining(allow_path)
+        if series:
+            print('remaining recorded: ' + ' -> '.join('%s %d' % (d, n) for d, n in series))
+            bad = [b for a, b in zip(series, series[1:]) if b[1] >= a[1]]
+            if bad:
+                print('FAIL the remaining count did not fall on a renewal: %d -> %d'
+                      % (bad[0][0], bad[0][1]))
+                fails += 1
+            last = series[-1][1]
+            if last != still:
+                print('FAIL the last recorded count is %d, the allowlist still allows %d'
+                      % (last, still))
+                fails += 1
     if '--report' in argv:
         print('report mode: nothing above stops a publish')
         return 0

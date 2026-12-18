@@ -8,6 +8,11 @@ python3 build/check_narration.py --baseline build/known_narration_defects.txt --
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
 python3 build/check_contrast.py --all --widths=1440x900 --batch=24 --baseline build/known_contrast_defects.txt --strict-baseline >/tmp/contrast.out 2>&1 || { echo 'GATE FAIL: check_contrast'; grep -E '^FAIL|^STALE|contrast guard' /tmp/contrast.out | head -4; exit 1; }
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; }
+# Two sections on one page saying the same thing. The gate prints pairs and removes
+# nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec
+# was «0 shared sentences on 0 pages, 7 pairs kept by decision», and this is where it
+# is held. It reads pages only; it does not touch the data.
+python3 build/check_duplicate_sections.py >/tmp/dupsections.out 2>&1 || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
 python3 build/check_sentence_complete.py --baseline build/known_sentence_defects.txt --strict-baseline >/tmp/sentence.out 2>&1 || { echo 'GATE FAIL: check_sentence_complete'; grep -E '^FAIL|^STALE|guard' /tmp/sentence.out | head -4; exit 1; }
 # A prose section drawn on a page with no key in the player's map is a section a visitor
 # reads and cannot hear: anything recorded for it has no button and no slot.

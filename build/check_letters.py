@@ -50,6 +50,20 @@ WARN = {
 }
 
 
+# كلمات عادية اتبدّل فيها حرف بحرف يشبهه: ث↔س · ح↔س · ن↔ب … التبديل ميكانيكي
+# (لوحة مفاتيح أو OCR)، والكلمة عادية، فالإصلاح مؤكد ومش محتاج سؤال.
+# القاعدة اللي بتحكم: **الحرف في كلمة عادية = تبديل ميكانيكي يتصلّح. الحرف في اسم
+# علم = وقف، لأن الاسم بيتكتب زي ما صاحبه كتبه.** فمفيش اسم علم في القايمة دي أبدًا.
+# القايمة بتكبر مع كل حالة تلقى على الحيّة؛ وكل حالة بتتسجل بالدليل (الصفحة اللي كانت فيها).
+SWAPS = {
+    'تمثاح': 'تمساح',   # beliefs/maat-judgement m4 — 17/12، الحرف في كلمة عادية
+}
+
+
+def scan_swaps(text):
+    return [(bad, i) for bad in SWAPS for i in [text.find(bad)] if i != -1]
+
+
 def scan(text, table):
     return [(ch, i) for i, ch in enumerate(text) if ch in table]
 
@@ -98,6 +112,12 @@ def self_test():
     if len(scan(bad, WARN)) != 0:
         print('SELF-TEST FAIL: the sample carries a Persian letter it should not')
         ok = False
+    if not scan_swaps('وحش برأس تمثاح ومقدّمي كلب'):
+        print('SELF-TEST FAIL: a swapped letter in an ordinary word was not caught')
+        ok = False
+    if scan_swaps('وحش برأس تمساح ومقدّمي كلب'):
+        print('SELF-TEST FAIL: the correct word was reported as a swap')
+        ok = False
     if not scan('خپر كا رع', WARN):
         print('SELF-TEST FAIL: a deliberate transliteration letter was not reported')
         ok = False
@@ -136,6 +156,12 @@ def run(argv=None):
                 kinds[ch] = kinds.get(ch, 0) + 1
             desc = ' '.join('%s×%d→%s' % (FAIL[c][0], n, FAIL[c][1]) for c, n in kinds.items())
             print('FAIL %-50s %s  %s' % (rel, desc, context(text, hits[0][1])))
+        sw = scan_swaps(text)
+        if sw:
+            fail_files += 1
+            fails += len(sw)
+            print('FAIL %-50s %s  %s' % (rel, ' '.join('%s→%s' % (b, SWAPS[b]) for b, _ in sw),
+                                         context(text, sw[0][1])))
         wh = scan(text, WARN)
         if wh:
             warn_files += 1

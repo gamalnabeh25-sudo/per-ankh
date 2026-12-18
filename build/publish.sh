@@ -2,6 +2,10 @@
 # The publish gate. Any failing check stops the push; nothing here warns.
 set -e
 python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
+# «_checks does not get published» was a sentence in a plan, and the whole of sites/
+# is copied to the host. Any path under sites/ with an underscore segment is material
+# for us and would be readable at a URL nobody meant to publish.
+python3 build/check_no_internal_paths.py >/tmp/internalpaths.out 2>&1 || { echo 'GATE FAIL: check_no_internal_paths'; tail -3 /tmp/internalpaths.out; exit 1; }
 python3 build/check_narration.py --baseline build/known_narration_defects.txt --strict-baseline >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
 # Contrast at the desktop width, in batches of iframes so the whole site fits in about a
 # minute. The 390 width and the real-pixel reading run on the live site at night: a gate

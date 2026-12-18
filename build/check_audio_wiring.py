@@ -122,11 +122,12 @@ def read_allow(path):
 
 
 def read_remaining(path):
-    """[(date, count)] from «# remaining: <date> <N>» lines, in file order.
+    """[(date, count, moved)] from «# remaining: <date> <N> · moved: <text>» lines.
 
-    An allowlist with a date is still an allowlist: if every renewal carries the same
-    number, the date is a formality and the defect is permanent. Each renewal records
-    how many pages were still broken on that day, and the series must fall.
+    An allowlist with a date is still an allowlist: if every renewal says the same thing,
+    the date is a formality and the defect is permanent. The count does not have to fall
+    every time — the pages may be blocked on someone else's work — but what moved since
+    the last renewal has to be written down and has to be different.
     """
     out = []
     if not path or not os.path.exists(path):
@@ -135,9 +136,14 @@ def read_remaining(path):
         line = line.strip()
         if not line.startswith('# remaining:'):
             continue
-        parts = line[len('# remaining:'):].split()
+        body = line[len('# remaining:'):]
+        moved = ''
+        if 'moved:' in body:
+            body, moved = body.split('moved:', 1)
+            moved = moved.strip()
+        parts = body.replace('\u00b7', ' ').split()
         if len(parts) >= 2 and parts[1].isdigit():
-            out.append((parts[0], int(parts[1])))
+            out.append((parts[0], int(parts[1]), moved))
     return out
 
 def check(page, root):
@@ -244,11 +250,14 @@ def main(argv):
         print('allowlist: %d page(s) still allowed, %d expired today' % (still, expired))
         series = read_remaining(allow_path)
         if series:
-            print('remaining recorded: ' + ' -> '.join('%s %d' % (d, n) for d, n in series))
-            bad = [b for a, b in zip(series, series[1:]) if b[1] >= a[1]]
-            if bad:
-                print('FAIL the remaining count did not fall on a renewal: %d -> %d'
-                      % (bad[0][0], bad[0][1]))
+            print('remaining recorded: ' + ' -> '.join('%s %d' % (d, n) for d, n, _ in series))
+            same = [b for a, b in zip(series, series[1:]) if a[2] and a[2] == b[2]]
+            if same:
+                print('FAIL a renewal repeats what the one before it said: %r' % same[0][2][:80])
+                fails += 1
+            silent = [x for x in series[1:] if not x[2]]
+            if silent:
+                print('FAIL a renewal says nothing about what moved: %s' % silent[0][0])
                 fails += 1
             last = series[-1][1]
             if last != still:

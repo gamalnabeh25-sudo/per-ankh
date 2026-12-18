@@ -821,3 +821,5 @@ sites/01-hdbh-algyzh/index.html	حتى	1 | owner: main | by: 2026-12-19 | why: �
 sites/01-hdbh-algyzh/index.html	يُقرأ	1 | owner: main | by: 2026-12-19 | why: استبدال جملة «لم يُثبت بعد رقم قيد الاستخراج» بالأرقام المقروءة فعلًا (ص161 · ورقة الملف 176 · 211 · 215). ده نقل من «لسه ما اتحققش» لـ«اتحقق».
 sites/01-hdbh-algyzh/index.html	ص166	2 | owner: main | by: 2026-12-19 | why: استبدال جملة «لم يُثبت بعد رقم قيد الاستخراج» بالأرقام المقروءة فعلًا (ص161 · ورقة الملف 176 · 211 · 215). ده نقل من «لسه ما اتحققش» لـ«اتحقق».
 references/index.html | tokens: 29448 | owner: main | by: 2026-12-18 | why: f4 «آراء العلماء وأوجه الخلاف» removed by decision; content archived verbatim in docs/review-notes/references-f4.md (9678 words).
+kings/001-narmr/index.html | tokens: 428 | owner: main | by: 2026-12-18 | why: duplicate list removed by decision
+kings/091-thrqa/index.html | tokens: 24 | owner: main | by: 2026-12-18 | why: duplicate paragraph replaced by a cross-reference

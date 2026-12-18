@@ -32,7 +32,25 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT = ['058-thtms-althany', '059-htshbswt']
+def _all_kings():
+    """Every king page that has data beside it.
+
+    Two hand-picked slugs were the default, and publish.sh calls this with no
+    arguments — so the gate reported «2 page(s) checked» while 154 pages could lose
+    their banners on a rebuild, and 0080 fixed exactly that for 114 of them. A guard
+    that reads two pages is a guard for two pages."""
+    out = []
+    kdir = os.path.join(ROOT, 'kings')
+    if not os.path.isdir(kdir):
+        return out
+    for slug in sorted(os.listdir(kdir)):
+        if (os.path.exists(os.path.join(kdir, slug, 'index.html'))
+                and os.path.exists(os.path.join(ROOT, 'data', 'kings', slug + '.json'))):
+            out.append(slug)
+    return out
+
+
+DEFAULT = _all_kings()
 
 
 def load_renderer():
@@ -102,6 +120,11 @@ def main(argv):
         if not os.path.exists(path):
             print('SKIP %-28s no page at kings/%s/index.html' % (slug, slug))
             failures.append((slug, 'no page'))
+            continue
+        if not os.path.exists(os.path.join(ROOT, 'data', 'kings', slug + '.json')):
+            # A page with no data is not rendered from data at all (142-amnmsw is a
+            # noindex stub pointing at 074). There is nothing to compare it against.
+            print('SKIP %-28s no data at data/kings/%s.json' % (slug, slug))
             continue
         live = open(path, encoding='utf-8').read()
         rendered, refused = render_into_temp(rk, slug)

@@ -40,6 +40,7 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base_commit.txt')
 CHAR_FAIL = 200
 SKIP_NAMES = {'index.json', 'old-kingdom.json'}
 KNOWN = os.path.join(ROOT, 'build/known_removals.txt')
@@ -120,10 +121,25 @@ def load_known():
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--base', default='origin/main')
+    ap.add_argument('--base', default=None,
+                    help='commit to compare against; default is the sha in build/base_commit.txt')
     ap.add_argument('--strict-baseline', action='store_true',
                     help='a removal with no owner/by is not a removal: fail on it')
     a = ap.parse_args(argv)
+
+    # The base is pinned in the tree, not read from the clone. A clone can have an old
+    # origin/main, and then this gate passes or fails on the clone's ref instead of on the
+    # tree it is gating: the same tree gave «014: 28->20» in one clone and 0 failures in
+    # another on 18 Dec. A gate that answers to a ref is an environment, not a gate.
+    if a.base is None:
+        if not os.path.exists(BASE_FILE):
+            print('FAIL %s is missing: the base commit is pinned in the tree, not read from the clone'
+                  % BASE_FILE)
+            return 1
+        a.base = open(BASE_FILE, encoding='utf-8').read().strip()
+        if not a.base:
+            print('FAIL %s is empty: name the commit this tree is measured against' % BASE_FILE)
+            return 1
 
     try:
         base_sha = subprocess.check_output(['git', 'rev-parse', '--short', a.base], cwd=ROOT,

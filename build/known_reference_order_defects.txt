@@ -22,7 +22,6 @@
 [DEBT] beliefs/ra/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/ra/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/ra/index.html | orphan r8 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/temple/index.html | orphan r8 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] library/index.html | order r39 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
 [DEBT] library/index.html | order r41 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
 [DEBT] library/index.html | order r42 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة

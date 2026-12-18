@@ -1,0 +1,26 @@
+# ترتيب المراجع والإحالات الميتة على هذه الشجرة، مكتوب عشان العيب الجديد يفشل النشر.
+#
+#   [POLICY] <key> | <why>            حكم، بلا تاريخ
+#   [DEBT] beliefs/afterlife/index.html | order r13 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] beliefs/afterlife/index.html | orphan r13 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/amun/index.html | orphan r4 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r3 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r5 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r9 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/creation/index.html | orphan r19 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/maat/index.html | orphan r12 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/mummification/index.html | orphan r4 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/ra/index.html | order r7 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] beliefs/ra/index.html | order r8 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] beliefs/ra/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/ra/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/ra/index.html | orphan r8 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] beliefs/temple/index.html | orphan r8 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
+[DEBT] library/index.html | order r39 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] library/index.html | order r41 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] library/index.html | order r42 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] library/index.html | order r43 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] library/index.html | order r47 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] library/index.html | order r49 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة

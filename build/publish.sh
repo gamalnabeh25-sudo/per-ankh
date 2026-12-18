@@ -64,6 +64,8 @@ python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity';
 python3 build/check_accordion_motion.py >/tmp/accmotion.out 2>&1 || { echo 'GATE FAIL: check_accordion_motion'; tail -3 /tmp/accmotion.out; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
+# قايمة المراجع بتوعد بترتيبها وبإن كل بند ليها إحالة. الاتنين بيتفحصوا هنا.
+python3 build/check_reference_order.py --baseline build/known_reference_order_defects.txt --strict-baseline >/tmp/reforder.out 2>&1 || { echo 'GATE FAIL: check_reference_order'; grep -E '^FAIL|^STALE|guard' /tmp/reforder.out | head -4; exit 1; }
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }

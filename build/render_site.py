@@ -244,6 +244,11 @@ def badge(b):
 
 def banner(site, sec):
     base = "/sites/%s/banners/%s" % (site, sec["id"])
+    # a record whose file did not land must not print a broken <img>: the section head
+    # then renders without a picture instead of pointing at a 404. The gate still fails
+    # (check_site_banners.py), so this only decides what a premature deploy would show.
+    if not os.path.exists("%s/sites/%s/banners/%s.webp" % (ROOT, site, sec["id"])):
+        return ""
     return ('<picture><source type="image/webp" srcset="%s.720.webp 720w, %s.1000.webp 1000w" '
             'sizes="(max-width:760px) 92vw, 65vw"><img class="bnr" src="%s.webp" alt="%s" loading="lazy" '
             'width="1000" height="667" decoding="async"></picture>') % (base, base, base, esc(sec["title"]))

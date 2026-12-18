@@ -996,21 +996,21 @@ beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18
 references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18
 references/index.html	الرسمية	1  | owner: main | by: 2026-12-18
 
-# kings/024-awsrkaf/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+# kings/024-awsrkaf/index.html — 8 إحالات صفحات اتصححت في المحتوى (ص199→184 ×2 · ص201→186 · ص202→187 · ص203→188 ×4)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
 kings/024-awsrkaf/index.html	ص203	4  | owner: main | by: 2026-12-18
 kings/024-awsrkaf/index.html	ص199	2  | owner: main | by: 2026-12-18
 kings/024-awsrkaf/index.html	ص201	1  | owner: main | by: 2026-12-18
 kings/024-awsrkaf/index.html	ص202	1  | owner: main | by: 2026-12-18
-# kings/043-mntwhtb-alraba/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+# kings/043-mntwhtb-alraba/index.html — 3 إحالات صفحات اتصححت في المحتوى (ص251→236 ×2 · ص253→238)، و6 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
 kings/043-mntwhtb-alraba/index.html	ص251	2  | owner: main | by: 2026-12-18
 kings/043-mntwhtb-alraba/index.html	ص253	1  | owner: main | by: 2026-12-18
-# kings/053-sqnn-ra-taw/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+# kings/053-sqnn-ra-taw/index.html — 7 إحالات صفحات اتصححت في المحتوى (ص299→284 ×3 · ص293→278 · ص295→280 · ص297→282 · ص298→283)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
 kings/053-sqnn-ra-taw/index.html	ص299	3  | owner: main | by: 2026-12-18
 kings/053-sqnn-ra-taw/index.html	ص293	1  | owner: main | by: 2026-12-18
 kings/053-sqnn-ra-taw/index.html	ص295	1  | owner: main | by: 2026-12-18
 kings/053-sqnn-ra-taw/index.html	ص297	1  | owner: main | by: 2026-12-18
 kings/053-sqnn-ra-taw/index.html	ص298	1  | owner: main | by: 2026-12-18
-# kings/055-ahms-alawl/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+# kings/055-ahms-alawl/index.html — 10 إحالات صفحات اتصححت في المحتوى (ص303→288 ×2 · ص299→284 · ص304→289 ×2 · ص305→290 · ص309→294 · ص307→292 · ص308→293 · ص316→301)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
 kings/055-ahms-alawl/index.html	ص303	2  | owner: main | by: 2026-12-18
 kings/055-ahms-alawl/index.html	ص304	2  | owner: main | by: 2026-12-18
 kings/055-ahms-alawl/index.html	ص299	1  | owner: main | by: 2026-12-18

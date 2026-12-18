@@ -823,3 +823,4 @@ sites/01-hdbh-algyzh/index.html	ص166	2 | owner: main | by: 2026-12-19 | why: ا
 references/index.html | tokens: 29448 | owner: main | by: 2026-12-18 | why: f4 «آراء العلماء وأوجه الخلاف» removed by decision; content archived verbatim in docs/review-notes/references-f4.md (9678 words).
 kings/001-narmr/index.html | tokens: 428 | owner: main | by: 2026-12-18 | why: duplicate list removed by decision
 kings/091-thrqa/index.html | tokens: 24 | owner: main | by: 2026-12-18 | why: duplicate paragraph replaced by a cross-reference
+beliefs/maat-judgement/index.html | tokens: 1 | owner: main | by: 2026-12-18 | why: one letter was wrong in the crocodile word (the letters gate found it); the page now says تمساح

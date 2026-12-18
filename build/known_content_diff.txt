@@ -63,9 +63,6 @@ kings/014-zwsr/index.html	ص80	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by
 kings/014-zwsr/index.html	ص84	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/018-snfrw/index.html	ص234	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/022-mnkawra/index.html	ص247	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/024-awsrkaf/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/024-awsrkaf/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/024-awsrkaf/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/028-nywsr-ra-eny/index.html	ص51	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/028-nywsr-ra-eny/index.html	ص95	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/030-wnys/index.html	ص510	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
@@ -84,17 +81,8 @@ kings/037-qa-ka-ra-eby/index.html	مصدر	2  | owner: agent-01M9JCHHPA4D330MPAD
 kings/037-qa-ka-ra-eby/index.html	نقرؤه	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/037-qa-ka-ra-eby/index.html	وسنضيف	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/037-qa-ka-ra-eby/index.html	يتناوله	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/043-mntwhtb-alraba/index.html	التعليق	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/043-mntwhtb-alraba/index.html	الصوتي	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/043-mntwhtb-alraba/index.html	قريبًا	6  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/049-amnmhat-althalth/index.html	ص43	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/053-sqnn-ra-taw/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/053-sqnn-ra-taw/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/053-sqnn-ra-taw/index.html	ص576	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/053-sqnn-ra-taw/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/055-ahms-alawl/index.html	التعليق	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/055-ahms-alawl/index.html	الصوتي	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/055-ahms-alawl/index.html	قريبًا	10  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/059-htshbswt/index.html	ص44	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/060-thtms-althalth/index.html	ص44	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
 kings/087-awsrkwn-althany/index.html	التعليق	5  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
@@ -996,26 +984,3 @@ beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18
 references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18
 references/index.html	الرسمية	1  | owner: main | by: 2026-12-18
 
-# kings/024-awsrkaf/index.html — 8 إحالات صفحات اتصححت في المحتوى (ص199→184 ×2 · ص201→186 · ص202→187 · ص203→188 ×4)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
-kings/024-awsrkaf/index.html	ص203	4  | owner: main | by: 2026-12-18
-kings/024-awsrkaf/index.html	ص199	2  | owner: main | by: 2026-12-18
-kings/024-awsrkaf/index.html	ص201	1  | owner: main | by: 2026-12-18
-kings/024-awsrkaf/index.html	ص202	1  | owner: main | by: 2026-12-18
-# kings/043-mntwhtb-alraba/index.html — 3 إحالات صفحات اتصححت في المحتوى (ص251→236 ×2 · ص253→238)، و6 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
-kings/043-mntwhtb-alraba/index.html	ص251	2  | owner: main | by: 2026-12-18
-kings/043-mntwhtb-alraba/index.html	ص253	1  | owner: main | by: 2026-12-18
-# kings/053-sqnn-ra-taw/index.html — 7 إحالات صفحات اتصححت في المحتوى (ص299→284 ×3 · ص293→278 · ص295→280 · ص297→282 · ص298→283)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
-kings/053-sqnn-ra-taw/index.html	ص299	3  | owner: main | by: 2026-12-18
-kings/053-sqnn-ra-taw/index.html	ص293	1  | owner: main | by: 2026-12-18
-kings/053-sqnn-ra-taw/index.html	ص295	1  | owner: main | by: 2026-12-18
-kings/053-sqnn-ra-taw/index.html	ص297	1  | owner: main | by: 2026-12-18
-kings/053-sqnn-ra-taw/index.html	ص298	1  | owner: main | by: 2026-12-18
-# kings/055-ahms-alawl/index.html — 10 إحالات صفحات اتصححت في المحتوى (ص303→288 ×2 · ص299→284 · ص304→289 ×2 · ص305→290 · ص309→294 · ص307→292 · ص308→293 · ص316→301)، و10 صور بقى ليها srcset 640w وsizes جديد (banners4)، وزرار استماع واحد في قسم واحد نصّه بقى «التعليق الصوتي قريبًا» واتعطّل (المقطع مش مطابق لنص القسم، 079af3ef). والعدد المعتمد هنا هو إحالات الصفحات بس — الوسوم واسم الزر مش محسوبين في الجيت.
-kings/055-ahms-alawl/index.html	ص303	2  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص304	2  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص299	1  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص305	1  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص307	1  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص308	1  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص309	1  | owner: main | by: 2026-12-18
-kings/055-ahms-alawl/index.html	ص316	1  | owner: main | by: 2026-12-18

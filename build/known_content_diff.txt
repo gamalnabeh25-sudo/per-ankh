@@ -814,173 +814,173 @@ kings/091-thrqa/index.html | tokens: 24 | owner: main | by: 2026-12-18 | why: du
 beliefs/maat-judgement/index.html | tokens: 1 | owner: main | by: 2026-12-18 | why: one letter was wrong in the crocodile word (the letters gate found it); the page now says تمساح
 
 # beliefs/amduat/index.html — مراجع الصفحة اتعاد ترتيبها وترقيمها مصري أولًا، وسطر بودج بقى مسنود بأرقام صفحاته (16-278)
-beliefs/amduat/index.html	اثنتا	2  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	فيها	2  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	الكتاب	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	المذكورة	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	المرقّمة	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	المصادر	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	الموقع	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	بمصادرها	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	خلاف	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	صراحةً	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	صفحات	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	صفحة	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	صفحتها	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	مذكور	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	هذا	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	وأبرزها	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	والصور	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	ولكل	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	وما	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	وهورنونج	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	يعتمد	1  | owner: main | by: 2026-12-18
-beliefs/amduat/index.html	يقسّم	1  | owner: main | by: 2026-12-18
+beliefs/amduat/index.html	اثنتا	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	فيها	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	الكتاب	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	المذكورة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	المرقّمة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	المصادر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	الموقع	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	بمصادرها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	خلاف	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	صراحةً	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	صفحات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	صفحة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	صفحتها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	مذكور	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	هذا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	وأبرزها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	والصور	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	ولكل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	وما	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	وهورنونج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	يعتمد	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	يقسّم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/amun/index.html — البند اليتيم r4 (كتاب Sethe غير مفتوح وغير مستشهد به) اتشال، وكل الإحالات اتنقلت
-beliefs/amun/index.html	1929	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	Amun	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	Hermopolis	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	Kurt	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	Sethe	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	Urg	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	acht	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	die	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	tter	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	und	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	von	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	ö	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	الكتاب	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	حسن	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	سليم	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	عن	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	لم	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	له	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	مضمونه	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	نفتح	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	نفسه	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	نقلنا	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	ونقد	1  | owner: main | by: 2026-12-18
-beliefs/amun/index.html	يونكر	1  | owner: main | by: 2026-12-18
+beliefs/amun/index.html	1929	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	Amun	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	Hermopolis	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	Kurt	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	Sethe	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	Urg	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	acht	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	die	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	tter	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	und	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	von	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	ö	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	الكتاب	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	حسن	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	سليم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	عن	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	لم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	له	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	مضمونه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	نفتح	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	نفسه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	نقلنا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	ونقد	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amun/index.html	يونكر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/maat/index.html — البند اليتيم r12 (مجلد Allen OIP 82) اتشال
-beliefs/maat/index.html	of	2  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	the	2  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	1960	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	82	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Allen	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Book	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Chicago	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Dead	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Documents	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Egyptian	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	George	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Institute	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Museum	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	OIP	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Oriental	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	The	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	Thomas	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	University	1  | owner: main | by: 2026-12-18
-beliefs/maat/index.html	in	1  | owner: main | by: 2026-12-18
+beliefs/maat/index.html	of	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	the	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	1960	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	82	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Allen	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Book	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Chicago	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Dead	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Documents	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Egyptian	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	George	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Institute	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Museum	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	OIP	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Oriental	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	The	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	Thomas	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	University	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/maat/index.html	in	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/mummification/index.html — البند اليتيم r4 (ليشتنبرج ودونان) اتشال — مفيش جملة بتستند عليهم
-beliefs/mummification/index.html	إلى	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	إليه	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الأول	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	التحنيط	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الجزء	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الخلود	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الدين	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الذي	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الفكر	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	القاهرة	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	المرجع	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	المصرية	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	الموت	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	المومياوات	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	ترجمة	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	جويجاتي	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	دار	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	دونان	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	روجيه	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	فصل	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	في	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	للدراسات	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	ليشتنبرج	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	ماهر	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	من	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	نور	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	والتوزيع	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	والنشر	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	وفرانسواز	1  | owner: main | by: 2026-12-18
-beliefs/mummification/index.html	يحيل	1  | owner: main | by: 2026-12-18
+beliefs/mummification/index.html	إلى	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	إليه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الأول	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	التحنيط	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الجزء	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الخلود	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الدين	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الذي	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الفكر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	القاهرة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	المرجع	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	المصرية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	الموت	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	المومياوات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	ترجمة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	جويجاتي	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	دار	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	دونان	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	روجيه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	فصل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	في	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	للدراسات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	ليشتنبرج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	ماهر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	من	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	نور	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	والتوزيع	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	والنشر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	وفرانسواز	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/mummification/index.html	يحيل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/ra/index.html — تلات بنود يتيمة اتشالوا + ترتيب r7/r8 اتصحح
-beliefs/ra/index.html	الأمدوات	3  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	2026	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	ejars.sohag-univ.edu.eg/Articles/Details/343	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	globalegyptianmuseum.org/glossary.aspx?id=52	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	آرته	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	إيريك	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	الأثرية	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	الحليم	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	الدراسات	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	العالمي	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	الله	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	المتحف	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	المصري	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	المصطلحات	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	جامعة	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	خريطة	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	سوهاج	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	عبد	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	فاكتوم	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	كتاب	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	مجلة	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	معجم	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	نشرة	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	هورنونج	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	والترميم	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	وعاصم	1  | owner: main | by: 2026-12-18
-beliefs/ra/index.html	وعطية	1  | owner: main | by: 2026-12-18
+beliefs/ra/index.html	الأمدوات	3  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	2026	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	ejars.sohag-univ.edu.eg/Articles/Details/343	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	globalegyptianmuseum.org/glossary.aspx?id=52	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	آرته	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	إيريك	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	الأثرية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	الحليم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	الدراسات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	العالمي	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	الله	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	المتحف	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	المصري	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	المصطلحات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	جامعة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	خريطة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	سوهاج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	عبد	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	فاكتوم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	كتاب	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	مجلة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	معجم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	نشرة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	هورنونج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	والترميم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	وعاصم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/ra/index.html	وعطية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/temple/index.html — البند r8 المكرر (نفس رابط UCL بتاع r3 حرفيًا) اتشال
-beliefs/temple/index.html	ucl.ac.uk/museums-static/digitalegypt/religion/dailycult.html	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	الرقمية	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	المراسم	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	اليومية	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	جامعة	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	كوليدج	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	لندن	1  | owner: main | by: 2026-12-18
-beliefs/temple/index.html	مصر	1  | owner: main | by: 2026-12-18
+beliefs/temple/index.html	ucl.ac.uk/museums-static/digitalegypt/religion/dailycult.html	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	الرقمية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	المراسم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	اليومية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	جامعة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	كوليدج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	لندن	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	مصر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/divinities/index.html — d7 — جملة تخطيط الصفحة اتشالت والتحفظ العلمي فضل، و«هنا» اتشالت من الفقرة ٤
-beliefs/divinities/index.html	أسفل	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	أن	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	الاثني	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	الصفحة	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	المحدد	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	المصدر	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	المعبودات	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	بطاقات	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	تعرض	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	دون	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	عشر	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	لذلك	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	لكل	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	ما	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	منها	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	هذه	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	هنا	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	واحد	1  | owner: main | by: 2026-12-18
-beliefs/divinities/index.html	يقوله	1  | owner: main | by: 2026-12-18
+beliefs/divinities/index.html	أسفل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	أن	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	الاثني	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	الصفحة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	المحدد	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	المصدر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	المعبودات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	بطاقات	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	تعرض	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	دون	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	عشر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	لذلك	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	لكل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	ما	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	منها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	هذه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	هنا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	واحد	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/divinities/index.html	يقوله	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # beliefs/hour-09/index.html — صيغة src-note اتوحدت على صيغة الـ١١ صفحة التانية
-beliefs/hour-09/index.html	إليها	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	التي	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	المراجع	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	رجعنا	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	لا	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	لم	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	مصدرًا	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	نذكر	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	نفتحه	1  | owner: main | by: 2026-12-18
-beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18
+beliefs/hour-09/index.html	إليها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	التي	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	المراجع	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	رجعنا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	لا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	لم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	مصدرًا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	نذكر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	نفتحه	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 # references/index.html — 0078 — رابط «صفحة حجر باليرمو الرسمية» بقى أرشيف ١٧ أكتوبر ٢٠٢٦ مع تنبيه إنها ليست صفحة مخصّصة للحجر، ورابط griffith.ox.ac.uk/gri/3tut.html الميت بقى سجل القطعة 256a على tutankhamun.griffith.ox.ac.uk
-references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18
-references/index.html	الرسمية	1  | owner: main | by: 2026-12-18
+references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 رابط أرشيف 17 أكتوبر وسجل القطعة 256a بدل الرابط الميت — 2 توكن مقيسة على 43e47c3f
+references/index.html	الرسمية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 رابط أرشيف 17 أكتوبر وسجل القطعة 256a بدل الرابط الميت — 2 توكن مقيسة على 43e47c3f
 

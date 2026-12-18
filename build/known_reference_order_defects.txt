@@ -7,15 +7,11 @@
 # أو ترتيب بيتظبط)، مش تغيير بناء.
 #
 # التاريخ ميعاد، مش إذن. القايمة دي عيب قايم على الموقع لازم مايزيدش، مش رخصة ينزل.
-[DEBT] beliefs/creation/index.html | orphan r3 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/creation/index.html | orphan r5 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/creation/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/creation/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/creation/index.html | orphan r9 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/creation/index.html | orphan r19 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] library/index.html | order r39 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
-[DEBT] library/index.html | order r41 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
-[DEBT] library/index.html | order r42 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
-[DEBT] library/index.html | order r43 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
-[DEBT] library/index.html | order r47 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
-[DEBT] library/index.html | order r49 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
+[DEBT] beliefs/creation/index.html | orphan r3 | owner: main | by: 2026-12-25 | note: مقال صالح 1959 معروف من إحالة نور الدين بس، ومفيش جملة في الصفحة بتستند عليه — يتسنّد أو يتشال
+[DEBT] beliefs/creation/index.html | orphan r5 | owner: main | by: 2026-12-25 | note: رسالة ميخائيل 1994 معروفة من إحالة نور الدين بس، ومفيش جملة بتستند عليها — تتسنّد أو تتشال
+[DEBT] beliefs/creation/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: Sethe 1929 مذكور في سطر «المصدر:» بالاسم من غير علامة — العلامة تنقصه
+[DEBT] beliefs/creation/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: كتاب السيد 1975 من ببليوغرافيا نور الدين، ومفيش جملة بتستند عليه — يتسنّد أو يتشال
+[DEBT] beliefs/creation/index.html | orphan r9 | owner: main | by: 2026-12-25 | note: حناشي 2009 مذكور في سطر «المصدر:» بالاسم من غير علامة — العلامة تنقصه
+[DEBT] beliefs/creation/index.html | orphan r19 | owner: main | by: 2026-12-25 | note: ملف حجر شباكا (BM EA 498) مذكور في هامش الترجمة من غير علامة — العلامة تنقصه
+[DEBT] beliefs/creation/index.html | order r7 | owner: main | by: 2026-12-25 | note: السيد (مصري) جاي بعد Sethe (أجنبي)، والقاعدة مصري-أولًا
+[DEBT] beliefs/creation/index.html | order r8 | owner: main | by: 2026-12-25 | note: سليم حسن ج2 (مصري) جاي بعد Sethe (أجنبي)، والقاعدة مصري-أولًا

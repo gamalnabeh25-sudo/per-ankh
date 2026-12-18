@@ -114,6 +114,7 @@ def main(argv):
     known = known_lines(baseline)
     rk = load_renderer()
     failures = []
+    refused_pages = []
     known_hits = 0
     for slug in slugs:
         path = os.path.join(ROOT, 'kings', slug, 'index.html')
@@ -129,7 +130,13 @@ def main(argv):
         live = open(path, encoding='utf-8').read()
         rendered, refused = render_into_temp(rk, slug)
         if rendered is None:
-            print('REFUSED %-25s the renderer will not touch it: %s' % (slug, refused))
+            # «No article block» is not a judgement, it is a missing tag: the renderer
+            # rewrites <article class="pa-article">, and 35 pages are on the older shape
+            # (<main class="wrap"> with its sections straight inside). They are refused
+            # rather than corrupted, but they cannot be rebuilt from data at all.
+            shape = 'old shape, no <article>' if '<article' not in live else 'article present'
+            print('REFUSED %-25s %s: %s' % (slug, shape, refused))
+            refused_pages.append(slug)
             continue
         a, b = counts(live), counts(rendered)
         bad = []
@@ -156,8 +163,10 @@ def main(argv):
         else:
             print('ok   %-28s picture %d · img %d · banner %d · sections %d'
                   % (slug, a['picture'], a['img'], a['banners'], len(a['sections'])))
-    print('render guard: %d page(s) checked, %d known, %d new mismatch(es)'
-          % (len(slugs), known_hits, len(failures)))
+    rebuilt = len(slugs) - len(refused_pages) - len(failures)
+    print('render guard: %d checked \u00b7 %d rebuilt \u00b7 %d refused (no <article>) \u00b7 '
+          '%d known \u00b7 %d new mismatch(es)'
+          % (len(slugs), rebuilt, len(refused_pages), known_hits, len(failures)))
     if failures:
         print('render guard: the renderer cannot reproduce the page, so a rebuild from data is a '
               'deletion, not an edit. Do not rebuild the king pages until this is green.')

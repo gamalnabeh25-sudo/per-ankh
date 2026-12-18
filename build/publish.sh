@@ -31,6 +31,11 @@ python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: chec
 python3 build/wrap_number_ranges.py --check >/tmp/wrapcheck.out 2>&1 || true
 grep -q '^0 ranges would be wrapped' /tmp/wrapcheck.out || { echo 'GATE FAIL: wrap_number_ranges'; tail -2 /tmp/wrapcheck.out; exit 1; }
 python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity'; exit 1; }
+# A patch repairs a page; a gate holds a state. 138 lost the accordion motion rule when
+# a merge took another branch's page whole, and every gate passed while the page was
+# silent. This reads the pages themselves: a king page that opens a section must carry
+# the rule, and the wrapped selector where the body sits inside .pa-sec-body.
+python3 build/check_accordion_motion.py >/tmp/accmotion.out 2>&1 || { echo 'GATE FAIL: check_accordion_motion'; tail -3 /tmp/accmotion.out; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }

@@ -3,6 +3,7 @@
 # measured 2026-12-18: 0 of 18 have au/lbtn/data-s.
 # remaining: 2026-12-18 18 · moved: map is hand-written per page; 18 pages have none
 # remaining: 2026-12-22 18 · moved: scripts 23 of 24 done; manifest committed; var S has no generator (decision: generate it)
+# remaining: 2026-12-27 18 · moved: renewal approved 2026-12-18; measured 0 of 18 have au/lbtn/data-s; the 24 clips on them are all inside the 6.0-9.8 c/s band
 # Audio wiring: pages whose clips are known to be unreachable, with the day the
 # debt comes due. This is not a baseline. A baseline says "this defect is
 # allowed"; this says "this defect is known and it has a last day". Past that day

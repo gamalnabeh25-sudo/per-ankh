@@ -96,8 +96,9 @@ def load_baseline(path, strict=False):
     until it is fixed or the date is renewed with a written reason in the file.
     """
     ok = {}
+    totals = {}
     if not path or not os.path.exists(path):
-        return ok
+        return ok, totals
     today = time.strftime('%Y-%m-%d')
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
@@ -105,6 +106,28 @@ def load_baseline(path, strict=False):
             continue
         cols = line.split('\t')
         if len(cols) < 3:
+            # A page-level allowance for a block that left the page on purpose:
+            #   <page> | tokens: <N> | owner: <id> | by: YYYY-MM-DD | why: <reason>
+            # It approves exactly N lost tokens on that page. One more or one fewer and
+            # the page fails, so it cannot become a permanent permission for the page.
+            if '|' in line and 'tokens:' in line:
+                parts = [x.strip() for x in line.split('|')]
+                page = parts[0]
+                num = owner = by = ''
+                for part in parts[1:]:
+                    if part.startswith('tokens:'):
+                        num = part[len('tokens:'):].strip()
+                    elif part.startswith('owner:'):
+                        owner = part[len('owner:'):].strip()
+                    elif part.startswith('by:'):
+                        by = part[len('by:'):].strip()
+                if not num.isdigit() or not owner or not by:
+                    print('ALLOWANCE INCOMPLETE %-40s needs tokens, owner and by' % page)
+                    continue
+                if by < today:
+                    print('ALLOWANCE EXPIRED %-42s by: %s  owner: %s' % (page, by, owner))
+                    continue
+                totals[page] = int(num)
             continue
         page, token = cols[0], cols[1]
         head, _, meta = '\t'.join(cols[2:]).partition('|')
@@ -133,12 +156,12 @@ def load_baseline(path, strict=False):
             if strict:
                 continue
         ok.setdefault(page, Counter())[token] = int(head.strip())
-    return ok
+    return ok, totals
 
 
 def cmd_check(a):
     base = a.base
-    approved = load_baseline(a.baseline, strict=a.strict_baseline)
+    approved, totals = load_baseline(a.baseline, strict=a.strict_baseline)
     deleted = {}
     dpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deleted_pages.txt')
     if os.path.exists(dpath):
@@ -173,6 +196,13 @@ def cmd_check(a):
         if got and p in approved:
             got -= approved[p]
             got = +got
+        if p in totals and got:
+            lost_n = sum(got.values())
+            if lost_n == totals[p]:
+                print('%-52s %d token(s) lost, allowed by page: %d approved' % (p, lost_n, totals[p]))
+                continue
+            print('%-52s ALLOWANCE CHANGED: the line approves %d, the page lost %d'
+                  % (p, totals[p], lost_n))
         if got:
             bad_pages += 1
             n = sum(got.values())

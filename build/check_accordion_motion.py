@@ -23,9 +23,10 @@ A patch repairs a page. A gate holds a state. This gate holds the state:
   * a page whose body is wrapped in .pa-sec-body must carry the wrapped
     selector, because on those pages the plain selector matches nothing
 
-The 47 pages whose rule is cancelled by an unconditional animation:none!important
-carry the rule and pass. That is a separate, documented question and this gate
-does not relitigate it.
+It also refuses the cancelling rule: an unconditional `.acc[open]>.body
+{animation:none}` on any page that opens a section. 47 pages carried one with no
+media query around it; it cancelled the motion, nothing recorded why, and it was
+removed on 2026-12-18. The reduced-motion block is @media and stays untouched.
 
   python3 build/check_accordion_motion.py [--self-test] [paths...]
 """
@@ -39,18 +40,61 @@ PLAIN = '.acc[open]>.body'
 WRAPPED = '.acc[open]>.pa-sec-body>.body'
 HAS_WRAPPER = '<div class="pa-sec-body">'
 
+KILLER = '.acc[open]>.body{animation:none'
 
-def check_text(text):
-    """Return the list of problems in one page's markup."""
+
+def strip_media(text):
+    """Return the text with every balanced @media block removed.
+
+    What is left is unconditional. A rule found there applies at every width.
+    """
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        j = text.find('@media', i)
+        if j < 0:
+            out.append(text[i:])
+            break
+        out.append(text[i:j])
+        k = text.find('{', j)
+        if k < 0:
+            out.append(text[j:])
+            break
+        depth = 0
+        m = k
+        while m < n:
+            if text[m] == '{':
+                depth += 1
+            elif text[m] == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            m += 1
+        i = m + 1
+    return ''.join(out)
+
+
+def check_text(text, strict=True):
+    """Return the list of problems in one page's markup.
+
+    strict: the page must also carry a working rule. Only the king pages are
+    held to that; the standalone viewer documents carry their own styling and
+    are checked for the cancelling rule alone.
+    """
     if OPENS not in text:
         return []
-    if ANIM not in text:
-        return ['no animation:rv rule at all']
-    if PLAIN not in text and WRAPPED not in text:
-        return ['no accordion selector for the body']
-    if HAS_WRAPPER in text and WRAPPED not in text:
-        return ['body is wrapped in .pa-sec-body but the rule still targets .acc[open]>.body only, so it matches nothing here']
-    return []
+    problems = []
+    if strict:
+        if ANIM not in text:
+            problems.append('no animation:rv rule at all')
+        elif PLAIN not in text and WRAPPED not in text:
+            problems.append('no accordion selector for the body')
+        elif HAS_WRAPPER in text and WRAPPED not in text:
+            problems.append('body is wrapped in .pa-sec-body but the rule still targets .acc[open]>.body only, so it matches nothing here')
+    if KILLER in strip_media(text):
+        problems.append('an unconditional .acc[open]>.body{animation:none cancels the motion; keep it inside @media if it is needed')
+    return problems
 
 
 def self_test():
@@ -58,10 +102,14 @@ def self_test():
         '<details class="acc"><div class="body">x</div></details>.acc[open]>.body{animation:rv .28s ease-out}',
         '<details class="acc"><div class="pa-sec-body"><div class="body">x</div></div></details>.acc[open]>.body,.acc[open]>.pa-sec-body>.body{animation:rv .28s ease-out}',
         '<p>a page with no sections</p>',
+        ('<details class="acc"><div class="body">x</div></details>.acc[open]>.body{animation:rv .28s ease-out}'
+         '@media(prefers-reduced-motion:reduce){.acc[open]>.body{animation:none}}'),
     ]
     bad = [
         ('<details class="acc"><div class="pa-sec-body"><div class="body">x</div></div></details>.acc[open]>.body{animation:rv .28s ease-out}', 'wrapped'),
         ('<details class="acc"><div class="body">x</div></details>', 'no rule'),
+        ('<details class="acc"><div class="body">x</div></details>.acc[open]>.body{animation:rv .28s ease-out}'
+         '.acc[open]>.body{animation:none!important}', 'unconditional animation:none'),
     ]
     fails = 0
     for t in ok:
@@ -81,9 +129,7 @@ def main(argv):
         return self_test()
     paths = [a for a in argv if not a.startswith('-')]
     if not paths:
-        # King pages only: the accordion rule is theirs. The 3D viewer and the
-        # king sub-pages carry their own styles and are not this gate's business.
-        paths = sorted(glob.glob(os.path.join(ROOT, 'kings', '*', 'index.html')))
+        paths = sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True))
     pages = 0
     fails = 0
     for p in paths:
@@ -96,7 +142,9 @@ def main(argv):
         if OPENS not in text:
             continue
         pages += 1
-        for problem in check_text(text):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        king_page = rel.startswith('kings/') and rel.count('/') == 2
+        for problem in check_text(text, strict=king_page):
             print('FAIL %-52s %s' % (os.path.relpath(p, ROOT), problem))
             fails += 1
     print('%d page(s) open a section, %d without a working motion rule' % (pages, fails))

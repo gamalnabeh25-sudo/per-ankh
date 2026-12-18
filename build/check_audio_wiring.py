@@ -23,6 +23,7 @@ does not fail the run, and a page that stops being broken is reported too.
   python3 build/check_audio_wiring.py [--baseline FILE] [--root DIR]
 """
 import glob, json, os, re, sys
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The map is followed by `,$=function` on some pages and by `,au=$("au")` on others;
@@ -35,6 +36,45 @@ SMAP = re.compile(r'var S\s*=\s*(\{.*?\})\s*,\s*[A-Za-z_$]', re.S)
 # whatever it finds on such a page is reported apart.
 TRAILING = re.compile(r',\s*([}\]])')
 BTN = re.compile(r'data-s="([^"]+)"')
+
+
+STYLE_BLOCK = re.compile(r'<style[^>]*>(.*?)</style>', re.S)
+HIDE_RULE = re.compile(r'([^{}]*)\{([^}]*display\s*:\s*none[^}]*)\}')
+
+
+def _without_media(css):
+    """Drop @media blocks: a player hidden at one width is a design choice, not a buried one."""
+    out, i = [], 0
+    while True:
+        m = re.search(r'@media[^{]*\{', css[i:])
+        if not m:
+            out.append(css[i:])
+            return ''.join(out)
+        start, j, depth = i + m.start(), i + m.end(), 1
+        while j < len(css) and depth:
+            if css[j] == '{':
+                depth += 1
+            elif css[j] == '}':
+                depth -= 1
+            j += 1
+        out.append(css[i:start])
+        i = j
+
+
+def hidden_player(html):
+    """The selector of an unconditional rule that hides the player, or None.
+
+    kings/002-hwr-aha carried <style>#pl,.pa-listen{display:none!important}</style>
+    with eight clips beside it: the player was in the page and no visitor could
+    reach it, and every gate passed because the markup was there.
+    """
+    for block in STYLE_BLOCK.finditer(html):
+        css = _without_media(block.group(1))
+        for rule in HIDE_RULE.finditer(css):
+            sel = rule.group(1).strip()
+            if '#pl' in sel or '.pa-listen' in sel:
+                return sel
+    return None
 
 
 def pages(root):
@@ -53,6 +93,33 @@ def read_baseline(path):
     return out
 
 
+def read_allow(path):
+    """{page: (date, why)} from the expiring allowlist.
+
+    An allowlist is not a baseline. A baseline says "this defect is allowed".
+    This says "this defect is known and it has a last day": past that day the
+    gate fails even if nobody touched the page, so the debt closes itself.
+    """
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        page = parts[0]
+        by = why = ''
+        for x in parts[1:]:
+            if x.startswith('by:'):
+                by = x[3:].strip()
+            elif x.startswith('why:'):
+                why = x[4:].strip()
+        if page:
+            out[page] = (by, why)
+    return out
+
+
 def check(page, root):
     """(failures, warnings, loose) for one page, as lists of sentences.
 
@@ -67,6 +134,10 @@ def check(page, root):
     if not clips:
         return [], [], loose
     html = open(page, encoding='utf-8', errors='replace').read()
+    hidden = hidden_player(html)
+    if hidden:
+        return ['%d clip(s) beside a player hidden by a rule (%s): the clips are in the page and '
+                'no visitor can reach them' % (len(clips), hidden)], [], loose
     m = SMAP.search(html)
     if not m:
         return ['%d clip(s) and no player map: nothing can play them' % len(clips)], [], loose
@@ -104,6 +175,10 @@ def main(argv):
     if '--root' in argv:
         root = argv[argv.index('--root') + 1]
     baseline = read_baseline(argv[argv.index('--baseline') + 1] if '--baseline' in argv else None)
+    allow_path = argv[argv.index('--allow') + 1] if '--allow' in argv else os.path.join(ROOT, 'build', 'known_audio_wiring_allow.txt')
+    allow = read_allow(allow_path)
+    today = date.today().isoformat()
+    expired = 0
     seen, fails, warns, loose_fails, loose_pages = set(), 0, 0, 0, set()
     loose_fail_pages = set()
     for p in pages(root):
@@ -122,8 +197,18 @@ def main(argv):
                 loose_fails += 1
                 loose_fail_pages.add(rel)
                 continue
-            print('%s %-42s %s' % ('KNOWN' if known else 'FAIL ', rel, msg))
-            fails += 0 if known else 1
+            if known:
+                print('KNOWN %-42s %s' % (rel, msg))
+                continue
+            if rel in allow:
+                by, why = allow[rel]
+                if by and by >= today:
+                    print('ALLOWED %-40s %s  [by: %s]' % (rel, msg, by))
+                    continue
+                print('EXPIRED %-40s %s  [was allowed by: %s, today %s]' % (rel, msg, by or '(none)', today))
+                expired += 1
+            print('FAIL  %-42s %s' % (rel, msg))
+            fails += 1
         for msg in w:
             print('WARN  %-42s %s' % (rel, msg))
             warns += 1
@@ -134,6 +219,9 @@ def main(argv):
           '%d warning(s), %d baselined page(s)'
           % (fails + loose_fails, loose_fails, len(loose_fail_pages), len(loose_pages), warns,
              len(baseline & seen)))
+    if allow:
+        still = sum(1 for k, (by, _) in allow.items() if by and by >= today)
+        print('allowlist: %d page(s) still allowed, %d expired today' % (still, expired))
     if '--report' in argv:
         print('report mode: nothing above stops a publish')
         return 0

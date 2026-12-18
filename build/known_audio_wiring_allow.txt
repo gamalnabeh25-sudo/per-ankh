@@ -1,0 +1,27 @@
+# Audio wiring: pages whose clips are known to be unreachable, with the day the
+# debt comes due. This is not a baseline. A baseline says "this defect is
+# allowed"; this says "this defect is known and it has a last day". Past that day
+# the gate fails even if nobody touched the page, so the debt closes itself.
+#
+#   <page> | by: YYYY-MM-DD | why: <reason>
+#
+# The 34 warnings the gate prints are not here on purpose: the gate itself calls
+# them "the page simply has no audio there", which is not a defect.
+dynasties/01-alasrh-alawla | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/02-alasrh-althanyh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/03-alasrh-althalthh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/04-alasrh-alraabh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/05-alasrh-alkhamsh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/06-alasrh-alsadsh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/07-alasrh-alsabgh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/11-alasrh-alhadyh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/12-alasrh-althanyh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/13-alasrh-althalthh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/15-alasrh-alkhamsh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/16-alasrh-alsadsh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/17-alasrh-alsabgh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/19-alasrh-altasgh-ashrh | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+dynasties/21-alasrh-alhadyh-walashrun | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/09-alkrnk | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/10-aldyr-albhry | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
+sites/13-abw-smbl | by: 2026-12-19 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)

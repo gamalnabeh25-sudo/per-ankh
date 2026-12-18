@@ -29,7 +29,9 @@ DROP = re.compile(r'<(script|style)\b.*?</\1>', re.S | re.I)
 # The badge and its legend are the page's own furniture, not its content: a flag that marks a
 # sentence as sourced is not a word the reader can lose. Removed before counting so the gate
 # speaks about prose only.
-UI_PHRASES = ('محل خلاف', 'دليل العلامات')
+# The listen button's label is furniture, not prose: when a section's clip says the wrong
+# text the button comes off, and that is not a lost word. Same class as the badge below.
+UI_PHRASES = ('محل خلاف', 'دليل العلامات', 'استمع لهذا القسم', 'صوت اصطناعي')
 UI_WORDS = {'موثّق'}
 
 

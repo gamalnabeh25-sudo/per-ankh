@@ -20,6 +20,12 @@ python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL
 # to compare against has not passed. content/sections-data joins this list once it is on main.
 python3 build/check_counts.py data audio build/cards-manifest.json || { echo 'GATE FAIL: check_counts'; exit 1; }
 python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
+# The other half of the audio question: a clip on disk that no player can reach, a button
+# that plays nothing, and a player hidden by a rule while clips sit beside it (002 had eight
+# clips behind #pl{display:none}). check_audio_slots counts what a page offers; this one asks
+# whether what a page has can actually be played. 18 pages are on an allowlist that expires
+# on 2026-12-19: known, dated, and it fails on its own when the date passes.
+python3 build/check_audio_wiring.py >/tmp/audiowiring.out 2>&1 || { echo 'GATE FAIL: check_audio_wiring'; grep -E '^FAIL|^EXPIRED' /tmp/audiowiring.out | head -4; exit 1; }
 python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
 python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: check_idempotent'; grep -E '^FAIL' /tmp/idem.out | head -3; exit 1; }
 # The number-range wrap may only add a span around digits. This runs the script over

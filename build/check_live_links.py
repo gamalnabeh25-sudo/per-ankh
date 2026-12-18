@@ -31,7 +31,10 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-UA = 'per-ankh-link-check/1 (+https://per-ankh-egypt.vercel.app/)'
+UA_BROWSER = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
+              'Chrome/131.0.0.0 Safari/537.36')
+UA_BOT = 'per-ankh-link-check/1 (+https://per-ankh-egypt.vercel.app/)'
+UA = UA_BROWSER
 ATTR = re.compile(r'(?<![\w-])(href|src)\s*=\s*"([^"]*)"', re.I)
 SRCSET = re.compile(r'srcset\s*=\s*"([^"]*)"', re.I)
 LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>', re.I)
@@ -42,10 +45,12 @@ ASSET_EXT = {'.webp', '.jpg', '.jpeg', '.png', '.gif', '.svg', '.avif', '.ico',
 SKIP_SCHEME = ('mailto:', 'tel:', 'javascript:', 'data:', 'whatsapp:', 'sms:')
 
 
-def get(url, timeout, head=False):
+def get(url, timeout, head=False, ua=None):
     """Return (status, content_type, body_or_None). Never raises for HTTP errors."""
     req = urllib.request.Request(url, method='HEAD' if head else 'GET',
-                                headers={'User-Agent': UA, 'Accept': '*/*'})
+headers={'User-Agent': ua or UA,
+                                         'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
+                                         'Accept-Language': 'ar,en;q=0.8'})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             ctype = r.headers.get('content-type', '')
@@ -57,12 +62,33 @@ def get(url, timeout, head=False):
         return 0, 'error: %s' % type(e).__name__, None
 
 
-def status_only(url, timeout):
+def status_only(url, timeout, ua=None):
     """HEAD, and fall back to a one-byte GET where HEAD is refused."""
-    st, ct, _ = get(url, timeout, head=True)
+    st, ct, _ = get(url, timeout, head=True, ua=ua)
     if st in (403, 405, 501) or st == 0:
-        st, ct, _ = get(url, timeout)
+        st, ct, _ = get(url, timeout, ua=ua)
     return st, ct
+
+
+OK = (200, 203, 204, 206)
+
+def two_looks(url, timeout, pause):
+    """Ask a site twice before calling its page dead.
+
+    A 404 on the first look is not evidence of anything. One link in this site's
+    sources answered 404 to a checker and 200 in a browser on the same day: the
+    site redirects to a language path, and a request that does not look like a
+    browser can land on a 404 the reader never sees. So the first look is a
+    browser user-agent, the second, after a pause, is the plain one, and a page
+    is only a candidate when both say 404 or 410.
+    """
+    first = status_only(url, timeout, ua=UA_BROWSER)
+    if first[0] in OK or first[0] in (301, 302, 303, 307, 308):
+        return first, first
+    if first[0] in (404, 410):     # the one verdict worth a pause and a second look
+        time.sleep(pause)
+    second = status_only(url, timeout, ua=UA_BOT)
+    return first, second
 
 
 def ext_of(path):
@@ -89,6 +115,8 @@ def main():
     ap.add_argument('--timeout', type=int, default=20)
     ap.add_argument('--concurrency', type=int, default=16)
     ap.add_argument('--external', default='yes', choices=['yes', 'no'])
+    ap.add_argument('--pause', type=float, default=1.5,
+                    help='seconds between the two looks at an external link')
     ap.add_argument('--limit', type=int, help='check only the first N sitemap pages')
     a = ap.parse_args()
 
@@ -140,10 +168,17 @@ def main():
             soft.append((url, ct))
 
     down = []
+    recovered = []
     if a.external == 'yes' and external:
-        with ThreadPoolExecutor(max(2, a.concurrency // 2)) as pool:
-            ext_res = list(pool.map(lambda u: (u, status_only(u, a.timeout)), sorted(external)))
-        down = [(u, st) for u, (st, _ct) in ext_res if st not in (200, 206, 204, 301, 302, 303, 307, 308)]
+        with ThreadPoolExecutor(max(2, a.concurrency)) as pool:
+            ext_res = list(pool.map(lambda u: (u, two_looks(u, a.timeout, a.pause)),
+                                    sorted(external)))
+        for url, (first, second) in ext_res:
+            if first[0] in OK or second[0] in OK or second[0] in (301, 302, 303, 307, 308):
+                if first[0] in (404, 410):
+                    recovered.append((url, first[0], second[0]))
+                continue
+            down.append((url, first[0], second[0]))
 
     for label, rows in (('page in the sitemap did not answer 200', broken_pages),
                         ('internal link or asset missing', missing),
@@ -154,25 +189,34 @@ def main():
                 print('    %s  <- %s' % (why, url))
             if len(rows) > 40:
                 print('    ... and %d more' % (len(rows) - 40))
-    print('  external links not answering 2xx/3xx: %d of %d (not fatal: a gov site being down '
-          'is not this repo\'s bug)' % (len(down), len(external)))
-    def klass(st):
-        if st in (404, 410):
-            return 'gone'
-        if st in (401, 403, 429):
+    asked = len(external)
+    print('  external links, two looks each: %d checked, %d answered only on the second look, '
+          '%d still not answering (not fatal: a government site being down is not this repo\'s bug)'
+          % (asked, len(recovered), len(down)))
+
+    def klass(first, second):
+        # A candidate needs BOTH looks to say 404 or 410. One look saying 403 is a
+        # bot wall, not a dead page: a site that answers a browser user-agent with
+        # 403 and a plain one with 404 is telling the checker nothing about the
+        # page a reader would see.
+        if first in (404, 410) and second in (404, 410):
+            return 'candidate dead (404/410 on both looks)'
+        if 401 in (first, second) or 403 in (first, second) or 429 in (first, second):
             return 'blocked by a bot wall'
-        if st == 0:
-            return 'unreachable (timeout, DNS or TLS)'
-        if st >= 500:
+        if first == 0 or second == 0:
+            return 'unreachable (timeout, DNS or a TLS reset)'
+        if max(first, second) >= 500:
             return 'server error'
-        return 'other %d' % st
-    by_class = collections.Counter(klass(st) for _u, st in down)
-    for name, n in by_class.most_common():
-        print('    %-32s %d' % (name, n))
-    gone = [u for u, st in down if st in (404, 410)]
-    if gone:
-        print('    gone (404/410), the list worth reading:')
-        for url in gone[:40]:
+        return 'other %d/%d' % (first, second)
+    for name, n in collections.Counter(klass(f, s2) for _u, f, s2 in down).most_common():
+        print('    %-44s %d' % (name, n))
+    for url, a1, a2 in recovered:
+        print('    recovered on the second look: %s -> %s  %s' % (a1, a2, url))
+    cand = [(u, f, s2) for u, f, s2 in down if f in (404, 410) and s2 in (404, 410)]
+    if cand:
+        print('    candidates, not verdicts. Check one in a browser before anyone edits a '
+              'citation: a checker with no JavaScript and no session can be wrong.')
+        for url, _f, _s in cand[:40]:
             print('      %s' % url)
 
     fatal = len(broken_pages) + len(missing) + len(soft)

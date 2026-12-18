@@ -50,11 +50,33 @@ def egyptian_names():
     return names
 
 
+# الجنسية بتتقرا من اسم المؤلف قبل العنوان، مش من النطاق: maspero.eg هي الهيئة
+# الوطنية للإعلام المصرية، وMaspero هو غاستون ماسبيرو الفرنساوي. نفس السلسلة، وفرق
+# واحد بس بينهم: واحد نطاق وواحد اسم.
+HOST = re.compile(
+    r'(?:https?://\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eg|com|org|net|edu|gov|info|de|fr|'
+    r'uk|it|es|nl|ch|at|pl|se|dk|be|ca|au|jp|cn|ru|tr|gr|il|sa|ae|ma|tn|jo|lb|iq|sy|sd|ly|us|io|'
+    r'int|eu)\b\S*)')
+
+
+def strip_hosts(text):
+    """النطاق مش مصدر: بيتشال قبل التصنيف، والباقي هو اللي بيتقرا."""
+    return HOST.sub(' ', text)
+
+
+def author_part(text):
+    """اللي قبل أول فاصل: المؤلف، والعنوان بعده."""
+    head = re.split(r'\s*(?:[،,—–:|«])\s*', text, 1)[0].strip()
+    return head if len(head) >= 3 else text
+
+
 def classify(text, eg):
-    if any(n in text for n in eg):
-        return 'EG'
-    if any(f in text for f in FOREIGN):
-        return 'F'
+    text = strip_hosts(text)
+    for chunk in (author_part(text), text):
+        if any(n in chunk for n in eg):
+            return 'EG'
+        if any(f in chunk for f in FOREIGN):
+            return 'F'
     return 'K'
 
 
@@ -112,6 +134,18 @@ def selftest():
         ok = False
     if not unknown:
         print('SELF-TEST FAIL: an unknown source was passed silently')
+        ok = False
+    # maspero.eg هي الهيئة الوطنية للإعلام المصرية، مش غاستون ماسبيرو الفرنساوي:
+    # البند اللي نطاقه فيه اسم أجنبي مش بيفتح باب «أجنبي» على اللي بعده.
+    domain = ('<ol class="rl"><li id="r1">الهيئة الوطنية للإعلام: كمال الملاخ — www.maspero.eg/x</li>'
+              '<li id="r2">نور الدين، ج1</li></ol>'
+              '<p><a href="#r1">[1]</a><a href="#r2">[2]</a></p>')
+    order, _, _, _ = inspect('domain', domain, ['نور الدين'])
+    if order:
+        print('SELF-TEST FAIL: a domain was read as a scholar: %r' % (order,))
+        ok = False
+    if classify('Gaston Maspero, Les mastabas', ['نور الدين']) != 'F':
+        print('SELF-TEST FAIL: Maspero the scholar is no longer foreign')
         ok = False
     print('selftest: %s' % ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1

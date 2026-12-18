@@ -105,10 +105,14 @@ def main(argv):
     print('page numbers: %d page(s) compared | %d section(s) differ | %d known | %d new%s'
           % (checked, len(bad), len(known), len(fresh),
              (' | %d stale' % len(stale)) if stale else ''))
-    for b in fresh[:25]:
+    cap = 25
+    if '--limit' in argv:
+        cap = int(argv[argv.index('--limit') + 1])
+    shown = fresh if cap == 0 else fresh[:cap]
+    for b in shown:
         print('  FAIL ' + b)
-    if len(fresh) > 25:
-        print('  ... and %d more' % (len(fresh) - 25))
+    if cap and len(fresh) > cap:
+        print('  ... and %d more' % (len(fresh) - cap))
     for k in stale[:10]:
         print('  STALE %s no longer differs, remove the line' % k)
     return 1 if (fresh or stale) else 0

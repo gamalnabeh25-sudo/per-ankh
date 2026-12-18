@@ -94,13 +94,24 @@ def render_into_temp(rk, slug):
 
 
 def known_lines(path):
+    """Slugs the renderer is known not to reproduce.
+
+    Two shapes live in this file: a bare slug, and a full line carrying its owner and
+    the day it must be fixed by («kings/<slug>/index.html | owner: .. | by: .. | why: ..»).
+    The second is the one to use — a known defect with nobody's name on it is a defect
+    nobody has taken — but the first still has to be read, so a line is reduced to its
+    slug whichever shape it is written in."""
     if not path or not os.path.exists(path):
         return set()
     out = set()
     for line in open(path, encoding='utf-8'):
         line = line.split('#')[0].strip()
-        if line:
-            out.add(line)
+        if not line:
+            continue
+        first = line.split('|')[0].strip().split()[0]
+        if first.startswith('kings/') and '/index.html' in first:
+            first = first.split('/')[1]
+        out.add(first)
     return out
 
 

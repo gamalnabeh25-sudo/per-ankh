@@ -18,6 +18,11 @@ else
   sh build/stage-contrast.sh || exit 1
 fi
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; }
+# check_page_vs_data compares the reference text and the link; this one compares the
+# page numbers themselves, which is a different claim: a number that moved sends the
+# reader to another page of the edition the sentence cites. 75 sections are on the
+# list, measured on this tree; the count must not grow.
+python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.txt --strict-baseline >/tmp/pagenumbers.out 2>&1 || { echo 'GATE FAIL: check_page_numbers'; grep -E '^  FAIL|^  STALE|page numbers:' /tmp/pagenumbers.out | head -4; exit 1; }
 # Two sections on one page saying the same thing. The gate prints pairs and removes
 # nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec
 # was «0 shared sentences on 0 pages, 7 pairs kept by decision», and this is where it

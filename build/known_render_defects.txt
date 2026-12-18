@@ -3,3 +3,5 @@
 # Remove a line only when check_render_matches_live.py prints ok for it.
 058-thtms-althany
 059-htshbswt
+kings/070-syty-alawl/index.html | owner: main | by: 2026-12-20 | why: data has section s6b, the page does not; a rebuild would add it
+kings/073-syty-althany/index.html | owner: main | by: 2026-12-20 | why: data has 12 sections the page does not; a rebuild would drop 5 of its 7 pictures

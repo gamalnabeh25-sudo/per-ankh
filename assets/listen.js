@@ -31,6 +31,13 @@
   });
   if (!keys.length) return;
 
+  // The player bar and the listen-through row are shown because there is audio, not
+  // because a page happens to carry a style that hides them. Eleven king pages carried
+  // that style by hand; ten of them have no audio at all, so hiding was right there and
+  // wrong on the one page that had files. This is the condition, and it travels with the
+  // audio: add a file to any of those pages and the bar appears by itself.
+  document.documentElement.setAttribute('data-audio', 'yes');
+
   var pageKey = 'pa.listen.' + location.pathname;
   var store = {
     get: function () { try { return JSON.parse(localStorage.getItem(pageKey) || '{}'); } catch (e) { return {}; } },

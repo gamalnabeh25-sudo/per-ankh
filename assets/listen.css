@@ -6,3 +6,7 @@
 .pa-listen-hint{color:#7e93a3;font-size:11px;margin-inline-start:auto}
 @media(max-width:640px){.pa-listen{padding:10px}.pa-listen button{font-size:12px;padding:8px 12px}.pa-listen-hint{display:none}}
 @media (hover:none){.pa-listen-hint{display:none}}
+
+/* No audio on the page, no player: the bar and the listen-through row stay hidden
+   until listen.js finds a button with a file and sets data-audio on <html>. */
+html:not([data-audio="yes"]) #pl,html:not([data-audio="yes"]) .pa-listen{display:none!important}

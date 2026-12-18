@@ -66,6 +66,11 @@ def counts(html):
         'img': len(re.findall(r'<img\b', html)),
         'sections': sorted(re.findall(r'<details[^>]*\bid="([^"]+)"', html)),
         'banners': len(re.findall(r'class="[^"]*\bbanner\b', html)),
+        # The quiz is not a <details> section: it is <section class="xblk" id="quiz">,
+        # written by build/quiz_build.py, which publish.sh never runs. Counted here so a
+        # rebuild that drops it cannot print ok. This counts the block, not its questions:
+        # 24 pages carry one, and a rebuild that empties it while keeping the tag passes.
+        'quiz': len(re.findall(r'id="quiz"', html)),
     }
 
 
@@ -157,6 +162,8 @@ def main(argv):
             bad.append('img %d live vs %d rendered' % (a['img'], b['img']))
         if a['banners'] != b['banners']:
             bad.append('banner %d live vs %d rendered' % (a['banners'], b['banners']))
+        if a['quiz'] != b['quiz']:
+            bad.append('quiz %d live vs %d rendered' % (a['quiz'], b['quiz']))
         lost = [s for s in a['sections'] if s not in b['sections']]
         added = [s for s in b['sections'] if s not in a['sections']]
         if lost:

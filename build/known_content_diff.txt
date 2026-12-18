@@ -995,3 +995,27 @@ beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18
 # references/index.html — 0078 — رابط «صفحة حجر باليرمو الرسمية» بقى أرشيف ١٧ أكتوبر ٢٠٢٦ مع تنبيه إنها ليست صفحة مخصّصة للحجر، ورابط griffith.ox.ac.uk/gri/3tut.html الميت بقى سجل القطعة 256a على tutankhamun.griffith.ox.ac.uk
 references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18
 references/index.html	الرسمية	1  | owner: main | by: 2026-12-18
+
+# kings/024-awsrkaf/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+kings/024-awsrkaf/index.html	ص203	4  | owner: main | by: 2026-12-18
+kings/024-awsrkaf/index.html	ص199	2  | owner: main | by: 2026-12-18
+kings/024-awsrkaf/index.html	ص201	1  | owner: main | by: 2026-12-18
+kings/024-awsrkaf/index.html	ص202	1  | owner: main | by: 2026-12-18
+# kings/043-mntwhtb-alraba/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+kings/043-mntwhtb-alraba/index.html	ص251	2  | owner: main | by: 2026-12-18
+kings/043-mntwhtb-alraba/index.html	ص253	1  | owner: main | by: 2026-12-18
+# kings/053-sqnn-ra-taw/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+kings/053-sqnn-ra-taw/index.html	ص299	3  | owner: main | by: 2026-12-18
+kings/053-sqnn-ra-taw/index.html	ص293	1  | owner: main | by: 2026-12-18
+kings/053-sqnn-ra-taw/index.html	ص295	1  | owner: main | by: 2026-12-18
+kings/053-sqnn-ra-taw/index.html	ص297	1  | owner: main | by: 2026-12-18
+kings/053-sqnn-ra-taw/index.html	ص298	1  | owner: main | by: 2026-12-18
+# kings/055-ahms-alawl/index.html — زر الاستماع اتعطّل مؤقتًا — المقطع مش مطابق لنص القسم (قياس 6.0-9.8 حرف/ث)، والصوت هيتسجل من جديد
+kings/055-ahms-alawl/index.html	ص303	2  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص304	2  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص299	1  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص305	1  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص307	1  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص308	1  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص309	1  | owner: main | by: 2026-12-18
+kings/055-ahms-alawl/index.html	ص316	1  | owner: main | by: 2026-12-18

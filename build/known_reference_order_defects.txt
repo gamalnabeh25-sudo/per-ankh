@@ -15,4 +15,3 @@
 [DEBT] beliefs/creation/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/creation/index.html | orphan r9 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/creation/index.html | orphan r19 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/mummification/index.html | orphan r4 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه

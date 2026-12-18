@@ -10,7 +10,13 @@ python3 build/check_narration.py --baseline build/known_narration_defects.txt --
 # Contrast at the desktop width, in batches of iframes so the whole site fits in about a
 # minute. The 390 width and the real-pixel reading run on the live site at night: a gate
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
-python3 build/check_contrast.py --all --widths=1440x900 --batch=24 --baseline build/known_contrast_defects.txt --strict-baseline >/tmp/contrast.out 2>&1 || { echo 'GATE FAIL: check_contrast'; grep -E '^FAIL|^STALE|contrast guard' /tmp/contrast.out | head -4; exit 1; }
+# Contrast is the slowest gate and lives in its own stage: build/stage-contrast.sh.
+# Set SKIP_CONTRAST=1 to run everything else, then run that stage separately.
+if [ "${SKIP_CONTRAST:-0}" = "1" ]; then
+  echo 'contrast: skipped here, run build/stage-contrast.sh'
+else
+  sh build/stage-contrast.sh || exit 1
+fi
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; }
 # Two sections on one page saying the same thing. The gate prints pairs and removes
 # nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec

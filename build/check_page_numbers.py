@@ -50,10 +50,32 @@ def data_sections(doc):
     return out
 
 
+def load_baseline(path):
+    """Keys «slug/section» that already differ, each with an owner and a date.
+
+    A section whose numbers disagree is not a typo: it sends a reader to a different
+    page of the edition the sentence cites. So the list is by name, not a ceiling, and
+    a line whose section no longer differs is reported as stale and fails the run.
+    """
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        key = line.split()[0]
+        out[key] = line
+    return out
+
+
 def main(argv):
     only = []
     if '--pages' in argv:
         only = argv[argv.index('--pages') + 1:]
+    baseline = {}
+    if '--baseline' in argv:
+        baseline = load_baseline(argv[argv.index('--baseline') + 1])
     bad = []
     checked = 0
     for name in sorted(os.listdir(DATA)):
@@ -76,12 +98,20 @@ def main(argv):
             if want != got:
                 bad.append('%s/%s: data %s | page %s | only page: %s | only data: %s'
                            % (slug, sid, dict(want), dict(got), dict(got - want), dict(want - got)))
-    print('page numbers: %d page(s) compared | %d section(s) differ' % (checked, len(bad)))
-    for b in bad[:25]:
+    keys = [b.split(':', 1)[0] for b in bad]
+    known = [b for b, k in zip(bad, keys) if k in baseline]
+    fresh = [b for b, k in zip(bad, keys) if k not in baseline]
+    stale = sorted(set(baseline) - set(keys))
+    print('page numbers: %d page(s) compared | %d section(s) differ | %d known | %d new%s'
+          % (checked, len(bad), len(known), len(fresh),
+             (' | %d stale' % len(stale)) if stale else ''))
+    for b in fresh[:25]:
         print('  FAIL ' + b)
-    if len(bad) > 25:
-        print('  ... and %d more' % (len(bad) - 25))
-    return 1 if bad else 0
+    if len(fresh) > 25:
+        print('  ... and %d more' % (len(fresh) - 25))
+    for k in stale[:10]:
+        print('  STALE %s no longer differs, remove the line' % k)
+    return 1 if (fresh or stale) else 0
 
 
 if __name__ == '__main__':

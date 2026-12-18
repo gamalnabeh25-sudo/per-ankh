@@ -9,7 +9,6 @@
 # التاريخ ميعاد، مش إذن. القايمة دي عيب قايم على الموقع لازم مايزيدش، مش رخصة ينزل.
 [DEBT] beliefs/afterlife/index.html | order r13 | owner: main | by: 2026-12-25 | note: مصدر مصري بعد أجنبي في القايمة
 [DEBT] beliefs/afterlife/index.html | orphan r13 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
-[DEBT] beliefs/amun/index.html | orphan r4 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/creation/index.html | orphan r3 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/creation/index.html | orphan r5 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه
 [DEBT] beliefs/creation/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: بند في القايمة محدش بيحيل عليه

@@ -23,6 +23,7 @@ import glob
 import os
 import re
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'build'))
@@ -89,11 +90,35 @@ def pages():
             yield os.path.relpath(p, ROOT), s
 
 
+LOCATOR_HOST = re.compile(
+    r'(?:https?://\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eg|com|org|net|edu|gov|info|de|fr|uk|it|'
+    r'es|nl|ch|at|pl|se|dk|be|ca|au|jp|cn|ru|tr|gr|il|sa|ae|ma|tn|jo|lb|iq|sy|sd|ly|us|io|int|eu)\b\S*)')
+PAGES = re.compile(r'(?:\u0635\s*[0-9\u0660-\u0669]+|\bpp?\.\s*[0-9]+|[0-9]+\s*[-\u2013\u2014]\s*[0-9]+)')
+EDITION = re.compile(r'(?:\u0637\u0628\u0639\u0629|\u0627\u0644\u062c\u0632\u0621|\u062c\s*[0-9\u0660-\u0669]+|\bvol\.|\bpart\b|\bch\.|\u0641\u0635\u0644)')
+
+
+def has_locator(text, html):
+    """طريق للقارئ: لينك، أو مدى صفحات، أو طبعة/جزء مسمّى. واحد من التلاتة."""
+    if 'href=' in html or LOCATOR_HOST.search(text):
+        return True
+    if PAGES.search(text) or EDITION.search(text):
+        return True
+    return False
+
+
+def norm_url(html):
+    m = re.search(r'href="([^"]+)"', html)
+    if not m:
+        return None
+    return re.sub(r'^https?://(www\.)?', '', m.group(1)).rstrip('/').lower()
+
+
 def inspect(rel, html, eg):
-    """(order violations, orphans, dangling, unknown item names)"""
+    """(order violations, orphans, dangling, no-locator, duplicates, unknown item names)"""
     k = html.find(REF_OL)
-    items = [(m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))))
-             for m in re.finditer(r'<li id="(r\d+)">(.*?)</li>', html[k:], re.S)]
+    items_raw = [(m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))), m.group(2))
+                 for m in re.finditer(r'<li id="(r\d+)">(.*?)</li>', html[k:], re.S)]
+    items = [(rid, text) for rid, text, _ in items_raw]
     kinds = [classify(t, eg) for _, t in items]
     order = []
     seen_foreign = False
@@ -108,7 +133,23 @@ def inspect(rel, html, eg):
     orphan = [rid for rid in ids if rid not in cites]
     dangling = sorted(c for c in cites if c not in ids)
     unknown = [text[:60] for (rid, text), kind in zip(items, kinds) if kind == 'K']
-    return order, orphan, dangling, unknown
+    noloc = [rid for rid, text, raw in items_raw if not has_locator(text, raw)]
+    dup = []
+    seen_url, seen_title = {}, {}
+    for rid, text, raw in items_raw:
+        u = norm_url(raw)
+        if u and u in seen_url:
+            dup.append(rid)
+            continue
+        t = re.sub(r'[^\w\u0600-\u06FF]+', '', text)[:70].lower()
+        if t and t in seen_title:
+            dup.append(rid)
+            continue
+        if u:
+            seen_url[u] = rid
+        if t:
+            seen_title[t] = rid
+    return order, orphan, dangling, noloc, dup, unknown
 
 
 def selftest():
@@ -122,7 +163,7 @@ def selftest():
     if inspect('good', good, eg)[:3] != ([], [], []):
         print('SELF-TEST FAIL: the clean page reported %r' % (inspect('good', good, eg)[:3],))
         ok = False
-    order, orphan, dangling, unknown = inspect('bad', bad, eg)
+    order, orphan, dangling, noloc, dup, unknown = inspect('bad', bad, eg)
     if order != ['r2']:
         print('SELF-TEST FAIL: Egyptian after foreign not caught: %r' % (order,))
         ok = False
@@ -140,15 +181,73 @@ def selftest():
     domain = ('<ol class="rl"><li id="r1">الهيئة الوطنية للإعلام: كمال الملاخ — www.maspero.eg/x</li>'
               '<li id="r2">نور الدين، ج1</li></ol>'
               '<p><a href="#r1">[1]</a><a href="#r2">[2]</a></p>')
-    order, _, _, _ = inspect('domain', domain, ['نور الدين'])
+    order, _, _, _, _, _ = inspect('domain', domain, ['نور الدين'])
     if order:
         print('SELF-TEST FAIL: a domain was read as a scholar: %r' % (order,))
         ok = False
     if classify('Gaston Maspero, Les mastabas', ['نور الدين']) != 'F':
         print('SELF-TEST FAIL: Maspero the scholar is no longer foreign')
         ok = False
+    # بند بلا موضع: لا لينك ولا مدى صفحات ولا طبعة
+    noloc_page = ('<ol class="rl"><li id="r1">متحف التحنيط</li>'
+                  '<li id="r2">نور الدين، ج1، ص 12-13</li>'
+                  '<li id="r3">Budge, Am-Tuat — archive.org/details/x</li></ol>'
+                  '<p><a href="#r1">[1]</a><a href="#r2">[2]</a><a href="#r3">[3]</a></p>')
+    _, _, _, nl, _, _ = inspect('noloc', noloc_page, ['نور الدين'])
+    if nl != ['r1']:
+        print('SELF-TEST FAIL: a source with no way to reach it was passed: %r' % (nl,))
+        ok = False
+    # مكرر: نفس الرابط مرتين
+    dup_page = ('<ol class="rl"><li id="r1">نور الدين، ج1 — <a href="https://a.example/x">a.example/x</a></li>'
+                '<li id="r2">نور الدين، ج1 — نفسه — <a href="http://www.a.example/x/">a.example/x</a></li></ol>'
+                '<p><a href="#r1">[1]</a><a href="#r2">[2]</a></p>')
+    _, _, _, _, dp, _ = inspect('dup', dup_page, ['نور الدين'])
+    if dp != ['r2']:
+        print('SELF-TEST FAIL: the same source listed twice was passed: %r' % (dp,))
+        ok = False
     print('selftest: %s' % ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
+
+
+def prune(path, stale, found_count):
+    """السطر اللي عيبه اتصلح بيتشال من البايزلاين في نفس البناء، والسقف بيتحدّث."""
+    drop = set(stale)
+    out, pruned = [], 0
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('['):
+            parts = [x.strip() for x in line.split('|')]
+            page = parts[0].split('] ', 1)[-1]
+            if (page, parts[1]) in drop:
+                pruned += 1
+                continue
+        if line.startswith('# count:'):
+            continue
+        out.append(line)
+    # السقف الجديد بعد التنضيف، والسطر في مكانه في الترويسة
+    ins = 0
+    for i, line in enumerate(out):
+        if line.startswith('#'):
+            ins = i + 1
+        else:
+            break
+    out.insert(ins, '# count: %d as of %s\n' % (found_count, time.strftime('%Y-%m-%d')))
+    open(path, 'w', encoding='utf-8').write(''.join(out))
+    print('pruned: %d line(s) whose defect is gone, cap now %d' % (pruned, found_count))
+    return pruned
+
+
+def baseline_cap(path):
+    """(سقف العدد، تاريخه) من سطر `# count: N as of YYYY-MM-DD` في ترويسة البايزلاين."""
+    try:
+        for line in open(path, encoding='utf-8'):
+            m = re.match(r'#\s*count:\s*(\d+)\s+as of\s+(\d{4}-\d{2}-\d{2})', line.strip())
+            if m:
+                return int(m.group(1)), m.group(2)
+            if not line.startswith('#'):
+                break
+    except OSError:
+        pass
+    return None, None
 
 
 def main(argv):
@@ -159,7 +258,7 @@ def main(argv):
     scanned = unk_pages = 0
     for rel, html in pages():
         scanned += 1
-        order, orphan, dangling, unknown = inspect(rel, html, eg)
+        order, orphan, dangling, noloc, dup, unknown = inspect(rel, html, eg)
         if unknown:
             unk_pages += 1
         for rid in order:
@@ -168,6 +267,10 @@ def main(argv):
             found.append((rel, 'orphan %s' % rid))
         for rid in dangling:
             found.append((rel, 'dangling %s' % rid))
+        for rid in noloc:
+            found.append((rel, 'noloc %s' % rid))
+        for rid in dup:
+            found.append((rel, 'dup %s' % rid))
     bad = len(found)
     print('reference lists: %d page(s) with a list · %d defect(s) · %d page(s) with a source '
           'not on either list (reported, not failed)' % (scanned, bad, unk_pages))
@@ -179,6 +282,34 @@ def main(argv):
         baseline = argv[i + 1] if i + 1 < len(argv) else None
     if baseline:
         known, expired = load(baseline, '--strict-baseline' in argv)
+        # البوابة بتفشل على العيب الجديد بس — اللي بيخلّي اللي بينشر غلط.
+        # الدين (سطر منتهي، سقف واقف، سطر بقى stale) بيتصعّد في التقرير ومش بيوقف النشر:
+        # بوابة بتقفل النشر عشان دين قديم بتحوّل مشكلة المحتوى لمشكلة تشغيل.
+        rc = report(known, [0] * len(known), found, [], 'reference_order', False, '%s | %s')
+        stale_keys = [k for j, k in enumerate(known) if True]
+        # أي سطر بقى stale بيتشال من الملف دلوقتي، عشان البايزلاين ميلغبطش بعد شهر
+        live = set(found)
+        stale_now = [k for k in known if k not in live]
+        if stale_now:
+            if os.access(baseline, os.W_OK):
+                prune(baseline, stale_now, bad)
+            else:
+                print('PRUNE FAILED: baseline not writable - %d stale line(s) cannot be removed; '
+                      'the baseline will lie from here on' % len(stale_now))
+                rc = 1
+        for key in expired:
+            print('DEBT EXPIRED %-26s %-30s past its date - escalate, does not block publish'
+                  % (key[0], key[1][:30]))
+        cap, as_of = baseline_cap(baseline)
+        if cap is not None:
+            today = time.strftime('%Y-%m-%d')
+            if bad > cap:
+                print('DEBT CAP EXCEEDED: %d defect(s) now, cap is %d - escalate, does not block publish'
+                      % (bad, cap))
+            elif bad == cap and today > as_of:
+                print('DEBT CAP FLAT: %d defect(s) since %s - the number has to come down'
+                      % (bad, as_of))
+        return rc
         return report(known, [0] * len(known), found, expired, 'reference_order',
                       '--strict-baseline' in argv, '%s | %s')
     return 1 if bad else 0

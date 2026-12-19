@@ -14,6 +14,3 @@
 # A line past its by date fails the gate on every run. Renewal is allowed but it is
 # written on the line itself:  renewed: YYYY-MM-DD <written reason>
 # No renewal without a written reason, and no line may pass its date in silence.
-index.html  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-kings/001-narmr/index.html  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20
-references/index.html  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-20

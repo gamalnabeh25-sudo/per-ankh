@@ -76,6 +76,11 @@ python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
 python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --strict-baseline >/tmp/brackets.out 2>&1 || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
+# The inline-spacing rule landed in 7097f186 (80 glued chips on 5 pages, now 0) and the gate that
+# proves it was written and never wired here: a rule with nothing behind it lasts until the next
+# edit. It counts a badge or a reference mark with no separator in the DOM, which is the shape a
+# screen reader and a copy-paste both read as one word.
+python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 || { echo 'GATE FAIL: check_inline_spacing'; grep -E '^FAIL|glued' /tmp/inlinespacing.out | head -3; exit 1; }
 python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }

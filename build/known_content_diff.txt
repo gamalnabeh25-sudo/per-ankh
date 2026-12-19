@@ -816,7 +816,7 @@ beliefs/maat-judgement/index.html | tokens: 1 | owner: main | by: 2026-12-18 | w
 # beliefs/amduat/index.html — مراجع الصفحة اتعاد ترتيبها وترقيمها مصري أولًا، وسطر بودج بقى مسنود بأرقام صفحاته (16-278)
 beliefs/amduat/index.html	اثنتا	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	فيها	2  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
-beliefs/amduat/index.html	الكتاب	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	الكتاب	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 اتشال كمان في (14) مع القسم ٢ المشال (ادعاء بلا مصدر في نور الدين ج١) — السبب الأول: زرار الصوت، 165 توكن على 43e47c3f
 beliefs/amduat/index.html	المذكورة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	المرقّمة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	المصادر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
@@ -828,7 +828,7 @@ beliefs/amduat/index.html	صفحات	1  | owner: main | by: 2026-12-18 | renewed
 beliefs/amduat/index.html	صفحة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	صفحتها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	مذكور	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
-beliefs/amduat/index.html	هذا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/amduat/index.html	هذا	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 اتشال كمان في (14) مع القسم ٢ المشال (ادعاء بلا مصدر في نور الدين ج١) — السبب الأول: زرار الصوت، 165 توكن على 43e47c3f
 beliefs/amduat/index.html	وأبرزها	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	والصور	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/amduat/index.html	ولكل	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
@@ -945,7 +945,7 @@ beliefs/temple/index.html	ucl.ac.uk/museums-static/digitalegypt/religion/dailycu
 beliefs/temple/index.html	الرقمية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/temple/index.html	المراسم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/temple/index.html	اليومية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
-beliefs/temple/index.html	جامعة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
+beliefs/temple/index.html	جامعة	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 اتشال كمان في (13) مع البند المكرر r7=r4 (جامعة كاليفورنيا سانتا كروز) — السبب الأول: زرار الصوت، 165 توكن على 43e47c3f
 beliefs/temple/index.html	كوليدج	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/temple/index.html	لندن	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
 beliefs/temple/index.html	مصر	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 زرار الصوت اتعطّل (disabled و«التعليق الصوتي قريبًا») في الأقسام اللي مالهاش ملف، وsrc-note اتوحّد مع الـ11 صفحة التانية، والمراجع اترتبت مصري أولًا — 165 توكن مقيسة على 43e47c3f
@@ -984,9 +984,119 @@ beliefs/hour-09/index.html	هي	1  | owner: main | by: 2026-12-18 | renewed: 202
 references/index.html	griffith.ox.ac.uk/gri/3tut.htmlتُستخدم	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 رابط أرشيف 17 أكتوبر وسجل القطعة 256a بدل الرابط الميت — 2 توكن مقيسة على 43e47c3f
 references/index.html	الرسمية	1  | owner: main | by: 2026-12-18 | renewed: 2026-12-26 رابط أرشيف 17 أكتوبر وسجل القطعة 256a بدل الرابط الميت — 2 توكن مقيسة على 43e47c3f
 
-
-# --- 2026-12-19, the five rules patch: what replaced what, page by page ---
-beliefs/amduat/index.html | tokens: 110 | owner: main | by: 2026-12-26 | why: استبدال مش حذف — الفقرة القديمة كانت بتسمّي أمنحتب الثالث وتوت عنخ آمون وتقول إن النصوص سُجلت في مقابر الأسرة 19 من سيتي الأول وفي الأسرة 21 على مقابر الأفراد والتوابيت والبردي؛ الجديدة بتسمّي اللي اللوحات بتسمّيه بالعين: تحتمس الثالث وأمنحتب الثاني وسيتي الأول وآي. اسم غلط (أمنحتب الثالث مكان الثاني) اتصحح، وادعاءان بلا مصدر في الكتاب المُحال عليه اتشالوا.
-beliefs/temple/index.html | tokens: 15 | owner: main | by: 2026-12-26 | why: بنود مراجع اتعادت دمجها في بند واحد: كرنك الرقمي/الطقس اليومي ومارتن و«كلاهما» وأبو وبن وآلن والموقع وucl museum/house of life وسمارت هستوري — نفس المصادر بنص واحد بدل ثمانية.
-beliefs/geb/index.html | tokens: 6 | owner: main | by: 2026-12-26 | why: بند مكرر اندمج: «سليم حسن، ج1، ص181 — نفسه — downloads.hindawi.org/books/28570502.pdf» كان بيكرر بند قبله بنفس المصدر.
-beliefs/scholars/index.html | tokens: 5 | owner: main | by: 2026-12-26 | why: بنود مراجع اتعادت دمجها: كوربينيان رينج/مشروع هرموبوليس والمجلة والمتحف وموسوعة وبريتانيكا — نفس المصادر في بنود أقل.
+beliefs/amduat/index.html	في	6  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	عهد	3  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	مثال	3  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	أقدم	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	الأسرة	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	الأول	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	الثالث	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	رمسيس	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	ظهر	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	على	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	معروف	2  | owner: main | by: 2026-12-25 | reason: قسم «متى ظهر؟» بقى بلا جملة مسندة فاتشال بعنوانه (14)
+beliefs/amduat/index.html	مقابر	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	مقبرة	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	وجزئيًا	2  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	2متى	1  | owner: main | by: 2026-12-25 | reason: عنوان القسم ٢ «متى ظهر؟» — القسم اتشال كله: كل جملة فيه ادعاء بلا مصدر في نور الدين ج١ (14)
+beliefs/amduat/index.html	3أين	1  | owner: main | by: 2026-12-25 | reason: ترقيم الأقسام بعد شيل القسم ٢: «3أين» بقى «2أين»، الرقم بس والنص نفسه موجود (14)
+beliefs/amduat/index.html	4الساعات	1  | owner: main | by: 2026-12-25 | reason: ترقيم الأقسام بعد شيل القسم ٢: «4الساعات» بقى «3الساعات»، الرقم بس (14)
+beliefs/amduat/index.html	5المراجع	1  | owner: main | by: 2026-12-25 | reason: ترقيم الأقسام بعد شيل القسم ٢: «5المراجع» بقى «4المراجع»، الرقم بس (14)
+beliefs/amduat/index.html	آمون	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	أرجع	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	أصوله	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	أمنحتب	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	أن	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	أول	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	إجماع	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	إلى	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	ابتداءً	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	الأفراد	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	الأولى	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	الباحثون	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	البعض	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	التاسع	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	التاسعة	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	التعليق	1  | owner: main | by: 2026-12-25 | reason: سطر «التعليق الصوتي قريبًا» بتاع القسم ٢، اتشال مع القسم (14)
+beliefs/amduat/index.html	التوابيت	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	الحادية	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	الدفن	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	الدولة	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	الرأيان	1  | owner: main | by: 2026-12-25 | reason: العنوان الفرعي «الرأيان في تاريخه» في القسم ٢ المشال (14)
+beliefs/amduat/index.html	الرأيين	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	الصوتي	1  | owner: main | by: 2026-12-25 | reason: سطر «التعليق الصوتي قريبًا» بتاع القسم ٢، اتشال مع القسم (14)
+beliefs/amduat/index.html	المسجل	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	الملك	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	الملوك	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	الوسطى	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	تاريخه	1  | owner: main | by: 2026-12-25 | reason: العنوان الفرعي «الرأيان في تاريخه» في القسم ٢ المشال (14)
+beliefs/amduat/index.html	تحتمس	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	تذكر	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	توت	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	ثم	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	جدران	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	حتى	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	حجرة	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	سيتي	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	سُجلت	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	ص516-517	1  | owner: main | by: 2026-12-25 | reason: إحالة «نور الدين ج١ ص516-517» كانت على جمل القسم ٢، اتشالت معاها (14)
+beliefs/amduat/index.html	صار	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	عشرة	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	عصر	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	عنخ	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	فالتاريخ	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	فقط	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	قريبًا	1  | owner: main | by: 2026-12-25 | reason: سطر «التعليق الصوتي قريبًا» بتاع القسم ٢، اتشال مع القسم (14)
+beliefs/amduat/index.html	كاملًا	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	كما	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	لنفسه	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	لهذا	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	ليس	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	محل	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	مقبرتي	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	ملك	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	ملوك	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	من	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	منذ	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	نصوصه	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	هما	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	هو	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	وأقدم	1  | owner: main | by: 2026-12-25 | reason: قسم «متى ظهر؟» بقى بلا جملة مسندة فاتشال بعنوانه (14)
+beliefs/amduat/index.html	وأمنحتب	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أمنحتب الثالث وتوت عنخ آمون ورمسيس التاسع والثالث
+beliefs/amduat/index.html	وإن	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	وابتداءً	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	وادي	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	والبردي	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	والصفحة	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	والعشرين	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	وكذلك	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/amduat/index.html	وهو	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	يعتقد	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر في نور الدين ج1 (14): تاريخ الظهور في عهد أمنحتب الأول/الدولة الوسطى
+beliefs/amduat/index.html	ينقر	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): أقدم مثال في مقبرة تحتمس الأول
+beliefs/amduat/index.html	يُسجل	1  | owner: main | by: 2026-12-25 | reason: ادعاء بلا مصدر (14): الأسرة ٢١ ومقابر الأفراد والتوابيت والبردي
+beliefs/temple/index.html	digitalkarnak.ucsc.edu/daily-ritual	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	smarthistory.org/temple-of-amun-re-and-the-hypostyle-hall-karnak	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	آمون	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	الرقمي	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	الطقس	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	الكرنك	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	اليومي	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	رع	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	سانتا	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	سمارت	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	كاليفورنيا	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	كرنك	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	كروز	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r4) اتشال (13)
+beliefs/temple/index.html	معبد	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/temple/index.html	هستوري	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r6) اتشال (13)
+beliefs/geb/index.html	downloads.hindawi.org/books/28570502.pdf	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/geb/index.html	ج1	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/geb/index.html	حسن	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/geb/index.html	سليم	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/geb/index.html	ص181	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/geb/index.html	نفسه	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس PDF هنداوي) اتشال والصفحتين اتجمعوا في «ص150 و181» (13)
+beliefs/scholars/index.html	hermopolis.gwi.uni-muenchen.de/the-ogdoad-of-hermopolis	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r5) اتشال (13)
+beliefs/scholars/index.html	رينج	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r5) اتشال (13)
+beliefs/scholars/index.html	كوربينيان	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r5) اتشال (13)
+beliefs/scholars/index.html	مشروع	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r5) اتشال (13)
+beliefs/scholars/index.html	هرموبوليس	1  | owner: main | by: 2026-12-25 | reason: بند مكرر (نفس رابط r5) اتشال (13)

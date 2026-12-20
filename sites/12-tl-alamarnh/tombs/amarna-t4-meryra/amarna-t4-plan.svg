@@ -1,0 +1,45 @@
+<svg id="a4t4plan" viewBox="0 0 620 560" role="img" aria-label="مخطط مقبرة ميري رع في تل العمارنة، متتبَّع من لوحة I عند ديفيز"><style>#a4t4plan .keyc{fill:#c8a45c;stroke:#0e1116;stroke-width:1.2}</style>
+  <g fill="#12161c" stroke="#3a424c" stroke-width="2">
+    <polygon points="262,48 300,44 356,50 352,108 300,104 258,100"/>
+    <rect x="295" y="104" width="30" height="52"/>
+    <rect x="200" y="156" width="240" height="100"/>
+    <rect x="150" y="156" width="50" height="33"/>
+    <rect x="150" y="189" width="50" height="33"/>
+    <rect x="150" y="222" width="50" height="34"/>
+    <rect x="140" y="256" width="340" height="196"/>
+    <rect x="285" y="452" width="50" height="58"/>
+    <rect x="240" y="462" width="45" height="42"/>
+    <rect x="335" y="462" width="45" height="42"/>
+  </g>
+  <g fill="#c8a45c" stroke="#0e1116" stroke-width="1.5">
+    <rect x="248" y="172" width="36" height="36"/>
+    <rect x="386" y="170" width="38" height="38"/>
+    <rect x="386" y="214" width="38" height="38"/>
+    <rect x="216" y="286" width="18" height="18"/>
+    <rect x="216" y="342" width="18" height="18"/>
+    <rect x="216" y="398" width="18" height="18"/>
+    <circle cx="400" cy="312" r="17"/>
+    <circle cx="400" cy="390" r="17"/>
+    <circle cx="308" cy="346" r="12"/>
+  </g>
+  <g stroke="#a99f8c" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <line x1="120" y1="510" x2="285" y2="510"/>
+    <line x1="335" y1="510" x2="500" y2="510"/>
+    <line x1="200" y1="156" x2="200" y2="256"/>
+    <line x1="440" y1="156" x2="440" y2="256"/>
+  </g>
+  <g stroke="#7d7a70" stroke-width="1.4" fill="none">
+    <line x1="98" y1="480" x2="62" y2="436"/>
+    <polyline points="62,436 66,452 78,446"/>
+  </g>
+  <text x="58" y="500" text-anchor="end" fill="#7d7a70" font-size="20.4">شمال مغناطيسي — سهم اللوحة</text>
+  <g font-size="13" fill="#0e1116" text-anchor="middle" font-family="inherit">
+    <circle class="keyc" cx="310" cy="520" r="12" fill="#c8a45c"/><text font-size="20.4" x="310" y="525" style="fill:#0e1116">١</text>
+    <circle class="keyc" cx="310" cy="470" r="12" fill="#c8a45c"/><text font-size="20.4" x="310" y="475" style="fill:#0e1116">٦</text>
+    <circle class="keyc" cx="310" cy="352" r="12" fill="#c8a45c"/><text font-size="20.4" x="310" y="357" style="fill:#0e1116">٢</text>
+    <circle class="keyc" cx="310" cy="206" r="12" fill="#c8a45c"/><text font-size="20.4" x="310" y="211" style="fill:#0e1116">٣</text>
+    <circle class="keyc" cx="175" cy="206" r="12" fill="#c8a45c"/><text font-size="20.4" x="175" y="211" style="fill:#0e1116">٥</text>
+    <circle class="keyc" cx="310" cy="76" r="12" fill="#c8a45c"/><text font-size="20.4" x="310" y="81" style="fill:#0e1116">٤</text>
+  </g>
+  
+</svg>

@@ -61,3 +61,4 @@
 # re-recorded from the current text and both clips are removed with this reason. They are listed in
 # known_orphan_clips.txt, which is the file that can name an mp3; a line here would read as a stale
 # data entry and fail the gate.
+[DEBT] 015-skhm-kht.json | owner: main | by: 2026-12-27

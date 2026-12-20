@@ -55,6 +55,12 @@ python3 build/check_sentence_complete.py --baseline build/known_sentence_defects
 python3 build/check_nothing_regenerated.py --stamp "$STAMP" >/tmp/noregen.out 2>&1 || { echo 'GATE FAIL: nothing_regenerated'; tail -3 /tmp/noregen.out; exit 1; }
 python3 build/check_section_keys.py --baseline build/known_section_key_defects.txt --strict-baseline >/tmp/seckeys.out 2>&1 || { echo 'GATE FAIL: check_section_keys'; grep -E '^FAIL|^STALE|guard' /tmp/seckeys.out | head -4; exit 1; }
 python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
+# Agreement between a subject and its verb, which reading for meaning does not catch:
+# «المثالين أظهروا» and «الأسدين كانوا» both read fine and both are wrong. Found by hand
+# on 20 Dec (2 real defects in 185 pages, 81 raw hits); the 79 correct lines — sound
+# masculine plurals like الباحثين, names like مانيتون — are written down with reasons in
+# build/grammar_exceptions.txt and build/grammar_known_hits.txt, so a hit here is new.
+python3 build/check_grammar_agreement.py >/tmp/grammar.out 2>&1 || { echo 'GATE FAIL: check_grammar_agreement'; grep -E '^AGREEMENT|^STALE' /tmp/grammar.out | head -6; exit 1; }
 # A count typed by hand drifts from the array it describes, and the drift hides whenever the
 # totals agree: 07-virtual-museum.json had 41 records twice, split two different ways. The
 # summary prints counters, conflicts and unchecked separately, because a counter with nothing
@@ -87,6 +93,15 @@ python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL:
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
 # قايمة المراجع بتوعد بترتيبها وبإن كل بند ليها إحالة. الاتنين بيتفحصوا هنا.
 python3 build/check_reference_order.py --baseline build/known_reference_order_defects.txt --strict-baseline >/tmp/reforder.out 2>&1 || { echo 'GATE FAIL: check_reference_order'; grep -E '^FAIL|^STALE|guard' /tmp/reforder.out | head -4; exit 1; }
+# A parenthesis that opens inside a Latin run and closes outside it is a text
+# defect, not a rendering opinion: on an RTL line the pair reorders and the reader
+# cannot tell where the citation ends. 28 entries carried it until c7b1ff27.
+python3 build/check_ref_paren.py >/tmp/refparen.out 2>&1 || { echo 'GATE FAIL: check_ref_paren'; grep -E '^FAIL|guard' /tmp/refparen.out | head -4; exit 1; }
+# The separator between a citation and its link: warned, not enforced, until the
+# shape has held still for a week. Flip to --blocking once it reads 0 on a clean
+# tree a few times in a row.
+python3 build/check_ref_separator.py >/tmp/refsep.out 2>&1 || true
+grep -E 'guard' /tmp/refsep.out | tail -1
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }

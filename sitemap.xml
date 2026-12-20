@@ -3,9 +3,8 @@
   <url><loc>https://per-ankh-egypt.vercel.app/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/3d/djoser-interior/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/academy/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/civilization-lab/</loc></url>
-  <url><loc>https://per-ankh-egypt.vercel.app/atlas/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/architecture/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/atlas/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/afterlife/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/amduat/</loc></url>
@@ -50,6 +49,7 @@
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/temple/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/texts/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/thoth/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/civilization-lab/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/community/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/community/article/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/community/articles/</loc></url>
@@ -291,6 +291,9 @@
   <url><loc>https://per-ankh-egypt.vercel.app/sites/10-aldyr-albhry/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/11-wady-almlwk/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/12-tl-alamarnh/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/12-tl-alamarnh/tombs/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/12-tl-alamarnh/tombs/amarna-t1-huya/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/sites/12-tl-alamarnh/tombs/amarna-t4-meryra/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/13-abw-smbl/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/14-mdynh-habw/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/sites/15-tanys/</loc></url>

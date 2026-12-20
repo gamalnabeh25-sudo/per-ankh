@@ -105,6 +105,7 @@ details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:n
    URL in «المصادر» with no break opportunity. The wider version of this rule (li/p/span
    too) grew the section by 463px, so it is scoped to the links. */
 #refs a{overflow-wrap:anywhere!important}
+#refs li,#refs a{overflow-wrap:anywhere}
 
 /* King section headers: the banner is the control.
    The markup puts <picture> inside the summary together with a number chip, the title

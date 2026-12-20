@@ -131,7 +131,11 @@
     acc.appendChild(car);
   }
 
-  window.PAAuth = { paint: paint, getUser: function () { return user; } };
+  window.PAAuth = {
+    paint: paint,
+    setUser: function (u) { user = u || null; paint(); },
+    getUser: function () { return user; }
+  };
 
   if (acc) {
     acc.addEventListener('click', function (e) {
@@ -162,10 +166,16 @@
   window.PASB_READY.then(function (client) {
     if (!client) return;
     sb = client;
-    sb.auth.getSession().then(function (r) {
-      var u = (r.data && r.data.session && r.data.session.user) || null;
-      if (u !== user) { user = u; paint(); }
-    });
+    function readSession(attempt) {
+      sb.auth.getSession().then(function (r) {
+        var u = (r.data && r.data.session && r.data.session.user) || null;
+        if (u) { if (u !== user) { user = u; paint(); } return; }
+        /* الجلسة قد تُستعاد بعد لحظة من تحميل الصفحة: محاولة تانية قبل ما نقول «حسابي» */
+        if (attempt < 2) setTimeout(function () { readSession(attempt + 1); }, 1200);
+        else if (user) { user = null; paint(); }
+      });
+    }
+    readSession(0);
     sb.auth.onAuthStateChange(function (_e, session) {
       var u = (session && session.user) || null;
       if (u !== user) { user = u; paint(); }

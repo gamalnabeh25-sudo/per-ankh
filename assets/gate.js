@@ -164,7 +164,7 @@
     refresh: resolve
   };
 
-  function boot() { lockSections(!storedSession()); resolve(); }
+  function boot() { lockSections(true); resolve(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   document.addEventListener('perankh:auth', function () { resolve(); });

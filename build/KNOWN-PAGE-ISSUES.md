@@ -377,3 +377,11 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 - **What a fix would touch:** the section's `<summary>` in `sites/01-hdbh-algyzh/index.html`, a new
   `banners/<section>.webp` set (400/640/720/1000), the crop entry in
   `data/sites/photos-01-hdbh-algyzh.json`, and the licence/author line in the references section.
+## One bibliography entry on beliefs/creation is declared exempt from the citation marker rule
+
+- **Where:** `beliefs/creation/index.html`, reference item `r3` (عبد العزيز صالح، «فلسفات نشأة الوجود في مصر القديمة»، مجلة كلية الآداب، جامعة القاهرة، فبراير 1959).
+- **What:** the item supports the page but no sentence in the page names that article, so no marker points at it and the reference gate counted it as an orphan. Searched the page for the title and for «فلسفات»: no hit.
+- **Decision (owner, 2026-12-20):** keep the entry. An entry that supports the page without an inline marker is normal bibliography practice, and removing it would renumber sixteen following items and every marker that points at them for one line.
+- **How the exemption is recorded:** in `build/check_reference_order.py`, the named set `BIBLIOGRAPHY_ONLY` carries the exact page and id with the reason above. The gate skips that pair for the orphan and no-locator rules and nothing else. An exemption written as a named line can be reviewed; a silent one cannot.
+- **How it left the baseline:** the baseline line for `orphan r3` disappeared because of this decision, not because the defect was fixed. Recorded here in those words so the next reader does not count it as repair.
+- **What would remove the need:** a sentence on the page that cites the article, which would give the entry a marker and let the exemption be deleted.

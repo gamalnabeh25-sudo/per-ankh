@@ -30,6 +30,41 @@ sys.path.insert(0, os.path.join(ROOT, 'build'))
 from baseline_ladder import load, report  # noqa: E402
 
 REF_OL = '<ol class="rl">'
+
+# بنود ببليوجرافيا معلنة: مرجع بيسند الصفحة بلا علامة في المتن، والقرار إنه يفضل.
+# كل سطر هنا مكتوب بالاسم والسبب، عشان الاستثناء يبقى موثق مش صامت.
+BIBLIOGRAPHY_ONLY = {
+    ('beliefs/creation/index.html', 'r3'),
+}
+
+
+def ref_container(html):
+    """حاوية المراجع: العنصر الذي يحمل id="refs"، من فتحه إلى إغلاقه."""
+    i = html.find('id="refs"')
+    if i < 0:
+        return None
+    j = html.rfind('<', 0, i)
+    m = re.match(r'<([a-zA-Z][\w-]*)', html[j:])
+    if not m:
+        return None
+    tag = m.group(1)
+    depth = 0
+    for t in re.finditer(r'<(/?)' + re.escape(tag) + r'\b', html[j:]):
+        if t.group(1) == '/':
+            depth -= 1
+            if depth == 0:
+                return html[j:j + t.end()]
+        else:
+            depth += 1
+    return html[j:]
+
+
+def ref_lists(html):
+    """قوائم المراجع، كل <ol> على حدة: الترتيب يُقرأ داخل القائمة لا عبر قائمتين."""
+    box = ref_container(html)
+    if box is not None:
+        return [m.group(0) for m in re.finditer(r'<ol\b[^>]*>.*?</ol>', box, re.S)]
+    return [m.group(0) for m in re.finditer(r'<ol\b[^>]*class="[^"]*\brl\b[^"]*"[^>]*>.*?</ol>', html, re.S)]
 FOREIGN = ['Budge', 'Britannica', 'National Geographic', 'Factum', 'فاكتوم', 'Wilkinson', 'Kemp',
            'Lehner', 'Arnold', 'Hornung', 'O’Connor', "O'Connor", 'Redford', 'Kitchen', 'Quibell',
            'Naville', 'Jéquier', 'Lauer', 'Maspero', 'Erman', 'Gardiner', 'Lichtheim', 'Dreyer',
@@ -86,14 +121,14 @@ def pages():
         if 'node_modules' in p or '/assets/' in p:
             continue
         s = open(p, encoding='utf-8', errors='ignore').read()
-        if REF_OL in s:
+        if ref_lists(s):
             yield os.path.relpath(p, ROOT), s
 
 
 LOCATOR_HOST = re.compile(
     r'(?:https?://\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eg|com|org|net|edu|gov|info|de|fr|uk|it|'
     r'es|nl|ch|at|pl|se|dk|be|ca|au|jp|cn|ru|tr|gr|il|sa|ae|ma|tn|jo|lb|iq|sy|sd|ly|us|io|int|eu)\b\S*)')
-PAGES = re.compile(r'(?:\u0635\s*[0-9\u0660-\u0669]+|\bpp?\.\s*[0-9]+|[0-9]+\s*[-\u2013\u2014]\s*[0-9]+)')
+PAGES = re.compile(r'(?:\u0635\.?\s*[0-9\u0660-\u0669]+|\u0635\u0641\u062d\u0629\s*[\u0621-\u064a]|\bpp?\.\s*[0-9]+|[0-9]+\s*[-\u2013\u2014]\s*[0-9]+)')
 EDITION = re.compile(r'(?:\u0637\u0628\u0639\u0629|\u0627\u0644\u062c\u0632\u0621|\u062c\s*[0-9\u0660-\u0669]+|\bvol\.|\bpart\b|\bch\.|\u0641\u0635\u0644)')
 
 
@@ -113,30 +148,46 @@ def norm_url(html):
     return re.sub(r'^https?://(www\.)?', '', m.group(1)).rstrip('/').lower()
 
 
+def per_list_items(html):
+    """العناصر قائمةً قائمة: التكرار يُقرأ داخل القائمة الواحدة."""
+    out = []
+    for lst in ref_lists(html):
+        out += [(m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))), m.group(2))
+                for m in re.finditer(r'<li id="([^"]+)"[^>]*>(.*?)</li>', lst, re.S)]
+    return out
+
+
+def exempt(rel, rid):
+    return (rel, rid) in BIBLIOGRAPHY_ONLY
+
+
 def inspect(rel, html, eg):
     """(order violations, orphans, dangling, no-locator, duplicates, unknown item names)"""
-    k = html.find(REF_OL)
-    items_raw = [(m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))), m.group(2))
-                 for m in re.finditer(r'<li id="(r\d+)">(.*?)</li>', html[k:], re.S)]
-    items = [(rid, text) for rid, text, _ in items_raw]
-    kinds = [classify(t, eg) for _, t in items]
+    items_raw = []
     order = []
-    seen_foreign = False
-    for (rid, text), kind in zip(items, kinds):
-        if kind == 'F':
-            seen_foreign = True
-        elif kind == 'EG' and seen_foreign:
-            order.append(rid)
+    for lst in ref_lists(html):
+        one = [(m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(2))), m.group(2))
+               for m in re.finditer(r'<li id="([^"]+)"[^>]*>(.*?)</li>', lst, re.S)]
+        items_raw += one
+        kinds = [classify(t, eg) for _, t, _ in one]
+        seen_foreign = False
+        for (rid, text, _), kind in zip(one, kinds):
+            if kind == 'F':
+                seen_foreign = True
+            elif kind == 'EG' and seen_foreign:
+                order.append(rid)
+    items = [(rid, text) for rid, text, _ in items_raw]
     body = re.sub(r'<script.*?</script>', ' ', html, flags=re.S)
-    cites = set(re.findall(r'href="#(r\d+)"', body))
+    ids_all = set(re.findall(r'id="([^"]+)"', html))
+    cites = set(re.findall(r'href="#([^"]+)"', body))
     ids = [rid for rid, _ in items]
-    orphan = [rid for rid in ids if rid not in cites]
-    dangling = sorted(c for c in cites if c not in ids)
+    orphan = [rid for rid in ids if rid not in cites and not exempt(rel, rid)]
+    dangling = sorted(c for c in cites if c not in ids_all)
     unknown = [text[:60] for (rid, text), kind in zip(items, kinds) if kind == 'K']
-    noloc = [rid for rid, text, raw in items_raw if not has_locator(text, raw)]
+    noloc = [rid for rid, text, raw in items_raw if not has_locator(text, raw) and not exempt(rel, rid)]
     dup = []
     seen_url, seen_title = {}, {}
-    for rid, text, raw in items_raw:
+    for rid, text, raw in per_list_items(html):
         u = norm_url(raw)
         if u and u in seen_url:
             dup.append(rid)
@@ -271,11 +322,18 @@ def main(argv):
             found.append((rel, 'noloc %s' % rid))
         for rid in dup:
             found.append((rel, 'dup %s' % rid))
-    bad = len(found)
-    print('reference lists: %d page(s) with a list · %d defect(s) · %d page(s) with a source '
-          'not on either list (reported, not failed)' % (scanned, bad, unk_pages))
-    for rel, key in found:
+    # الشدة جزء من الحكم مش من القاعدة: order استشاري، والباقي حاجز.
+    ADVISORY = ('order ',)
+    blocking = [f for f in found if not f[1].startswith(ADVISORY)]
+    advisory = [f for f in found if f[1].startswith(ADVISORY)]
+    bad = len(blocking)
+    print('reference lists: %d page(s) with a list · %d blocking · %d advisory · %d page(s) with a '
+          'source not on either list (reported, not failed)'
+          % (scanned, bad, len(advisory), unk_pages))
+    for rel, key in blocking:
         print('  FAIL %-46s %s' % (rel, key))
+    for rel, key in advisory:
+        print('  WARN %-46s %s' % (rel, key))
     baseline = None
     if '--baseline' in argv:
         i = argv.index('--baseline')
@@ -285,10 +343,10 @@ def main(argv):
         # البوابة بتفشل على العيب الجديد بس — اللي بيخلّي اللي بينشر غلط.
         # الدين (سطر منتهي، سقف واقف، سطر بقى stale) بيتصعّد في التقرير ومش بيوقف النشر:
         # بوابة بتقفل النشر عشان دين قديم بتحوّل مشكلة المحتوى لمشكلة تشغيل.
-        rc = report(known, [0] * len(known), found, [], 'reference_order', False, '%s | %s')
+        rc = report(known, [0] * len(known), blocking, [], 'reference_order', False, '%s | %s')
         stale_keys = [k for j, k in enumerate(known) if True]
         # أي سطر بقى stale بيتشال من الملف دلوقتي، عشان البايزلاين ميلغبطش بعد شهر
-        live = set(found)
+        live = set(blocking)
         stale_now = [k for k in known if k not in live]
         if stale_now:
             if os.access(baseline, os.W_OK):

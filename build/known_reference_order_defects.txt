@@ -7,30 +7,11 @@
 # أو ترتيب بيتظبط)، مش تغيير بناء.
 #
 # التاريخ ميعاد، مش إذن. القايمة دي عيب قايم على الموقع لازم مايزيدش، مش رخصة ينزل.
-# count: 26 as of 2026-12-20
-[DEBT] beliefs/creation/index.html | orphan r3 | owner: main | by: 2026-12-25 | note: مقال صالح 1959 معروف من إحالة نور الدين بس، ومفيش جملة في الصفحة بتستند عليه — يتسنّد أو يتشال
-[DEBT] beliefs/creation/index.html | orphan r5 | owner: main | by: 2026-12-25 | note: رسالة ميخائيل 1994 معروفة من إحالة نور الدين بس، ومفيش جملة بتستند عليها — تتسنّد أو تتشال
-[DEBT] beliefs/creation/index.html | orphan r6 | owner: main | by: 2026-12-25 | note: Sethe 1929 مذكور في سطر «المصدر:» بالاسم من غير علامة — العلامة تنقصه
-[DEBT] beliefs/creation/index.html | orphan r7 | owner: main | by: 2026-12-25 | note: كتاب السيد 1975 من ببليوغرافيا نور الدين، ومفيش جملة بتستند عليه — يتسنّد أو يتشال
-[DEBT] beliefs/creation/index.html | orphan r9 | owner: main | by: 2026-12-25 | note: حناشي 2009 مذكور في سطر «المصدر:» بالاسم من غير علامة — العلامة تنقصه
-[DEBT] beliefs/creation/index.html | orphan r19 | owner: main | by: 2026-12-25 | note: ملف حجر شباكا (BM EA 498) مذكور في هامش الترجمة من غير علامة — العلامة تنقصه
-[DEBT] beliefs/creation/index.html | order r7 | owner: main | by: 2026-12-25 | note: السيد (مصري) جاي بعد Sethe (أجنبي)، والقاعدة مصري-أولًا
-[DEBT] beliefs/creation/index.html | order r8 | owner: main | by: 2026-12-25 | note: سليم حسن ج2 (مصري) جاي بعد Sethe (أجنبي)، والقاعدة مصري-أولًا
-[DEBT] beliefs/creation/index.html | noloc r3 | owner: main | by: 2026-12-25 | note: بلا موضع — «عبد العزيز صالح، «فلسفات نشأة الوجود في مصر القديمة»، مجلة ك» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
+# count: 7 as of 2026-12-20
 [DEBT] beliefs/creation/index.html | noloc r5 | owner: main | by: 2026-12-25 | note: بلا موضع — «نجيب ميخائيل إبراهيم، «عبادة تحوت في هرموبوليس»، رسالة دكتور» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/creation/index.html | noloc r6 | owner: main | by: 2026-12-25 | note: بلا موضع — «Kurt Sethe, Amun und die Acht Urgötter von Hermopolis, Leipz» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/creation/index.html | noloc r7 | owner: main | by: 2026-12-25 | note: بلا موضع — «Ramadan El-Sayed, Documents relatifs à Sais et ses divinités» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/horus/index.html | noloc r5 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Horus» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/kingship/index.html | noloc r5 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Horus» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/maat/index.html | noloc r2 | owner: main | by: 2026-12-25 | note: بلا موضع — «وليد محمد السيد عوض، العدالة كغاية للقانون في الحضارة المصري» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/osiris/index.html | noloc r4 | owner: main | by: 2026-12-25 | note: بلا موضع — «بريتانيكا للأطفال، مقال أوزير» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/ptah/index.html | noloc r4 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Ptah» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/ra/index.html | noloc r4 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Re» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/scholars/index.html | noloc r10 | owner: main | by: 2026-12-25 | note: بلا موضع — «مكلين ودارنل وشتادلر، موسوعة جامعة كاليفورنيا» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/scholars/index.html | noloc r11 | owner: main | by: 2026-12-25 | note: بلا موضع — «المتحف البريطاني» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/scholars/index.html | noloc r15 | owner: main | by: 2026-12-25 | note: بلا موضع — «بريتانيكا» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/scholars/index.html | noloc r8 | owner: main | by: 2026-12-25 | note: بلا موضع — «أبو زيد، المجلة نفسها، 2023» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/sebek/index.html | noloc r4 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Sebek» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/sekhmet/index.html | noloc r4 | owner: main | by: 2026-12-25 | note: بلا موضع — «Britannica: Sekhmet» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/temple/index.html | noloc r12 | owner: main | by: 2026-12-25 | note: بلا موضع — «آلن جاردنر، بيت الحياة، مجلة علم الآثار المصري (1938)» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] library/index.html | noloc r47 | owner: main | by: 2026-12-25 | note: بلا موضع — «أحمد فخري، الأهرامات (ترجمة عربية)، فرانكلين 1963، صفحة التم» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)

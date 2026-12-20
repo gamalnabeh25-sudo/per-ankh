@@ -87,8 +87,10 @@
     var p = (prof && prof.data) || {};
     var role = await sb.from('user_roles').select('role').eq('user_id', user.id).maybeSingle();
     isAdmin = !!(role && role.data && role.data.role === 'admin');
-    $('authDisplayName').textContent = p.display_name || user.email || '';
-    $('authEmailView').textContent = user.email || '';
+    var shownName = p.display_name || '';
+    $('authDisplayName').textContent = shownName || user.email || '';
+    /* لو الاسم وقع على الإيميل، مانطبعوش مرتين */
+    $('authEmailView').textContent = shownName ? (user.email || '') : '';
     $('profileName').value = p.display_name || '';
     $('profileBio').value = p.bio || '';
     $('bioCount').textContent = $('profileBio').value.length + ' / 300';

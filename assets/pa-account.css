@@ -190,3 +190,19 @@
 #authModal .auth-card{max-height:min(90vh,820px);overflow-y:auto;overscroll-behavior:contain}
 #authModal .auth-card::-webkit-scrollbar{width:8px}
 #authModal .auth-card::-webkit-scrollbar-thumb{background:rgba(224,189,115,.35);border-radius:8px}
+/* داخل المودال الزرار مابيلزقش فوق اللي تحته: الصف الأخير يبان كامل */
+#authModal .acc-save{position:static;bottom:auto;margin-bottom:6px}
+#authModal .auth-card{padding-bottom:18px}
+#authModal .auth-card{max-height:min(94vh,900px);padding-top:14px;padding-bottom:14px}
+#authModal .acc-ring{width:88px;height:88px}
+#authModal .acc-photo{width:88px;height:88px}
+#authModal .acc-hero{margin:2px 0 10px;gap:6px}
+#authModal .acc-name{margin:8px 0 2px;font-size:17px}
+#authModal .avg-box{margin:6px 0}
+#authModal .acc-form label.acc-l{margin:10px 0 5px}
+#authModal .acc-form textarea{min-height:64px}
+#authModal .acc-save{margin-top:10px;padding:11px}
+#authModal .acc-orn{margin:8px 0}
+/* الكارت مايتقطعش: يطول بطوله الطبيعي، والأوفرلاي هو اللي بيسكرول */
+#authModal{align-items:flex-start;overflow-y:auto;padding:16px 16px 24px}
+#authModal .auth-card{max-height:none;overflow:visible}

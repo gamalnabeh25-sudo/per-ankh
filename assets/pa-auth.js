@@ -113,6 +113,12 @@
     getUser: function () { return user; }
   };
 
+  /* لو البانل عرّف المستخدم قبل هذا الملف، نتبنّاه */
+  if (window.__paPendingUser !== undefined) {
+    user = window.__paPendingUser || null;
+    paint();
+  }
+
   if (acc) {
     acc.addEventListener('click', function (e) {
       e.preventDefault();
@@ -133,7 +139,7 @@
       sb.auth.getSession().then(function (r) {
         var u = (r.data && r.data.session && r.data.session.user) || null;
         if (u) { if (u !== user) { user = u; paint(); } return; }
-        if (attempt < 2) setTimeout(function () { readSession(attempt + 1); }, 1200);
+        if (attempt < 6) setTimeout(function () { readSession(attempt + 1); }, 800);
         else if (user) { user = null; paint(); }
       });
     }

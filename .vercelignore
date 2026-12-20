@@ -1,1 +1,9 @@
+# never served: internal notes, build scripts, edge functions, CI, tooling
 _contrast_probe*
+KNOWN-PAGE-ISSUES
+docs/
+tools/
+supabase/
+.github/
+build/
+requirements.txt

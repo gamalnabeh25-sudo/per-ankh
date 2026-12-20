@@ -179,7 +179,9 @@ def build(page_rel, block, script, dry):
     for n in order:
         if n not in titles:
             continue
-        parts = parts_of.get(n, 0 if titles[n].strip() == 'المراجع' else 1)
+        # The count comes from the clips on disk, never from the page: a section with no
+        # file says 0, so the map can never claim a part that is not there.
+        parts = parts_of.get(n, 0)
         entries.append('"s%d": ["%s", %d]' % (n, titles[n].replace('"', '\\"'), parts))
     entries = ', '.join(entries)
     if not entries:

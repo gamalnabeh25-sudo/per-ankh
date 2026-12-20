@@ -91,9 +91,15 @@ def k1_sections(html):
         pb = html.find('<div class="pbody">', m.end())
         if pb < 0:
             continue
-        sm = html.find('<summary>', m.end())
-        if sm < 0 or sm > pb:
+        # The summary is not always the bare tag: a section with a banner carries
+        # <summary class="hb">, and matching the literal '<summary>' dropped exactly
+        # those sections from the map, so a clip whose section had a banner found no
+        # home and the page came out with a clip and no player. Match the tag with
+        # whatever attributes it carries, and take the first one inside this section.
+        mm = re.search(r'<summary[^>]*>', html[m.end():pb])
+        if not mm:
             continue
+        sm = m.end() + mm.start()
         sme = html.find('</summary>', sm)
         if sme < 0:
             continue

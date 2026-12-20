@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://per-ankh-egypt.vercel.app/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/3d/djoser-interior/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/academy/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/civilization-lab/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/atlas/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/architecture/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/beliefs/afterlife/</loc></url>
@@ -257,6 +260,7 @@
   <url><loc>https://per-ankh-egypt.vercel.app/kings/158-bsamwtys/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/159-hgr-awkwrys/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/kings/160-nfrytys-althany/</loc></url>
+  <url><loc>https://per-ankh-egypt.vercel.app/lab/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/library/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/museum/</loc></url>
   <url><loc>https://per-ankh-egypt.vercel.app/museum/hall/</loc></url>

@@ -7,8 +7,10 @@
  * ما يفعله هذا الملف:
  *   1. يقرأ الجلسة من supabase (نفس مشروع الموقع، والجلسة محفوظة في
  *      localStorage على نفس الدومين، فتستمر وانت تنتقل بين الصفحات).
- *   2. يرسم الاسم في #paAcc إذا كان مسجلًا، و«حسابي» إذا لم يكن.
- *   3. يفتح مودال الدخول في نفس الصفحة — بلا انتقال ولا تغيير في الـURL.
+ *   2. غير مسجل: «حسابي» في #paAcc، والدوس يفتح مودال الدخول في نفس الصفحة
+ *      — بلا انتقال ولا تغيير في الـURL.
+ *   3. مسجل: أفاتار + الاسم في #paAcc، والدوس يفتح منيو صغيرة
+ *      (حسابي · خروج) — برضه بلا انتقال.
  *
  * لا يبني نسخة ثانية من منطق الحساب: يستخدم نفس مشروع supabase ونفس
  * publishable key الموجودين في page-community.js.
@@ -19,6 +21,8 @@
   var SUPABASE_URL = 'https://cmhxfkkxlijjvjgvqctj.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_iTQCxO9-vnDJIiksePF5Hg_yrQbcsFA';
   var SB_SRC = '/assets/vendor/supabase.min.js';
+  var GOLD = '#b9985c';
+  var INK = '#14100a';
 
   var acc = document.getElementById('paAcc');
   if (!acc) return;
@@ -35,19 +39,126 @@
     document.head.appendChild(s);
   }
 
+  function displayName() {
+    if (!user) return '';
+    var m = user.user_metadata || {};
+    return m.display_name || m.full_name || m.name || (user.email || '').split('@')[0] || '';
+  }
+
+  function avatarUrl() {
+    var m = (user && user.user_metadata) || {};
+    return m.avatar_url || m.picture || '';
+  }
+
+  function initials() {
+    var n = displayName().trim();
+    if (!n) return '؟';
+    var parts = n.split(/\s+/);
+    return (parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] || '' : '');
+  }
+
+  /* الرسم داخل الزرار نفسه */
   function paint() {
+    if (!acc) return;
+    closeMenu();
     if (!user) {
       acc.textContent = acc.getAttribute('data-ar') || 'حسابي';
       acc.setAttribute('aria-label', 'فتح حساب المستخدم');
+      acc.setAttribute('aria-expanded', 'false');
+      acc.removeAttribute('aria-haspopup');
       return;
     }
-    var name = user.user_metadata && user.user_metadata.display_name
-      ? user.user_metadata.display_name
-      : (user.email || '').split('@')[0];
-    acc.textContent = name || 'حسابي';
-    acc.setAttribute('aria-label', 'حسابي: ' + (user.email || ''));
+    var name = displayName();
+    acc.textContent = '';
+    acc.setAttribute('aria-label', 'حسابي: ' + (user.email || name));
+    acc.setAttribute('aria-haspopup', 'true');
+    acc.setAttribute('aria-expanded', 'false');
+    acc.style.display = 'inline-flex';
+    acc.style.alignItems = 'center';
+    acc.style.gap = '7px';
+
+    var av = document.createElement('span');
+    av.setAttribute('aria-hidden', 'true');
+    av.style.cssText = 'width:22px;height:22px;border-radius:50%;overflow:hidden;flex:0 0 auto;'
+      + 'display:inline-flex;align-items:center;justify-content:center;background:#725832;'
+      + 'color:#fff5df;font-size:10px;line-height:1';
+    var url = avatarUrl();
+    if (url) {
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+      img.onerror = function () { av.textContent = initials(); };
+      av.appendChild(img);
+    } else {
+      av.textContent = initials();
+    }
+
+    var nm = document.createElement('span');
+    nm.textContent = name;
+    nm.style.cssText = 'max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+
+    var car = document.createElement('span');
+    car.setAttribute('aria-hidden', 'true');
+    car.textContent = '▾';
+    car.style.cssText = 'font-size:10px;opacity:.85';
+
+    acc.appendChild(av);
+    acc.appendChild(nm);
+    acc.appendChild(car);
   }
 
+  /* منيو الحساب — تظهر تحت الزرار، ومالهاش أي علاقة بالـURL */
+  function closeMenu() {
+    var m = document.getElementById('paAccMenu');
+    if (m) m.parentNode.removeChild(m);
+    if (acc) acc.setAttribute('aria-expanded', 'false');
+  }
+
+  function menu() {
+    var old = document.getElementById('paAccMenu');
+    if (old) { closeMenu(); return null; }
+    var m = document.createElement('div');
+    m.id = 'paAccMenu';
+    m.setAttribute('role', 'menu');
+    m.style.cssText = 'position:fixed;z-index:10000;min-width:150px;background:#0d1a24;'
+      + 'border:1px solid ' + GOLD + ';border-radius:10px;padding:6px;'
+      + 'box-shadow:0 10px 28px rgba(0,0,0,.45);direction:rtl;text-align:right;'
+      + 'font-family:inherit;font-size:14px';
+    var items = [
+      { id: 'paAccMe', label: 'حسابي', fn: openAccount },
+      { id: 'paAccOut', label: 'خروج', fn: signOut }
+    ];
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = it.id;
+      b.setAttribute('role', 'menuitem');
+      b.textContent = it.label;
+      b.style.cssText = 'display:block;width:100%;text-align:right;background:none;border:0;'
+        + 'color:#e8eef2;font:inherit;padding:9px 10px;border-radius:7px;cursor:pointer';
+      b.addEventListener('mouseenter', function () { b.style.background = '#16283a'; });
+      b.addEventListener('mouseleave', function () { b.style.background = 'none'; });
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); it.fn(); });
+      m.appendChild(b);
+    });
+    document.body.appendChild(m);
+    var r = acc.getBoundingClientRect();
+    var mw = m.offsetWidth;
+    var left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8));
+    m.style.top = (r.bottom + 6) + 'px';
+    m.style.left = left + 'px';
+    acc.setAttribute('aria-expanded', 'true');
+    return m;
+  }
+
+  function signOut() {
+    closeMenu();
+    if (!sb) return;
+    sb.auth.signOut().then(function () { user = null; paint(); closeModal(); });
+  }
+
+  /* مودال الحساب: دخول لو مش مسجل، وبيانات الحساب لو مسجل */
   function modal() {
     var old = document.getElementById('paAuthModal');
     if (old) return old;
@@ -59,7 +170,7 @@
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;align-items:center;'
       + 'justify-content:center;background:rgba(4,10,16,.78);padding:16px';
     d.innerHTML =
-      '<div style="background:#0d1a24;border:1px solid #b9985c;border-radius:14px;'
+      '<div style="background:#0d1a24;border:1px solid ' + GOLD + ';border-radius:14px;'
       + 'max-width:420px;width:100%;padding:22px;color:#e8eef2;font-family:inherit;'
       + 'direction:rtl;text-align:right">'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'
@@ -70,27 +181,33 @@
       + '<div id="paAuthBody"></div>'
       + '</div>';
     document.body.appendChild(d);
-    d.addEventListener('click', function (e) { if (e.target === d) close(); });
-    d.querySelector('#paAuthClose').addEventListener('click', close);
+    d.addEventListener('click', function (e) { if (e.target === d) closeModal(); });
+    d.querySelector('#paAuthClose').addEventListener('click', closeModal);
     return d;
   }
 
-  function close() {
+  function closeModal() {
     var d = document.getElementById('paAuthModal');
     if (d) d.style.display = 'none';
   }
 
+  function openAccount() {
+    closeMenu();
+    var d = modal();
+    body();
+    d.style.display = 'flex';
+  }
+
   function body() {
     var b = document.getElementById('paAuthBody');
+    if (!b) return;
     if (user) {
       b.innerHTML = '<p style="margin:0 0 14px">مسجل الدخول باسم <strong></strong></p>'
-        + '<button type="button" id="paAuthOut" style="background:#b9985c;color:#14100a;'
+        + '<button type="button" id="paAuthOut" style="background:' + GOLD + ';color:' + INK + ';'
         + 'border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer">'
         + 'تسجيل الخروج</button>';
-      b.querySelector('strong').textContent = user.email || '';
-      b.querySelector('#paAuthOut').addEventListener('click', function () {
-        sb.auth.signOut().then(function () { user = null; paint(); body(); });
-      });
+      b.querySelector('strong').textContent = user.email || displayName() || '';
+      b.querySelector('#paAuthOut').addEventListener('click', signOut);
       return;
     }
     b.innerHTML =
@@ -102,7 +219,7 @@
       + '<input id="paAuthPass" type="password" autocomplete="current-password" dir="ltr" '
       + 'style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;'
       + 'border:1px solid #3a4a56;background:#0a141c;color:#e8eef2;font:inherit;margin-bottom:14px">'
-      + '<button type="button" id="paAuthGo" style="background:#b9985c;color:#14100a;border:0;'
+      + '<button type="button" id="paAuthGo" style="background:' + GOLD + ';color:' + INK + ';border:0;'
       + 'border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer">تسجيل الدخول</button>'
       + '<p id="paAuthMsg" style="color:#e0a3a3;margin:12px 0 0;min-height:1.2em"></p>';
     var go = function () {
@@ -110,10 +227,11 @@
       var pass = b.querySelector('#paAuthPass').value;
       var msg = b.querySelector('#paAuthMsg');
       if (!email || !pass) { msg.textContent = 'اكتب البريد وكلمة المرور.'; return; }
+      if (!sb) { msg.textContent = 'الحساب مش متاح دلوقتي. جرّب تحديث الصفحة.'; return; }
       msg.textContent = 'جارٍ الدخول…';
       sb.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
         if (r.error) { msg.textContent = r.error.message; return; }
-        user = r.data.user; paint(); body();
+        user = r.data.user; paint(); closeModal();
       });
     };
     b.querySelector('#paAuthGo').addEventListener('click', go);
@@ -122,14 +240,31 @@
     });
   }
 
+  /* الدوس على الزرار: لا انتقال أبدًا */
   acc.addEventListener('click', function (e) {
     e.preventDefault();
-    var d = modal();
-    body();
-    d.style.display = 'flex';
-    var f = d.querySelector('#paAuthEmail');
+    e.stopPropagation();
+    if (user) { menu(); return; }
+    openAccount();
+    var f = document.querySelector('#paAuthEmail');
     if (f) f.focus();
   });
+
+  document.addEventListener('click', function (e) {
+    var m = document.getElementById('paAccMenu');
+    if (!m) return;
+    if (m.contains(e.target) || acc.contains(e.target)) return;
+    closeMenu();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeMenu();
+    closeModal();
+  });
+
+  window.addEventListener('resize', closeMenu);
+  window.addEventListener('scroll', closeMenu, { passive: true });
 
   loadSb(function (err) {
     if (err || !window.supabase || !window.supabase.createClient) return;

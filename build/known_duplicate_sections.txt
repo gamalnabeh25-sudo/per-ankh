@@ -1,0 +1,4 @@
+# Duplicate sections the owner has decided to keep, or debt with a date. One line per pair,
+# written the way the gate prints it: <page> | <section A> | <section B> | <first 60 chars>.
+# The 7 pairs kept by decision are named in check_duplicate_sections.KEPT and never counted.
+# Measured on 31983cd8: 0 unexplained pairs, 0 shared sentences, 7 kept.

@@ -128,17 +128,29 @@ def render_into_temp(rk, slug):
         # beside it. A rebuild in the real pipeline runs both, so the comparison has to
         # run both too, or it measures the renderer against a page it never produced.
         qc, qb = load_quiz()
-        here_qb = qb.ROOT
-        qb.ROOT = tmp
+        here_qc, here_qb = qc.ROOT, qb.ROOT
+        qc.ROOT = qb.ROOT = tmp
         try:
             # quiz_check.load_all() keys a page as 'kings/<slug>', the way quiz_build.page_path
             # takes it, not as the html path.
             rel = 'kings/%s' % slug
             quiz = qc.load_all().get(rel)
-            if quiz is not None:
+            # The real path, not a shortcut: quiz_build refuses a page whose quiz does not
+            # pass quiz_check, so the comparison has to refuse it too. Injecting the block
+            # without the check made this guard say «complete page» about a page the writer
+            # itself refuses (001-narmr q17, 20 Dec). A guard that skips the check is a
+            # script that says fine.
+            if quiz is None:
+                if 'id="quiz"' in open(os.path.join(ROOT, 'kings', slug, 'index.html'),
+                                       encoding='utf-8').read():
+                    return None, 'the page carries a quiz and there is no quiz data for it'
+            else:
+                problems = qc.check(rel, quiz)
+                if problems:
+                    return None, 'quiz_build would refuse: ' + ' | '.join(problems[:3])
                 qb.inject(rel, quiz)
         finally:
-            qb.ROOT = here_qb
+            qc.ROOT, qb.ROOT = here_qc, here_qb
         out = open(os.path.join(tmp, 'kings', slug, 'index.html'), encoding='utf-8').read()
         return out, None
     except SystemExit as e:
@@ -225,6 +237,13 @@ def main(argv):
             shape = 'old shape, no <article>' if '<article' not in live else 'article present'
             print('REFUSED %-25s %s: %s' % (slug, shape, refused))
             refused_pages.append(slug)
+            # An old-shape page cannot be rebuilt at all, and saying so is the whole point of
+            # the line. A refusal on a page that has the article shape is the writer saying it
+            # cannot produce this page: the quiz check, or no quiz data for a page that carries
+            # one. That must stop the run. A refusal that exits 0 lets the build write the page
+            # and lose the block quietly, which is the defect this guard exists to prevent.
+            if shape == 'article present':
+                failures.append((slug, refused))
             continue
         a, b = counts(live), counts(rendered)
         bad = []

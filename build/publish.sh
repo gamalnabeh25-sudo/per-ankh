@@ -45,7 +45,7 @@ python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.
 # nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec
 # was «0 shared sentences on 0 pages, 7 pairs kept by decision», and this is where it
 # is held. It reads pages only; it does not touch the data.
-python3 build/check_duplicate_sections.py >/tmp/dupsections.out 2>&1 || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
+python3 build/check_duplicate_sections.py --baseline build/known_duplicate_sections.txt --strict-baseline >/tmp/dupsections.out 2>&1 || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
 python3 build/check_sentence_complete.py --baseline build/known_sentence_defects.txt --strict-baseline >/tmp/sentence.out 2>&1 || { echo 'GATE FAIL: check_sentence_complete'; grep -E '^FAIL|^STALE|guard' /tmp/sentence.out | head -4; exit 1; }
 # The render guard is not here: it lives in build/stage-render.sh, in front of the thing
 # that writes a king page. This file writes nothing — 31 python3 lines, 29 of them

@@ -33,6 +33,14 @@ grep 'render guard:' /tmp/stage-render-guard.out | head -2
 
 for slug in $(cat "$LIST"); do
   python3 build/render_king.py "$slug" || { echo "stage-render: render failed for $slug"; exit 1; }
+  # The renderer writes the article and never the quiz: it has no mention of the word. A
+  # page written by render_king alone comes out without its quiz block, and the guard above
+  # cannot see that because it injects the quiz into its own copy. So the writer runs here,
+  # right after the renderer, and a refusal stops the run instead of shipping a page with a
+  # section missing. Pages with no quiz data are left alone.
+  if [ -f "data/quiz/kings/$slug.json" ]; then
+    python3 build/quiz_build.py "kings/$slug" || { echo "stage-render: quiz_build refused for $slug"; exit 1; }
+  fi
 done
 echo "stage-render: regenerated: $(wc -l < "$LIST" | tr -d ' ') page(s)"
 

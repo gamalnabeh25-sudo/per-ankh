@@ -20,6 +20,17 @@ QUIZ_DIR = os.path.join(ROOT, 'data', 'quiz')
 # 15-20 on a king page, 12-18 on a topic page.
 LIMITS = {'kings': (15, 20), 'default': (12, 18)}
 
+# A question the page's own text cannot support, exempt by name with the reason written
+# down. Skipping the whole page for one question costs the reader the other sixteen, and
+# removing the question quietly is how a quiz loses its hardest one. So the pair is named
+# here, the check skips it, and the writer skips it too: the page keeps the rest.
+KNOWN_QUESTIONS = {
+    ('kings/001-narmr', 17):
+        'the right answer rests on the 3100-2890 BC comparison, and the element the question '
+        'compares against is not in the page text; owner decision 20 Dec: skip this question, '
+        'keep the page in the build with the rest of its questions',
+}
+
 DIACRITICS = re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]')
 DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 TAGS = re.compile(r'<(script|style)[^>]*>.*?</\1>', re.S)
@@ -131,6 +142,8 @@ def check(rel, data, seen_questions=None):
     texts = set()
     for n, q in enumerate(qs, 1):
         tag = '%s q%d' % (rel, n)
+        if (rel, n) in KNOWN_QUESTIONS:
+            continue
         if not q.get('q', '').strip():
             problems.append('%s: empty question' % tag)
         opts = q.get('o') or []

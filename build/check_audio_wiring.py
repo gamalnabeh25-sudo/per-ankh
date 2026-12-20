@@ -176,6 +176,13 @@ def check(page, root):
     if not clips:
         return [], [], loose
     html = open(page, encoding='utf-8', errors='replace').read()
+    # A clip on disk and no player element is the one fault every other check here can miss:
+    # on 2026-12-20 three site pages were rebuilt from their data and came back with eleven,
+    # seven and seven clips, no map and no <audio id="au">, and this gate passed them because
+    # it compared clips with the map and never asked whether a player was on the page at all.
+    if 'id="au"' not in html:
+        return ['%d clip(s) on disk and no player element (id="au"): the page cannot play them'
+                % len(clips)], [], loose
     hidden = hidden_player(html)
     if hidden:
         return ['%d clip(s) beside a player hidden by a rule (%s): the clips are in the page and '
@@ -222,9 +229,13 @@ def main(argv):
     today = date.today().isoformat()
     expired = 0
     seen, fails, warns, loose_fails, loose_pages = set(), 0, 0, 0, set()
+    examined = 0
     loose_fail_pages = set()
     for p in pages(root):
         rel = os.path.relpath(os.path.dirname(p), root)
+        adir = os.path.join(os.path.dirname(p), 'audio')
+        if os.path.isdir(adir) and glob.glob(os.path.join(adir, '*.mp3')):
+            examined += 1
         f, w, loose = check(p, root)
         if not f and not w:
             continue
@@ -263,6 +274,7 @@ def main(argv):
             warns += 1
     for gone in sorted(set(baseline) - seen):
         print('FIXED %-42s no longer has a wiring problem, remove it from the baseline' % gone)
+    print('examined %d page(s) with a clip on disk' % examined)
     print('%d real problem(s), %d of them on %d page(s) whose map also has a trailing comma; '
           '%d page(s) needed the trailing-comma tolerance just to be read; '
           '%d warning(s), %d baselined page(s)'

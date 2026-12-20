@@ -1,0 +1,6 @@
+# Known page issues, one per line, named rather than inferred.
+
+# A question the page's own text cannot support. quiz_check.KNOWN_QUESTIONS carries the same
+# pair and skips it in both the check and the writer, so the page keeps the rest of its
+# questions and the build is not stopped by one it cannot answer.
+kings/001-narmr | q17 | owner: agent-01M9MN6V2NDV5Y7ZC3W6JYY9SR | by: 2026-12-20 | why: the right answer rests on «3100–2890 ق.م» and the comparison element the question needs is not in the page text. Owner decision 20 Dec: skip this question by name, keep the page in the build with the other 16.

@@ -67,6 +67,15 @@ def strip_inline_quiz(html):
 
 
 def inject(rel, data):
+    # A question exempted by name in quiz_check.KNOWN_QUESTIONS is not written either: the
+    # page keeps the rest of its questions and the build is not stopped by one it cannot
+    # support. The skip is printed, so it is visible in the log rather than silent.
+    kept = [q for n, q in enumerate(data.get('questions') or [], 1)
+            if (rel, n) not in quiz_check.KNOWN_QUESTIONS]
+    for n in range(1, len(data.get('questions') or []) + 1):
+        if (rel, n) in quiz_check.KNOWN_QUESTIONS:
+            print('%s: skipping q%d, exempted by name in quiz_check.KNOWN_QUESTIONS' % (rel, n))
+    data = dict(data, questions=kept)
     path = page_path(rel)
     with open(path, encoding='utf-8') as fh:
         html = fh.read()

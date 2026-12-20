@@ -127,10 +127,28 @@ def shared_sentences(secs):
     return out
 
 
+def baseline_keys(path):
+    """The pairs and sentences already counted, one line each, as the gate prints them."""
+    out = set()
+    if not path or not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#')[0].strip()
+        if line:
+            out.add(line)
+    return out
+
+
+def key_of(*parts):
+    return ' | '.join(str(p) for p in parts)
+
+
 def main(argv):
     if '--selftest' in argv:
         return selftest()
     th = float(argv[argv.index('--threshold') + 1]) if '--threshold' in argv else 0.80
+    base_path = argv[argv.index('--baseline') + 1] if '--baseline' in argv else None
+    strict = '--strict-baseline' in argv
     rows = [r for r in scan() if r[5] >= th]
     rows.sort(key=lambda r: -r[5])
     pages = len({r[0] for r in rows})
@@ -152,9 +170,28 @@ def main(argv):
     print('shared content sentences between two sections of one page: %d on %d page(s)'
           % (len(sh), len({x[0] for x in sh})))
     print('kept by decision (not counted): %d' % len(KEPT))
+
+    # A pair the owner decided to keep is named in KEPT above and never counted. Everything
+    # else is either new tonight or a debt with a line in the baseline. Without the baseline
+    # this gate printed its findings and returned 0 whatever they were, so the `|| exit 1` in
+    # publish.sh guarded nothing: a report wearing a gate's clothes.
+    keys = {key_of(r[0], r[1], r[2], r[3][:60]) for r in sh}
+    keys |= {key_of('pair', r[0], r[1], r[3]) for r in rows}
+    base = baseline_keys(base_path)
+    new = sorted(keys - base) if base_path else sorted(keys)
+    stale = sorted(base - keys) if (base_path and strict) else []
     for r in sh:
-        print('  %s  %s × %s  | %s' % (r[0], r[1], r[2], r[3][:110]))
-    return 0
+        k = key_of(r[0], r[1], r[2], r[3][:60])
+        if k in new:
+            print('  NEW  %s  %s × %s  | %s' % (r[0], r[1], r[2], r[3][:110]))
+    for k in stale:
+        print('  STALE %s' % k[:140])
+    print('duplicate sections guard: %d new · %d on the list · %d stale'
+          % (len(new), len(base), len(stale)))
+    if not base_path:
+        print('duplicate sections guard: no --baseline given, so every finding counts as new. '
+              'Pass --baseline build/known_duplicate_sections.txt.')
+    return 1 if (new or stale) else 0
 
 
 def selftest():

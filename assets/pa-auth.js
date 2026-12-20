@@ -140,7 +140,9 @@
         var u = (r.data && r.data.session && r.data.session.user) || null;
         if (u) { if (u !== user) { user = u; paint(); } return; }
         if (attempt < 6) setTimeout(function () { readSession(attempt + 1); }, 800);
-        else if (user) { user = null; paint(); }
+        /* لا نمسح مستخدما عرفه البانل: getSession قد ترجع null لحظة،
+           ومسحها هنا هو اللي كان بيرجع الهيدر لحسابي على الرئيسية. */
+        else if (!user) paint();
       });
     }
     readSession(0);

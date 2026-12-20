@@ -186,3 +186,7 @@
 #authModal #avGallery,#authModal #signupAvGrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #authModal #avGallery img,#authModal #signupAvGrid img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .hidden{display:none!important}
+/* البانل يطول مع المحتوى ويسكرول جواه بدل ما يتقطع */
+#authModal .auth-card{max-height:min(90vh,820px);overflow-y:auto;overscroll-behavior:contain}
+#authModal .auth-card::-webkit-scrollbar{width:8px}
+#authModal .auth-card::-webkit-scrollbar-thumb{background:rgba(224,189,115,.35);border-radius:8px}

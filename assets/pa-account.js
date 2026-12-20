@@ -35,6 +35,8 @@
   }
 
   function announce() {
+    /* الهيدر قد لا يكون عرّف نفسه بعد — نخزّن الحالة له */
+    window.__paPendingUser = user;
     if (window.PAAuth && window.PAAuth.setUser) window.PAAuth.setUser(user);
     document.dispatchEvent(new CustomEvent('perankh:auth', {
       detail: { user: user, guestMode: guestMode, isAdmin: isAdmin, titles: paTitles }

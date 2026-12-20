@@ -103,7 +103,10 @@ def k1_sections(html):
         sme = html.find('</summary>', sm)
         if sme < 0:
             continue
-        raw = html[sm + len('<summary>'):sme]
+        # slice from the end of the tag we matched, not from a fixed '<summary>' length:
+        # a summary with attributes made the title come out as 'class="hb">…' and the
+        # page printed the attribute as text.
+        raw = html[m.end() + mm.end():sme]
         raw = re.sub(r'<span class="n">.*?</span>', '', raw, count=1, flags=re.S)
         raw = re.sub(r'<span class="ch">.*?</span>', '', raw, count=1, flags=re.S)
         raw = re.sub(r'<span class="bdg[^"]*">.*?</span>', '', raw, flags=re.S)

@@ -1,1 +1,4 @@
 __pycache__/
+
+# the audio map is a local measurement of the tree, not a site asset
+data/audio-map.json

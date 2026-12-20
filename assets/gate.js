@@ -23,6 +23,14 @@
     return null;
   }
 
+  /* الصفحة اللي بتطلب مكتبة الحسابات لازم يكون عندها المكتبة.
+     لو اللينك موجود والمكتبة مش موجودة، ده عطل — مش صفحة من غير مكتبة. */
+  function libraryExpected() {
+    try {
+      return !!document.querySelector('script[src*="supabase"], link[rel="preload"][href*="supabase"]');
+    } catch (e) { return false; }
+  }
+
   /* على الصفحات التي لا تُحمّل مكتبة الحسابات، نكتفي بوجود جلسة محفوظة في هذا الجهاز. */
   function storedSession() {
     try {
@@ -52,6 +60,16 @@
         });
         return;
       } catch (e) {}
+    }
+    if (libraryExpected()) {
+      // The page names the library and it is not there: the gate cannot know who the
+      // visitor is, so it must not guess. A stored session is not proof of membership
+      // on a page that was supposed to verify it.
+      state.member = false;
+      state.known = true;
+      state.broken = true;
+      apply();
+      return;
     }
     state.member = storedSession();
     state.known = true;
@@ -130,6 +148,16 @@
   function apply() {
     state.drawn = false;
     draw();
+    if (state.broken && !state.said) {
+      state.said = true;
+      try {
+        var n = document.createElement('p');
+        n.className = 'pa-gate-broken';
+        n.setAttribute('role', 'status');
+        n.textContent = 'تعذر تحميل مكتبة الحسابات، فمش قادرين نتأكد من تسجيل الدخول. حدّث الصفحة، ولو المشكلة كملت قوللنا.';
+        (document.querySelector('main') || document.body).appendChild(n);
+      } catch (e) {}
+    }
     document.documentElement.classList.toggle('pa-member', !!state.member);
     lockSections(!state.member);
     if (state.known) document.dispatchEvent(new CustomEvent('perankh:gate'));

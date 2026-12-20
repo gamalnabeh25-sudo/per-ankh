@@ -31,7 +31,9 @@ DROP = re.compile(r'<(script|style)\b.*?</\1>', re.S | re.I)
 # speaks about prose only.
 # The listen button's label is furniture, not prose: when a section's clip says the wrong
 # text the button comes off, and that is not a lost word. Same class as the badge below.
-UI_PHRASES = ('محل خلاف', 'دليل العلامات', 'استمع لهذا القسم', 'صوت اصطناعي')
+# «التعليق الصوتي قريبًا» is the label of a disabled placeholder: when the clip lands the
+# placeholder becomes a working button, and its label leaving the page is the point.
+UI_PHRASES = ('محل خلاف', 'دليل العلامات', 'استمع لهذا القسم', 'صوت اصطناعي', 'التعليق الصوتي قريبًا')
 UI_WORDS = {'موثّق'}
 
 

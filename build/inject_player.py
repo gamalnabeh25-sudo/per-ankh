@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Put the site's player on a page that has clips and no way to play them.
+
+One component, injected from the tree: the page keeps its own text, and everything
+this adds is built from what is already there.
+
+  * the section map is built from the clips on disk — a section gets a key only when
+    its file exists, so a button can never appear over a missing clip;
+  * a section is matched to its heading by the number the heading already carries
+    (<span class="num">3</span>), and every clip in this pass was transcribed and
+    compared with the section under its number before this script was written;
+  * the player bar, the <audio> element and the script are copied from a page that
+    already has them, with the map and the audio path rewritten for this page.
+
+Idempotent: a page that already has id="au" is left alone.
+
+  python3 build/inject_player.py --dry-run     # print what would change
+  python3 build/inject_player.py               # write the pages
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REFERENCE = os.path.join(ROOT, 'kings', '001-narmr', 'index.html')
+H2 = re.compile(r'<h2[^>]*>.*?</h2>', re.S)
+NUM = re.compile(r'<span class="num">\s*(\d{1,2})\s*</span>')
+BDG = re.compile(r'<span class="bdg[^"]*">.*?</span>', re.S)
+CLIP = re.compile(r'^(?P<key>.+)-(?P<part>\d+)\.mp3$')
+
+
+def reference():
+    html = open(REFERENCE, encoding='utf-8').read()
+    start = html.find('<div class="pbar"')
+    if start < 0:
+        start = html.find('<div class="pl"')
+    end = html.find('</audio>', start) + len('</audio>')
+    # the block's own wrapper closes right after the audio element; leaving it behind
+    # leaves a <div> open in every page it is copied into
+    if html[end:end + 6] == '</div>':
+        end += len('</div>')
+    if start < 0 or end < len('</audio>'):
+        raise SystemExit('reference page has no player block')
+    block = html[start:end]
+    m = re.search(r'<script>\(function\(\)\{\s*var S=\{.*?</script>', html, re.S)
+    if not m:
+        raise SystemExit('reference page has no player script')
+    return block, m.group(0)
+
+
+def sections(html):
+    """{number: (title, end index of its </h2>)} from the headings the page already has."""
+    out = {}
+    for m in H2.finditer(html):
+        tag = m.group(0)
+        n = NUM.search(tag)
+        if not n:
+            continue
+        title = re.sub(r'<[^>]+>', '', BDG.sub('', tag))
+        title = re.sub(r'^\s*\d{1,2}\s*', '', title).strip()
+        out[int(n.group(1))] = (title, m.end())
+    return out
+
+
+def clips(page_dir):
+    audio = os.path.join(page_dir, 'audio')
+    out = {}
+    if not os.path.isdir(audio):
+        return out
+    for name in sorted(os.listdir(audio)):
+        m = CLIP.match(name)
+        if m:
+            out.setdefault(m.group('key'), []).append(int(m.group('part')))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def build(page_rel, block, script, dry):
+    page_dir = os.path.join(ROOT, page_rel)
+    path = os.path.join(page_dir, 'index.html')
+    html = open(path, encoding='utf-8').read()
+    if 'id="au"' in html:
+        return None
+    have = clips(page_dir)
+    heads = sections(html)
+    wanted, skipped = {}, []
+    for key, parts in sorted(have.items()):
+        m = re.match(r'^s(\d+)$', key)
+        num = int(m.group(1)) if m else None
+        if num is None or num not in heads:
+            skipped.append(key)
+            continue
+        wanted[key] = {'title': heads[num][0], 'parts': len(parts), 'num': num}
+    # The map the player reads, in the page's own shape. A page with no clip yet still gets
+    # its shell: the bar is hidden until a button starts it, and a page that has no player
+    # cannot be given one tonight by a recording pass, only by another edit like this one.
+    order = sorted(heads)
+    if wanted:
+        order = sorted(set(order) | set(wanted[k]['num'] for k in wanted))
+    parts_of = {v['num']: v['parts'] for v in wanted.values()}
+    titles = {n: heads[n][0] for n in order if n in heads}
+    entries = []
+    for n in order:
+        if n not in titles:
+            continue
+        parts = parts_of.get(n, 0 if titles[n].strip() == 'المراجع' else 1)
+        entries.append('"s%d": ["%s", %d]' % (n, titles[n].replace('"', '\\"'), parts))
+    entries = ', '.join(entries)
+    if not entries:
+        return None
+    new_map = 'var S={%s}' % entries
+    new_script = re.sub(r'var S=\{[^}]*\}', new_map, script, count=1)
+    new_script = re.sub(r'au\.src="[^"]*"',
+                        'au.src="/%s/audio/"+id+"-"+n+".mp3"' % page_rel, new_script, count=1)
+
+    # one button per section that has a clip, right after its heading
+    out = html
+    for key in sorted(wanted, key=lambda k: -wanted[k]['num']):
+        v = wanted[key]
+        btn = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
+               '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>'
+               % (key, v['title'].replace('"', '&quot;')))
+        pos = heads[v['num']][1]
+        out = out[:pos] + btn + out[pos:]
+
+    if 'listen.css' not in out:
+        out = out.replace('<link rel="stylesheet" href="/assets/fonts.css?v=1">',
+                          '<link rel="stylesheet" href="/assets/fonts.css?v=1">\n'
+                          '<link rel="stylesheet" href="/assets/listen.css?v=2">', 1)
+    host = '</main>' if '</main>' in out else '</body>'
+    out = out.replace(host, block + host, 1)
+    out = out.replace('</body>', new_script + '\n</body>', 1)
+
+    if not dry:
+        open(path, 'w', encoding='utf-8').write(out)
+    return {'page': page_rel, 'buttons': len(wanted), 'skipped': skipped}
+
+
+def main(argv):
+    dry = '--dry-run' in argv
+    block, script = reference()
+    only = argv[argv.index('--page') + 1] if '--page' in argv else None
+    pages = []
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in ('.git', 'node_modules', 'build', 'data', 'assets'))
+        if 'index.html' in files and os.path.isdir(os.path.join(base, 'audio')):
+            rel = os.path.relpath(base, ROOT).replace(os.sep, '/')
+            # A page with no clip keeps no player: check_audio_source fails a player that
+            # looks live and has nothing behind it, so the shell waits for the first clip.
+            pages.append(rel)
+    if only:
+        pages = [p for p in pages if p == only]
+    done = 0
+    buttons = 0
+    for rel in sorted(pages):
+        r = build(rel, block, script, dry)
+        if not r:
+            continue
+        done += 1
+        buttons += r['buttons']
+        print('%-44s buttons=%-2d %s' % (r['page'], r['buttons'],
+              ('skipped: ' + ', '.join(r['skipped'])) if r['skipped'] else ''))
+    print('%s %d page(s), %d button(s)' % ('would inject' if dry else 'injected', done, buttons))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

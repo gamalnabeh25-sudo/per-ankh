@@ -360,3 +360,20 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 - **Why not fixed:** three of the six already announce the uncertainty in the title itself («أو»): they do not become false when the evidence moves, they say the number is not settled. The other three are three headings, three cards, a baseline entry and a card regeneration before a publish window, for a defect that has not happened yet.
 - **What a fix would touch:** the heading in the page, the title in `data/kings/<slug>.json`, the card for that section, and `build/cards-manifest.json`. Any of the three is a content decision, not a mechanical one.
 - **How to notice it:** this entry was found by scanning every section title for a number word or a digit (20 hits in 1293 titles, 14 of them not counts: years, dynasty numbers, measures, a catalogue number, the god Seth, and «واحد» meaning "the same"). A rebuild that changes a section's body should re-read its title against the new body.
+
+## Giza page: eight sections carry no photograph and stay as plain cards
+
+- **Where:** `sites/01-hdbh-algyzh/index.html`, the eight `<details>` numbered ٨، ١٠، ١٢، ١٣، ١٥، ١٦، ١٧، ١٨:
+  «مدينة العمال وجبانتها»، «مقبرة عنخ حاف»، «مقبرة دوا-ن-حور»، «مقبرة كا-إم-سخم»، «مقبرة عنخ ماع رع»،
+  «مقبرة ورمرو»، «مقبرة رع-خع-اف-عنخ»، «مقبرة ببيب».
+- **What:** these eight sections open with a plain card: number, title and the «موثّق» badge, with no
+  photograph behind them. Ten other sections on the page carry a real photograph with its licence and
+  author recorded in the references section; six more are still being researched.
+- **Why not fixed:** the 2026-12-20 imagery pass searched Wikimedia Commons for each of the eight and
+  found no free-licence photograph of that specific monument (they are small private tombs and the
+  workers' town). A photograph of a different monument under a section is a wrong fact, not coverage,
+  and a generated or drawn picture is excluded by the owner's rule, so the section keeps its card and
+  its number instead of a picture that is not of it.
+- **What a fix would touch:** the section's `<summary>` in `sites/01-hdbh-algyzh/index.html`, a new
+  `banners/<section>.webp` set (400/640/720/1000), the crop entry in
+  `data/sites/photos-01-hdbh-algyzh.json`, and the licence/author line in the references section.

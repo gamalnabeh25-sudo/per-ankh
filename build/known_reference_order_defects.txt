@@ -7,10 +7,8 @@
 # أو ترتيب بيتظبط)، مش تغيير بناء.
 #
 # التاريخ ميعاد، مش إذن. القايمة دي عيب قايم على الموقع لازم مايزيدش، مش رخصة ينزل.
-# count: 7 as of 2026-12-20
+# count: 5 as of 2026-12-20
 [DEBT] beliefs/creation/index.html | noloc r5 | owner: main | by: 2026-12-25 | note: بلا موضع — «نجيب ميخائيل إبراهيم، «عبادة تحوت في هرموبوليس»، رسالة دكتور» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/creation/index.html | noloc r6 | owner: main | by: 2026-12-25 | note: بلا موضع — «Kurt Sethe, Amun und die Acht Urgötter von Hermopolis, Leipz» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
-[DEBT] beliefs/creation/index.html | noloc r7 | owner: main | by: 2026-12-25 | note: بلا موضع — «Ramadan El-Sayed, Documents relatifs à Sais et ses divinités» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/maat/index.html | noloc r2 | owner: main | by: 2026-12-25 | note: بلا موضع — «وليد محمد السيد عوض، العدالة كغاية للقانون في الحضارة المصري» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/scholars/index.html | noloc r10 | owner: main | by: 2026-12-25 | note: بلا موضع — «مكلين ودارنل وشتادلر، موسوعة جامعة كاليفورنيا» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)
 [DEBT] beliefs/scholars/index.html | noloc r11 | owner: main | by: 2026-12-25 | note: بلا موضع — «المتحف البريطاني» مصدر مستشهد بيه ومفيش طريق للقارئ (لينك أو مدى صفحات أو طبعة+جزء)

@@ -9,17 +9,11 @@
   var TARGETS = ['#digital-lab', '#interactive-lab', '#academy-courses', '#hiero-academy'];
   var state = { known: false, member: false, client: null, drawn: false };
 
+  /* من هو الزائر؟ من نفس العميل الوحيد الذي يعيش في pa-auth.js.
+     لا عميل ثانٍ، ولا قراءة خاصة لمفتاح التخزين. */
   function client() {
     if (state.client) return state.client;
-    try { if (typeof sb !== 'undefined' && sb && sb.auth) { state.client = sb; return sb; } } catch (e) {}
-    if (window.__paGateSb) { state.client = window.__paGateSb; return state.client; }
-    if (window.supabase && window.supabase.createClient) {
-      try {
-        window.__paGateSb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
-        state.client = window.__paGateSb;
-        return state.client;
-      } catch (e) {}
-    }
+    if (window.PASB) { state.client = window.PASB; return state.client; }
     return null;
   }
 
@@ -31,21 +25,13 @@
     } catch (e) { return false; }
   }
 
-  /* على الصفحات التي لا تُحمّل مكتبة الحسابات، نكتفي بوجود جلسة محفوظة في هذا الجهاز. */
-  function storedSession() {
-    try {
-      var raw = localStorage.getItem(TOKEN_KEY);
-      if (!raw) return false;
-      var v = JSON.parse(raw);
-      if (Array.isArray(v)) v = v[v.length - 1];
-      if (!v || typeof v !== 'object') return false;
-      if (v.refresh_token) return true;
-      if (v.expires_at && v.expires_at * 1000 < Date.now()) return false;
-      return !!v.access_token;
-    } catch (e) { return false; }
-  }
-
   function resolve() {
+    // لو العميل المشترك لسه بيتعمل، نستناه بدل ما نعمل عميل تاني
+    if (!window.PASB && window.PASB_READY && !state.waited) {
+      state.waited = true;
+      window.PASB_READY.then(function () { resolve(); });
+      return;
+    }
     var c = client();
     if (c && c.auth && c.auth.getSession) {
       try {
@@ -54,25 +40,17 @@
           state.known = true;
           apply();
         }).catch(function () {
-          state.member = storedSession();
+          state.member = false;
           state.known = true;
           apply();
         });
         return;
       } catch (e) {}
     }
-    if (libraryExpected()) {
-      // The page names the library and it is not there: the gate cannot know who the
-      // visitor is, so it must not guess. A stored session is not proof of membership
-      // on a page that was supposed to verify it.
-      state.member = false;
-      state.known = true;
-      state.broken = true;
-      apply();
-      return;
-    }
-    state.member = storedSession();
+    // لا عميل، لا جلسة معروفة: مقفول. لا تخمين من مفتاح تخزين.
+    state.member = false;
     state.known = true;
+    if (libraryExpected()) state.broken = true;
     apply();
   }
 

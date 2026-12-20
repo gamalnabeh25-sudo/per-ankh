@@ -1,19 +1,19 @@
-/* بر عنخ — حساب المستخدم على كل صفحة.
+/* بر عنخ — عميل الحساب الوحيد على الصفحة + زرار «حسابي».
  *
- * المشكلة التي بُني من أجلها: زرار «حسابي» في صفحات المواقع والملوك كان
- * <a href="/?account=1"> — يدوس عليه الزائر فيرجع للرئيسية ويخرج من الصفحة
- * التي كان يقرأها. والحساب أصلًا غير موجود على تلك الصفحات.
+ * المشكلة التي بُني من أجلها: زرار «حسابي» كان <a href="/?account=1">، يدوس
+ * عليه الزائر فيرجع للرئيسية ويخرج من الصفحة التي كان يقرأها.
  *
- * ما يفعله هذا الملف:
- *   1. يقرأ الجلسة من supabase (نفس مشروع الموقع، والجلسة محفوظة في
- *      localStorage على نفس الدومين، فتستمر وانت تنتقل بين الصفحات).
- *   2. غير مسجل: «حسابي» في #paAcc، والدوس يفتح مودال الدخول في نفس الصفحة
- *      — بلا انتقال ولا تغيير في الـURL.
- *   3. مسجل: أفاتار + الاسم في #paAcc، والدوس يفتح منيو صغيرة
- *      (حسابي · خروج) — برضه بلا انتقال.
+ * والخطأ الثاني الذي أصلحه هذا الملف: كل سكربت كان بيعمل عميل supabase بتاعه.
+ * عميلين على نفس الصفحة بيتشاركوا نفس مفتاح التخزين sb-<ref>-auth-token،
+ * وكل واحد بيجدّد الـrefresh token فيلغي بتاع التاني، والجلسة بتقع.
+ * الآن: عميل واحد، يتعمل هنا مرة واحدة، ويتشارك عبر window.PASB
+ * و window.PASB_READY. أي سكربت تاني لازم يستخدمهم بدل ما يعمل عميل جديد.
  *
- * لا يبني نسخة ثانية من منطق الحساب: يستخدم نفس مشروع supabase ونفس
- * publishable key الموجودين في page-community.js.
+ * ما يفعله:
+ *   1. يعمل عميل supabase مرة واحدة ويعرضه.
+ *   2. غير مسجل: «حسابي» في #paAcc، والدوس يفتح مودال الدخول في نفس الصفحة.
+ *   3. مسجل: أفاتار + الاسم + ▾، والدوس يفتح منيو (حسابي · خروج).
+ *   4. الخروج مش بيتنادى لوحده أبدًا — بس من زرار «خروج» وبعد تأكيد.
  */
 (function () {
   'use strict';
@@ -24,20 +24,35 @@
   var GOLD = '#b9985c';
   var INK = '#14100a';
 
+  /* ---------- عميل واحد للصفحة كلها ---------- */
+  if (!window.PASB_READY) {
+    window.PASB = window.PASB || null;
+    window.PASB_READY = new Promise(function (resolve) {
+      function make() {
+        var lib = window.supabase;
+        var build = lib && lib.createClient;
+        if (typeof build !== 'function') { resolve(null); return; }
+        if (!window.PASB) {
+          try { window.PASB = build.call(lib, SUPABASE_URL, SUPABASE_KEY); }
+          catch (e) { window.PASB = null; }
+        }
+        try { window.dispatchEvent(new Event('pa:sb-ready')); } catch (e) {}
+        resolve(window.PASB);
+      }
+      if (window.supabase) { make(); return; }
+      var s = document.createElement('script');
+      s.src = SB_SRC;
+      s.onload = make;
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
   var acc = document.getElementById('paAcc');
   if (!acc) return;
 
   var sb = null;
   var user = null;
-
-  function loadSb(cb) {
-    if (window.supabase && window.supabase.createClient) return cb();
-    var s = document.createElement('script');
-    s.src = SB_SRC;
-    s.onload = cb;
-    s.onerror = function () { cb(new Error('supabase failed to load')); };
-    document.head.appendChild(s);
-  }
 
   function displayName() {
     if (!user) return '';
@@ -57,7 +72,6 @@
     return (parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] || '' : '');
   }
 
-  /* الرسم داخل الزرار نفسه */
   function paint() {
     if (!acc) return;
     closeMenu();
@@ -108,7 +122,6 @@
     acc.appendChild(car);
   }
 
-  /* منيو الحساب — تظهر تحت الزرار، ومالهاش أي علاقة بالـURL */
   function closeMenu() {
     var m = document.getElementById('paAccMenu');
     if (m) m.parentNode.removeChild(m);
@@ -152,13 +165,16 @@
     return m;
   }
 
+  /* الخروج: بس من هنا، وبس بعد تأكيد. لا استدعاء ضمني في أي مكان. */
   function signOut() {
     closeMenu();
     if (!sb) return;
+    var ok = true;
+    try { ok = window.confirm('تسجيل الخروج من حساب بر عنخ؟'); } catch (e) { ok = true; }
+    if (!ok) return;
     sb.auth.signOut().then(function () { user = null; paint(); closeModal(); });
   }
 
-  /* مودال الحساب: دخول لو مش مسجل، وبيانات الحساب لو مسجل */
   function modal() {
     var old = document.getElementById('paAuthModal');
     if (old) return old;
@@ -240,7 +256,6 @@
     });
   }
 
-  /* الدوس على الزرار: لا انتقال أبدًا */
   acc.addEventListener('click', function (e) {
     e.preventDefault();
     e.stopPropagation();
@@ -266,9 +281,9 @@
   window.addEventListener('resize', closeMenu);
   window.addEventListener('scroll', closeMenu, { passive: true });
 
-  loadSb(function (err) {
-    if (err || !window.supabase || !window.supabase.createClient) return;
-    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.PASB_READY.then(function (client) {
+    if (!client) return;
+    sb = client;
     sb.auth.getSession().then(function (r) {
       user = (r.data && r.data.session && r.data.session.user) || null;
       paint();

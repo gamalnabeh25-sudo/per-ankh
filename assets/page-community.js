@@ -4,7 +4,6 @@
 
   var SUPABASE_URL = 'https://cmhxfkkxlijjvjgvqctj.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_iTQCxO9-vnDJIiksePF5Hg_yrQbcsFA';
-  var SB_SRC = '/assets/vendor/supabase.min.js';
 
   function pageId() {
     var p = location.pathname.replace(/\/index\.html?$/i, '').replace(/^\/+|\/+$/g, '');
@@ -80,10 +79,11 @@
 
   function init() {
     var host = document.getElementById('pageCommunity');
-    if (!host || !window.supabase || !window.supabase.createClient) return;
+    if (!host) return;
     buildUI(host);
 
-    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    var sb = window.PASB;
+    if (!sb) return;
     var pid = host.dataset.pageId || pageId();
     var vid = visitorId();
     var authUser = null;
@@ -344,15 +344,14 @@
 
   var started = false;
 
+  /* العميل الوحيد للصفحة يعيش في pa-auth.js. هذا الملف لا يعمل عميلًا
+     ولا يحمّل المكتبة، ولا يعمل عميلًا بديلًا لو pa-auth.js غاب:
+     عميلان على نفس مفتاح التخزين يجدّدان نفس الـtoken ويلغيان بعضهما. */
   function boot() {
     if (started) return;
     started = true;
-    if (window.supabase && window.supabase.createClient) { init(); return; }
-    var s = document.createElement('script');
-    s.src = SB_SRC;
-    s.crossOrigin = 'anonymous';
-    s.onload = init;
-    document.head.appendChild(s);
+    if (!window.PASB_READY) return;
+    window.PASB_READY.then(function (c) { if (c) init(); });
   }
 
   // The widget sits at the foot of every page, and it used to pull 47 KB of

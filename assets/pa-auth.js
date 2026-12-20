@@ -65,46 +65,22 @@
   function paint(name, url) {
     if (!acc) return;
     if (!user) {
+      acc.classList.remove('has-av');
       acc.textContent = acc.getAttribute('data-ar') || 'حسابي';
       acc.setAttribute('aria-label', 'فتح حساب المستخدم');
       return;
     }
-    var label = name || displayName();
+    /* المسجل: الصورة بس — بلا اسم وبلا سهم، على نفس الأنكور القديم */
+    var u = url || (user.user_metadata && (user.user_metadata.avatar_url || user.user_metadata.picture)) || null;
     acc.textContent = '';
-    acc.setAttribute('aria-label', 'حسابي: ' + (user.email || label));
-    acc.style.display = 'inline-flex';
-    acc.style.alignItems = 'center';
-    acc.style.gap = '7px';
-
-    var av = document.createElement('span');
-    av.setAttribute('aria-hidden', 'true');
-    av.style.cssText = 'width:22px;height:22px;border-radius:50%;overflow:hidden;flex:0 0 auto;'
-      + 'display:inline-flex;align-items:center;justify-content:center;background:#725832;'
-      + 'color:#fff5df;font-size:10px;line-height:1';
-    var u = url || (user.user_metadata && (user.user_metadata.avatar_url || user.user_metadata.picture));
-    if (u && window.paAv && window.paAv.src) {
-      var img = document.createElement('img');
-      img.src = window.paAv.src(u);
-      img.alt = '';
-      img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
-      img.onerror = function () { av.textContent = initials(); };
-      av.appendChild(img);
-    } else {
-      av.textContent = initials();
-    }
-
-    var nm = document.createElement('span');
-    nm.textContent = label;
-    nm.style.cssText = 'max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-
-    var car = document.createElement('span');
-    car.setAttribute('aria-hidden', 'true');
-    car.textContent = '▾';
-    car.style.cssText = 'font-size:10px;opacity:.85';
-
-    acc.appendChild(av);
-    acc.appendChild(nm);
-    acc.appendChild(car);
+    acc.classList.add('has-av');
+    acc.setAttribute('aria-label', 'حسابي');
+    var img = document.createElement('img');
+    img.className = 'acc-av';
+    img.alt = '';
+    img.src = (window.paAv && window.paAv.src) ? window.paAv.src(u) : (u || '');
+    img.onerror = function () { img.onerror = null; img.remove(); acc.textContent = 'حسابي'; };
+    acc.appendChild(img);
   }
 
   window.PAAuth = {

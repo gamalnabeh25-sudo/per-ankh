@@ -47,6 +47,24 @@
 
   function paBuildSignupAv(){const g=$('signupAvGrid');if(!g||g.dataset.b)return;g.dataset.b='1';if(!paSignupPick)paSignupPick=window.paAv.random();for(let n=0;n<9;n++){const v=window.paAv.value('lotus',n);const b=document.createElement('button');b.type='button';b.className='su-av-b';b.dataset.v=v;b.setAttribute('role','radio');b.setAttribute('aria-label','صورة '+(n+1));const im=document.createElement('img');im.alt='';im.width=56;im.height=56;im.src=window.paAv.src(v);b.append(im);b.onclick=()=>{paSignupPick=v;g.querySelectorAll('.su-av-b').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})};if(v===paSignupPick){b.classList.add('on');b.setAttribute('aria-checked','true')}g.append(b)}}
 
+  /* الغلاف: نفس paHeroFx القديمة، بس هنا في الملف المشترك عشان تشتغل على كل صفحة
+     مش على الرئيسية بس، وتقرأ paTitles بتاع البانل نفسه مش متغير تاني. */
+  function paHeroFx() {
+    var h = document.querySelector('.acc-hero');
+    if (!h || !window.paBanner) return;
+    var o = h.querySelector(':scope>.tb');
+    if (o) o.remove();
+    h.classList.add('has-tb');
+    h.classList.toggle('founder', paTitles.indexOf('المؤسس') > -1);
+    var bn = window.paBanner(paTitles);
+    if (!bn) return;
+    h.prepend(bn);
+    if (window.paCoverPhoto) window.paCoverPhoto(bn, paPending !== undefined ? paPending : paAvatarUrl);
+    if (window.paCoverName) window.paCoverName(bn, ($('profileName') || {}).value);
+    if (window.paFx) window.paFx(h.querySelector('.acc-ring'), paTitles);
+  }
+  window.paHeroFx = paHeroFx;
+
   function paApplyAvatar(name,approved){if (window.paHeroFx) window.paHeroFx();if (window.PAAuth && window.PAAuth.paint) window.PAAuth.paint(name, paAvatarUrl);const pv=$('avatarPreview');pv.src=window.paAv.src(paPending!==undefined?paPending:paAvatarUrl,paTitles);pv.classList.remove('hidden');const st=$('avatarStatus');const u=paAvatarUrl;if(!u){st.textContent='صورتك الآن شعار لقبك. اختر من المعرض أو ارفع صورتك.'}else if(window.paAv.isBuiltin(u)){st.textContent='صورة من معرض بر عنخ.'}else{st.textContent=approved?'':'صورتك بانتظار موافقة إدارة الموقع.'}}
 
   function continueAsGuest(){guestMode=true;sessionStorage.setItem('perAnkhGuest','1');modal('authModal',false);refreshUser();}

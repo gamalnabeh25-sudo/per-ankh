@@ -35,3 +35,9 @@ for slug in $(cat "$LIST"); do
   python3 build/render_king.py "$slug" || { echo "stage-render: render failed for $slug"; exit 1; }
 done
 echo "stage-render: regenerated: $(wc -l < "$LIST" | tr -d ' ') page(s)"
+
+# What the regenerated pages say against the published tree. A report, not a gate:
+# the renderer is being repaired, and this is the measurement of the repair.
+python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt --warn-only \
+  >/tmp/stage-render-text.out 2>&1 || true
+grep -E '^  REMOVED|^text guard:' /tmp/stage-render-text.out | head -8

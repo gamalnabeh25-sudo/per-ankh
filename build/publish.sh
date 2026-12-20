@@ -30,6 +30,12 @@ else
   sh build/stage-contrast.sh || exit 1
 fi
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; }
+# check_page_vs_data says the page and the data differ; this one says which way. Where the
+# page's citation continues past the data's, the data is missing words the page carries
+# today, and the next render deletes them with nothing left to compare against. That is
+# the one direction a rebuild cannot recover from, so it fails here. Measured on this
+# tree (31983cd8 + the 5 citations that were fixed): 154 pages, 237 references, 0.
+python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 || { echo 'GATE FAIL: check_data_wider'; grep -E '^PAGE WIDER|guard' /tmp/datawider.out | head -6; exit 1; }
 # check_page_vs_data compares the reference text and the link; this one compares the
 # page numbers themselves, which is a different claim: a number that moved sends the
 # reader to another page of the edition the sentence cites. 75 sections are on the
@@ -90,6 +96,11 @@ python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --str
 # edit. It counts a badge or a reference mark with no separator in the DOM, which is the shape a
 # screen reader and a copy-paste both read as one word.
 python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 || { echo 'GATE FAIL: check_inline_spacing'; grep -E '^FAIL|glued' /tmp/inlinespacing.out | head -3; exit 1; }
+# A sentence that used to be on a page and is not any more. Token counting called the
+# 19 Dec references patch 161 lost tokens; a sentence count found 13 gone. The gate is
+# blocking: a lost sentence is content the reader had and does not have now, and it is
+# the one failure a build cannot notice by itself.
+python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT' /tmp/textloss.out | head -14; exit 1; }
 # Six gates that were measured green and wired nowhere. A gate that runs in no path
 # guards nothing: each of these was written against a defect that shipped, and each of
 # them is read-only, so the only reason they were absent is that nobody added the line.

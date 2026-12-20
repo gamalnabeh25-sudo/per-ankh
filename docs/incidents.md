@@ -80,3 +80,30 @@ bundle (`perf/budget`) in the 00:00 window. The CSS work returns on the day the 
 - **One visual change and one structural change never ship in the same week.** When a page looks
   wrong afterwards, the cause has to be findable, and two batches in one week is how it stops
   being.
+
+## 2026-12-20: the page-vs-data comparison sees a third of the references
+
+**What happened.** `check_page_vs_data` was asked to compare every reference on a king page with
+the data the page is built from. It compares 237 references. The data holds 686. The other 449
+are not compared at all, and the gate prints a clean line either way.
+
+**Why.** The gate pairs a page's `<li id="rN">` with the data's numeric id. 57 king pages name
+their list items something else (`1a`, `r_sel`, `r_koula`), and 39 pages have no references
+section in the HTML at all. Measured on `31983cd8`: 154 pages with data, 237 of 686 references
+reachable, 35%.
+
+**What it means.** "A rebuild from data cannot lose a word" is true for the 237 references the
+gate can see, and unproven for the rest. A page whose references are not compared can lose a
+sentence in a rebuild and no gate will say so.
+
+**Rules.**
+
+- **No rebuild of a king page from its data while that page's references are not all compared.**
+  Not a warning: a rebuild writes over the page, and the page is the only copy of anything the
+  data does not hold. This rule stands until the id naming is unified and the gate reports
+  `0 unreachable`.
+- **A coverage number belongs next to any "0 differences" number.** "0 where the page says more"
+  over 35% of the references is a different claim from the same sentence over 100%.
+- **`check_data_wider` fails on the direction a rebuild cannot undo**: where the page's citation
+  continues past the data's, the data is missing words the page carries, and the next render
+  deletes them. Measured 0 on `31983cd8` after the five citations were moved into the data.

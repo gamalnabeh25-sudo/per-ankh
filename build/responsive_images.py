@@ -87,7 +87,15 @@ def widths_for(natural, byte_size=0):
     # 400w exists for the ordinary screen: the pages draw these at 92vw, which is
     # 359 css px at 390, so a device with one device-pixel per css pixel needs 400
     # and not 720. A high-density screen still picks 720 and gets the sharp copy.
-    return sorted({400, 720, min(natural, 1000)})
+    widths = {400, 720, min(natural, 1000)}
+    # A king cover is declared 100vw, so a 390 css px phone at 2x asks for 780 and
+    # the set jumps 720 -> 900: the phone downloads the 900 file and shows it at 318
+    # css px. 800 sits just above what that screen asks for. Measured on
+    # /kings/001-narmr/ at 390x844 2x, slow 3G, cache off: cover_b 190,842 -> 144,110 B
+    # and the page 1,224,088 -> 1,177,387 B.
+    if min(natural, 1000) >= 900:
+        widths.add(800)
+    return sorted(widths)
 
 
 def derivative_name(src_path, width):

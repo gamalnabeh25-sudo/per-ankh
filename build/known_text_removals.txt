@@ -1,0 +1,5 @@
+# Deletions the site has accepted, one line each. A line is
+#   page | sentence: <the whole sentence> | kind: approved-removal | why: .. | by: ..
+#   page | sentence: <the whole sentence> | kind: rewritten | replacement: <the sentence that carries it now> | why: .. | by: ..
+# with an optional due: YYYY-MM-DD and patch: <name> on a line whose removal is
+# expected in a named window. Empty at this head: nothing is accepted as removed.

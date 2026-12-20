@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     if not pos:raise RuntimeError('Expected target hidden or covered')
     for typ,buttons in [('mousePressed',1),('mouseReleased',0)]:call('Input.dispatchMouseEvent',type=typ,x=pos[0],y=pos[1],button='left',buttons=buttons,clickCount=1)
    call('Page.enable');call('Emulation.setDeviceMetricsOverride',width=1440,height=900,deviceScaleFactor=1,mobile=False)
-   opts=set(args); site_sel='#sites-details article[data-site]'; king_sel='#kingGrid article[data-king-index]'
+   opts=set(args); site_sel='#sites-details a[data-site]'; king_sel='#kingGrid article[data-king-index]'
    def home(cat, sel):
     call('Page.navigate',url=base+'/')
     wait('location.pathname==="/"&&document.readyState!=="loading"&&!!document.querySelector(".tile-kings")')
@@ -80,12 +80,11 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
      q='document.querySelectorAll('+json.dumps(site_sel)+')['+str(i)+']'
      label=js(q+'.querySelector("h3").innerText'); slug=js('DATA.sites['+q+'.dataset.site][7]')
      click(q)
-     wait('document.querySelector("#detailOverlay")?.classList.contains("show")')
-     a=js("""(()=>{const e=document.querySelector('#detailOverlay a.detail-site-page[href]');return e?[e.getAttribute('href'),e.target||'_self']:null})()""")
-     if not (a and slug and a[0]=='/sites/'+slug+'/' and a[1]=='_self'):
-      raise RuntimeError('missing real same-tab site link for '+label+' observed='+repr(a)+' slug='+repr(slug))
-     click('document.querySelector("#detailOverlay a.detail-site-page")')
-     p=page_result(a[0]); moved=p['href']!=base+a[0] or p.get('redirects',0)>0
+     want='/sites/'+slug+'/'
+     p=page_result(want)
+     if p['path']!=want:
+      raise RuntimeError('card did not navigate to its page: want '+want+' got '+p['path'])
+     moved=p['href']!=base+want or p.get('redirects',0)>0
      if moved:redirect+=1; raise RuntimeError('unexpected redirect '+str(p))
      if not(p.get('status')==200 and p['h1']==label and p['body']>100):raise RuntimeError('bad destination '+str(p))
      sites_ok+=1;print('SITE OK',label,p['status'],p['href'],flush=True)

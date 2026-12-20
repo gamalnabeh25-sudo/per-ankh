@@ -248,6 +248,12 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     # The banner the page already carries belongs inside the summary, before the
     # section number, with the same tag and attributes it had. Dropping it here is
     # how a re-render quietly deletes a page's images.
+    # A section with no source says so. The line is derived from the section's own
+    # state, not written into the template: a section added tomorrow without a source
+    # gets it without anyone remembering to add it, and a section that gains a source
+    # loses it without anyone remembering to remove it.
+    if paras and not any(p.get('refs') for p in paras) and sid not in ('refs', 'gal'):
+        body += '<p class="pa-nosource">بلا مصدر (قسم ما لا نعرفه)</p>'
     banner = (orig_banners or {}).get(sid, '')
     return ('<details class="acc pa-sec" id="%s" open><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
@@ -382,10 +388,29 @@ def main(slug):
     if m_art:
         old_hero_art = m_art.group(0)
     else:
-        # Older pages carry the cover as <header class="hero"><div class="hero-img">.
-        m_img = re.search(r'<header class="hero">.*?(<img[^>]*>)', src, re.S)
+        # The cover is not always before the article: on the kp- pages the page
+        # header sits inside the region the article replacement takes, so a search
+        # that stopped at the article start found nothing and the page came back
+        # without its cover - measured on 107, one picture on the page and 0 in the
+        # render. Find it by what it is, not by where it sits: a picture that is not
+        # a section banner, the cover-named one first, and the responsive <picture>
+        # before the bare <img>.
+        m_img = None
+        for cand in re.finditer(r'<picture>.*?</picture>', src, re.S):
+            if 'class="bnr"' in cand.group(0):
+                continue
+            if 'cover' in cand.group(0):
+                m_img = cand
+                break
+        if m_img is None:
+            for cand in re.finditer(r'<picture>.*?</picture>', src, re.S):
+                if 'class="bnr"' not in cand.group(0):
+                    m_img = cand
+                    break
+        if m_img is None:
+            m_img = re.search(r'<img[^>]*src="[^"]*cover[^"]*"[^>]*>', src, re.S)
         if m_img:
-            old_hero_art = '<figure class="pa-hero-art">%s</figure>' % m_img.group(1)
+            old_hero_art = '<figure class="pa-hero-art">%s</figure>' % m_img.group(0)
     hero = ('<header class="pa-hero">'
             + ('<figure class="pa-hero-art"><img src="%s" width="900" height="1200" alt="%s" fetchpriority="high"></figure>' % (cover_rel, html.escape(data['name_ar'])) if cover_rel else '')
             + '<div class="pa-hero-txt"><p class="pa-eyebrow">%s · %s</p><h1>%s</h1><p class="pa-lede">%s</p>' % (

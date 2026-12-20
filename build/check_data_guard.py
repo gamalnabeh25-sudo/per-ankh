@@ -2,10 +2,17 @@
 # -*- coding: utf-8 -*-
 """check_data_guard.py - no paragraph and no run of text leaves a data file.
 
-Every data file is compared against the published tree (origin/main by default), not
-against HEAD. HEAD is the commit being gated, so a loss that was committed is invisible
-to a HEAD-against-disk comparison: the file with the loss is on both sides. The
-published tree is what a reader actually sees, and that is what this guard protects.
+Every data file is compared against the published tree, taken from build/base_commit.txt,
+not against HEAD. HEAD is the commit being gated, so a loss that was committed is invisible
+to a HEAD-against-disk comparison: the file with the loss is on both sides. The published
+tree is what a reader actually sees, and that is what this guard protects.
+
+The base is a file and not a ref on purpose: on 18 Dec the same tree gave «014: 28->20» in
+one clone and 0 failures in another, because the two clones' origin/main differed, so a gate
+answering to a ref was an environment rather than a gate. But a file nobody writes goes stale
+by itself — on 20 Dec it still held 4bc4afbe while origin/main was 88 commits ahead, and this
+guard measured every window against 19 Dec. publish.sh now writes the file from origin/main
+before the commit, and refuses to run when origin/main is not an ancestor of HEAD.
 
   paragraph count falls at all            -> FAIL
   characters fall by more than 200        -> FAIL

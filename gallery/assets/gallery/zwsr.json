@@ -1,6 +1,6 @@
 {
- "ar": "مجموعة هرم زوسر المدرج",
- "en": "Pyramid complex of Djoser",
+ "ar": "مجموعة زوسر",
+ "en": "Djoser complex",
  "site": "02-sqarh",
  "sub": "",
  "flow": "",
@@ -9,24 +9,6 @@
    "id": "zwsr-01",
    "file": "assets/gallery/img/zwsr-01.webp",
    "thumb": "assets/gallery/img/zwsr-01-480.webp",
-   "w": 1600,
-   "h": 1242,
-   "kb": 265,
-   "kb_thumb": 23,
-   "lic": "Public domain",
-   "artist": "Photoglob Co., publisher",
-   "credit": "Library of Congress\n\nCatalog: https://lccn.loc.gov/2017656975\nImage download: https://cdn.loc.gov/service/pnp/ppmsca/41300/41378v.jpg\nOriginal url: https://www.loc.gov/pictures/item/2017656975/",
-   "source": "https://commons.wikimedia.org/wiki/File:Sakkara,_la_pyramide_LCCN2017656975.jpg",
-   "title": "File:Sakkara, la pyramide LCCN2017656975.jpg",
-   "desc": "Title: Sakkara, la pyramide\nAbstract/medium: 1 print : color photochrom ; sheet 21 x 27 cm.",
-   "date": "1890",
-   "desc_ar": "الهرم المدرج من الجنوب الغربي.",
-   "desc_src": "https://commons.wikimedia.org/wiki/File:Sakkara,_la_pyramide_LCCN2017656975.jpg"
-  },
-  {
-   "id": "zwsr-02",
-   "file": "assets/gallery/img/zwsr-02.webp",
-   "thumb": "assets/gallery/img/zwsr-02-480.webp",
    "w": 1600,
    "h": 1247,
    "kb": 381,
@@ -42,9 +24,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:62_Meter_hoch_ist_die_Stufenpyramide_in_Sakkara._02.jpg"
   },
   {
-   "id": "zwsr-03",
-   "file": "assets/gallery/img/zwsr-03.webp",
-   "thumb": "assets/gallery/img/zwsr-03-480.webp",
+   "id": "zwsr-02",
+   "file": "assets/gallery/img/zwsr-02.webp",
+   "thumb": "assets/gallery/img/zwsr-02-480.webp",
    "w": 1600,
    "h": 1067,
    "kb": 311,
@@ -56,13 +38,13 @@
    "title": "File:Pirâmides – Dia 1 · 18 11 2022 · Cairo (Egito) (52768564457).jpg",
    "desc": "A Mídia NINJA esteve no Egito e nas redes cobrindo tudo que rolou nas mesas de negociação, nas ruas e nos bastidores da COP27. Durante a viagem visitamos lugares históricos e culturais, e aqui os registros que foram feitos por lá.\nFoto: Oliver Kornblihtt / Mídia NINJA\n\nMídiaNINJA #NINJA #Mídia #Egit",
    "date": "2022-11-18 11:06",
-   "desc_ar": "الهرم المدرج في ضوء العصر.",
+   "desc_ar": "الهرم المدرج وأمامه زوّار.",
    "desc_src": "https://commons.wikimedia.org/wiki/File:Pir%C3%A2mides_%E2%80%93_Dia_1_%C2%B7_18_11_2022_%C2%B7_Cairo_(Egito)_(52768564457).jpg"
   },
   {
-   "id": "zwsr-04",
-   "file": "assets/gallery/img/zwsr-04.webp",
-   "thumb": "assets/gallery/img/zwsr-04-480.webp",
+   "id": "zwsr-03",
+   "file": "assets/gallery/img/zwsr-03.webp",
+   "thumb": "assets/gallery/img/zwsr-03-480.webp",
    "w": 1600,
    "h": 2244,
    "kb": 613,
@@ -78,9 +60,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:62_Meter_hoch_ist_die_Stufenpyramide_in_Sakkara._04.jpg"
   },
   {
-   "id": "zwsr-05",
-   "file": "assets/gallery/img/zwsr-05.webp",
-   "thumb": "assets/gallery/img/zwsr-05-480.webp",
+   "id": "zwsr-04",
+   "file": "assets/gallery/img/zwsr-04.webp",
+   "thumb": "assets/gallery/img/zwsr-04-480.webp",
    "w": 1600,
    "h": 702,
    "kb": 152,
@@ -96,9 +78,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:Pir%C3%A1mides,_panor%C3%A1micas_(1999)_01.jpg"
   },
   {
-   "id": "zwsr-06",
-   "file": "assets/gallery/img/zwsr-06.webp",
-   "thumb": "assets/gallery/img/zwsr-06-480.webp",
+   "id": "zwsr-05",
+   "file": "assets/gallery/img/zwsr-05.webp",
+   "thumb": "assets/gallery/img/zwsr-05-480.webp",
    "w": 1600,
    "h": 1067,
    "kb": 191,
@@ -114,9 +96,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:Giza,_Dahshur_and_Saqqara_-_Giza8268.jpg"
   },
   {
-   "id": "zwsr-07",
-   "file": "assets/gallery/img/zwsr-07.webp",
-   "thumb": "assets/gallery/img/zwsr-07-480.webp",
+   "id": "zwsr-06",
+   "file": "assets/gallery/img/zwsr-06.webp",
+   "thumb": "assets/gallery/img/zwsr-06-480.webp",
    "w": 1600,
    "h": 1060,
    "kb": 104,
@@ -128,13 +110,13 @@
    "title": "File:Pyramid of Djoser, built in the 27th century BC during the Third Dynasty for the burial of Pharaoh Djoser, Saqqara, Egypt (50601531561).jpg",
    "desc": "An image of Saqqara photographed by Carole Raddato in February of the year 2020.",
    "date": "2020-02-14 14:24",
-   "desc_ar": "الهرم المدرج وجبانة سقارة حوله.",
+   "desc_ar": "الهرم المدرج من الصحراء.",
    "desc_src": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser,_built_in_the_27th_century_BC_during_the_Third_Dynasty_for_the_burial_of_Pharaoh_Djoser,_Saqqara,_Egypt_(50601531561).jpg"
   },
   {
-   "id": "zwsr-08",
-   "file": "assets/gallery/img/zwsr-08.webp",
-   "thumb": "assets/gallery/img/zwsr-08-480.webp",
+   "id": "zwsr-07",
+   "file": "assets/gallery/img/zwsr-07.webp",
+   "thumb": "assets/gallery/img/zwsr-07-480.webp",
    "w": 1600,
    "h": 900,
    "kb": 195,
@@ -150,9 +132,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Pyramid_of_Djoser_-_02.jpg"
   },
   {
-   "id": "zwsr-09",
-   "file": "assets/gallery/img/zwsr-09.webp",
-   "thumb": "assets/gallery/img/zwsr-09-480.webp",
+   "id": "zwsr-08",
+   "file": "assets/gallery/img/zwsr-08.webp",
+   "thumb": "assets/gallery/img/zwsr-08-480.webp",
    "w": 1600,
    "h": 900,
    "kb": 254,
@@ -164,13 +146,13 @@
    "title": "File:By ovedc - Pyramid of Djoser - 11.jpg",
    "desc": "Pyramid of Djoser",
    "date": "2017-10-05 16:14:02",
-   "desc_ar": "سور المجموعة من الداخل.",
+   "desc_ar": "الهرم المدرج وأعمال ترميم إلى جانبه.",
    "desc_src": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Pyramid_of_Djoser_-_11.jpg"
   },
   {
-   "id": "zwsr-10",
-   "file": "assets/gallery/img/zwsr-10.webp",
-   "thumb": "assets/gallery/img/zwsr-10-480.webp",
+   "id": "zwsr-09",
+   "file": "assets/gallery/img/zwsr-09.webp",
+   "thumb": "assets/gallery/img/zwsr-09-480.webp",
    "w": 1600,
    "h": 1201,
    "kb": 221,
@@ -186,9 +168,9 @@
    "desc_src": "https://commons.wikimedia.org/wiki/File:Sakkara_20.jpg"
   },
   {
-   "id": "zwsr-11",
-   "file": "assets/gallery/img/zwsr-11.webp",
-   "thumb": "assets/gallery/img/zwsr-11-480.webp",
+   "id": "zwsr-10",
+   "file": "assets/gallery/img/zwsr-10.webp",
+   "thumb": "assets/gallery/img/zwsr-10-480.webp",
    "w": 1600,
    "h": 1003,
    "kb": 297,
@@ -200,7 +182,7 @@
    "title": "File:Pyramid of Djoser - Flickr - pyramidtextsonline.jpg",
    "desc": "The restoration of the Step Pyramid of Djoser at Saqqara.",
    "date": "Taken on 26 March 2018, 09:51",
-   "desc_ar": "الهرم المدرج في آخر النهار.",
+   "desc_ar": "الهرم المدرج وأعمال الترميم على قمته.",
    "desc_src": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser_-_Flickr_-_pyramidtextsonline.jpg"
   }
  ]

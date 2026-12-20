@@ -52,6 +52,14 @@ def _all_kings():
 
 DEFAULT = _all_kings()
 
+# The known list is the same file whichever way this runs. It used to be loaded only when
+# --baseline was passed, so the default run counted the two pages on it as new failures and
+# the two modes reported the same 25 mismatches as different numbers: '25 new' here and
+# '2 known + 23 failures' there. A gate that labels one number two ways is a gate nobody can
+# quote, so the file is the default and the count is printed split, in both modes.
+DEFAULT_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                'known_render_defects.txt')
+
 
 def load_renderer():
     spec = importlib.util.spec_from_file_location('render_king', os.path.join(HERE, 'render_king.py'))
@@ -121,7 +129,7 @@ def known_lines(path):
 
 
 def main(argv):
-    baseline = None
+    baseline = DEFAULT_BASELINE
     if '--baseline' in argv:
         i = argv.index('--baseline')
         baseline = argv[i + 1] if i + 1 < len(argv) else None
@@ -204,12 +212,12 @@ def main(argv):
         else:
             print('ok   %-28s picture %d · img %d · banner %d · sections %d'
                   % (slug, a['picture'], a['img'], a['banners'], len(a['sections'])))
-    rebuilt = compared - len(refused_pages) - len(failures)
+    rebuilt = compared - len(refused_pages) - known_hits - len(failures)
     if regen is not None:
         print('render guard: regenerated: %d \u00b7 compared: %d \u00b7 not applicable: %d \u00b7 '
-              'refused: %d \u00b7 known: %d \u00b7 failures: %d'
-              % (len(regen), compared, len(not_applicable), len(refused_pages), known_hits,
-                 len(failures)))
+              'refused: %d \u00b7 mismatch(es): %d (%d known \u00b7 %d new)'
+              % (len(regen), compared, len(not_applicable), len(refused_pages),
+                 known_hits + len(failures), known_hits, len(failures)))
         if not regen:
             print('render guard: this build regenerated no king page from data, so there is '
                   'nothing to compare against the data. %d page(s) are listed above as not '
@@ -221,8 +229,9 @@ def main(argv):
                   % (' '.join(shown), (' … and %d more' % more) if more else ''))
     else:
         print('render guard: %d checked \u00b7 %d rebuilt \u00b7 %d refused (no <article>) \u00b7 '
-              '%d known \u00b7 %d new mismatch(es)'
-              % (compared, rebuilt, len(refused_pages), known_hits, len(failures)))
+              'mismatch(es): %d (%d known \u00b7 %d new)'
+              % (compared, rebuilt, len(refused_pages), known_hits + len(failures),
+                 known_hits, len(failures)))
     if failures:
         print('render guard: the renderer cannot reproduce the page, so a rebuild from data is a '
               'deletion, not an edit. Do not rebuild the king pages until this is green.')

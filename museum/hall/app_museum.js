@@ -1,4 +1,4 @@
-/* بر عنخ · قاعة المقارنة — كتلتان على مقياس واحد
+/* بر عنخ · قاعة المقارنة — أربع كتل على مقياس واحد: زوسر، المنحني، خوفو، أبو سمبل
    كل رقم على الشاشة مربوط بمصدره المطبوع، ويُفتح بالدوس عليه.
    الموديلات هندسية من المقاسات المنشورة، لا ملفات جاهزة. */
 (function () {
@@ -16,11 +16,19 @@
   /* ---------- المقاسات: كل رقم هنا مأخوذ من صفحة مطبوعة ---------- */
   var DZ = { base: 121, ns: 109.2, hgt: 60, steps: 6, topW: 26 };
   var KH = { base: 230.35, hgt: 146.59 };
+  var BENT = { base: 7459 * 0.0254, bend: 1857 * 0.0254, height: 4134 * 0.0254, upperBase: (7459 - 1301.1 - 1288.7) * 0.0254 };
   var HUMAN = 1.7;
   var GAP = 40;
 
   var dzX = 0;
-  var khX = DZ.base / 2 + GAP + KH.base / 2;      /* 215.675 */
+  var bentX = DZ.base / 2 + GAP + BENT.base / 2;
+  var khX = bentX + BENT.base / 2 + GAP + KH.base / 2;
+
+  /* أبو سمبل: واجهة المعبد الكبير. المقاسات من عدنان البني كما تنقلها صفحة الموقع،
+     والتماثيل والإزاحة من تقرير VBB المنشور في Monumentum XVII. */
+  var AS = { w: 38, h: 33, depth: 63, col: 20, lift: 65, shift: 208 };
+  var asX0 = khX + KH.base / 2 + GAP + AS.w / 2;
+  var asX1 = asX0 + AS.shift;
   var humX = dzX - DZ.base / 2 - 1.6;
   var humZ = DZ.ns / 2 + 1.6;
 
@@ -29,6 +37,14 @@
     dzH: 'ارتفاع هرم زوسر ٦٠ م. المصدر: ديكنسون ٢٠١٤، ص144–146، نقلًا عن لوير ١٩٣٦أ؛ وكريم لوير، La pyramide à degrés III، القاهرة ١٩٣٩، ص39–40.',
     khBase: 'متوسط أضلاع قاعدة هرم خوفو ٩٠٦٨٫٨ بوصة = ٢٣٠٫٣٥ م. المصدر: و. م. فلندرز بيترى، The Pyramids and Temples of Gizeh، لندن ١٨٨٣، ص39.',
     khH: '١٤٦٫٥٩ م، محسوبة من القاعدة وزاوية الوجه الشمالي ٥١ درجة و٥٠ دقيقة و٤٠ ثانية، وليست قياسًا مباشرًا؛ خطوات الحساب أسفل المشهد. المصدر: بيترى ١٨٨٣، ص42.',
+    bentBase: 'متوسط أضلاع قاعدة الهرم المنحني في مسح بيترى: ٧٤٥٩ بوصة، أي ١٨٩٫٤٦ م. المصدر: بيترى، موسم في مصر ١٨٨٧، ص٢٨، فقرة ٤١.',
+    bentH: 'ارتفاع الهرم المنحني نحو ١٠٥ م (٤١٣٤ بوصة)، منه ٤٧٫١٧ م حتى تغيّر الميل (١٨٥٧ بوصة). هذه تقديرات حسبها بيترى من مسحه، لا قياسات ارتفاع مباشرة. المصدر: موسم في مصر ١٨٨٧، ص٣٠، فقرة ٤٣.',
+    bentBend: 'تغيّر الميل على ارتفاع نحو ٤٧٫١٧ م (١٨٥٧ بوصة). ارتفاع محسوب من زاويتَي الوجهين الشمالي والشرقي والمسافتين الأفقيتين. المصدر: بيترى، موسم في مصر ١٨٨٧، ص٣٠، فقرة ٤٣.',
+    asFace: 'الواجهة ٣٨ م عرضًا و٣٣ م ارتفاعًا، والمعبد يدخل في الصخر ٦٣ م. المصدر: عدنان البني، مدخل «أبو سمبل»؛ وتسمية صورة في أرشيف اليونسكو تعطي ١١٠ قدمًا ارتفاعًا و١٢٧ قدمًا عرضًا (نحو ٣٣٫٥ × ٣٨٫٧ م). الرقمان ليسا قياسًا أجرته القاعة.',
+    asCol: 'التماثيل الأربعة الجالسة على الواجهة، كل واحد نحو ٢٠ م ارتفاعًا. المصدر: «The Salvage of the Abu Simbel Temples»، Monumentum XVII (ICOMOS)، ص٤.',
+    asLift: 'المعبد الكبير رُفع ٦٥ م رأسيًا عند إعادة بنائه، والصغير ٦٧ م. المصدر: Monumentum XVII، ص٢٠، نقلًا عن تقرير VBB النهائي.',
+    asShift: 'النقل الأفقي للمعبدين ٢٠٨ م تقريبًا إلى الشمال الغربي، والاتجاهات وبُعد المعبدين عن بعضهما بقي كما كان. المصدر: Monumentum XVII، ص٢٠.',
+    asRock: 'الكتلة الصخرية تحت الموضع الجديد شكل تخطيطي فقط: الغرض إظهار أن المعبد صار على ارتفاع ٦٥ م، وليس إعادة بناء للجرف الأصلي ولا للهضبة. لا مصدر هندسي لشكلها، فلا تُقرأ كمقاس.',
     hum: '١٧٠ سم: علامة قياس بشرية موضوعة في المشهد، ولا تمثّل شخصًا بعينه، وليست قياسًا أثريًا فلا مصدر لها.'
   };
 
@@ -38,7 +54,15 @@
     { id: 'khH', mon: 'kh', txt: '١٤٦٫٥٩ م', src: SRC.khH, off: [66, -6], anchor: function () { return [khX, KH.hgt, 0]; } },
     { id: 'dzBase', mon: 'dz', txt: '١٢١ × ١٠٩٫٢ م', src: SRC.dzBase, off: [0, 30], anchor: function () { return [dzX, 0.6, DZ.ns / 2]; } },
     { id: 'dzH', mon: 'dz', txt: '٦٠ م', src: SRC.dzH, off: [-58, -4], anchor: function () { return [dzX, DZ.hgt, 0]; } },
-    { id: 'hum', mon: 'hum', txt: '١٧٠ سم', src: SRC.hum, off: [0, -20], anchor: function () { return [humX, HUMAN, humZ]; }, minPx: 8 }
+    { id: 'bentBase', mon: 'bent', txt: '١٨٩٫٤٦ م', src: SRC.bentBase, off: [0, 27], anchor: function () { return [bentX, 0.6, BENT.base / 2]; } },
+    { id: 'bentH', mon: 'bent', txt: '١٠٥ م', src: SRC.bentH, off: [-24, -22], anchor: function () { return [bentX, BENT.height, 0]; } },
+    { id: 'bentBend', mon: 'bent', txt: '٤٧٫١٧ م', src: SRC.bentBend, off: [6, 15], anchor: function () { return [bentX, BENT.bend, BENT.upperBase / 2]; } },
+    { id: 'asFace', mon: 'as', txt: '٣٨ × ٣٣ م', src: SRC.asFace, off: [0, -30], anchor: function () { return [asX0, AS.h, AS.depth / 2]; }, minPx: 0.6 },
+    { id: 'asCol', mon: 'as', txt: '٢٠ م', src: SRC.asCol, off: [-46, -6], anchor: function () { return [asX0, AS.col, AS.depth / 2 + 3]; }, minPx: 0.6 },
+    { id: 'asLift', mon: 'as', txt: '٦٥ م', src: SRC.asLift, off: [34, 0], anchor: function () { return [asX1 + AS.w * 0.95 + 8, AS.lift / 2, 0]; }, minPx: 0.6 },
+    { id: 'asShift', mon: 'as', txt: '٢٠٨ م', src: SRC.asShift, off: [0, 26], anchor: function () { return [(asX0 + asX1) / 2, 0.6, AS.depth / 2 + 8]; }, minPx: 0.6 },
+    { id: 'asRock', mon: 'as', txt: 'تخطيطي', src: SRC.asRock, off: [0, 22], anchor: function () { return [asX1, AS.lift * 0.55, AS.depth * 0.62]; }, minPx: 0.6 },
+    { id: 'hum' , mon: 'hum', txt: '١٧٠ سم', src: SRC.hum, off: [0, -20], anchor: function () { return [humX, HUMAN, humZ]; }, minPx: 8 }
   ];
 
   function fail(why) {
@@ -78,7 +102,7 @@
     ground.position.set(khX / 2, -0.02, 0);
     scene.add(ground);
 
-    /* شبكة قياس كل ٢٥ م: علامة مسافة، لا ادّعاء أثري */
+    /* شبكة قياس كل ٥٠ م: علامة مسافة، لا ادّعاء أثري */
     var gpts = [], g = 50, x, z, lim = 800;
     for (x = -lim; x <= lim; x += g) { gpts.push(x, 0.01, -lim, x, 0.01, lim); }
     for (z = -lim; z <= lim; z += g) { gpts.push(-lim, 0.01, z, lim, 0.01, z); }
@@ -125,6 +149,73 @@
     khufu.position.set(khX, KH.hgt / 2, 0);
     scene.add(khufu);
 
+    /* غلاف مبسط؛ مربع عند القاعدة وعند تغيّر الميل، بارتداد يساوي متوسط الجانبين في ص٣٠. */
+    var ring = new THREE.MeshLambertMaterial({ color: 0xc5a775 });
+    function bentPart(bottom, top, lo, hi) {
+      var part = new THREE.Mesh(new THREE.CylinderGeometry(top / Math.SQRT2, bottom / Math.SQRT2,
+        hi - lo, 4, 1, true), ring);
+      part.rotation.y = Math.PI / 4;
+      part.position.set(bentX, (hi + lo) / 2, 0);
+      scene.add(part);
+    }
+    bentPart(BENT.base, BENT.upperBase, 0, BENT.bend);
+    bentPart(BENT.upperBase, 0, BENT.bend, BENT.height);
+
+    /* ---------- أبو سمبل: الواجهة في موضعها الأصلي، ومثلها مرفوعة ٦٥ م ومزاحة ٢٠٨ م ---------- */
+    var asMat = new THREE.MeshLambertMaterial({ color: 0xcfae7c });
+    var asMat2 = new THREE.MeshLambertMaterial({ color: 0xb08a56 });
+    function templeBlock(cx, baseY) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(AS.w, AS.h, AS.depth), asMat);
+      m.position.set(cx, baseY + AS.h / 2, 0);
+      scene.add(m);
+      var colW = AS.w * 0.13, gap = (AS.w - colW * 4) / 5, k;
+      for (k = 0; k < 4; k++) {
+        var bx = cx - AS.w / 2 + gap * (k + 1) + colW * (k + 0.5);
+        var c = new THREE.Mesh(new THREE.BoxGeometry(colW, AS.col, colW * 0.8), asMat2);
+        c.position.set(bx, baseY + AS.col / 2, AS.depth / 2 + colW * 0.4);
+        scene.add(c);
+      }
+    }
+    templeBlock(asX0, 0);
+    templeBlock(asX1, AS.lift);
+
+    /* الكتلة الصخرية تحت الموضع الجديد: تخطيطية، بحدود مرسومة لا بكسوة */
+    var rockGeo = new THREE.BoxGeometry(AS.w * 1.9, AS.lift, AS.depth * 1.25);
+    var rock = new THREE.Mesh(rockGeo, new THREE.MeshLambertMaterial({ color: 0x6b5a3f, transparent: true, opacity: 0.5 }));
+    rock.position.set(asX1, AS.lift / 2, 0);
+    scene.add(rock);
+    var rockEdges = new THREE.LineSegments(new THREE.EdgesGeometry(rockGeo),
+      new THREE.LineBasicMaterial({ color: 0xf0d79d, transparent: true, opacity: 0.5 }));
+    rockEdges.position.copy(rock.position);
+    scene.add(rockEdges);
+
+    /* سهمان: الرأسي ٦٥ م، والأفقي ٢٠٨ م. يظهران في إطار أبو سمبل وحده،
+       وفي الإطار الشامل خط طويل بلا لافتة يُقرأ خطأ. */
+    var asGuides = [];
+    var guideMat = new THREE.LineBasicMaterial({ color: 0x55c4b5, transparent: true, opacity: 0.9 });
+    var tipMat = new THREE.MeshBasicMaterial({ color: 0x55c4b5 });
+    function guideLine(pts, tipAt, tipDir) {
+      var g3 = new THREE.BufferGeometry().setFromPoints(pts);
+      var ln = new THREE.Line(g3, guideMat);
+      scene.add(ln); asGuides.push(ln);
+      var a = pts[0], b = pts[pts.length - 1];
+      [a, b].forEach(function (p2) {
+        var dot = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), tipMat);
+        dot.position.copy(p2);
+        scene.add(dot); asGuides.push(dot);
+      });
+      if (tipAt) {
+        var cone = new THREE.Mesh(new THREE.ConeGeometry(3, 8, 12), tipMat);
+        cone.position.copy(tipAt);
+        if (tipDir === 'x') cone.rotation.z = -Math.PI / 2;
+        scene.add(cone); asGuides.push(cone);
+      }
+    }
+    var gz = AS.depth / 2 + 8;
+    guideLine([new THREE.Vector3(asX0, 0.6, gz), new THREE.Vector3(asX1 - 3, 0.6, gz)], new THREE.Vector3(asX1, 0.6, gz), 'x');
+    guideLine([new THREE.Vector3(asX1 + AS.w * 0.95 + 8, 0.4, 0), new THREE.Vector3(asX1 + AS.w * 0.95 + 8, AS.lift - 3, 0)], new THREE.Vector3(asX1 + AS.w * 0.95 + 8, AS.lift, 0), 'y');
+    guideLine([new THREE.Vector3(asX0, 0.4, gz), new THREE.Vector3(asX0, AS.h, gz)]);
+
     function contactShadow(w, d, x, z) {
       var c = document.createElement('canvas');
       c.width = c.height = 128;
@@ -144,8 +235,12 @@
     }
     contactShadow(DZ.base, DZ.ns, dzX, 0);
     contactShadow(KH.base, KH.base, khX, 0);
+    contactShadow(BENT.base, BENT.base, bentX, 0);
+    baseOutline(BENT.base, BENT.base, bentX, 0);
     baseOutline(DZ.base, DZ.ns, dzX, 0);
     baseOutline(KH.base, KH.base, khX, 0);
+    contactShadow(AS.w, AS.depth, asX0, 0);
+    baseOutline(AS.w, AS.depth, asX0, 0);
 
     /* ---------- علامة المقياس البشري: ١٧٠ سم ---------- */
     function humanTexture() {
@@ -209,22 +304,29 @@
     }
 
     var BOX = {
-      both: [[dzX - DZ.base / 2, 0, -KH.base / 2], [khX + KH.base / 2, KH.hgt, KH.base / 2]],
+      both: [[dzX - DZ.base / 2, 0, -KH.base / 2], [asX1 + AS.w / 2, KH.hgt, KH.base / 2]],
       djoser: [[dzX - DZ.base / 2, 0, -DZ.ns / 2], [dzX + DZ.base / 2, DZ.hgt, DZ.ns / 2]],
+      bent: [[bentX - BENT.base / 2, 0, -BENT.base / 2], [bentX + BENT.base / 2, BENT.height, BENT.base / 2]],
       khufu: [[khX - KH.base / 2, 0, -KH.base / 2], [khX + KH.base / 2, KH.hgt, KH.base / 2]],
+      abu: [[asX0 - AS.w, 0, -AS.depth * 0.8], [asX1 + AS.w, AS.lift + AS.h, AS.depth * 0.8]],
       human: [[humX - 9, 0, humZ - 9], [humX + 9, 15, humZ + 9]]
     };
     var VIEW = {
-      both: { az: 0.42, el: 0.20, pad: 1.06 },
+      both: { az: 0.42, el: 0.26, pad: 1.02 },
       djoser: { az: 0.42, el: 0.17, pad: 1.10 },
+      bent: { az: 0.42, el: 0.17, pad: 1.10 },
       khufu: { az: 0.42, el: 0.17, pad: 1.10 },
+      abu: { az: 0.42, el: 0.16, pad: 1.06 },
       human: { az: 0.62, el: 0.10, pad: 1.12 }
     };
 
     function preset(name) {
       var v = VIEW[name] || VIEW.both, b = BOX[name] || BOX.both;
       az = v.az; el = v.el;
-      focus = (name === 'djoser') ? 'dz' : (name === 'khufu') ? 'kh' : 'both';
+      focus = (name === 'djoser') ? 'dz' : (name === 'khufu') ? 'kh' : (name === 'bent') ? 'bent' : (name === 'abu') ? 'as' : (name === 'human') ? 'hum' : 'both';
+      curId = name === 'both' ? 'khBase' : null;
+      for (var gi = 0; gi < asGuides.length; gi++) asGuides[gi].visible = (focus === 'as');
+      SRCCARD.hidden = true;
       fitBox(b[0], b[1], v.pad);
       var bs = document.querySelectorAll('.bar button[data-p]');
       for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-p') === name ? 'true' : 'false');
@@ -262,6 +364,7 @@
     /* اختيار لافتة واحدة على الشاشة الضيقة */
     var curId = 'khBase';
     var focus = 'both';
+    var eligible = [];
 
     function place() {
       var W = STAGE.clientWidth, H = STAGE.clientHeight;
@@ -280,13 +383,14 @@
           okSize = px >= L.minPx;
         }
         var inFrame = sx > -2 && sx < W + 2 && sy > -2 && sy < H + 2;
-        var inFocus = (focus === 'both') || (L.mon === focus);
+        /* لافتات أبو سمبل تظهر في إطاره وحده: في الإطار الشامل الكتلتان صغيرتان واللافتات تتزاحم */
+        var inFocus = (focus === 'both') ? (L.mon !== 'as') : (L.mon === focus);
         st.push({ o: o, L: L, sx: sx, sy: sy, ok: !behind && okSize && inFrame && inFocus });
       }
 
+      eligible = st.filter(function (entry) { return entry.ok; }).map(function (entry) { return entry.L.id; });
       if (narrow) {
-        var vis = [];
-        for (i = 0; i < st.length; i++) if (st[i].ok) vis.push(st[i].L.id);
+        var vis = eligible;
         if (vis.indexOf(curId) < 0) curId = vis.length ? vis[0] : null;
       }
 
@@ -301,7 +405,7 @@
         if (!show) continue;
         shown++;
         var lx = sx + L.off[0], ly = sy + L.off[1];
-        lx = Math.min(Math.max(lx, 46), W - 46);
+        lx = Math.min(Math.max(lx, o.el.offsetWidth / 2 + 4), W - o.el.offsetWidth / 2 - 4);
         ly = Math.min(Math.max(ly, 18), H - 18);
         o.el.style.left = lx + 'px';
         o.el.style.top = ly + 'px';
@@ -353,22 +457,14 @@
       var moved = drag.moved;
       drag = null;
       cv.classList.remove('drag');
-      if (moved < 6) tapStage();
+      if (e.type === 'pointerup' && moved < 6) tapStage();
     }
     cv.addEventListener('pointerup', endDrag);
     cv.addEventListener('pointercancel', endDrag);
 
     function tapStage() {
       if (!NARROW()) return;
-      var vis = [], i;
-      for (i = 0; i < els.length; i++) {
-        var a = els[i].L.anchor();
-        var v = new THREE.Vector3(a[0], a[1], a[2]).project(cam);
-        var sx = (v.x * 0.5 + 0.5) * STAGE.clientWidth, sy = (-v.y * 0.5 + 0.5) * STAGE.clientHeight;
-        if (v.z <= 1 && v.z >= -1 && sx > -2 && sx < STAGE.clientWidth + 2 && sy > -2 && sy < STAGE.clientHeight + 2) {
-          if (!els[i].L.minPx || els[i].el.style.display !== 'none' || true) vis.push(els[i].L.id);
-        }
-      }
+      var vis = eligible;
       if (!vis.length) return;
       var at = vis.indexOf(curId);
       curId = vis[(at + 1) % vis.length];

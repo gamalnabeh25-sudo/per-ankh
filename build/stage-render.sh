@@ -32,6 +32,6 @@ fi
 grep 'render guard:' /tmp/stage-render-guard.out | head -2
 
 for slug in $(cat "$LIST"); do
-  python3 build/render_king.py "kings/$slug" || { echo "stage-render: render failed for $slug"; exit 1; }
+  python3 build/render_king.py "$slug" || { echo "stage-render: render failed for $slug"; exit 1; }
 done
 echo "stage-render: regenerated: $(wc -l < "$LIST" | tr -d ' ') page(s)"

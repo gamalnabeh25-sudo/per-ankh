@@ -1206,3 +1206,240 @@ kings/038-entf-alawl/index.html	موثّقيورد	1  | owner: agent-01M9JCY6P4S
 kings/038-entf-alawl/index.html	وعلى	1  | owner: agent-01M9JCY6P4SCCP5HFJ979CYGYJ | by: 2026-12-26 | reason: فقرة نور الدين (قائمة حكام طيبة) والجملة «يعده سليم حسن أول ملوك الأسرة» اتشالوا: سليم حسن ما قالش كده، وبدلهم جملته بصياغته ج3 ص16-18 (إحالة 1a)، ومرجع نور الدين 3 و3a اتشال معاهم.
 kings/038-entf-alawl/index.html	يذكر	1  | owner: agent-01M9JCY6P4SCCP5HFJ979CYGYJ | by: 2026-12-26 | reason: فقرة نور الدين (قائمة حكام طيبة) والجملة «يعده سليم حسن أول ملوك الأسرة» اتشالوا: سليم حسن ما قالش كده، وبدلهم جملته بصياغته ج3 ص16-18 (إحالة 1a)، ومرجع نور الدين 3 و3a اتشال معاهم.
 kings/038-entf-alawl/index.html	يعده	1  | owner: agent-01M9JCY6P4SCCP5HFJ979CYGYJ | by: 2026-12-26 | reason: فقرة نور الدين (قائمة حكام طيبة) والجملة «يعده سليم حسن أول ملوك الأسرة» اتشالوا: سليم حسن ما قالش كده، وبدلهم جملته بصياغته ج3 ص16-18 (إحالة 1a)، ومرجع نور الدين 3 و3a اتشال معاهم.
+# 2026-12-20 - kings/001-narmr: 23 token across 60 losses, all from removing the «قراءة الصفحة» banners (×5) and the first-person phrasing, on the owner's order.
+kings/001-narmr/index.html	في	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	إلى	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	يستند	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	قراءة	9 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	الصفحة	9 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	للمصادر	5 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	ليست	5 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	حقيقة	5 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	مقررة	5 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	مصادري	2 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	أجد	3 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	المفتوحة	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	الشرح	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	رأيًا	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	نصًا	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	فتحتُه	2 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	خلاصة	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	المصاحب	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	لمقال	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	فلا	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	أحكم	2 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	أعرف	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+kings/001-narmr/index.html	بديلًا	1 | owner: main | by: 2026-12-26 | why: اللافتات وصيغة المتكلم اتشالت من الصفحة بأمر المالك: «قراءة الصفحة للمصادر (ليست حقيقة مقررة):» ×5 و«قراءة الصفحة:» ×4 و«خلاصة قراءة الصفحة:» ×1 بقوا جملة مباشرة، و«لم أجد في مصادري المفتوحة» بقى «لم يرد في المصادر»، و«أي مصدر فتحتُه» بقى «أي مصدر من المصادر المعتمدة»، و«في الشرح المصاحب لمقال O’Connor» بقى «مقال O’Connor»، و«لم أجد في مصادري رأيًا بديلًا» و«ولا أحكم» بقوا زي الداتا بالحرف.
+
+# 2026-12-20 — content_diff وبوابة الجمل بيسجّلوا نفس الشيل مرتين، عن قصد
+#   نافذة ٢٢ ديسمبر بتعيد كتابة الفقرات المأخوذة من بريتانيكا في beliefs/anubis و beliefs/hathor.
+#   كل جملة اتشالت هناك معتمدة أصلًا في build/known_text_removals.txt (١٣ سطرًا: أنوبيس #2–#6،
+#   حتحور #7–#14). بوابة الجمل عدّتها جمل، وبوابة التوكنز عدّت نفس النص توكنز — فالنص الواحد
+#   متسجّل مرتين، وده مقصود لحد ما البوابتين يتشاوروا.
+#   why: نفس الجمل المعتمدة في known_text_removals.txt — بوابة التوكنز بتعدّها توكنز، وبوابة الجمل عدّتها جمل.
+#   measured 2026-12-20 على شجرة نافذة ٢٢ ديسمبر: أنوبيس ٦٦ توكن · حتحور ٨٤ توكن.
+#   DEFERRED: content_diff بقى له سجل مزدوج مع بوابة الجمل — يتشاور الاتنين بعد نافذتين، مش الليلة.
+#
+#   بنود قائمة المصادر اللي مشيت مع جملها (ده أثر، مش حكم جديد — والقاعدة في PUBLISHING.md:
+#   «سطر المرجع ليس جملة: شيل سطر مرجع = شيل مصدر»). كل بند اتشال لأن الجملة الوحيدة اللي كانت
+#   بتستشهد بيه اتشالت باعتماد، وده مأخوذ من الصفحة نفسها: علامة الاستشهاد على الفقرة، والفقرة على السطر المعتمد.
+#
+# beliefs/anubis/index.html — 66 توكن: 63 من سطور معتمدة، 3 من بنود مصادر
+beliefs/anubis/index.html	آوى	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الجنائزية	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	دوره	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	مقال	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ورعاية	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ألقابه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	أنبو	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	أو	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	أوزير	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	أول	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	أيضًا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ابن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الأرواح	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	التحنيط	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الخاص	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الذي	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الشعائر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	الطقوس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	العالم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	العتيق	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	العصر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	القديم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	القديمة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	المتأخر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بأسطورة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بأنه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بابن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بارزة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	برأس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	برجل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بريتانيكا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	بوصفه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	تكن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ثم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	جبله	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	دليل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ربطه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	سيد	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	على	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	غلبه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	فاشتهر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	لأنوبيس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	مارسه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	مبتكر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	مرة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	معبود	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	مكانة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	منها	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وإن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	والدولة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وتعكس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وحيدة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وفي	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وقد	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	وكانت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	ويُسمى	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	يقول	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/anubis/index.html	يُمثل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   بند r5 «Britannica: Anubis» — سطور #2 · #3 · #4 · #5 · #6
+beliefs/anubis/index.html	Anubis	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   بند r5 «Britannica: Anubis» — سطور #2 · #3 · #4 · #5 · #6
+beliefs/anubis/index.html	Britannica	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+
+# beliefs/hathor/index.html — 84 توكن: 79 من سطور معتمدة، 5 من بنود مصادر
+beliefs/hathor/index.html	في	4  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	حورس	3  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	مقال	3  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أن	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الألف	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	حتحور	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	ق.م	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	مع	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	وارتبطت	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أحيانًا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أمًا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أو	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أوائل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	أوزير	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	إلى	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	ابنته	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	اختلاف	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الآخر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الأسرية	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الأول	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	التماهي	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الثالث	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الرئيسية	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الرجال	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	الروايات	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	العالم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	العصر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	العصور	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	المتأخر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	النصوص	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بأفروديت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بالأمومة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بالصعيد	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بالمعبود	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بريتانيكا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	به	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	بيت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	ترتبط	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	دندرة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	رع	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	شريكة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	طمح	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	طمحت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	ظهرت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	عبادتها	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	عينه	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	عُبدت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	قويًا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	كما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	مركز	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	معبودة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	نفصله	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	هليوبوليس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	هيئتها	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	واسمها	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	والحب	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	والخصوبة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	والنساء	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	وفي	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	وكانت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	وماثل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	وهذا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	يذكر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	يصيروا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	يعني	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+beliefs/hathor/index.html	يقول	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   بند r5 «Britannica: Hathor» (سطور #7–#14) و r6 «Britannica: Horus» (سطر #14)
+beliefs/hathor/index.html	Britannica	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   بند r5 «Britannica: Hathor» — سطور #7–#14
+beliefs/hathor/index.html	Hathor	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   بند r6 «Britannica: Horus» — سطر #14
+beliefs/hathor/index.html	Horus	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+
+# 2026-12-20 — معارض الأطلس: العدد في الجملة اتغيّر، والصور اتغيّرت معاه (agent-01M9JCHHPA4D330MPAD283TKEV)
+#   atlas-a0e-part01 قسّم معرضين لِلَوحتين وصحّح أعداد ثلاثة معارض. التوكنز الضايعة هي كلمة العدد ورقمه
+#   في الجملة القديمة («ثماني عشرة» -> «سبع عشرة»)، مش نص اتشال: كل جملة جديدة اتحققت مقابل عدد الصور
+#   في لوحتها، معدود من الـHTML — والعدد مطابق في الخمس صفحات. الصور نفسها: ٨ صور اتشالت من الشجرة
+#   (khwfw-12 · zwsr-11 · bent-11 · bent-12 · bent-13 · luxor-temple-15 · amun-03 · amun-10) بملفاتها الكبيرة والصغيرة.
+#   sites/01-hdbh-algyzh/index.html — معرض الهرم الأكبر: العدد اتصحح من ١٨ لـ١٧ صورة (اتشالت khwfw-12)، والجملة بقت «سبع عشرة صورة للهرم الأكبر» — والعدد في الجملة = ١٧ صورة في اللوحة (معدودة من الـHTML).
+sites/01-hdbh-algyzh/index.html	ثماني	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+sites/01-hdbh-algyzh/index.html	18	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   sites/02-sqarh/index.html — المعرض اتقسم لوحتين: photos-zwsr ١٠ صور (كانت ١١، اتشالت zwsr-11) وphotos-wnys ١٥ صورة جديدة. جملة زوسر بقت «عشر صور لمجموعة زوسر» = ١٠، وجملة أوناس «خمس عشرة صورة لهرم أوناس» = ١٥ — الاتنين مطابقين للعدد في الصفحة.
+sites/02-sqarh/index.html	إحدى	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+sites/02-sqarh/index.html	11	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   sites/03-dhshwr/index.html — المعرض اتقسم لوحتين: photos-bent ١٠ صور (كانت ١٣، اتشالت bent-11 وbent-12 وbent-13) وphotos-red ١٦ صورة جديدة. جملة المنكسر بقت «عشر صور للهرم المنكسر» = ١٠، وجملة الأحمر «ست عشرة صورة للهرم الأحمر» = ١٦ — الاتنين مطابقين.
+sites/03-dhshwr/index.html	ثلاث	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+sites/03-dhshwr/index.html	13	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   sites/08-tybh-alaqsr/index.html — معرض معبد الأقصر: العدد اتصحح من ١٨ لـ١٧ صورة (اتشالت luxor-temple-15)، والجملة بقت «سبع عشرة صورة لمعبد الأقصر» — والعدد = ١٧ صورة في اللوحة.
+sites/08-tybh-alaqsr/index.html	18	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+sites/08-tybh-alaqsr/index.html	ثماني	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+#   sites/09-alkrnk/index.html — معرض الكرنك: العدد اتصحح من ١٨ لـ١٦ صورة (اتشالت amun-03 وamun-10)، والجملة بقت «ست عشرة صورة لمعبد آمون رع» — والعدد = ١٦ صورة في اللوحة.
+sites/09-alkrnk/index.html	ثماني	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+sites/09-alkrnk/index.html	18	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+
+# 2026-12-20 — سياسة الأرقام على references: الجملتين القديمتين اتشالوا باعتماد، والتوكنز بتاعتهم هنا
+#   السطرين المعتمدين في build/known_text_removals.txt: #28 «والسنوات والأعداد في الموقع بالأرقام العربية-الهندية …»
+#   (approved-removal) و #29 «فاختلاف الشكل بينهما في السطر الواحد مقصود …» (rewritten).
+#   الجملتين كانوا بيقولوا إن اختلاط العربية-الهندية باللاتينية مقصود؛ الرقعة شالتهم وحطت القاعدة الجديدة
+#   («خارج الاقتباس: غربية · داخل الاقتباس: كما وردت»). مش نص ضايع — قاعدة اتغيّرت باعتماد صاحب المحتوى.
+#   why: نفس الجمل المعتمدة في known_text_removals.txt — بوابة التوكنز بتعدّها توكنز، وبوابة الجمل عدّتها جمل.
+#   measured 2026-12-20 على شجرة نافذة ٢٢/١٢: references 34 توكن، ٣٢ منهم مميّز، وكلهم راجعين لسطر من الاتنين (صفر غير مغطّى).
+references/index.html	العربية-الهندية	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	بالأرقام	2  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	أرقام	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	أما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	الأجنبية	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	التي	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	السطر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	الشكل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	الطبعة	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	اللاتينية	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	المصادر	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	الواحد	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	بينهما	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	حسن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	خطأ	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	سليم	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	ص144–146	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	صفحات	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	طُبعت	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	عنها	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	فاختلاف	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	فتُكتب	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	في	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	كذلك	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	لأن	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	مطبعيًا	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	مقصود	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	ننقل	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	وإحالات	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	والسنوات	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	وليس	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+references/index.html	٢٠١٤	1  | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26
+kings/index.html | tokens: 153 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2026-12-26 | why: فهرس الملوك الجديد فصل الكلمات الملزوقة («العتيقحور» ← «حور · الأسرة الأولى · العصر العتيق») — 153 توكن كلها بهذا الشكل، وعدد كلمات الصفحة زاد ١٥ (١٥١٠→١٥٢٥)، فالنص بقى مقروء ولم يضع.

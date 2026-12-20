@@ -4,6 +4,15 @@ STAMP=$(mktemp /tmp/publish-stamp.XXXXXX)
 touch "$STAMP"
 # The publish gate. Any failing check stops the push; nothing here warns.
 set -e
+# The base every gate compares against is the published tree, and the pin has to be written
+# or it goes stale by itself: build/base_commit.txt sat on 4bc4afbe while origin/main moved
+# 88 commits to a0e058d3, so check_data_guard was measuring the window against 19 Dec.
+# Written here, before the commit, from origin/main — and only when origin/main is on this
+# tree's line, because a gate comparing with a tree that is not an ancestor answers a
+# question about a different tree.
+BASE=$(git rev-parse --verify origin/main 2>/dev/null) || { echo 'GATE FAIL: base_commit (no origin/main)'; exit 1; }
+git merge-base --is-ancestor "$BASE" HEAD || { echo "GATE FAIL: base_commit (origin/main $BASE is not an ancestor of HEAD)"; exit 1; }
+printf '%s\n' "$BASE" > build/base_commit.txt
 python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
 # «_checks does not get published» was a sentence in a plan, and the whole of sites/
 # is copied to the host. Any path under sites/ with an underscore segment is material

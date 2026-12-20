@@ -1,7 +1,7 @@
 <!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>قاعة المقارنة · زوسر وخوفو على مقياس واحد</title>
-<meta name="description" content="هرم زوسر وهرم خوفو على مقياس واحد: القاعدة والارتفاع، وكل رقم مربوط بصفحته المطبوعة.">
+<title>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل على مقياس واحد</title>
+<meta name="description" content="ثلاثة أهرامات وواجهة معبد على مقياس واحد: القاعدة والارتفاع، وكل رقم مربوط بصفحته المطبوعة.">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <style>
 :root{--bg:#071321;--gold:#d8b56b;--gold2:#f0d79d;--teal:#55c4b5;--papyrus:#e8d8b5;--muted:#a9b7c5}
@@ -120,7 +120,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
     <nav class="crumbs" aria-label="مسار الصفحة">
       <a href="/">الرئيسية</a><span>›</span><a href="/#virtual-museum">المتحف الافتراضي</a><span>›</span>قاعة المقارنة
     </nav>
-    <h1>قاعة المقارنة · زوسر وخوفو على مقياس واحد</h1>
+    <h1>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل على مقياس واحد</h1>
 
     <div id="stagewrap">
       <div class="stage" id="stage">
@@ -128,14 +128,16 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
         <div id="labels"></div>
       </div>
       <div id="fb" hidden>
-        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: هرم زوسر بقاعدة ١٢١ × ١٠٩٫٢ م وارتفاع ٦٠ م، وهرم خوفو بقاعدة ٢٣٠٫٣٥ م وارتفاع ١٤٦٫٥٩ م، على مقياس واحد"></picture>
+        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: أهرامات زوسر وسنفرو وخوفو وواجهة معبد أبو سمبل على مقياس واحد"></picture>
         <p>لا يعمل الرسم التفاعلي على هذا الجهاز، فهذه صورة ثابتة للمشهد نفسه بالأرقام نفسها. <span id="fberr"></span></p>
-        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٥٩ م. الفرق ١٫٩ × عرضًا و٢٫٤ × ارتفاعًا.</p>
+        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>المنحني:</b> القاعدة ١٨٩٫٤٦ م، الارتفاع نحو ١٠٥ م، وتغيّر الميل عند ٤٧٫١٧ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٥٩ م. <b>أبو سمبل:</b> الواجهة ٣٨ × ٣٣ م، والتماثيل نحو ٢٠ م، ورُفع المعبد ٦٥ م وأُزيح ٢٠٨ م.</p>
       </div>
       <div class="bar" role="group" aria-label="اختيار الإطار">
-        <button type="button" data-p="both" aria-pressed="true">الاثنان</button>
+        <button type="button" data-p="both" aria-pressed="true">الكل</button>
         <button type="button" data-p="djoser" aria-pressed="false">زوسر</button>
+        <button type="button" data-p="bent" aria-pressed="false">المنحني</button>
         <button type="button" data-p="khufu" aria-pressed="false">خوفو</button>
+        <button type="button" data-p="abu" aria-pressed="false">أبو سمبل</button>
         <button type="button" data-p="human" aria-pressed="false">مقياس بشري</button>
       </div>
       <p class="hint" id="hint"></p>
@@ -146,29 +148,34 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
   <aside>
     <div class="card">
       <h2>ما يقارنه هذا المشهد</h2>
-      <p>الكتلتان واقفتان على أرضية واحدة بمقياس واحد، والمسافة بينهما ٤٠ م، ولا تصغير ولا تكبير لأحدهما. الغرض قراءة الفرق في القاعدة والارتفاع، لا إعادة بناء الشكل.</p>
+      <p>الكتلتان زوسر وخوفو واقفتان على أرضية واحدة بمقياس واحد، ولا تصغير ولا تكبير لأحدهما، ومعهما المنحني وأبو سمبل بالمقياس نفسه، والمسافة بين كل كتلتين متجاورتين ٤٠ م. الغرض قراءة الفرق في القاعدة والارتفاع، لا إعادة بناء الشكل.
+الفرق بين الكتلتين ١٫٩ × عرضًا و٢٫٤ × ارتفاعًا.</p>
+      <p>أبو سمبل وحده يظهر في موضعين: موضعه الأصلي، ومثله بعد النقل. المسافة بينهما ٢٠٨ م، وهي مسافة النقل المنشورة لا فراغ للعرض، والفرق الرأسي بينهما ٦٥ م.</p>
       <p>الشبكة على الأرض كل ٥٠ م، وهي علامة مسافة لا ادّعاء أثري. وعلامة القياس البشرية في المشهد ١٧٠ سم، أي نحو <span class="k">١/٣٥</span> من ارتفاع زوسر.</p>
     </div>
 
     <div class="card">
       <h2>الأرقام ومصادرها</h2>
       <table class="tbl">
-        <thead><tr><th></th><th>زوسر</th><th>خوفو</th></tr></thead>
+        <thead><tr><th></th><th>زوسر</th><th>المنحني</th><th>خوفو</th><th>أبو سمبل</th></tr></thead>
         <tbody>
-          <tr><td>القاعدة</td><td class="n">١٢١ × ١٠٩٫٢ م</td><td class="n">٢٣٠٫٣٥ م</td></tr>
-          <tr><td>الارتفاع</td><td class="n">٦٠ م</td><td class="n">١٤٦٫٥٩ م <span class="sch">محسوب</span></td></tr>
-          <tr><td>النسبة</td><td>—</td><td class="n">١٫٩ × عرضًا<br>٢٫٤ × ارتفاعًا</td></tr>
-          <tr><td>المصدر</td><td>ديكنسون ٢٠١٤، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>
-</td><td>بيترى ١٨٨٣، ص39 و42</td></tr>
+          <tr><td>القاعدة (م)</td><td class="n">١٢١ × ١٠٩٫٢</td><td class="n">١٨٩٫٤٦</td><td class="n">٢٣٠٫٣٥</td><td class="n" rowspan="2">الواجهة<br>٣٨ × ٣٣</td></tr>
+          <tr><td>الارتفاع (م)</td><td class="n">٦٠</td><td class="n">نحو ١٠٥</td><td class="n">١٤٦٫٥٩ <span class="sch">محسوب</span></td></tr>
+          <tr><td>النسبة</td><td>—</td><td>—</td><td class="n">١٫٩ عرضًا<br>٢٫٤ ارتفاعًا</td><td>—</td></tr>
         </tbody>
       </table>
+      <p><b>المصادر:</b> زوسر، ديكنسون ٢٠١٤، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>. المنحني، بيترى، <i>A Season in Egypt 1887</i>، ص٢٨ و٣٠. خوفو، بيترى ١٨٨٣، <i>The Pyramids and Temples of Gizeh</i>، ص39 و42. أبو سمبل، عدنان البني، وتسمية صورة في أرشيف اليونسكو.</p>
+      <p>يظهر الفرق بين المنحني والهرمين الآخرين من منتصفه: عند نحو ٤٧٫١٧ م يتغيّر ميل الأوجه.</p>
+      <p>واجهة أبو سمبل الكبير ٣٨ م عرضًا و٣٣ م ارتفاعًا، والمعبد يدخل في الصخر ٦٣ م، والتماثيل الأربعة نحو ٢٠ م لكل واحد. هذه من عدنان البني كما تنقلها صفحة الموقع، وتسمية صورة في أرشيف اليونسكو تعطي ١١٠ قدمًا ارتفاعًا و١٢٧ قدمًا عرضًا (نحو ٣٣٫٥ × ٣٨٫٧ م). ليست قياسًا أجرته القاعة.</p>
       <p>ارتفاع خوفو محسوب من القاعدة وزاوية الوجه الشمالي ٥١ درجة و٥٠ دقيقة و٤٠ ثانية، وليس قياسًا مباشرًا في المصدر. اضغط على أي رقم في المشهد ليظهر مصدره.</p>
     </div>
 
     <div class="card">
       <h2>ما هو تخطيطي</h2>
       <p>مقطع درجات زوسر مرسوم بستّ درجات متساوية الارتفاع (١٠ م لكل درجة) بين القاعدة والقمة التي عرضها ٢٦ م. المصدر يعطي عدد المراحل والقاعدة والارتفاع، ولا يعطي ارتفاع كل درجة على حدة، فتوزيع الدرجات <span class="sch">تخطيطي</span>.</p>
-      <p>سطح الكتلتين ليس إعادة بناء: لا كسوة ولا تفاصيل معمارية ولا ألوان أصلية. هو كتلة قياس.</p>
+      <p>قاعدة الهرم المنحني مربّعة في الرسم، والمقطع عند تغيّر الميل مربّع أيضًا. الضلع الرابع غير محدد في جدول المسح؛ يستعمل الرسم متوسط الأضلاع الثلاثة المنشورة. حُسب عرض المقطع من متوسط الارتداد الأفقي الذي رصده بيترى شمالًا وشرقًا في ص٣٠. الارتفاعان محسوبان في المصدر، وليسا قياسًا مباشرًا.</p>
+      <p>كتلة أبو سمبل صندوق مستطيل بالواجهة المنشورة وعمق ٦٣ م، والتماثيل الأربعة أعمدة بارتفاع ٢٠ م على الواجهة، والكتلة الصخرية تحتها شكل تخطيطي بلا مقاس. لا تفاصيل معمارية ولا مناظر ولا كسوة.</p>
+      <p>سطح الكتل الأربع ليس إعادة بناء: لا كسوة ولا تفاصيل معمارية ولا ألوان أصلية. هو كتلة قياس.</p>
     </div>
 
     <div class="card" id="khufu-height">
@@ -181,11 +188,20 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
       <p>هذا حساب القاعة من الوجه الشمالي وحده. أما بيترى فاختار زاوية أخرى أخذ فيها الوجه الجنوبي في الاعتبار، وقدّر الارتفاع بـ٥٧٧٦ بوصة بهامش ٧ بوصات، أي نحو ١٤٦٫٧١ م بهامش ٠٫١٨ م (<a href="https://archive.org/download/cu31924012038927/page/n81.jpg">ص٤٣</a>).</p>
     </div>
 
+    <div class="card" id="abu-relocation">
+      <h2>أبو سمبل: قبل النقل وبعده</h2>
+      <p>رُفع المعبد الكبير ٦٥ م رأسيًا، والصغير ٦٧ م، ونُقل الاثنان أفقيًا ٢٠٨ م تقريبًا إلى الشمال الغربي، مع الحفاظ على اتجاههما وبُعد أحدهما عن الآخر. المصدر: «The Salvage of the Abu Simbel Temples»، Monumentum XVII (ICOMOS)، ص٢٠، نقلًا عن تقرير VBB النهائي.</p>
+      <p>الرسم يضع الموضعين على أرضية واحدة بنفس المقياس: الواجهة كما كانت، ومثلها على ارتفاع ٦٥ م. الكتلة الصخرية تحت الموضع الجديد شكل <span class="sch">تخطيطي</span> مرسوم بحدوده لا بكسوة، ومكتوب عليه «تخطيطي» في المشهد نفسه، لأنه لا مصدر هندسي لشكل الجرف أو الهضبة.</p>
+    </div>
+
     <div class="card" id="refs">
       <h2>المراجع</h2>
       <p>تيسا ديكنسون، <i>A Landscape and Materials-based Approach to Royal Mortuary Architecture in Early Third Millennium BC Egypt</i>، أطروحة دكتوراه، معهد الآثار، كلية لندن الجامعية، ٢٠١٤، المجلد الأول: النص، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ وفيها نقلًا عن لوير ١٩٣٦أ: مخطط ١٢١ × ١٠٩٫٢ م والمراحل الست والارتفاع ٦٠ م.</p>
       <p>كريم لوير، <i>La pyramide à degrés III: Compléments</i>، القاهرة ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>، واللوحة XXI (المقطع الشرقي-غربي بمقياس 0.005).</p>
+      <p>و. م. فلندرز بيترى، <i>A Season in Egypt 1887</i>: <a href="https://archive.org/download/seasoninegypt18800petr/page/n35.jpg">ص٢٨</a> (قاعدة الهرم المنحني) و<a href="https://archive.org/download/seasoninegypt18800petr/page/n37.jpg">ص٣٠</a> (ارتفاعه وتغيّر الميل).</p>
       <p>و. م. فلندرز بيترى، <i>The Pyramids and Temples of Gizeh</i>، لندن ١٨٨٣: أطوال أضلاع القاعدة ص39، وزاوية الهرم ص42.</p>
+      <p>«The Salvage of the Abu Simbel Temples»، <i>Monumentum</i> XVII (ICOMOS)، ص٤ (التماثيل نحو ٢٠ م، قاعة الفناء ١٨ × ١٦ × ٨ م) وص٢٠ (الرفع ٦٥ م و٦٧ م، والإزاحة ٢٠٨ م).</p>
+      <p>عدنان البني، مدخل «أبو سمبل»: واجهة المعبد الكبير ٣٣ م ارتفاعًا و٣٨ م عرضًا، ودخوله في الصخر ٦٣ م، وهو المصدر الذي تنقله صفحة الموقع.</p>
     </div>
   </aside>
 </main>
@@ -200,7 +216,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
       <a href="/gallery/">معرض الصور</a>
       <a href="#refs">مراجع هذه الصفحة</a>
     </nav>
-    <span class="pa-note">الكتلتان على مقياس واحد، وكل رقم بصفحته المطبوعة في قسم المراجع. الشكل البشري علامة قياس، لا يمثّل شخصًا بعينه.</span>
+    <span class="pa-note">الكتلتان زوسر وخوفو، ومعهما المنحني وأبو سمبل، على مقياس واحد، وكل رقم بصفحته المطبوعة في قسم المراجع. الشكل البشري علامة قياس، لا يمثّل شخصًا بعينه.</span>
   </div>
 </footer>
 

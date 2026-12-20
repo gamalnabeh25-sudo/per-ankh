@@ -6,3 +6,6 @@ data/audio-map.json
 # local stub pages (never shipped)
 __t-*.html
 tools/mk_stub2.py
+
+# measuring probes (never shipped)
+_contrast_probe*

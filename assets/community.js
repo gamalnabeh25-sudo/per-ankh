@@ -644,15 +644,13 @@
   }
 
   function boot() {
-    // عميل واحد للصفحة، من pa-auth.js. عميلان على نفس مفتاح التخزين
-    // يجدّدان نفس الـrefresh token ويلغيان بعضهما فتقع الجلسة.
-    if (!window.PASB_READY) return;
-    window.PASB_READY.then(function (c) { if (c) start(); });
-  }
-
-  function start() {
-    sb = window.PASB;
-    if (!sb) return;
+    if (!window.supabase || !window.supabase.createClient) {
+      var s = document.createElement('script');
+      s.src = SB_SRC; s.crossOrigin = 'anonymous'; s.onload = boot;
+      document.head.appendChild(s);
+      return;
+    }
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     var page = document.body.dataset.cpage;
     loadAuth().then(function () {
       if (page === 'hub') pageHub();

@@ -73,9 +73,8 @@
 
   function start() {
     var host = document.getElementById('mySuggestions');
-    if (!host) return;
-    var sb = window.PASB;
-    if (!sb) return;
+    if (!host || !window.supabase || !window.supabase.createClient) return;
+    var sb = window.supabase.createClient(URL, KEY);
     function load(user) {
       if (!user) { host.replaceChildren(); return; }
       sb.from('suggestions')

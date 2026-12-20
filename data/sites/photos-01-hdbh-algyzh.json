@@ -1,0 +1,452 @@
+{
+ "site_id": "01-hdbh-algyzh",
+ "rule_ar": "لا تُستخدم صورة إلا إذا أكّدتُ بعيني علامة موصوفة بالكلام على الأثر نفسه. اسم الملف على كومنز ليس دليلًا.",
+ "canvas": [
+  1000,
+  667
+ ],
+ "margin": 12,
+ "background": "#08131F",
+ "fit": "cover — قصّ من الأصل بدقة كاملة إلى 1000x667، وإزاحة القص محسوبة لكل صورة",
+ "photos": [
+  {
+   "section": "khufu",
+   "title": "File:Great Pyramid of Giza.jpg",
+   "author": "kallerna",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",
+   "src": "/tmp/photos/img/khufu-0.jpg",
+   "src_size": [
+    2960,
+    1850
+   ],
+   "marker_ar": "قمة الهرم مقطوعة: منصّة صغيرة مسطّحة مكان الهرم، والقشرة الخارجية مفتوحة.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/khufu.jpg",
+   "focus": [
+    0.45,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     2960,
+     1850
+    ],
+    "source_aspect": 1.6,
+    "focus": [
+     0.45,
+     0.0
+    ],
+    "box": [
+     84,
+     0,
+     2774,
+     1850
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "khafre",
+   "title": "File:Khafre Pyramid Giza.JPG",
+   "author": "Daaaveee",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Khafre_Pyramid_Giza.JPG",
+   "src": "/tmp/photos/img/khafre-1.jpg",
+   "src_size": [
+    2592,
+    1944
+   ],
+   "marker_ar": "غطاء الكساء الأملس باقٍ عند القمة: الوجه العلوي أملس فاتح، وباقي الوجه خشن.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/khafre.jpg",
+   "focus": [
+    0.5,
+    0.15
+   ],
+   "crop": {
+    "source": [
+     2592,
+     1944
+    ],
+    "source_aspect": 1.333,
+    "focus": [
+     0.5,
+     0.15
+    ],
+    "box": [
+     0,
+     32,
+     2592,
+     1729
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "menkaure",
+   "title": "File:Menkaure's pyramid.jpg",
+   "author": "kallerna",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Menkaure%27s_pyramid.jpg",
+   "src": "/tmp/photos/img/menkaure-0.jpg",
+   "src_size": [
+    3460,
+    1900
+   ],
+   "marker_ar": "أصغر الثلاثة، وعند قاعدته شريط كساء داكن من الجرانيت الأحمر، وفوقه أحجار فاتحة.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/menkaure.jpg",
+   "focus": [
+    0.45,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     3460,
+     1900
+    ],
+    "source_aspect": 1.821,
+    "focus": [
+     0.45,
+     0.0
+    ],
+    "box": [
+     275,
+     0,
+     2849,
+     1900
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "sphinx",
+   "title": "File:Great Sphinx (أبو الهول).jpg",
+   "author": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg",
+   "src": "/tmp/photos/img/sphinx-1.jpg",
+   "src_size": [
+    5472,
+    3536
+   ],
+   "marker_ar": "الرأس بغطاء الرأس الملكي المخطّط، والأنف مكسور، والجسم منحوت في الصخر.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/sphinx.jpg",
+   "focus": [
+    0.4,
+    0.0
+   ],
+   "crop": {
+    "source": [
+     5472,
+     3536
+    ],
+    "source_aspect": 1.548,
+    "focus": [
+     0.4,
+     0.0
+    ],
+    "box": [
+     68,
+     0,
+     5301,
+     3536
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "temples",
+   "title": "File:Taltempel des Chephren 2019-11-07c.jpg",
+   "author": "Djehouty",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Taltempel_des_Chephren_2019-11-07c.jpg",
+   "src": "/tmp/photos/img/temples-x0.jpg",
+   "src_size": [
+    1920,
+    1280
+   ],
+   "marker_ar": "قاعة معبد الوادي: أعمدة مربّعة ضخمة من الجرانيت الأحمر، والسقف مسطّح بينها.",
+   "verified": "2026-12-14",
+   "src_full": "/tmp/photos/orig/temples.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "crop": {
+    "source": [
+     5052,
+     3368
+    ],
+    "source_aspect": 1.5,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "box": [
+     2,
+     0,
+     5049,
+     3368
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "cemeteries",
+   "title": "Eastern mastaba field at Giza, 4th dynasty (39+40)",
+   "author": "Schoschi",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eastern_mastaba_field_at_Giza,_4th_dynasty_(39%2B40).jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/cemeteries.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Eastern_mastaba_field_at_Giza%2C_4th_dynasty_%2839%2B40%29.jpg",
+   "marker_ar": "مصطبة كبيرة بحجارتها الجيرية المستوية ومدخلها في يسار الكادر، أمامها ساحة مفتوحة بحجارة متناثرة وسور خشبي، وفي الخلفية هرم بقمّة ملساء على اليمين (خفرع) وهرم أبعد في الوسط، وسماء زرقاء بسحاب. مفيش نص ولا تسمية محروقة جوّه الصورة.",
+   "verified": "بالعين ١٤ ديسمبر ٢٠٢٦ — مفيش نص محروق، والصورة للمصاطب فعلًا",
+   "focus": "المصطبة اليسرى والهرمان",
+   "crop": {
+    "source": "mast39_full.jpg",
+    "source_aspect": [
+     4873,
+     2349
+    ],
+    "focus": "mastaba left + both pyramids",
+    "box": [
+     1000,
+     0,
+     4523,
+     2349
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "ptah",
+   "title": "Cult Image of the God Ptah",
+   "author": "The Metropolitan Museum of Art",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cult_Image_of_the_God_Ptah_MET_DP142956.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/ptah.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cult_Image_of_the_God_Ptah_MET_DP142956.jpg",
+   "marker_ar": "تمثال أزرق (لازورد) لبتاح واقف في الوضع المومياوي، قلنسوة ضيقة ولحية مستقيمة، اليدان خارج الكفن ماسكتان صولجان واس، على قاعدة مستطيلة. التمثال كامل في الكادر مش مقصوص، والخلفية رمادية فاتحة. مفيش نص ولا علامة محروقة.",
+   "verified": "بالعين ١٤ ديسمبر ٢٠٢٦ — الشكل هو شكل بتاح المعروف، مفيش نص محروق",
+   "focus": "التمثال في نص الكادر",
+   "original_local": "sites/01-hdbh-algyzh/banners/src/ptah.jpg",
+   "original_note_ar": "الأصل محفوظ في المستودع زي ما نزل من المتحف، من غير أي تعديل عليه.",
+   "display": {
+    "out": [
+     1000,
+     667
+    ],
+    "fit": "التمثال كامل بارتفاع الكادر",
+    "background_ar": "خلفية الاستوديو الرمادية اتحوّلت لدرجة غامقة من نفس عيلة لون القسم (#08131F إلى #18334C)، محافظة على تدرّجها وظلّها، فمفيش صندوق رمادي في صفحة غامقة",
+    "edges_ar": "الحواف بتدوب في لون الكارت نفسه بتدرّج، مش خط فاصل",
+    "statue_ar": "التمثال نفسه زي ما هو، بس التشبّع زاد ١.٣× — من غير تفتيح",
+    "source_sha1_note": "الملف المعروض متولّد من الأصل بأمر موثّق في build/SITE-PAGES.md"
+   }
+  },
+  {
+   "section": "plateau",
+   "title": "File:Great Pyramids Giza 04.jpg",
+   "author": "Ad Meskens",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Pyramids_Giza_04.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/plateau.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/plateau.jpg",
+   "marker_ar": "الهضبة من الغرب: الأهرامات الثلاثة في كادر واحد — خوفو يسارًا، خفرع في الوسط وبقايا الكساء الأملس ظاهرة على قمته، منكاورع يمينًا، والمدينة في الخلف. مفيش ناس في المقدمة ولا كتابة محروقة.",
+   "verified": "بالعين ١٥ ديسمبر ٢٠٢٦",
+   "crop": {
+    "source": "File:Great Pyramids Giza 04.jpg",
+    "source_size": [
+     3648,
+     2736
+    ],
+    "box": [
+     1,
+     120,
+     3647,
+     2552
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "tomb-g7760-minzedef",
+   "title": "File:Sarcophagus of Mindjedef MET 54.80a-b EGDP015826.jpg",
+   "author": "The Metropolitan Museum of Art",
+   "license": "CC0",
+   "page": "https://www.metmuseum.org/art/collection/search/552235",
+   "src": "/sites/01-hdbh-algyzh/banners/tomb-g7760-minzedef.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/tomb-g7760-minzedef.jpg",
+   "marker_ar": "تابوت مين-زد-إف الجرانيت الأحمر كامل بالغطا، من حجرة الدفن بيْت B في مقبرته G 7760 بالجبانة الشرقية بالجيزة (بعثة هارفارد–بوسطن ١٩٢٩)، محفوظ في متحف المتروبوليتان رقم 54.80a,b. التحقق: صفحة المتحف وDigital Giza بيثبتوا المصدر G 7760 B. بصّيت على الصورة وحوافها: مفيش ناس ومفيش كتابة مطبوعة — خلفيتها رمادية استوديو (صورة متحف مش موقع)، والكابشن بيقول كده. القصّة الضيّقة الأولى كانت بتخلّي الوش يبان حيطة جرانيت، فوسّعتها للإطار كامل.",
+   "verified": "١٧ ديسمبر ١٢:٠٩، بالعين على الإطار كامل وحوافه الأربعة وبعدين على البانر النهائي",
+   "crop": {
+    "source": "File:Sarcophagus of Mindjedef MET 54.80a-b EGDP015826.jpg",
+    "source_size": [
+     3840,
+     2560
+    ],
+    "box": [
+     1,
+     0,
+     3839,
+     2560
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  },
+  {
+   "section": "tomb-g7650-akhethetep-meretites",
+   "title": "File:Antico regno, IV dinastia, rilievo parietale dalla tomba di akhethotep, 2640-2520 ac ca, da mastaba G 7650 a giza.jpg",
+   "author": "Sailko",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antico_regno,_IV_dinastia,_rilievo_parietale_dalla_tomba_di_akhethotep,_2640-2520_ac_ca,_da_mastaba_G_7650_a_giza.jpg",
+   "src": "/sites/01-hdbh-algyzh/banners/tomb-g7650-akhethetep-meretites.webp",
+   "src_size": [
+    1000,
+    667
+   ],
+   "src_full": "sites/01-hdbh-algyzh/banners/src/tomb-g7650-akhethetep-meretites.jpg",
+   "marker_ar": "نقش حوائط من الحجر الجيري من مقبرة أخثتب (مصطبة G 7650 بالجيزة، الأسرة الرابعة، حوالي ٢٦٤٠–٢٥٢٠ ق.م)، فيه رأس راجل وأعمدة نصوص وطير، محفوظ في متحف بارّاتشو بروما. الاسم والمصدر في عنوان الملف نفسه (da mastaba G 7650 a giza) وفي وصف المتحف. بصّيت على الإطار وحوافه: مفيش ناس ومفيش كتابة مطبوعة — بس هو **متحف مش موقع**، والكابشن بيقول كده. أول قصّة كانت فوق الرأس وطلعت نقش باهت من غير وش، فنزّلتها تشمله.",
+   "verified": "١٧ ديسمبر ١٢:١٣، بالعين على الإطار كامل وحوافه الأربعة وبعدين على البانر",
+   "crop": {
+    "source": "File:Antico regno, IV dinastia, rilievo parietale dalla tomba di akhethotep, 2640-2520 ac ca, da mastaba G 7650 a giza.jpg",
+    "source_size": [
+     1920,
+     2355
+    ],
+    "box": [
+     160,
+     380,
+     1239,
+     1100
+    ],
+    "out": [
+     1000,
+     667
+    ]
+   }
+  }
+ ],
+ "temporary": [
+  "highlights",
+  "importance",
+  "private-tombs",
+  "tomb-bebib",
+  "tomb-g7510",
+  "tomb-g7550-duaenhor",
+  "tomb-g7660-kaemsekhem",
+  "tomb-g7837-ankhmare",
+  "tomb-g7851-wermeru",
+  "tomb-g7948-rakhefankh",
+  "workers"
+ ],
+ "rejected": [
+  {
+   "section": "plateau",
+   "file": "File:6. Giza-Plateau 1 C.jpg",
+   "reason_ar": "منظر للهضبة صح، لكن الألوان باهتة جدًا (سكان سينمائي قديم) — جنب ست صور مشبعة هيبان «صورة قديمة»."
+  },
+  {
+   "section": "plateau",
+   "file": "File:2008-11-10 - Giza pyramid complex - Photo 02.jpg",
+   "reason_ar": "فيها أتوبيسان سياحيان في نص الكادر، وضباب ثقيل على الأهرامات."
+  },
+  {
+   "section": "cemeteries",
+   "file": "File:Giza EasternCemetery-view G7050-7060-7070.jpg",
+   "reason_ar": "صورة أرشيفية ١٩٢٦، وفيها كابشن إنجليزي محروق «Pyramide Queen Hanutsen» وهو وسم غلط (الصورة لمصاطب مش لهرم ملكة)، وأرقام المقابر محروقة في وسط الصورة."
+  },
+  {
+   "section": "workers",
+   "file": "File:Tombs of the builders of the pyramids.jpg",
+   "reason_ar": "العنوان بيقول مقابر بناة الأهرام (Ahmed Yousry Mahfouz، CC BY-SA 4.0، ٤٢٧٤×٣٠٥٣)، بس اللي في الصورة جوّه الإطار ده قاعة أعمدة بأرضية خشب وإضاءة حديثة، مش جبانة العمال. مش عارف أثبت إنها المكان اللي القسم بيتكلم عنه، ومش هحط صورة مش متأكد منها."
+  },
+  {
+   "section": "workers",
+   "file": "(بحث) Heit el-Ghurab / workers village / pyramid town",
+   "reason_ar": "بحث مبدئي في تصنيفات كومنز رجع فاضي، **بس الـAPI كان بيرجّع cirrussearch-too-busy-error في نفس الفترة، فالصفر ده مش دليل غياب**. لازم يتعاد البحث لما الـAPI يبقى متاح قبل ما يتكتب «مفيش صورة حرة». الرفض البصري لصورة «Tombs of the builders of the pyramids» قايم لوحده ومش معتمد على البحث."
+  },
+  {
+   "section": "tomb-g7510",
+   "file": "File:Il n'est voisin qui ne voisine. G.7510.jpg",
+   "reason_ar": "الاسم فيه G.7510 فبان إنه مقبرة عنخ حاف، لكنه مش كده: الصورة ليتوغراف فرنسي من القرن ١٩ (Pigal, Edme-Jean) لرجلين على سلم باب، و«G.7510» هنا رقم في كتالوج مطبوعات مش رقم مقبرة جيزة. الاسم في الملف مش دليل — لازم الاسم يبان جوّه الصورة."
+  },
+  {
+   "section": "tomb-g7510",
+   "file": "File:Buste van prins Ankhaf 3 4, GDE002634.jpg",
+   "reason_ar": "تمثال عنخ حاف، Public domain، ٥٨٤٠×٥١٢٠ — بس اللي في الوصف إنها «glasdia 100×85 mm» من مجموعة EuroPhot بتاعة جامعة لوفين، مصوّر مجهول، ومفيش متحف مذكور ومفيش ما يثبت إنها التمثال الأصلي مش قالب. كمان هي لقى مش المقبرة. مش هستخدمها في قسم عن المقبرة بكابشن مش متأكد منه."
+  },
+  {
+   "section": "tomb-g7550",
+   "file": "File:Duaenhor G7550.jpg",
+   "reason_ar": "الصورة الوحيدة الحرة لمقبرة دوا-ن-حور (G 7550) هي دي، ٥٥٣×٣٩٤ Public domain — أصغر من بانر ١٠٠٠ بأكثر من النص. مش هتكبيرها."
+  },
+  {
+   "section": "tomb-g7660",
+   "file": "File:Kaemsechem CG 1789.jpg",
+   "reason_ar": "تمثال كا-إم-سخم في المتحف المصري (CG 1789)، ٦٥٢×٥٦٩ Public domain — صغيرة على بانر، وكمان هي تمثال مش المقبرة."
+  },
+  {
+   "section": "tomb-g7837",
+   "file": "(بحث) Ankhmare / G 7837",
+   "reason_ar": "بحث بالاسم «Ankhmare Giza tomb» رجع صفر (بحث شغّال مش busy)، وبالرقم G.7837 بيرجع ليتوغرافات وألبومات من كتالوج مطبوعات فرنسي مش مقبرة. تصنيف Category:Giza East Field مفيهوش تصنيف للمقبرة، وMET API مفيهوش أوبجكت بالرقم ده."
+  },
+  {
+   "section": "tomb-g7851",
+   "file": "(بحث) Wermeru / G 7851",
+   "reason_ar": "بحث «Wermeru Giza» رجع صفر، وبالرقم G.7851 بيرجع «Fantassin G.7851» (كتالوج مطبوعات) وإحداثيات ملهاش علاقة. مفيش تصنيف مقبرة ولا أوبجكت في MET."
+  },
+  {
+   "section": "tomb-g7948",
+   "file": "(بحث) Rakhefankh / G 7948",
+   "reason_ar": "بحث «Rakhefankh» رجع صفر، وبالرقم G.7948 بيرجع «Ah Séductrice… N°25 G.7948» — ليتوغراف من نفس كتالوج المطبوعات. مفيش صورة للمقبرة."
+  },
+  {
+   "section": "tomb-bebib",
+   "file": "(بحث) Bebib mastaba Giza",
+   "reason_ar": "بحث «Bebib mastaba Giza» رجع صفر (بحث شغّال). مفيش صورة حرة للمقبرة ولا أوبجكت موثّق بمصدرها في MET."
+  }
+ ]
+}

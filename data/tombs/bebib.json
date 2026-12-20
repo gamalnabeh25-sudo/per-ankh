@@ -1,0 +1,171 @@
+{
+ "schema": "per-ankh/tomb-section/1",
+ "title_ar": "مقبرة ببيب",
+ "subtitle_ar": "مقبرة بلا رقم في الجبانة الغربية، حُفرت سنة 1903، ولا يُعرف موضعها",
+ "badge": "موثّق",
+ "badge_num": "الجيزة بلا رقم في جبانة الجيزة",
+ "lead_ar": "ببيب معروف من مدخل واحد، ومقبرته بلا رقم G وبلا مخطط منشور وبلا موضع معروف. ما بقي منها بابٌ بعتبه وطبله، وحجر قرابين، في تورينو. فتصف هذه الصفحة الرجل وما بقي من مقبرته، وتقول ما ينقصها بدل أن تترك الخانة فارغة.",
+ "badgenote": "الشارة تعني أن كل ما على هذه الصفحة مسند إلى مصدر منشور؛ ولا تعني أن للمقبرة مخططاً منشوراً أو موضعاً معروفاً.",
+ "facts": [
+  {
+   "k": "صاحب المقبرة",
+   "v": "ببيب، قاضٍ ومشرف على الحدود"
+  },
+  {
+   "k": "الأسرة والتاريخ",
+   "v": "أواخر الأسرة الخامسة أو الأسرة السادسة"
+  },
+  {
+   "k": "الموضع",
+   "v": "غير معروف؛ يُرجَّح شمال G 5220 وشرق G 5230"
+  },
+  {
+   "k": "الحافر",
+   "v": "إرنستو شياباريللي، 1903"
+  },
+  {
+   "k": "ما بقي",
+   "v": "عتب وطبل في تورينو (S.1864)، وحجر قرابين (S.1871)"
+  },
+  {
+   "k": "المخطط",
+   "v": "لا يوجد مخطط منشور للمقبرة"
+  }
+ ],
+ "sections": [
+  {
+   "id": "entry",
+   "title": "ما يقوله مدخل Porter and Moss",
+   "blocks": [
+    {
+     "t": "يسجّل مدخل Porter and Moss مقبرة ببيب بلا رقم G، ويسمّي صاحبها قاضياً ومشرفاً على الحدود، «من ينتمي إلى المقعد الأمامي»، ومشرفاً على الكتبة، ويؤرّخه بأواخر الأسرة الخامسة أو الأسرة السادسة [1]."
+    },
+    {
+     "t": "ولا يذكر المدخل جداراً ولا مشهداً: لا نصّ على جدار، ولا قائمة قرابين منقوشة، ولا وصفاً للغرفة. وإنما يحيل في الألقاب إلى كورتو، ص. 69، وإلى باليريني، ص. 56 [1]."
+    },
+    {
+     "t": "والموضع غير معروف. يقول المدخل إنه يُرجَّح أن يكون شمال مقبرة G 5220 وشرق G 5230، وإن شياباريللي حفرها سنة 1903 [1]. ويسجّل Digital Giza النصّ نفسه، ويضيف أن مخطط Porter and Moss السادس عشر ومخطط EG002029 يُظهران هذه المنطقة لكنهما لا يدلّان على وجود المقبرة [5]."
+    }
+   ]
+  },
+  {
+   "id": "objects",
+   "title": "ما بقي في تورينو",
+   "blocks": [
+    {
+     "t": "عتب من الحجر الجيري، رقمه في تورينو S.1864، وصل في كسرين يتصلان، وعليه سجلّا كتابة قرابين وصورة عند طرفه الأيسر [5]. وقد نشر كورتو صورة العتب ضمن شكله 23 [2]."
+    },
+    {
+     "html": "<p>وطبل باسم صاحب المقبرة وألقابه، ينسبه المدخل إلى الشكل 23 نفسه، ص. 72 <sup class=\"ref\"><a href=\"#src-1\">1</a></sup>، ويصفه Digital Giza بأنه طبل عتب منقوش لببيب <sup class=\"ref\"><a href=\"#src-5\">5</a></sup>.</p>"
+    },
+    {
+     "html": "<p>وحجر قرابين من الحجر الجيري، رقمه في تورينو S.1871 <sup class=\"ref\"><a href=\"#src-5\">5</a></sup>.</p>"
+    },
+    {
+     "t": "فالمعروف ثلاثة أشياء لا أكثر: عتب، وطبل، وحجر قرابين. وليس في المصدرين ما يصف غيرها، ولا ما يقول إن المقبرة كانت تحمل أكثر من ذلك."
+    }
+   ]
+  },
+  {
+   "id": "titles",
+   "title": "الألقاب",
+   "blocks": [
+    {
+     "t": "الألقاب كما يقرأها Digital Giza بالحروف اللاتينية: sAb aD-mr nj-nst-xntt jmj-r sSw، أي قاضٍ ومشرف، مقدَّم في المقعد، مشرف على الكتبة [5]."
+    },
+    {
+     "html": "<p>وأحال المدخل في الألقاب إلى كورتو وباليريني، لا إلى نصّ في المقبرة <sup class=\"ref\"><a href=\"#src-3\">3</a></sup><sup class=\"ref\"><a href=\"#src-2\">2</a></sup>.</p>"
+    },
+    {
+     "t": "ولا تنقل هذه الصفحة العلامات الهيروغليفية نفسها، ولا تقرأ العتب قراءة مستقلة: الصورة المنشورة تفاصيلها لا تُقرأ بثقة في نسخة الإنترنت، فقراءة الألقاب هنا قراءة Digital Giza لا قراءتي [5]."
+    },
+    {
+     "t": "وفي أوراق Ballerini غير المنشورة رسمٌ للباب بقائمتيه وعمودَي نصٍّ على كل منهما، ورسمٌ للعتب، وتخطيط لواجهة ببابين [4]. وهي أوراق عمل لا مخطط منشور، فلم يُرسم عنها شيء في هذه الصفحة."
+    }
+   ]
+  },
+  {
+   "id": "position",
+   "title": "الموضع، ولماذا لا مخطط",
+   "blocks": [
+    {
+     "html": "<p>لا يُعرف موضع المقبرة إلا بالتقريب: شمال G 5220 وشرق G 5230 <sup class=\"ref\"><a href=\"#src-1\">1</a></sup>.</p>"
+    },
+    {
+     "t": "ولهذا لا تحمل هذه الصفحة مخططاً: لا مخطط منشور للمقبرة في Porter and Moss ولا في Curto، ومخططا المنطقة اللذان يذكرهما Digital Giza لا يدلّان عليها [5]. وغياب المخطط هنا خبر مكتوب، لا خانة فارغة."
+    }
+   ]
+  }
+ ],
+ "silences": [
+  "لا يوجد مخطط منشور لمقبرة ببيب: مدخل Porter and Moss لا يحيل إلى لوحة، ومخططا المنطقة اللذان يذكرهما Digital Giza لا يدلّان على المقبرة، فالصفحة لا ترسم مخططاً ولا تخمّنه.",
+  "لا يصف المصدر جدراناً ولا مشاهد، فكل ما يُنسب إلى ببيب هنا من ألقاب مأخوذ من الألقاب المسجّلة على عتبه وطبله، لا من جدران مقبرته.",
+  "لم أقرأ كتاب كورتو عن الحفائر الإيطالية في الجيزة، ولا نشرة باليريني: ما نُسب إليهما هنا منقول عن مدخل Porter and Moss وعن Digital Giza، فهو نقل من الدرجة الثانية، وأُدرجا في المصادر ليجد القارئ الصفحة والشكل.",
+  "لم أقرأ الشكل 23 من كورتو ولا الصورة المنشورة فيه؛ ووصف العتب هنا من صورة Digital Giza ومن نصّ المدخل، لا من الشكل المنشور.",
+  "الباب الوهمي المنشور عند كورتو، الشكل 30 [a]، ص. 69-70، ليس لببيب: هو للمدخل الذي يعلوه في الصفحة نفسها، «صاحب الاسم غير المعروف، مشرف على كتبة المخزن». قرأت المدخلين على الورق في ص. 157، وهما مدخلان منفصلان، والفاصل بينهما لا يُقرأ من طبقة النصّ.",
+  "لا مصدر عربي في هذه الصفحة: مررت على نصّ «موسوعة مصر القديمة» لسليم حسن في ثمانية عشر جزءاً بحثاً عن ببيب فلم أجد له ذكراً، واستخراج النصّ من تلك النسخة رديء، فما ورد هنا من باب «لم أجد» لا من باب «لا يوجد».",
+  "لعتب ببيب وحجر قرابينه صور في Digital Giza، وللباب رسم في أوراق Ballerini، ولم تُنشر شيء منها في هذه الصفحة، وقائمة ما تحتاجه الصفحة محفوظة في سجل المقبرة.",
+  "Digital Giza يؤرّخ كتاب كورتو بسنة 1993، وPorter and Moss يحيل إلى طبعة 1963؛ والصفحة تذكر 1963 لأن المدخل الذي أنقل عنه من طبعة 1974 يحيل إليها، ولا تحسم الخلاف بين التاريخين."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "lang": "foreign",
+   "citation": "Bertha Porter and Rosalind L. B. Moss، Topographical Bibliography of Ancient Egyptian Hieroglyphic Texts, Reliefs, and Paintings, III: Memphis, Part I: Abu Rawash to Abusir (second edition, revised and augmented by Jaromír Málek) ، 1974.",
+   "cit_html": "Bertha Porter and Rosalind L. B. Moss، <i>Topographical Bibliography of Ancient Egyptian Hieroglyphic Texts, Reliefs, and Paintings, III: Memphis, Part I: Abu Rawash to Abusir (second edition, revised and augmented by Jaromír Málek)</i>، 1974.",
+   "where": "ص. 157، مدخل «Bebib»",
+   "meta_html": "ص. 157، مدخل «Bebib»",
+   "url": "https://archive.org/details/TOPOGRAPHICALBIBLIOGRAPHYOFANCIENTEGYPTIANHIEROGLYPHICTEXTSRELIEFSANDPAINTINGSII"
+  },
+  {
+   "n": 2,
+   "lang": "foreign",
+   "citation": "Silvio Curto، Gli Scavi Italiani a el-Ghiza (1903) ، 1963.",
+   "cit_html": "Silvio Curto، <i>Gli Scavi Italiani a el-Ghiza (1903)</i>، 1963.",
+   "where": "ص. 69-72، الشكل 23؛ لم أقرأ الكتاب نفسه، وأُدرج هنا ليجد القارئ الصفحة والشكل",
+   "meta_html": "ص. <span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">69-72</span>، الشكل 23؛ لم أقرأ الكتاب نفسه، وأُدرج هنا ليجد القارئ الصفحة والشكل",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "lang": "foreign",
+   "citation": "Francesco Ballerini، Notizia sommaria degli scavi della Missione Archeologica Italiana in Egitto, anno 1903 ، 1903.",
+   "cit_html": "Francesco Ballerini، <i>Notizia sommaria degli scavi della Missione Archeologica Italiana in Egitto, anno 1903</i>، 1903.",
+   "where": "ص. 56 (الألقاب)؛ لم أقرأه، وهو منقول عن مدخل Porter and Moss",
+   "meta_html": "ص. 56 (الألقاب)؛ لم أقرأه، وهو منقول عن مدخل Porter and Moss",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "lang": "foreign",
+   "citation": "Francesco Ballerini، Notes on Mastaba 13 (unpublished manuscript, Turin) ، 1903.",
+   "cit_html": "Francesco Ballerini، <i>Notes on Mastaba 13 (unpublished manuscript, Turin)</i>، 1903.",
+   "where": "ص. 1-4، صورها على Digital Giza (TUR_Ballerini_Notes_Mastaba_13_p01-p04)",
+   "meta_html": "ص. <span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">1-4</span>، صورها على Digital Giza (TUR_Ballerini_Notes_Mastaba_13_p01-p04)",
+   "url": "https://giza.fas.harvard.edu/sites/1855/full/"
+  },
+  {
+   "n": 5,
+   "lang": "foreign",
+   "citation": "Digital Giza (Giza Project, Harvard University)، Bebib, site 1855 ، 2026.",
+   "cit_html": "Digital Giza (Giza Project, Harvard University)، <i>Bebib, site 1855</i>، 2026.",
+   "where": "صفحة الموقع كاملة: البيانات، والقطع، والأوراق، وقائمة المراجع",
+   "meta_html": "صفحة الموقع كاملة: البيانات، والقطع، والأوراق، وقائمة المراجع",
+   "url": "https://giza.fas.harvard.edu/sites/1855/full/"
+  }
+ ],
+ "body": [
+  {
+   "section": 0
+  },
+  {
+   "section": 1
+  },
+  {
+   "section": 2
+  },
+  {
+   "section": 3
+  }
+ ]
+}

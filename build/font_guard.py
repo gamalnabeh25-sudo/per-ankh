@@ -44,6 +44,12 @@ UI_GLYPHS = {0x2060, 0x2190, 0x2191, 0x2192, 0x2193, 0x2194, 0x2304,
 # calling them missing reports a gap that does not exist. They are exempt by name, not
 # by range: a Latin character the stack cannot draw must still fail.
 LATIN_FALLBACK = {0x00A7, 0x00FC}
+# Latin Extended-A and the one Latin-1 letter beside it, for the same reason: the credit
+# line under a photograph carries a real name («Petar Milošević» ć, «Emőke Dénes» ő) and a
+# Commons file title carries another («Pirâmides» â). The names are the attribution, not
+# prose we may respell. Allowed as a range so this gate and check_pages.py's font rule
+# agree: two gates that disagree about one character make one of them red every night.
+LATIN_EXT_FALLBACK = range(0x0100, 0x0180)
 
 
 def cmap_of(path):
@@ -77,7 +83,7 @@ def cmd_cmap(a):
     used = site_chars(a.pages)
     bad = []
     for cp, pages in sorted(used.items()):
-        if cp in UI_GLYPHS or cp in LATIN_FALLBACK:
+        if cp in UI_GLYPHS or cp in LATIN_FALLBACK or cp in LATIN_EXT_FALLBACK or cp == 0x00E2:
             continue
         if cp in EXT_CHARS:
             face = EXT_FONT

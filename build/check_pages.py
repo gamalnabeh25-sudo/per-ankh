@@ -133,6 +133,11 @@ BODY_FAMILY = 'Noto Naskh Arabic'
 # guard that blocks a correct name is a defect in the guard: the text is not
 # changed to please it, the range is allowed here and counted in the report.
 LATIN1 = range(0x00A0, 0x0100)
+# Latin Extended-A is drawn by every system font for the same reason, and the pages
+# name real people in it: «Petar Milošević» (ć) and «Emőke Dénes» (ő), both in the
+# Commons credit line under a photograph. The name is the attribution and cannot be
+# respelled, so the range is allowed here and counted in the report like Latin-1.
+LATIN_EXT = range(0x0100, 0x0180)
 
 
 EXCEPTION_CHARS = {
@@ -376,7 +381,7 @@ def check_fonts():
             if inline_named and 0x13000 <= cp <= 0x1342F:
                 covered.add(cp)
                 continue
-            if cp in LATIN1:
+            if cp in LATIN1 or cp in LATIN_EXT:
                 latin1.add(cp)
                 continue
             if all(cp in one for one in reachable):

@@ -97,6 +97,10 @@ python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: c
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
 python3 build/check_cards.py >/tmp/cards.out 2>&1 || { echo 'GATE FAIL: check_cards'; grep -E '^FAIL' /tmp/cards.out | head -3; exit 1; }
+# A listen button that shows only an icon is announced as «استمع لهذا القسم» and nothing
+# else, so the screen-reader user never learns which section it plays. The section title is
+# on the page; this checks every button that carries a section id and has no name of its own.
+python3 build/fix_audio_aria.py --check >/tmp/audioaria.out 2>&1 || { echo 'GATE FAIL: audio_aria'; tail -3 /tmp/audioaria.out; exit 1; }
 python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 || { echo 'GATE FAIL: sitemap'; tail -3 /tmp/sitemap.out; exit 1; }
 # predeploy.sh holds the guards that were written and never wired: check_rebuild,
 # check_content_diff, check_letters, check_orphans and the font guards. A gate that

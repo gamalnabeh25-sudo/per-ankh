@@ -1,0 +1,200 @@
+{
+ "schema": "per-ankh/tomb-section/1",
+ "title_ar": "مقبرة عنخ ماع رع",
+ "subtitle_ar": "الجيزة G 7837 وG 7843 — مقبرة منقورة في الصخر بغرفتين، والأسرة الخامسة",
+ "badge": "موثّق",
+ "badge_num": "الجيزة G 7837+7843",
+ "lead_ar": "مقبرة منقورة في الصخر بغرفتين في الجبانة الشرقية، حُفرت أولاً ثم وُسّعت بقطع مقبرة أقدم منها. مدخلها يحمل نصاً للترجمة الحياتية لصاحبها عنخ ماع رع، وعلى جدران الغرفة الأولى صفوف الصيد بالشباك وجلب الحيوانات وموكب الأعيال، ومائدة القرابين وقائمتها، وموكبان: أحدهما بصاحب المقبرة يتبعه حامل مروحة، والآخر وهو محمول في محفة يقود أمامها قزم كلباً. وفي جدرانها حنايا فيها تماثيل منقورة في الصخر، منها خمسة في حنايا الموضع 2، وتماثيل كاتب تحت الموضع 3. والغرفة الثانية فيها الأثاث وصناعة السرير ولعبة النرد والموسيقيون والقزم والكلب والقرد، وباب وهمي غير منقوش. وكل ما على هذه الصفحة من Porter and Moss وحده، وهو يرقّم المواضع ولا يسمّي الجدران بالاتجاهات.",
+ "badgenote": "",
+ "facts": [
+  {
+   "k": "الموقع",
+   "v": "الجبانة الشرقية بالجيزة (G 7000)، مقبرة منقورة في الصخر"
+  },
+  {
+   "k": "الأسرة والتأريخ",
+   "v": "الأسرة الخامسة، ويُرجّح المصدر النصف الأول منها"
+  },
+  {
+   "k": "صاحب المقبرة",
+   "v": "عنخ ماع رع، ويطبعه المصدر 'Ankhma're"
+  },
+  {
+   "k": "الغرف",
+   "v": "غرفتان منقورتان في الصخر: G 7837 ثم G 7843"
+  },
+  {
+   "k": "أبرز ما فيها",
+   "v": "نص ترجمة حياتية على المدخل، وأربعة صفوف للصيد والأعيال، وموكب المحفة، وتماثيل كاتب منقورة في الجدران"
+  },
+  {
+   "k": "ما لا يعطيه المصدر",
+   "v": "لا أبعاد ولا اتجاه للجدران ولا ألقاب لصاحب المقبرة"
+  }
+ ],
+ "sections": [
+  {
+   "id": "owner",
+   "title": "صاحب المقبرة",
+   "blocks": [
+    {
+     "t": "عنخ ماع رع، ويطبعه المصدر بالأحرف اللاتينية 'Ankhma're. ويضعه في الأسرة الخامسة، ويرجّح النصف الأول منها، ولا يعطي في هذا المدخل لقباً من ألقابه ولا اسماً لأبيه ولا لأسرته.[1]"
+    },
+    {
+     "t": "والمقبرة منقورة في الصخر، ووُسّعت بقطع مقبرة أقدم منها، فصارت غرفتين: الأولى G 7837 وهي a عند ريزنر، والثانية G 7843 وهي b عنده. وهذا كل ما يقوله المدخل عن صاحب المقبرة وعن بناء مقبرته قبل أن يبدأ في وصف المواضع.[1][2]"
+    }
+   ]
+  },
+  {
+   "id": "position-1",
+   "title": "الموضع 1: المدخل والنص الحياتي",
+   "blocks": [
+    {
+     "t": "المدخل يحمل على عضادتيه صورتين لصاحب المقبرة جالساً، وفوقه نص الترجمة الحياتية. وعلى العضادة الأولى أربعة رجال يقدمون القرابين، وعلى الثانية ستة رجال، ثم يتصل النص على العضادتين، وفي حنية تمثال كاتب، وفي الأسفل صفان من الرجال.[1]"
+    },
+    {
+     "html": "<p>ويحيل المصدر إلى ريزنر، Giza Necropolis i، ص. 319 البند 28، لمن وصف هذا الموضع بالتفصيل.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup><sup class=\"ref\"><a href=\"#src-2\">2</a></sup></p>"
+    }
+   ]
+  },
+  {
+   "id": "position-2",
+   "title": "الموضع 2: الصيد والأعيال والتماثيل في الحنايا",
+   "blocks": [
+    {
+     "t": "صاحب المقبرة وأربعة صفوف: صيد الطيور والسمك بالشباك، وجلب الحيوانات، وموكب الأعيال، وخمس حنايا فيها تماثيل منقورة في الصخر.[1]"
+    },
+    {
+     "html": "<p>وأسماء الأعيال منشورة عند جاكيه–جوردون، Domaines، ص. <span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">290-291</span> البند 35G5، شكل 78 و79، كما يحيل المصدر.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup></p>"
+    }
+   ]
+  },
+  {
+   "id": "position-3-4",
+   "title": "الموضعان 3 و4: المائدة والقائمة والحنايا الفارغة",
+   "blocks": [
+    {
+     "t": "الموضع 3: صاحب المقبرة إلى مائدة قرابين، وتحتها قائمة القرابين، وأسفلها ثلاثة تماثيل كاتب منقورة في الصخر. والموضع 4: حنايا فارغة، وتحتها تمثال واقف منقور في الصخر.[1]"
+    }
+   ]
+  },
+  {
+   "id": "position-5-6",
+   "title": "الموضعان 5 و6: الموكب والمحفة",
+   "blocks": [
+    {
+     "t": "الموضع 5: صاحب المقبرة يتبعه حامل مروحة، وأربعة صفوف: رجال يسوقون الحيوانات، وقرابين، وصفان لرجال يجرّون تماثيل، ورجال في الأسفل. وتحت ذلك أربعة تماثيل كاتب منقورة في الصخر.[1]"
+    },
+    {
+     "t": "الموضع 6: صاحب المقبرة محمول في محفة، وقزم يقود كلباً تحت المحفة، وصفان للمشيعين أمامها وخلفها، وفي الصف الأسفل كتبة وموظفون، وتحت ذلك تمثالا كاتب منقوران في الصخر.[1]"
+    },
+    {
+     "t": "وتماثيل الموضعين 5 و6 منشورة عند سميث، Hist. Eg. Sculp.، لوحة 57 [d]، ص. 55 و189، والقزم والكلب عند ريزنر، Giza Necropolis i، ص. 368 البند 4، وفي Boston Mus. Bull. xxxiv (1936)، ص. 98.[1][2]"
+    }
+   ]
+  },
+  {
+   "id": "room-ii",
+   "title": "الغرفة الثانية G 7843: الموضعان 7 و8",
+   "blocks": [
+    {
+     "t": "الموضع 7: ثلاثة صفوف، رجال مع الأثاث ومنه مقعد بذراعين، ورجال يصنعون سريراً، ورجال عند لوح لعب، ومغنون ومغنيات، ورجال وقزم مع أشياء مختلفة، وكلب وقرد.[1]"
+    },
+    {
+     "html": "<p>الموضع 8: باب وهمي غير منقوش، وعلى جانبيه صاحب المقبرة مع القرابين، وهو متلف إلى حد كبير.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup></p>"
+    },
+    {
+     "html": "<p>ويحيل المصدر إلى ريزنر، Giza Necropolis i، ص. <span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">351-352</span>، لوصف هذه الغرفة.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup><sup class=\"ref\"><a href=\"#src-2\">2</a></sup></p>"
+    }
+   ]
+  },
+  {
+   "id": "statues",
+   "title": "التماثيل المنقورة في الجدران",
+   "blocks": [
+    {
+     "t": "في الغرفة الأولى تماثيل منقورة في الصخر لا تماثيل موضوعة: خمسة في حنايا الموضع 2، وثلاثة كتبة تحت الموضع 3، وتمثال واقف تحت الموضع 4، وأربعة كتبة تحت الموضع 5، وتمثالا كاتب تحت الموضع 6. ومجموعها خمسة عشر تمثالاً في الجدران بحسب ما يعدّه المصدر موضعاً موضعاً.[1]"
+    },
+    {
+     "html": "<p>ونشر سميث تماثيل الموضعين 5 و6 في لوحة 57 [d] من كتابه عن النحت المصري.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup></p>"
+    }
+   ]
+  },
+  {
+   "id": "texts",
+   "title": "النصوص",
+   "blocks": [
+    {
+     "t": "النص الأساسي ترجمة حياتية على المدخل، تبدأ فوق الصورتين وتتصل على العضادتين، ولم ينشر المصدر نصها ولا ملخصها.[1]"
+    },
+    {
+     "t": "وقائمة القرابين على الموضع 3 مذكورة بلا نقل. وأسماء الأعيال على الموضع 2 هي النصوص الوحيدة التي يحيل المصدر إلى نشرها كاملاً، عند جاكيه–جوردون.[1]"
+    },
+    {
+     "html": "<p>والباب الوهمي في الغرفة الثانية غير منقوش، فلا نص عليه.<sup class=\"ref\"><a href=\"#src-1\">1</a></sup></p>"
+    }
+   ]
+  }
+ ],
+ "silences": [
+  "المصدر يرقّم المواضع من 1 إلى 8 ولا يسمّي الجدران بالاتجاهات، فالصفحة تعرض المواضع كما هي ولا تحوّل موضعاً إلى جدار شمالي أو جنوبي.",
+  "لا يعطي المدخل أبعاداً للغرفتين ولا للجدران، ولا يذكر اتجاه البناء؛ واللوحة وحدها تحمل سهماً واحداً للشمال يتجه إلى يمين الورقة، وعليه يُقرأ اتجاه المخطط.",
+  "لا يذكر المدخل لقباً واحداً لعنخ ماع رع ولا اسم أبيه ولا أمه، وليس في هذه الصفحة ما يُنسب إليه من ألقاب.",
+  "لا ينشر المصدر نص الترجمة الحياتية ولا يلخصه، ولا ينقل قائمة القرابين.",
+  "لا يصف المصدر سقف الغرفتين ولا أرضيتهما ولا آبار الدفن فيهما.",
+  "لم أقرأ ريزنر، Giza Necropolis i، ولا جاكيه–جوردون، ولا سميث، ولا نشرة متحف بوسطن؛ وكل ما نُسب إليها هنا منقول عن مدخل Porter and Moss نفسه، فهو نقل من الدرجة الثانية ويُقرأ على هذا الأساس. وأُدرج ريزنر في قائمة المصادر ليجد القارئ الكتاب والصفحات التي تشير إليها الصفحة، لا لأني قرأته.",
+  "المخطط مرسوم عن لوحة XXXI كما نشرتها Porter and Moss، واللوحة نفسها تقول في قائمتها إن مخططاتها «All adapted» وإن مصدر كل مخطط منها في الكتاب المرافق (letterpress)؛ لم أقرأ ذلك الموضع، فالمخطط هنا منسوب إلى اللوحة لا إلى واضعه الأول.",
+  "لم أبحث عن هذه المقبرة في المصادر العربية، وما هنا من Porter and Moss وحده.",
+  "مدخل Porter and Moss يحيل إلى صور في مصادرها: لوحة XXXI للمخطط، ولوحة 57 عند سميث للتماثيل، وصفحة 98 من Boston Mus. Bull. xxxiv (1936) للقزم والكلب. الصور موجودة في هذه المصادر ولم تُنشر في هذه الصفحة، وقائمة ما تحتاجه الصفحة من صور محفوظة في سجل المقبرة.",
+  "لم أجد على لوحة XXXI مقياس رسم ولا أبعاداً مطبوعة، فليس على المخطط قياس ولا نسبة، والصفحة لا تعطي أبعاداً للغرفتين."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "lang": "foreign",
+   "citation": "Bertha Porter and Rosalind L. B. Moss، Topographical Bibliography of Ancient Egyptian Hieroglyphic Texts, Reliefs, and Paintings, III: Memphis, Part I: Abu Rawash to Abusir (second edition, revised and augmented by Jaromír Málek) ، 1974.",
+   "cit_html": "Bertha Porter and Rosalind L. B. Moss، <i>Topographical Bibliography of Ancient Egyptian Hieroglyphic Texts, Reliefs, and Paintings, III: Memphis, Part I: Abu Rawash to Abusir (second edition, revised and augmented by Jaromír Málek)</i>، 1974.",
+   "where": "ص. 206، مدخل G 7837+7843، مع الإحالة إلى لوحة XXXI",
+   "meta_html": "ص. 206، مدخل G 7837+7843، مع الإحالة إلى لوحة XXXI",
+   "url": "https://archive.org/details/TOPOGRAPHICALBIBLIOGRAPHYOFANCIENTEGYPTIANHIEROGLYPHICTEXTSRELIEFSANDPAINTINGSII"
+  },
+  {
+   "n": 2,
+   "lang": "foreign",
+   "citation": "George Andrew Reisner، A History of the Giza Necropolis, vol. I ، 1942.",
+   "cit_html": "George Andrew Reisner، <i>A History of the Giza Necropolis, vol. I</i>، 1942.",
+   "where": "ص. 238-239 البند 7، و319 البند 28، و351-352، و368 البند 4، كما ينقلها مدخل Porter and Moss؛ لم أقرأ الكتاب نفسه، وأُدرج هنا ليجد القارئ ما تشير إليه الصفحات",
+   "meta_html": "ص. <span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">238-239</span> البند 7، و319 البند 28، و<span dir=\"ltr\" style=\"unicode-bidi:isolate-override\">351-352</span>، و368 البند 4، كما ينقلها مدخل Porter and Moss؛ لم أقرأ الكتاب نفسه، وأُدرج هنا ليجد القارئ ما تشير إليه الصفحات",
+   "url": ""
+  }
+ ],
+ "body": [
+  {
+   "html": "<figure class=\"plan wide\"><div class=\"svgwrap\"><svg viewBox=\"10 10 1470 980\" role=\"img\" aria-label=\"مخطط مقبرتي G 7837 و G 7843 مرسوم بقلم عن لوحة XXXI في Porter and Moss: خطوط الجدران منقولة عن اللوحة، والأرقام من 1 إلى 8 والحروف من a إلى f في مواضعها على اللوحة، والغرفة I هي G 7837 والغرفة II هي G 7843\">\n  <g font-family=\"Noto Naskh Arabic, serif\">\n    <rect x=\"10\" y=\"10\" width=\"1470\" height=\"980\" fill=\"#12161c\"/>\n\n    <!-- outer boundary, traced from the plate -->\n    <polyline points=\"95,196 371,196 371,72 456,72 456,52 501,52 501,33 536,33 536,52 573,52 573,72 664,72 664,235 1372,235 1438,673 1229,673 1229,647 1351,647 1351,557 1421,557\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n    <!-- west and south boundary of Room II -->\n    <polyline points=\"95,196 78,300 63,400 52,500 45,625 150,640 250,655 330,663 330,800\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n    <!-- inner face of the long narrow recess (5) on the east side -->\n    <line x1=\"1303\" y1=\"240\" x2=\"1346\" y2=\"557\" stroke=\"#cfc8b8\" stroke-width=\"4\"/>\n\n    <!-- dividing stub and the long south wall of Room I -->\n    <polyline points=\"448,811 448,641 888,641\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n    <!-- small niche e under that wall, and the step east of it -->\n    <polyline points=\"839,656 839,718 877,718 877,668\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n    <polyline points=\"877,668 897,700 897,743\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n\n    <!-- long feature on the south wall (2) -->\n    <polyline points=\"557,641 557,698 799,698 799,641\"\n              fill=\"none\" stroke=\"#c8a45c\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n\n    <!-- niche cut into the north wall (3) -->\n    <polyline points=\"730,235 730,214 924,214 924,235\"\n              fill=\"none\" stroke=\"#c8a45c\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n\n    <!-- the two blank niches on the north wall (4) -->\n    <polyline points=\"976,235 976,174 1037,174 1037,235\"\n              fill=\"none\" stroke=\"#c8a45c\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n    <polyline points=\"1111,235 1111,174 1177,174 1177,235\"\n              fill=\"none\" stroke=\"#c8a45c\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n\n    <!-- false door in the north bay (8) -->\n    <polyline points=\"371,196 371,72 456,72 456,52 501,52 501,33 536,33 536,52 573,52 573,72 664,72 664,235\"\n              fill=\"none\" stroke=\"#c8a45c\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n    <!-- masonry mass west of the entrance, and the entrance corridor walls -->\n    <polyline points=\"830,887 1002,887 1002,743 847,743\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n    <polyline points=\"1124,638 1124,743 1185,743 1185,917 1259,917\"\n              fill=\"none\" stroke=\"#cfc8b8\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n    <line x1=\"1137\" y1=\"887\" x2=\"1137\" y2=\"917\" stroke=\"#cfc8b8\" stroke-width=\"4\"/>\n\n    <!-- room labels -->\n    <g text-anchor=\"middle\">\n      <text x=\"1010\" y=\"380\" font-size=\"76\" fill=\"#7d7a70\">I</text>\n      <text x=\"1010\" y=\"500\" font-size=\"42\" fill=\"#c8a45c\">G 7837</text>\n      <text x=\"330\" y=\"350\" font-size=\"76\" fill=\"#7d7a70\">II</text>\n      <text x=\"330\" y=\"475\" font-size=\"42\" fill=\"#c8a45c\">G 7843</text>\n    </g>\n\n    <!-- position numbers, as the volume numbers them -->\n    <g font-size=\"44\" fill=\"#0e1116\" text-anchor=\"middle\">\n      <circle cx=\"1068\" cy=\"926\" r=\"31\" fill=\"#c8a45c\"/><text x=\"1068\" y=\"941\">1</text>\n      <circle cx=\"682\" cy=\"605\" r=\"31\" fill=\"#c8a45c\"/><text x=\"682\" y=\"620\">2</text>\n      <circle cx=\"827\" cy=\"275\" r=\"31\" fill=\"#c8a45c\"/><text x=\"827\" y=\"290\">3</text>\n      <circle cx=\"1072\" cy=\"270\" r=\"31\" fill=\"#c8a45c\"/><text x=\"1072\" y=\"285\">4</text>\n      <circle cx=\"1290\" cy=\"431\" r=\"31\" fill=\"#c8a45c\"/><text x=\"1290\" y=\"446\">5</text>\n      <circle cx=\"1216\" cy=\"596\" r=\"31\" fill=\"#c8a45c\"/><text x=\"1216\" y=\"611\">6</text>\n      <circle cx=\"469\" cy=\"605\" r=\"31\" fill=\"#c8a45c\"/><text x=\"469\" y=\"620\">7</text>\n      <circle cx=\"527\" cy=\"190\" r=\"31\" fill=\"#c8a45c\"/><text x=\"527\" y=\"205\">8</text>\n    </g>\n\n    <!-- the volume's letters on the entrance thicknesses -->\n    <g font-size=\"46\" fill=\"#e9e2d3\" text-anchor=\"middle\" font-style=\"italic\">\n      <text x=\"1029\" y=\"832\">a</text>\n      <text x=\"1103\" y=\"828\">b</text>\n      <text x=\"958\" y=\"728\">c</text>\n      <text x=\"1137\" y=\"732\">d</text>\n      <text x=\"928\" y=\"668\">e</text>\n      <text x=\"1142\" y=\"649\">f</text>\n    </g>\n\n    <!-- north arrow: the plate carries one arrow for its plans, pointing to the right of the sheet -->\n    <g stroke=\"#a99f8c\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\">\n      <line x1=\"180\" y1=\"900\" x2=\"380\" y2=\"900\"/>\n      <polyline points=\"352,878 382,900 352,922\"/>\n    </g>\n    <text x=\"280\" y=\"866\" text-anchor=\"middle\" font-size=\"38\" fill=\"#a99f8c\">شمال</text>\n\n    <!-- names the feature the volume names -->\n    <g font-size=\"34\" fill=\"#a99f8c\" text-anchor=\"middle\">\n      <text x=\"527\" y=\"126\">باب وهمي</text>\n    </g>\n  </g>\n</svg></div><p class=\"scrollhint\">المخطط أعرض من عرض الصفحة: اسحبه إلى الجانب لترى بقيته.</p><figcaption>المخطط منقول باليد عن لوحة XXXI في Porter and Moss III، لا عن مسح ميداني. خطوط الجدران والأرقام من 1 إلى 8 والحروف من a إلى f موضوعة كما هي على اللوحة، والغرفة I هي G 7837 والغرفة II هي G 7843 كما يسمّيهما مدخل المجلد. وسهم الشمال في اللوحة سهم واحد لكل مخططاتها الثلاثة عشر، لا سهم لهذا المخطط وحده، وهو يشير إلى اليمين، وقد نُقل مع الرسم في اتجاه اللوحة.</figcaption></figure>"
+  },
+  {
+   "section": 0
+  },
+  {
+   "section": 1
+  },
+  {
+   "section": 2
+  },
+  {
+   "section": 3
+  },
+  {
+   "section": 4
+  },
+  {
+   "section": 5
+  },
+  {
+   "section": 6
+  },
+  {
+   "section": 7
+  }
+ ]
+}

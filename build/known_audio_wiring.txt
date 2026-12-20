@@ -26,3 +26,4 @@ kings/138-nb-eyraw-althany | owner: agent-01M807MJYR7KHTBVPF9TS70B3R | by: 2026-
 # references clip with no button. The references block is not recorded any more, its map
 # entry says 0 on every page and no references clip is left on disk, so both pages have no
 # wiring problem to allow and the gate reports them as FIXED.
+kings/019-khwfw | owner: agent-01M807MJYR7KHTBVPF9TS70B3R | by: 2026-12-22

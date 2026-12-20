@@ -128,7 +128,10 @@
   }
 
   document.addEventListener('perankh:auth', function (e) {
-    user = (e.detail && e.detail.user) || null;
+    /* حدث من غير detail.user مش رأي في المستخدم — بيتجاهل.
+       الرئيسية كانت بتبعت حدث فاضي، فكان بيمسح المستخدم ويرجّع «حسابي». */
+    if (!e.detail || !('user' in e.detail)) return;
+    user = e.detail.user || null;
     paint();
   });
 

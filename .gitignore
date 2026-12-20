@@ -2,3 +2,7 @@ __pycache__/
 
 # the audio map is a local measurement of the tree, not a site asset
 data/audio-map.json
+
+# local stub pages (never shipped)
+__t-*.html
+tools/mk_stub2.py

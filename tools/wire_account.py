@@ -164,7 +164,7 @@ s = s.replace('#accountOpen', '#paAcc')
 # load the module
 auth_tag = '<script src="/assets/pa-auth.js" defer></script>'
 if auth_tag in s:
-    s = s.replace(auth_tag, auth_tag + '\n<script src="/assets/pa-account.js" defer></script>', 1)
+    s = s.replace(auth_tag, auth_tag + '\n<script src="/assets/pa-account.js?v=2" defer></script>', 1)
 if 'pa-account.css' not in s:
     s = s.replace('</head>', '<link rel="stylesheet" href="/assets/pa-account.css?v=1">\n</head>', 1)
 if 'assets/avatars.js' not in s:

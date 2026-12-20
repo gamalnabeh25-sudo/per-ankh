@@ -29,6 +29,10 @@ HIERO_FONT = 'pa-hiero-symbols-61.woff2'
 KUFI_FONT = 'noto-kufi-xb.woff'
 EXT_FONT = 'noto-naskh-ext.woff2'
 EXT_CHARS = {0x00A7, 0x00FC}
+# É and è in the French book title «Bibliothèque d'Étude 69». The name is printed that way,
+# so the glyphs are declared rather than the word respelled: a face of their own, two codepoints.
+EXT2_FONT = 'latin-fr.woff2'
+EXT2_CHARS = {0x00C9, 0x00E8}
 # glyphs used only in the SVG charts and the .kc-btn button, drawn by the Kufi face
 KUFI_CHARS = {0x2248}
 # Decorative glyphs that are drawn by the system icon face on purpose: menu glyph, player
@@ -78,14 +82,16 @@ def site_chars(pages_dir):
 
 def cmd_cmap(a):
     fonts = {name: cmap_of(os.path.join(a.fonts, name)) for name in
-             (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT, EXT_FONT)
+             (BODY_FONT, TRANSLIT_FONT, HIERO_FONT, KUFI_FONT, EXT_FONT, EXT2_FONT)
              if os.path.exists(os.path.join(a.fonts, name))}
     used = site_chars(a.pages)
     bad = []
     for cp, pages in sorted(used.items()):
         if cp in UI_GLYPHS or cp in LATIN_FALLBACK or cp in LATIN_EXT_FALLBACK or cp == 0x00E2:
             continue
-        if cp in EXT_CHARS:
+        if cp in EXT2_CHARS:
+            face = EXT2_FONT
+        elif cp in EXT_CHARS:
             face = EXT_FONT
         elif cp in KUFI_CHARS:
             face = KUFI_FONT

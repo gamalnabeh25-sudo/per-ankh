@@ -385,3 +385,51 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 - **How the exemption is recorded:** in `build/check_reference_order.py`, the named set `BIBLIOGRAPHY_ONLY` carries the exact page and id with the reason above. The gate skips that pair for the orphan and no-locator rules and nothing else. An exemption written as a named line can be reviewed; a silent one cannot.
 - **How it left the baseline:** the baseline line for `orphan r3` disappeared because of this decision, not because the defect was fixed. Recorded here in those words so the next reader does not count it as repair.
 - **What would remove the need:** a sentence on the page that cites the article, which would give the entry a marker and let the exemption be deleted.
+
+## 12. Fourteen pages whose text changed under their spoken scripts (2026-12-20)
+
+- **What:** the boilerplate paragraph «المقتطفات التي قرأناها من الكتب الأربعة…» and its second
+  sentence were replaced on 16 sections and deleted on 3, and three more pages carried the same two
+  sentences and were cleaned. The `narration` and `spoken` files for these pages still hold the old
+  text, so a clip recorded from them today would say a sentence the page no longer has.
+- **Where:** `kings/042-mntwhtb-althalth` · `045-snwsrt-alawl` · `046-amnmhat-althany` ·
+  `047-snwsrt-althany` · `048-snwsrt-althalth` · `049-amnmhat-althalth` · `050-amnmhat-alraba` ·
+  `051-swbk-nfrw` · `056-amnhtb-alawl` · `057-thtms-alawl` · `060-thtms-althalth` ·
+  `038-entf-alawl` · `039-entf-althany` · `040-entf-althalth`.
+- **Audible today:** eleven pages: nothing (no `data-s`). 038: two sections saying deleted
+  sentences. 039: one section missing a date. 040: nothing wrong. This line is required in
+  every entry from now on: a known issue without its current shape is a note, and notes get
+  forgotten.
+- **What it costs today:** eleven of the fourteen have no playable audio at all (an `<audio>` element
+  and disabled placeholders, no `data-s`), so nothing wrong is audible there. Three are playable:
+  038 (5 sections), 039 (9), 040 (6). Of those twenty, `038 s1` and `038 s3` say the deleted
+  sentences out loud: a clip that contradicts the page. `039 s8` omits a date range the page now
+  carries: a clip that is incomplete, not one that is wrong. The two are not the same defect and are
+  not treated the same: 038's two buttons are pulled, 039's stays and is re-recorded with the batch.
+- **Why not fixed yet:** regenerating a spoken file needs `build/gen_spoken.py`, which needs the
+  Latin-to-Arabic name map. That map lives outside the repository (`/tmp/name_map.json`), so the
+  spoken layer cannot be rebuilt by anyone else.
+- **What a fix touches:** `build/name_map_harvest.py` derives the map from the repository (Latin in
+  the paragraphs, Arabic in the spoken layer, both sides of the same paragraph), commits it at
+  `data/narration/name_map.json`, and then `gen_spoken.py` regenerates these fourteen pages. Until
+  then no clip is recorded for them: the rule is that a script is compared with the page before it
+  is recorded, and these do not pass it.
+
+## 13. Seventeen site pages are an accordion with no player, and three of them have one clip (2026-12-20)
+
+- **What it is:** the build of 2026-12-20 11:16 turned the seventeen `sites/` pages into the
+  `details.acc.k1` accordion. None of the seventeen carries a player block, an `<audio>` element
+  or a single `data-s`, so the page shape itself could not offer a listen. Measured on the live
+  site at 12:32: `sites/09-alkrnk` = 0 `class="lbtn"`, 0 `data-s=`, 0 `<audio>`, 11 `acc k1`.
+- **Audible today:** nothing on all seventeen.
+- **What was missing was not the styling.** `.pbar`, `.pl`, `.lbtn` and `.pp` are already in each
+  site page's own `<style>`. What was missing was a tool that reads this template:
+  `build/inject_player.py` only knew the numbered `<span class="num">` headings, so it read these
+  pages as having no sections and skipped them. It now reads `id="sN"` with its `<summary>` and
+  puts the button at the head of the section body, where the king pages already put theirs.
+- **Owner and limit:** the site pages belong to their own owner, routed through main. This entry
+  covers the player only; the page text is not touched. Expiry: when the last site page that has a
+  clip also has a working player, delete this entry.
+- **What has no clip at all:** fourteen of the seventeen. `09-alkrnk`, `10-aldyr-albhry` and
+  `13-abw-smbl` have one clip each (s6, s1, s1), and those three now have a player. Wiring cannot
+  invent a recording.

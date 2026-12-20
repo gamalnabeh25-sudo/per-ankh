@@ -243,6 +243,12 @@ def check_fonts():
         records = []
         problems.append('assets/fonts/coverage.txt is missing - run python3 build/font_coverage.py')
     body = None
+    # A family can be carried by more than one face: the body face plus the small
+    # unicode-range faces that fill its gaps (§ ü, and now É è in «Bibliothèque d'Étude»).
+    # Taking the last record for the family made the body face's coverage shrink to that
+    # gap face's two codepoints, and every page failed with the body face right there in
+    # the tree. The family's coverage is the union of its faces.
+    bodycps_all = set()
     for rec in records:
         disk = os.path.join(ROOT, rec['path'].lstrip('/'))
         if not os.path.exists(disk):
@@ -252,6 +258,7 @@ def check_fonts():
                             % rec['path'])
         if rec['family'] == BODY_FAMILY:
             body = rec
+            bodycps_all |= rec['cps']
     if body is None:
         problems.append('coverage.txt has no record for the body face %r' % BODY_FAMILY)
 
@@ -316,7 +323,7 @@ def check_fonts():
     # range passed by being listed; now every stack has to name a face that draws
     # the character, and a stack that loses the family fails here with the
     # codepoint, the page and nothing to guess.
-    bodycps = body['cps'] if body else set()
+    bodycps = bodycps_all if body else set()
     by_family = {}
     for rec in records:
         by_family.setdefault(rec['family'], set()).update(rec['cps'])

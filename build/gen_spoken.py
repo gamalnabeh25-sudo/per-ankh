@@ -18,7 +18,25 @@ import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data/narration/spoken')
-MAP = json.load(open('/tmp/name_map.json', encoding='utf-8')) if os.path.exists('/tmp/name_map.json') else {}
+# The Latin-to-Arabic name map belongs to the project, so it is read from the project.
+# It used to live only at /tmp/name_map.json, which meant the spoken layer could not be
+# rebuilt by anyone else: the generator silently produced Latin names, and check_spoken
+# failed on them. A /tmp file is still accepted as a local override while the committed
+# map is being assembled, but it is no longer the only source.
+NAME_MAP_PATHS = (
+    os.path.join(ROOT, 'data', 'narration', 'name_map.json'),
+    '/tmp/name_map.json',
+)
+
+
+def _load_name_map():
+    for path in NAME_MAP_PATHS:
+        if os.path.exists(path):
+            return json.load(open(path, encoding='utf-8')), path
+    return {}, None
+
+
+MAP, MAP_SOURCE = _load_name_map()
 
 LATIN = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿ]')
 OPINION_LABEL = re.compile(r'^(?:رأيه|رأيها|رأيهما)\s*:\s*')
@@ -408,7 +426,7 @@ def spoken(text):
 
 
 def build(check_only=False):
-    report, written = [], 0
+    report, written, examined = [], 0, 0
     if not check_only:
         os.makedirs(OUT, exist_ok=True)
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/kings/*.json'))):
@@ -452,12 +470,16 @@ def build(check_only=False):
                                'removed_chars': src_len - len(sp),
                                'review': 'yes' if suspicious else '',
                                'spoken': sp[:200]})
+        examined += 1
         if not check_only:
             json.dump({'slug': slug, 'sections': sections},
                       open(os.path.join(OUT, slug + '.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
             written += 1
-    return written, report
+    # --check writes nothing, so counting what was written printed «0 spoken files
+    # checked» on a run that had just read every page. The count that matters is the
+    # pages examined.
+    return (written if not check_only else examined), report
 
 
 def main(argv):

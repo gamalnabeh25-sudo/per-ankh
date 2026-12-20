@@ -83,13 +83,29 @@ def pages(root):
 
 
 def read_baseline(path):
+    """{page: (owner, by)} from the baseline, so an entry cannot sit there forever.
+
+    A baseline says "this defect is allowed". It does not say "allowed for good": a line
+    without an owner and a date is reported as unowned, and a line past its date stops
+    approving anything. Same rule as build/known_content_diff.txt, for the same reason:
+    an allowance nobody has to revisit becomes the permanent state.
+    """
     if not path or not os.path.exists(path):
-        return set()
-    out = set()
+        return {}
+    out = {}
     for line in open(path, encoding='utf-8'):
         line = line.split('#', 1)[0].strip()
-        if line:
-            out.add(line)
+        if not line:
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        page = parts[0]
+        owner = by = ''
+        for part in parts[1:]:
+            if part.startswith('owner:'):
+                owner = part[len('owner:'):].strip()
+            elif part.startswith('by:'):
+                by = part[len('by:'):].strip()
+        out[page] = (owner, by)
     return out
 
 
@@ -213,6 +229,13 @@ def main(argv):
         if not f and not w:
             continue
         known = rel in baseline
+        if known:
+            owner, by = baseline[rel]
+            if not owner or not by:
+                print('BASELINE UNOWNED %-34s needs | owner: <id> | by: YYYY-MM-DD' % rel)
+            elif by < today:
+                print('BASELINE EXPIRED %-34s by: %s  owner: %s' % (rel, by, owner))
+                known = False
         seen.add(rel)
         if loose:
             loose_pages.add(rel)
@@ -238,13 +261,13 @@ def main(argv):
         for msg in w:
             print('WARN  %-42s %s' % (rel, msg))
             warns += 1
-    for gone in sorted(baseline - seen):
+    for gone in sorted(set(baseline) - seen):
         print('FIXED %-42s no longer has a wiring problem, remove it from the baseline' % gone)
     print('%d real problem(s), %d of them on %d page(s) whose map also has a trailing comma; '
           '%d page(s) needed the trailing-comma tolerance just to be read; '
           '%d warning(s), %d baselined page(s)'
           % (fails + loose_fails, loose_fails, len(loose_fail_pages), len(loose_pages), warns,
-             len(baseline & seen)))
+             len(set(baseline) & seen)))
     if allow:
         still = sum(1 for k, (by, _) in allow.items() if by and by >= today)
         print('allowlist: %d page(s) still allowed, %d expired today' % (still, expired))

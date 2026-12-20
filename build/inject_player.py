@@ -12,6 +12,12 @@ this adds is built from what is already there.
   * the player bar, the <audio> element and the script are copied from a page that
     already has them, with the map and the audio path rewritten for this page.
 
+Two templates carry sections, and both are read from the page rather than assumed: the
+panel page numbers its headings (<span class="num">3</span>), and the accordion page the
+sites use marks its sections with id="s3" and a <summary>. The accordion has no heading to
+anchor to, so its button goes at the head of the section body, which is where the king
+pages already put theirs.
+
 Idempotent: a page that already has id="au" is left alone.
 
   python3 build/inject_player.py --dry-run     # print what would change
@@ -27,6 +33,7 @@ H2 = re.compile(r'<h2[^>]*>.*?</h2>', re.S)
 NUM = re.compile(r'<span class="num">\s*(\d{1,2})\s*</span>')
 BDG = re.compile(r'<span class="bdg[^"]*">.*?</span>', re.S)
 CLIP = re.compile(r'^(?P<key>.+)-(?P<part>\d+)\.mp3$')
+K1 = re.compile(r'<details class="acc k1" id="(?P<id>[^"]+)">')
 
 
 def reference():
@@ -74,12 +81,73 @@ def clips(page_dir):
     return {k: sorted(v) for k, v in out.items()}
 
 
+def k1_sections(html):
+    """{id: (title, index just inside its body)} for the accordion pages, in page order."""
+    out = {}
+    for m in K1.finditer(html):
+        sid = m.group('id')
+        if sid in out:
+            continue
+        pb = html.find('<div class="pbody">', m.end())
+        if pb < 0:
+            continue
+        sm = html.find('<summary>', m.end())
+        if sm < 0 or sm > pb:
+            continue
+        sme = html.find('</summary>', sm)
+        if sme < 0:
+            continue
+        raw = html[sm + len('<summary>'):sme]
+        raw = re.sub(r'<span class="n">.*?</span>', '', raw, count=1, flags=re.S)
+        raw = re.sub(r'<span class="ch">.*?</span>', '', raw, count=1, flags=re.S)
+        raw = re.sub(r'<span class="bdg[^"]*">.*?</span>', '', raw, flags=re.S)
+        title = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', raw)).strip()
+        out[sid] = (title, pb + len('<div class="pbody">'))
+    return out
+
+
+def build_k1(page_rel, block, script, dry):
+    path = os.path.join(ROOT, page_rel, 'index.html')
+    html = open(path, encoding='utf-8').read()
+    have = clips(os.path.join(ROOT, page_rel))
+    secs = k1_sections(html)
+    wanted = {k: v for k, v in have.items() if k in secs}
+    if not wanted:
+        return None
+    entries = []
+    for sid, (title, _) in secs.items():
+        entries.append('"%s": ["%s", %d]' % (sid, title.replace('"', '\\"'), len(have.get(sid, []))))
+    new_script = re.sub(r'var S=\{[^}]*\}', 'var S={%s}' % ', '.join(entries), script, count=1)
+    # the whole src expression, not just its first literal: replacing the literal alone
+    # left the original "+id+"-"+n+".mp3" in place and built .../s1-1.mp3s1-1.mp3
+    new_script = re.sub(r'au\.src="[^"]*"\+id\+"-"\+n\+"\.mp3[^;]*;',
+                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r8";' % page_rel, new_script, count=1)
+    out = html
+    for sid in sorted(wanted, key=lambda k: -secs[k][1]):
+        title = secs[sid][0]
+        btn = ('<button class="lbtn" type="button" data-s="%s" data-title="%s" aria-label="استمع إلى قسم %s">'
+               '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+               '<path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>'
+               '<span>استمع لهذا القسم</span></button>'
+               % (sid, title.replace('"', '&quot;'), title.replace('"', '&quot;')))
+        pos = secs[sid][1]
+        out = out[:pos] + btn + out[pos:]
+    host = '</main>' if '</main>' in out else '</body>'
+    out = out.replace(host, block + host, 1)
+    out = out.replace('</body>', new_script + '\n</body>', 1)
+    if not dry:
+        open(path, 'w', encoding='utf-8').write(out)
+    return {'page': page_rel, 'buttons': len(wanted), 'skipped': sorted(set(have) - set(wanted))}
+
+
 def build(page_rel, block, script, dry):
     page_dir = os.path.join(ROOT, page_rel)
     path = os.path.join(page_dir, 'index.html')
     html = open(path, encoding='utf-8').read()
     if 'id="au"' in html:
         return None
+    if K1.search(html):
+        return build_k1(page_rel, block, script, dry)
     have = clips(page_dir)
     heads = sections(html)
     wanted, skipped = {}, []
@@ -109,8 +177,10 @@ def build(page_rel, block, script, dry):
         return None
     new_map = 'var S={%s}' % entries
     new_script = re.sub(r'var S=\{[^}]*\}', new_map, script, count=1)
-    new_script = re.sub(r'au\.src="[^"]*"',
-                        'au.src="/%s/audio/"+id+"-"+n+".mp3"' % page_rel, new_script, count=1)
+    # the whole src expression, not just its first literal: replacing the literal alone
+    # left the original "+id+"-"+n+".mp3" in place and built .../s1-1.mp3s1-1.mp3
+    new_script = re.sub(r'au\.src="[^"]*"\+id\+"-"\+n\+"\.mp3[^;]*;',
+                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r8";' % page_rel, new_script, count=1)
 
     # one button per section that has a clip, right after its heading
     out = html

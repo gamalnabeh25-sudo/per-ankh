@@ -8,5 +8,21 @@
 # shipped today carries audio/refs-1.mp3 with no button and no map entry, so the clip is
 # unreachable on the live site. The fix (button + map entry) arrives with the page, not
 # ahead of it.
-beliefs/divinities
-kings/001-narmr
+
+# Pulled on 2026-12-20: s1 and s3 on this page were recorded from the boilerplate sentences
+# that were deleted from the page the same day, so the clip contradicts the page. The files
+# stay on disk for the re-record; the buttons come off until then.
+kings/038-entf-alawl | owner: agent-01M807MJYR7KHTBVPF9TS70B3R | by: 2026-12-21
+
+# Held back on 2026-12-20 by main's order: the s3 clip on this page says the paragraph
+# twice, once plain and once vocalised, and the page has since grown a paragraph the clip
+# does not carry. A button that promises a correct listen and delivers a duplicated one is
+# the defect this gate exists for, so the button comes off and the file stays on disk until
+# the re-record lands. The map says 0, which is what the gate is complaining about on
+# purpose: remove this line with the new clip, not before.
+kings/138-nb-eyraw-althany | owner: agent-01M807MJYR7KHTBVPF9TS70B3R | by: 2026-12-21
+
+# Removed on 2026-12-20: beliefs/divinities and kings/001-narmr were held here for a
+# references clip with no button. The references block is not recorded any more, its map
+# entry says 0 on every page and no references clip is left on disk, so both pages have no
+# wiring problem to allow and the gate reports them as FIXED.

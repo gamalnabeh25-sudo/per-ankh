@@ -77,7 +77,8 @@ def button_at(html, start, end):
     if not m:
         return None
     tag = re.match(r'<button[^>]*>', m.group(0)).group(0)
-    return {'span': (m.start(), m.end()), 'enabled': ('disabled' not in tag and 'data-s=' in tag), 'tag': tag}
+    return {'span': (m.start(), m.end()), 'enabled': ('disabled' not in tag and 'data-s=' in tag),
+            'pulled': 'data-pulled' in tag, 'tag': tag}
 
 
 def enabled_button(key, title):
@@ -143,7 +144,7 @@ def wire(page_rel, dry):
             unmatched.extend((k, names.get(k, ''), len(spots)) for k in keys)
 
     edits = []           # (start, end, replacement)
-    enabled, inserted, already = 0, 0, 0
+    enabled, inserted, already, pulled = 0, 0, 0, 0
     for k, spot in match.items():
         if k == 'refs':
             continue
@@ -151,6 +152,11 @@ def wire(page_rel, dry):
         b = button_at(html, spot['pos'], nxt)
         if b and b['enabled']:
             already += 1
+            continue
+        # a slot pulled on purpose carries data-pulled: its file is still on disk, waiting
+        # for the re-record, and a pass that only looks for the file would put it back
+        if b and b['pulled']:
+            pulled += 1
             continue
         if b:
             edits.append((b['span'][0], b['span'][1], enabled_button(k, names.get(k, ''))))
@@ -209,7 +215,7 @@ def wire(page_rel, dry):
 
     if not dry and (edits or new_map != m.group(0)):
         open(path, 'w', encoding='utf-8').write(html)
-    return {'page': page_rel, 'enabled': enabled, 'inserted': inserted, 'already': already,
+    return {'page': page_rel, 'enabled': enabled, 'inserted': inserted, 'already': already, 'pulled': pulled,
             'unmatched': unmatched, 'ordered': ordered, 'refs_removed': 'refs' in s_map,
             'refs_button': refs_gone,
             'changed': bool(edits) or new_map != m.group(0)}
@@ -227,13 +233,14 @@ def main(argv):
                 pages.append(rel)
     if only:
         pages = [p for p in pages if p == only]
-    tot = {'enabled': 0, 'inserted': 0, 'already': 0, 'pages': 0, 'refs_button': 0}
+    tot = {'enabled': 0, 'inserted': 0, 'already': 0, 'pulled': 0, 'pages': 0, 'refs_button': 0}
     for rel in sorted(pages):
         r = wire(rel, dry)
         if not r:
             continue
         tot['pages'] += 1
         tot['enabled'] += r['enabled']
+        tot['pulled'] += r['pulled']
         tot['inserted'] += r['inserted']
         tot['already'] += r['already']
         tot['refs_button'] += r['refs_button']
@@ -244,8 +251,9 @@ def main(argv):
                 ('ordered: ' + ','.join(r['ordered'])) if r['ordered'] else ''))
         for k, t, n in r['unmatched']:
             print('    UNMATCHED %-42s key=%-14s title=%r headings_with_that_text=%d' % (r['page'], k, t, n))
-    print('%s %d page(s): %d placeholder(s) enabled, %d button(s) added, %d already wired, %d references button(s) removed' % (
-        'would wire' if dry else 'wired', tot['pages'], tot['enabled'], tot['inserted'], tot['already'], tot['refs_button']))
+    print('%s %d page(s): %d placeholder(s) enabled, %d button(s) added, %d already wired, %d pulled and left off, %d references button(s) removed' % (
+        'would wire' if dry else 'wired', tot['pages'], tot['enabled'], tot['inserted'], tot['already'],
+        tot['pulled'], tot['refs_button']))
     return 0
 
 

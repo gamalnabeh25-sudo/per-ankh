@@ -90,6 +90,19 @@ python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --str
 # edit. It counts a badge or a reference mark with no separator in the DOM, which is the shape a
 # screen reader and a copy-paste both read as one word.
 python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 || { echo 'GATE FAIL: check_inline_spacing'; grep -E '^FAIL|glued' /tmp/inlinespacing.out | head -3; exit 1; }
+# Six gates that were measured green and wired nowhere. A gate that runs in no path
+# guards nothing: each of these was written against a defect that shipped, and each of
+# them is read-only, so the only reason they were absent is that nobody added the line.
+# check_site is the one that matters most: check_pages reads the king pages only, and the
+# 138 non-king pages had no structural guard at all.
+python3 build/check_site.py >/tmp/site.out 2>&1 || { echo 'GATE FAIL: check_site'; tail -3 /tmp/site.out; exit 1; }
+python3 build/check_opinion_attribution.py >/tmp/opinion.out 2>&1 || { echo 'GATE FAIL: check_opinion_attribution'; tail -3 /tmp/opinion.out; exit 1; }
+# WARN is a paragraph that reports without naming its holder. It is the shape of the text,
+# not a defect, so this gate passes on it; it fails on a holder named on the wrong page.
+python3 build/check_holders.py >/tmp/holders.out 2>&1 || { echo 'GATE FAIL: check_holders'; tail -3 /tmp/holders.out; exit 1; }
+python3 build/check_holder_on_page.py >/tmp/holderpage.out 2>&1 || { echo 'GATE FAIL: check_holder_on_page'; tail -3 /tmp/holderpage.out; exit 1; }
+python3 build/check_sentence_join.py >/tmp/sentencejoin.out 2>&1 || { echo 'GATE FAIL: check_sentence_join'; tail -3 /tmp/sentencejoin.out; exit 1; }
+python3 build/check_audio_source.py >/tmp/audiosource.out 2>&1 || { echo 'GATE FAIL: check_audio_source'; tail -3 /tmp/audiosource.out; exit 1; }
 python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }

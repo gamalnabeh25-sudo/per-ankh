@@ -68,6 +68,32 @@ def load_renderer():
     return mod
 
 
+QUIZ = None
+
+
+def load_quiz():
+    """The quiz writer and its loader, loaded the way the renderer is.
+
+    publish.sh never runs quiz_build, so a page rebuilt by render_king alone comes out
+    without the quiz block: the guard then reads «quiz 1 live vs 0 rendered» on every
+    page that carries one, and 23 pages read as new defects that are not defects. The
+    fix is not to relax the comparison — it is to compare two complete pages. The quiz
+    is injected into the temp copy after the render, so the tree is still never written.
+
+    quiz_build does `import quiz_check` and copies its ROOT at import time, so the
+    loader has to be in sys.modules before the writer is executed."""
+    global QUIZ
+    if QUIZ is None:
+        for name in ('quiz_check', 'quiz_build'):
+            spec = importlib.util.spec_from_file_location(
+                name, os.path.join(HERE, name + '.py'))
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules[name] = mod
+            spec.loader.exec_module(mod)
+        QUIZ = sys.modules['quiz_check'], sys.modules['quiz_build']
+    return QUIZ
+
+
 def counts(html):
     return {
         'picture': len(re.findall(r'<picture\b', html)),
@@ -98,6 +124,21 @@ def render_into_temp(rk, slug):
             rk.main(slug)
         finally:
             rk.ROOT = here
+        # The renderer writes the article; quiz_build writes the quiz block that sits
+        # beside it. A rebuild in the real pipeline runs both, so the comparison has to
+        # run both too, or it measures the renderer against a page it never produced.
+        qc, qb = load_quiz()
+        here_qb = qb.ROOT
+        qb.ROOT = tmp
+        try:
+            # quiz_check.load_all() keys a page as 'kings/<slug>', the way quiz_build.page_path
+            # takes it, not as the html path.
+            rel = 'kings/%s' % slug
+            quiz = qc.load_all().get(rel)
+            if quiz is not None:
+                qb.inject(rel, quiz)
+        finally:
+            qb.ROOT = here_qb
         out = open(os.path.join(tmp, 'kings', slug, 'index.html'), encoding='utf-8').read()
         return out, None
     except SystemExit as e:

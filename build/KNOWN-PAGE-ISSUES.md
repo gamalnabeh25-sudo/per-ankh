@@ -433,3 +433,20 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
 - **What has no clip at all:** fourteen of the seventeen. `09-alkrnk`, `10-aldyr-albhry` and
   `13-abw-smbl` have one clip each (s6, s1, s1), and those three now have a player. Wiring cannot
   invent a recording.
+
+## 14. Eight empty «ما لا نعرفه» sections were kept, not deleted (2026-12-21)
+
+- **What it is:** eight king pages carry a «ما لا نعرفه» section whose body names nothing from a
+  source: no citation, no page number, no locator. `022` s12 · `023` s7 · `028` s11 · `030` s11 ·
+  `034` s7 · `054` s8 · `074` s4 · `106` s4.
+- **Why they were kept:** removing one leaves a visible gap in the section numbers (11 · 13), because
+  the number is burned into the section's banner image (`banners/bNN.jpg`), and the card generator
+  (`gen_cards.py`, named in `build/cards-manifest.json`) is not in the repository, its history, or on
+  the machine. A gap on a page we show people is worse than one weak sentence.
+- **What is needed before deletion:** either the section numbering is generated at render time so a
+  removal renumbers the rest (the number is already printed from position in `build/render_king.py`,
+  but the banner is not), or `gen_cards.py` is recovered so the banners can be redrawn.
+- **Owner and limit:** content side ready (the eight are identified and their replacement sentences
+  are written); deletion waits on renumbering. Delete this entry when the eight are gone and
+  `check_cards` passes on the renumbered pages.
+

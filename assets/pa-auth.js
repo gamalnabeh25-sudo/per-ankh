@@ -79,7 +79,11 @@
     img.className = 'acc-av';
     img.alt = '';
     img.src = (window.paAv && window.paAv.src) ? window.paAv.src(u) : (u || '');
-    img.onerror = function () { img.onerror = null; img.remove(); acc.textContent = 'حسابي'; };
+    /* صورة فشلت: الشيب كان بيفضل .has-av (حشو ٧px وارتفاع صفر) فبيبان مربع فاضي.
+       الإصلاح: يشيل .has-av ويرجّع نص «حسابي» الذهبي، بلا أي تغيير في الشكل ولا المكان. */
+    img.onerror = function () { img.onerror = null; img.remove(); acc.classList.remove('has-av');
+      acc.textContent = acc.getAttribute('data-ar') || 'حسابي';
+      acc.setAttribute('aria-label', 'فتح حساب المستخدم'); };
     acc.appendChild(img);
   }
 

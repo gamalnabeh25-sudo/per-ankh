@@ -137,3 +137,64 @@ printing and passing.
   with the wrapper strip disabled, and ok with it in place.
 - **Tag balance is not evidence that the markup is right.** A body wrapped twice balances
   perfectly. Count the thing per section and compare with the page's own count.
+
+## 2026-12-21: the renderer deleted every quiz, and the log said «rendered»
+
+**What happened.** `render_king.py` rebuilt `<article>` from the page's sections and its own
+template. The quiz block — `<!--quiz:start-->…<!--quiz:end-->`, a `<section id="quiz">` plus a
+JSON script — lives inside that `<article>`, so every render removed it: 12 words of visible text
+and 14–17 questions on each of the 24 king pages that carry a quiz, 363 questions in total. The
+renderer printed `rendered …` and exited 0, so nothing in the log said a page had lost anything.
+Found on 21 Dec by comparing every word of 001, 002 and 030 before and after a render.
+
+**Why.** The replaced region was chosen by the `<article>` element rather than by the sections
+inside it, so everything else the article held went with it. Nothing counted the quiz, and the
+paragraph-count gate could not see it: the quiz is not a paragraph.
+
+**What fixed it.** The renderer keeps the page's quiz block and appends it after the credits.
+`build/check_render_text.py` parses `#quiz-data` before and after and fails when the question
+count drops, naming the page.
+
+**Rules.**
+
+- **Replacing a region deletes everything in it that the replacement does not know about.** The
+  unit of replacement is the section, not the element that happens to contain the sections.
+- **A block built by another script is still the page's text.** It survives a render like any
+  paragraph, and a gate counts it by name, not by «the page still looks complete».
+
+## 2026-12-21: a commit removed a section from fifteen pages and did not name one of them
+
+**What happened.** `15534bf5` («ship: content chain, audio clips, Amarna tombs, reference links») took
+the «ما لا نعرفه» section off fifteen king pages: 027 s4 · 055 s9 · 063 s9 · 066 s9 · 083 s4 ·
+093 s4 · 094 s4 · 095 s4 · 096 s4 · 097 s4 · 098 s5 · 099 s5 · 111 s4 · 113 s4 · 119 s4. Its
+message names none of them. The pages went live without the section for a day, and the audio
+recorded for those sections stayed behind as eleven orphan clips.
+
+**Why.** The commit was a batch ship. Its message lists the removals it meant (020 · 037 · 049 s98 ·
+052 · the dynasty headings), and those were duplicates whose twin stayed on the page. These fifteen
+were not: the data still carried the section, the page did not, and nothing compared the two. A
+paragraph count on the page cannot see a whole section leave it.
+
+**What fixed it.** The blocks were restored verbatim from `git show 33e98f18:<page>`, not rebuilt
+from the data, and the section count on each page was compared with the count before the removal:
+5→5, 9→9, 4→4 on all fifteen. Nine of the fifteen brought their player back with them, which
+re-wired nine of the eleven orphan clips.
+
+**Rules.**
+
+- **A commit that removes a section names it by id and title in the message.** The rule existed
+  before this commit; this is what it looks like when it is skipped: fifteen pages, one line of
+  message, no name.
+- **A removal is proved by comparing the page with its data, not by reading the diff.** The diff
+  was reviewed and passed; the data still had the section, and nobody asked it.
+- **Restore from the commit, never from the data.** The data carries the words; the page carries
+  the block. Rebuilding from the data reopens every difference between the two, and the section
+  comes back in a shape the owner never approved.
+
+## The duplicate listen button and the file that was never missing (21 Dec)
+
+Two defects the owner saw on his own phone, in one page, and neither was a content mistake:
+
+- **Two generators, one button each.** `inject_player.py` and `render_king.py` write a listen button with `data-title` and no icon; `open_player.py` writes one with an icon and no `data-title` — and it never looked at what the page already had. On `kings/001-narmr` ten sections got both, so 25 buttons stood for 15 keys, and one press started the same clip twice. Every gate we had measured content and structure, so none of them could see a button that was simply there twice. `build/check_listen_buttons.py` is the count: buttons must equal distinct `data-s` keys, and every button must carry a `<span>` for its label.
+- **`play().catch()` accused a file that plays.** The player sets `preload="none"`, so the first press starts the fetch, and `play()` rejects for reasons that say nothing about the file — blocked playback, media not ready yet. The catch printed «تعذر تحميل الملف الصوتي» for all of them. `tl-1.mp3` returns 200, `audio/mpeg`, 13.16 s. The catch now waits for `canplay` and retries once, then says «اضغط تشغيل تاني»; the failure line appears only when `au.error` is set. `build/check_player_promise.py` enforces both halves.
+- **An avatar that failed left an empty square.** The chip's `onerror` removed the image but kept `.has-av` (7px padding, `line-height:0`), so a broken avatar painted a small empty box beside the menu. It now clears the class and puts the gold «حسابي» back.

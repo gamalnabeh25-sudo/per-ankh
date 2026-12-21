@@ -115,8 +115,17 @@ def main(argv):
             problems += 1
             continue
         out = html
+        # A section that already has a listen button keeps it. This pass never looked at
+        # what the page already carried, so on kings/001-narmr it gave ten sections a
+        # second button next to the one the injector had put there, and both carried the
+        # same data-s: one press started the clip twice and the reader saw two buttons.
+        have_btn = set(re.findall(r'<button[^>]*class="[^"]*lbtn[^"]*"[^>]*data-s="([^"]+)"', html))
+        kept = 0
         # one button per section, right after its <h2>
         for k, title, parts in titles:
+            if k in have_btn:
+                kept += 1
+                continue
             btn = ('<button class="lbtn" type="button" data-s="%s" aria-label="استمع إلى قسم %s">'
                    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>'
                    '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>' % (k, title))
@@ -132,7 +141,9 @@ def main(argv):
             continue
         payload = (PBAR if needs_pbar else '') + new_block
         out = out.replace('</main>', payload + '</main>', 1)
-        print('%-46s %d button(s): %s' % (rel, len(titles), ', '.join(k for k, _, _ in titles)))
+        print('%-46s %d button(s)%s: %s' % (rel, len(titles) - kept,
+                                             ' (%d kept)' % kept if kept else '',
+                                             ', '.join(k for k, _, _ in titles)))
         if apply_:
             open(page, 'w', encoding='utf-8').write(out)
     if problems:

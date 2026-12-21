@@ -162,6 +162,18 @@ python3 build/check_cards.py >/tmp/cards.out 2>&1 || { echo 'GATE FAIL: check_ca
 # else, so the screen-reader user never learns which section it plays. The section title is
 # on the page; this checks every button that carries a section id and has no name of its own.
 python3 build/fix_audio_aria.py --check >/tmp/audioaria.out 2>&1 || { echo 'GATE FAIL: audio_aria'; tail -3 /tmp/audioaria.out; exit 1; }
+# A play button whose name is not the section it plays is silent in a screenshot and
+# wrong in a screen reader, and a page rebuilt from data used to lose the name. This
+# reads the page's own words, and compares the counts against the base so a change of
+# type between before and after fails instead of passing quietly.
+python3 build/check_aria_names.py >/tmp/arianames.out 2>&1 || { echo 'GATE FAIL: aria_names'; tail -4 /tmp/arianames.out; exit 1; }
+# One listen button per section key. Two buttons with the same data-s both start the same
+# clip, and kings/001-narmr shipped that way: 25 buttons for 15 sections, from a generator
+# that never looked at what the page already had.
+python3 build/check_listen_buttons.py >/tmp/lbtn.out 2>&1 || { echo 'GATE FAIL: listen_buttons'; grep -E '^FAIL' /tmp/lbtn.out | head -3; exit 1; }
+# The player must not call a file missing because play() was refused: preload="none" means
+# the first press starts the fetch, and the catch used to accuse the file for it.
+python3 build/check_player_promise.py >/tmp/playerpromise.out 2>&1 || { echo 'GATE FAIL: player_promise'; grep -E '^FAIL' /tmp/playerpromise.out | head -3; exit 1; }
 python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 || { echo 'GATE FAIL: sitemap'; tail -3 /tmp/sitemap.out; exit 1; }
 # predeploy.sh holds the guards that were written and never wired: check_rebuild,
 # check_content_diff, check_letters, check_orphans and the font guards. A gate that

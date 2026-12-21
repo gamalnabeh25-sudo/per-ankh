@@ -3,4 +3,3 @@
 #   <check> | <page> | <source number> | owner: <id> | by: <YYYY-MM-DD> | why: <reason>
 # A finding not on this list fails the run. A line past its by date fails, and a line whose
 # finding is gone fails as stale, so the list cannot fill with ghosts. The count prints every run.
-order-conflict | sites/12-tl-alamarnh/tombs/amarna-t1-huya/index.html | 1 | owner: sections data | by: 2026-12-27 | why: the locators live in sites/12-tl-alamarnh/tombs/*/record.json, and the amarna-j5-refs v2 patch fixed the page text only: huya record still carries ٤٠٨ and meryra still carries ٣٩٩/٤٠٢/٤٠٥, so tomb 1 still cites vol 5 p.408 while tomb 4 cites p.399; the pages themselves now read فصل «حويا» ٣٦٥–٣٦٩ and فصل «مري رع الثاني» ٣٨٢–٣٨٤

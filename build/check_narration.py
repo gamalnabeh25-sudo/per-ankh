@@ -162,22 +162,91 @@ def clean(t):
     t = re.sub(r'\s+([.،؛:!؟»])', r'\1', t)
     return t.strip()
 
+LATIN_TOKEN = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ.'’-]*")
+
+
+def norm_words(t):
+    """clean() plus the two things a voice always changes: a range read aloud, and a bare number."""
+    t = clean(t)
+    t = re.sub(r'[\u0660-\u0669\d]+', ' ', t)
+    t = t.replace('إلى', ' ')
+    t = re.sub(r'[–\-—]', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+CONNECTOR = {'و', 'أو', 'ثم', 'كما', 'كذلك'}   # words a voice keeps when it drops the names around them
+
+
+def transliterated_only(text, nar):
+    """True when the paragraph and the narration differ only where a Latin name was spoken.
+
+    A narration may write «Wilkinson» as «ويلكنسون»: the name is still there, in letters the
+    voice can read. It may not drop it: on 2026-12-13 that is how 084 lost the subjects of two
+    verbs, and this gate exists to catch it.
+
+    So the paragraph is cut at each Latin name, the Arabic pieces must appear in the narration in
+    order, and the words standing between two pieces must carry as many names as the paragraph
+    put there -- either left in Latin letters or spoken as Arabic words. A drop leaves the
+    connectors behind and nothing else, and that is what fails. Counting over the whole paragraph
+    instead of per gap let a paragraph with several names hide a dropped one; 001-narmr s2 showed
+    it on 2026-12-22.
+    """
+    body, spoken = norm_words(text), norm_words(nar)
+    parts = re.split('(%s)' % LATIN_TOKEN.pattern, body)
+    pieces, pending = [], []
+    for i, part in enumerate(parts):
+        if i % 2:                                  # a Latin run
+            if len(part) >= 2:                     # a lone letter is a plan marker, not a name
+                pending.append(part)
+        elif len(part.strip()) >= 8:
+            pieces.append((part.strip(), pending))
+            pending = []
+    if not pieces:
+        return True
+    pos = 0
+    for piece, names in pieces:
+        idx = spoken.find(piece, pos)
+        if idx < 0:
+            return False
+        if names:
+            gap = spoken[pos:idx]
+            have = len(LATIN_TOKEN.findall(gap)) + len([w for w in gap.split() if w not in CONNECTOR])
+            if have < len(names):
+                return False
+        pos = idx + len(piece)
+    return True
+
+
 def check_file(path):
     d = json.load(open(path, encoding='utf-8'))
-    bad, sections, defects = [], 0, []
+    bad, benign, sections, defects = [], [], 0, []
+    silent = 0          # sections with no narration at all: nothing to compare, so nothing is proved
     for s in d.get('sections') or []:
         raw = s.get('narration') or ''
         for name, frag in narration_defects(raw):
             defects.append((s.get('id'), name, frag))
         nar = clean(raw)
         if not nar:
+            silent += 1
             continue
         sections += 1
         for i, p in enumerate(s.get('paragraphs') or []):
             text = clean(p.get('text') or '')
-            if len(text) >= MIN_LEN and text not in nar:
+            if len(text) < MIN_LEN or text in nar:
+                continue
+            if transliterated_only(p.get('text') or '', raw):
+                benign.append((s.get('id'), i, text[:90]))
+            else:
                 bad.append((s.get('id'), i, text[:90]))
-    return sections, bad, defects
+    return sections, bad, defects, benign, silent
+
+
+BIBLIO = 'refs'   # the bibliography section narrates one policy sentence on purpose, not its list
+
+
+def refs_only(bad):
+    """True when every difference in this file sits in the bibliography section."""
+    return bool(bad) and all(sid == BIBLIO for sid, _i, _t in bad)
 
 def self_test():
     """Two synthetic sections: one compliant, one with the subject stripped."""
@@ -186,11 +255,17 @@ def self_test():
             'paragraphs': [{'text': 'يقول سليم حسن إن زوسر بنى هرما (ج1 ص217).'}, {'text': 'ويقول صالح إنه أول من بنى مقبرتين (ص154).'}]}]}
     gutted = {'slug': 't-gutted', 'sections': [{'id': 's5', 'narration': 'أصله غير محسوم: تقول إنه من أهل الدلتا، و تقول إنه غير مؤكد.',
               'paragraphs': [{'text': 'أصله غير محسوم: Britannica تقول إنه من أهل الدلتا، وUCL تقول إنه غير مؤكد.'}]}]}
+    # One of three names dropped while the other two were spoken: the paragraph-level count
+    # passed this on 2026-12-22, the per-gap count must not.
+    partial = {'slug': 't-partial', 'sections': [{'id': 's7', 'narration':
+                'نسب المقبرة إلى نارمر وفق ويلكنسون، وقال بيتري إنها لمالكها الأصلي وليس لغيره.',
+                'paragraphs': [{'text': 'نسب المقبرة إلى نارمر وفق Wilkinson، وقال Petrie إنها لمالكها الأصلي وليس لغيره، وخالفه Kaiser.'}]}]}
     ok = True
-    for name, doc, want in (('compliant narration', good, 0), ('source names stripped', gutted, 1)):
+    for name, doc, want in (('compliant narration', good, 0), ('source names stripped', gutted, 1),
+                            ('one name of three dropped', partial, 1)):
         f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8')
         json.dump(doc, f, ensure_ascii=False); f.close()
-        _sections, bad, _defects = check_file(f.name)
+        _sections, bad, _defects, _benign, _silent = check_file(f.name)
         os.unlink(f.name)
         got = 1 if bad else 0
         print('%-4s %-28s flagged %d (wanted %d)' % ('PASS' if got == want else 'FAIL', name, got, want))
@@ -268,11 +343,18 @@ def main(argv):
         paths = sorted(p for p in glob.glob(os.path.join(ROOT, 'data/kings/*.json'))
                        if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
     total = flagged = 0
+    benign_total = 0
+    silent_total = 0
     rows = []
     hard = []
     for p in paths:
-        sections, bad, defects = check_file(p)
+        sections, bad, defects, benign, silent = check_file(p)
         total += sections
+        benign_total += len(benign)
+        silent_total += silent
+        if benign:
+            print('NOTE %-34s %d paragraph(s) differ only in Latin names, digits or ranges'
+                  % (os.path.basename(p), len(benign)))
         if bad:
             flagged += 1
             rows.append((os.path.basename(p), sections, bad))
@@ -286,8 +368,13 @@ def main(argv):
         print('FAIL %-34s apparatus inside the narration field' % name)
         for sid, kind, frag in defects:
             print('       section %-5s %-26s %s' % (sid, kind, frag[:90]))
-    print('\n%d sections checked, %d files with a narration that is not the paragraph text minus the apparatus, '
-          '%d files with apparatus still spoken' % (total, flagged, len(hard)))
+    differ_sections = set((name, sid) for name, _s, bad in rows for sid, _i, _t in bad)
+    real_sections = set((name, sid) for name, _s, bad in rows for sid, _i, _t in bad if sid != BIBLIO)
+    policy_files = sum(1 for _n, _s, bad in rows if refs_only(bad))
+    print('\n%d section(s) compared · %d section(s) differ after cleaning · %d section(s) with a real contradiction'
+          % (total, len(differ_sections), len(real_sections)))
+    print('%d section(s) with no narration, not compared · %d file(s) differ · %d of them only in the bibliography section · %d paragraph(s) differ only in Latin names, digits or ranges · %d file(s) with apparatus still spoken'
+          % (silent_total, flagged, policy_files, benign_total, len(hard)))
 
     if '--write-counts' in argv:
         # The gate writes its own numbers, so the baseline is never filled in by a second parser

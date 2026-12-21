@@ -36,7 +36,7 @@
 [DEBT] 038-entf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 041-mntwhtb-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
-[DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
+[DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 25 | chars: 2327
 [DEBT] 073-syty-althany.json | owner: main | by: 2027-01-15 | paragraphs: 10 | chars: 900
 [DEBT] 085-bswsns-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
@@ -61,9 +61,3 @@
 # data entry and fail the gate.
 [DEBT] 015-skhm-kht.json | owner: main | by: 2026-12-27
 [DEBT] 025-sahw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 120 | why: قسم s8 — تصحيح اسم المصدر (كتاب الموتى → كتالوج المتروبوليتان) على الصفحة، والـnarration لسه بالصياغة القديمة (21/12)
-[DEBT] 079-rmsys-alraba.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢
-[DEBT] 080-rmsys-alkhams.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢
-[DEBT] 081-rmsys-alsads.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢
-[DEBT] 082-rmsys-altasa.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢
-[DEBT] 083-rmsys-alhady-ashr.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢
-[DEBT] 084-smnds.json | owner: kings 071-105 | by: 2026-12-27 | why: الصوت نص مكتوب من جديد، اتحقق بالقراءة مقابل الصفحة: فروق لفظية ميكانيكية، صفر تناقض — المالك kings 071-105، ينتهي ٢٧/١٢

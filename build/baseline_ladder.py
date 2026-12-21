@@ -103,14 +103,18 @@ def report(known, used, found, expired, label, strict, fmt):
     for key in new:
         print('FAIL ' + fmt % key)
     for key in stale:
-        print('STALE %-26s %-30s no longer found: drop the line' % (key[0], key[1][:30]))
+        print('STALE %-26s %-30s matches no finding on this tree: drop the line' % (key[0], key[1][:30]))
     print('%s guard: %d found | %d on the list (%d policy, %d debt) | %d new | %d stale%s%s'
           % (label, len(found), len(known),
              sum(1 for k in known if k in expired), len(known) - sum(1 for k in known if k in expired),
-             len(new), len(stale), ' (stale fails)' if strict else '',
+             len(new), len(stale), ' (stale fails)' if stale else '',
              ' | %d expired' % len(expired) if expired else ''))
     if new or expired:
         return 1
-    if strict and stale:
+    if stale:
+        # A line that matches nothing is a gate pretending somebody is watching: the defect
+        # it names is gone, and the next real one in that file reads as covered. Failing on
+        # a stale line costs one deleted line, so it fails whether or not --strict-baseline
+        # was passed.
         return 1
     return 0

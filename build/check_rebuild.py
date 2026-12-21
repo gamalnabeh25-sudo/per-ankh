@@ -119,6 +119,9 @@ def sanctions():
             m = re.match(r'^(bnr|picture|webp|details|img)\s+-\s*(\d+)$', x)
             if m:
                 allow[m.group(1)] = int(m.group(2))
+            m = re.match(r'^sections\s*:\s*(\S+)$', x)
+            if m:
+                allow.setdefault('sections', set()).add(m.group(1))
         if allow:
             out[path] = allow
     return out
@@ -154,6 +157,12 @@ def main(argv):
         # a page can keep every image and still lose a section: the four counts
         # would pass and the page would be broken
         lost = sorted(section_ids(old) - section_ids(new))
+        named = allowed.get(path, {}).get('sections', set())
+        if lost and named:
+            for sec in list(lost):
+                if sec in named:
+                    used.add((path, 'sections:' + sec))
+                    lost.remove(sec)
         if lost:
             drops['sections'] = (len(section_ids(old)), len(lost))
         grown = ' chars %d -> %d' % (o['chars'], n['chars']) if o['chars'] != n['chars'] else ''
@@ -177,11 +186,18 @@ def main(argv):
                   % (slug, n['bnr'], n['picture'], n['webp'], n['details'], n['img'], grown))
     stale = 0
     for path, allow in allowed.items():
-        for k in allow:
+        for k, v in allow.items():
+            if k == 'sections':
+                for sec in sorted(v):
+                    if (path, 'sections:' + sec) not in used:
+                        stale += 1
+                        print('STALE sanction: %s sections:%s no longer happens; delete the line'
+                              % (path, sec))
+                continue
             if (path, k) not in used:
                 stale += 1
                 print('STALE sanction: %s %s -%d no longer happens; delete the line'
-                      % (path, k, allow[k]))
+                      % (path, k, v))
     if failures:
         print('%d page(s) lose blocks. Push stops here.' % failures)
     if stale:

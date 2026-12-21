@@ -107,3 +107,33 @@ sentence in a rebuild and no gate will say so.
 - **`check_data_wider` fails on the direction a rebuild cannot undo**: where the page's citation
   continues past the data's, the data is missing words the page carries, and the next render
   deletes them. Measured 0 on `31983cd8` after the five citations were moved into the data.
+
+## 2026-12-21: a gate that always says «not applicable» is furniture
+
+**What happened.** Three gates were found in one day printing a number without seeing the thing
+they name. `check_contrast` counted a CSS background instead of a painted pixel, so 205 findings
+on the homepage were 2. `check_text_loss` compared a page with itself. `check_page_vs_data` sees
+237 of 686 references. In each case the line was green or near-green, and the number was real
+arithmetic about the wrong object.
+
+**Why.** Each gate had a fallback for the case it could not measure, and the fallback printed
+something that reads like a result. `check_rebuild` compared the tree against `HEAD` while
+`publish.sh` commits before it pushes, so at gate time `git diff HEAD` is empty: it printed
+«no page changed against HEAD» and exited 0 on a tree it was supposed to guard. Measured on
+`0b33052f`, 21 Dec 2026: the old code compared 0 pages, the new one compares 15.
+
+**What fixed it.** The base became `build/base_commit.txt`, the sha `publish.sh` writes down
+itself; a missing base fails instead of passing; and a STALE sanction returns 1 instead of
+printing and passing.
+
+**Rules.**
+
+- **A gate that always prints «not applicable» is furniture.** If a guard cannot apply in the
+  path it runs in, it belongs in front of the thing that acts, not beside it: the render guard
+  lives in `stage-render.sh`, in front of the writer, and `publish.sh` proves instead that
+  nothing was rewritten.
+- **Every guard is broken on purpose before it is believed.** A gate that returns 0 on its own
+  break is a report, not a gate. Measured 21 Dec: `pa-sec-body` doubled printed FAIL and exited 1
+  with the wrapper strip disabled, and ok with it in place.
+- **Tag balance is not evidence that the markup is right.** A body wrapped twice balances
+  perfectly. Count the thing per section and compare with the page's own count.

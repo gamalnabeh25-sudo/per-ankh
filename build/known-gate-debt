@@ -9,7 +9,7 @@
 # generated, and it is the only way past a red gate.
 #
 # Measured on 8859a731 + the restore patch, 2026-12-21.
-page_vs_data | why: 48 pages whose reference count moved and 40 baseline lines dated 2026-12-20 that expired; each of the 48 needs a content review, not a renewed date | owner: main | by: 2026-12-22T12:00
+page_vs_data | why: 48 pages whose reference count moved and 40 baseline lines dated 2026-12-20 that expired; each of the 48 needs a content review, not a renewed date; renewed 2026-12-21: the 40 expired lines were dead records (their findings changed with the citation batch) and were dropped, and the 48 have not been reviewed yet | owner: main | by: 2026-12-24
 data_wider | why: 8 pages (037 042 043 048 049 050 056 058) carry page numbers (ص710/711/717) the data does not (716/717/723); the data has to take the printed numbers and that is a kings content job | owner: main | by: 2026-12-27
 audio_wiring | why: 18 pages have clips on disk and no player key; the allowlist expired 2026-12-19 and the wiring is a build job (todo-01MA57QGX2MDWRAQX0T02W1SCE) | owner: main | by: 2026-12-27
 check_reachability | why: 4 orphan pages (/academy/ /atlas/ /civilization-lab/ /lab/) have no inbound link anywhere in the repository — the homepage carries the sections as anchors (#academy-details, #atlas-explorer, #interactive-lab, #digital-lab) but no card links the page itself, and the homepage is off limits without a decision | owner: main | by: 2027-01-05

@@ -37,11 +37,11 @@
 [DEBT] 041-mntwhtb-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
-[DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 26 | chars: 2327
+[DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 25 | chars: 2327
 [DEBT] 073-syty-althany.json | owner: main | by: 2027-01-15 | paragraphs: 10 | chars: 900
 [DEBT] 085-bswsns-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
 [DEBT] 087-awsrkwn-althany.json | owner: main | by: 2027-01-15 | paragraphs: 4 | chars: 360
-[DEBT] 096-wah-eb-ra-abrys.json | owner: main | by: 2027-01-15 | paragraphs: 16 | chars: 1339
+[DEBT] 096-wah-eb-ra-abrys.json | owner: main | by: 2027-01-15 | paragraphs: 15 | chars: 1339
 [DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
 [DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
 [DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180

@@ -1,8 +1,8 @@
 {
  "voice_brief": "عربية فصحى هادئة، وتيرة تعليمية بطيئة، بلا مبالغة تمثيلية، وقفة قصيرة عند الفاصلة ووقفة أطول عند النقطة. النص المشكول هو المرجع للنطق. مقطع واحد لكل ملف. صيغة mp3 بمعدل 128kbps أحادي، تسوية صوت -16 LUFS، صمت 0.3 ث في البداية والنهاية.",
  "label_on_page": "صوت اصطناعي",
- "count": 212,
- "total_est_seconds": 3459.24,
+ "count": 205,
+ "total_est_seconds": 3422.24,
  "items": [
   {
    "page": "01-alasrh-alawla",
@@ -643,18 +643,6 @@
   {
    "page": "07-alasrh-alsabgh",
    "page_title": "الأسرة السابعة",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/07-alasrh-alsabgh/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى المَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
-  },
-  {
-   "page": "07-alasrh-alsabgh",
-   "page_title": "الأسرة السابعة",
    "section": "gaps",
    "section_title": "ما ينقص هذه الصفحة",
    "part": 1,
@@ -711,18 +699,6 @@
    "text_plain_say": "تذكر الهيئة العامة للاستعلامات أن أسماء ملوك الأسرة الثامنة غير معلومة على وجه اليقين.",
    "est_seconds": 6,
    "words": 14
-  },
-  {
-   "page": "08-alasrh-althamn",
-   "page_title": "الأسرة الثامنة",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/08-alasrh-althamn/audio/kings-1.mp3",
-   "text_tashkeel": "مُلُوكُ هَذِهِ الأُسْرَةِ عَلَى المَوْقِعِ: مَلِكٌ وَاحِدٌ، وَلِكُلٍّ مِنْهُمْ صَفْحَةٌ مُسْتَقِلَّةٌ تُفْتَحُ مِنْ جَدْوَلِ المُلُوكِ فِي الصَّفْحَةِ.",
-   "text_plain_say": "ملوك هذه الأسرة على الموقع: ملك واحد، ولكل منهم صفحة مستقلة تفتح من جدول الملوك في الصفحة.",
-   "est_seconds": 7,
-   "words": 17
   },
   {
    "page": "08-alasrh-althamn",
@@ -811,18 +787,6 @@
   {
    "page": "09-alasrh-altasgh",
    "page_title": "الأسرة التاسعة",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/09-alasrh-altasgh/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى المَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
-  },
-  {
-   "page": "09-alasrh-altasgh",
-   "page_title": "الأسرة التاسعة",
    "section": "gaps",
    "section_title": "ما ينقص هذه الصفحة",
    "part": 1,
@@ -879,18 +843,6 @@
    "text_plain_say": "تذكر الهيئة العامة للاستعلامات أن أسماء ملوك الأسرة العاشرة غير معلومة على وجه اليقين، وأن منهم نفر كا رَع وأو خا رَع ومرى كا رَع.",
    "est_seconds": 10,
    "words": 25
-  },
-  {
-   "page": "10-alasrh-alashrh",
-   "page_title": "الأسرة العاشرة",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/10-alasrh-alashrh/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى المَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
   },
   {
    "page": "10-alasrh-alashrh",
@@ -1013,7 +965,8 @@
    "words": 92
   },
   {
-   "page": "12-alasrh-althanyh-ashrh",   "page_title": "الأسرة الثانية عشرة",
+   "page": "12-alasrh-althanyh-ashrh",
+   "page_title": "الأسرة الثانية عشرة",
    "section": "s2",
    "section_title": "مناقشة صالح لمسألة اغتصاب العرش",
    "part": 1,
@@ -1024,7 +977,8 @@
    "words": 104
   },
   {
-   "page": "12-alasrh-althanyh-ashrh",   "page_title": "الأسرة الثانية عشرة",
+   "page": "12-alasrh-althanyh-ashrh",
+   "page_title": "الأسرة الثانية عشرة",
    "section": "s3",
    "section_title": "السياسة الداخلية",
    "part": 1,
@@ -1035,7 +989,8 @@
    "words": 88
   },
   {
-   "page": "12-alasrh-althanyh-ashrh",   "page_title": "الأسرة الثانية عشرة",
+   "page": "12-alasrh-althanyh-ashrh",
+   "page_title": "الأسرة الثانية عشرة",
    "section": "s4",
    "section_title": "الفيوم وسد اللاهون",
    "part": 1,
@@ -1045,7 +1000,8 @@
    "est_seconds": 23.2,
    "words": 39
   },
-  {   "page": "12-alasrh-althanyh-ashrh",
+  {
+   "page": "12-alasrh-althanyh-ashrh",
    "page_title": "الأسرة الثانية عشرة",
    "section": "s5",
    "section_title": "الفن وملامح الملوك",
@@ -1128,7 +1084,8 @@
    "est_seconds": 20.52,
    "words": 40
   },
-  {   "page": "13-alasrh-althalthh-ashrh",
+  {
+   "page": "13-alasrh-althalthh-ashrh",
    "page_title": "الأسرة الثالثة عشرة",
    "section": "s4",
    "section_title": "ملاحظة على نسبة بعض الملوك",
@@ -1226,18 +1183,6 @@
   {
    "page": "14-alasrh-alraabh-ashrh",
    "page_title": "الأسرة الرابعة عشرة",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/14-alasrh-alraabh-ashrh/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى الْمَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الْأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
-  },
-  {
-   "page": "14-alasrh-alraabh-ashrh",
-   "page_title": "الأسرة الرابعة عشرة",
    "section": "gaps",
    "section_title": "ما ينقص هذه الصفحة",
    "part": 1,
@@ -1260,7 +1205,8 @@
    "words": 70
   },
   {
-   "page": "15-alasrh-alkhamsh-ashrh",   "page_title": "الأسرة الخامسة عشرة",
+   "page": "15-alasrh-alkhamsh-ashrh",
+   "page_title": "الأسرة الخامسة عشرة",
    "section": "s2",
    "section_title": "الأصل الجنسي",
    "part": 1,
@@ -1270,7 +1216,8 @@
    "est_seconds": 36.28,
    "words": 64
   },
-  {   "page": "15-alasrh-alkhamsh-ashrh",
+  {
+   "page": "15-alasrh-alkhamsh-ashrh",
    "page_title": "الأسرة الخامسة عشرة",
    "section": "s3",
    "section_title": "ملامح عهدهم في مصر",
@@ -1281,7 +1228,8 @@
    "est_seconds": 38.76,
    "words": 62
   },
-  {   "page": "15-alasrh-alkhamsh-ashrh",
+  {
+   "page": "15-alasrh-alkhamsh-ashrh",
    "page_title": "الأسرة الخامسة عشرة",
    "section": "s4",
    "section_title": "آثارهم خارج مصر",
@@ -1292,7 +1240,8 @@
    "est_seconds": 26.36,
    "words": 45
   },
-  {   "page": "15-alasrh-alkhamsh-ashrh",
+  {
+   "page": "15-alasrh-alkhamsh-ashrh",
    "page_title": "الأسرة الخامسة عشرة",
    "section": "s5",
    "section_title": "المظاهر المادية والفنية",
@@ -1304,7 +1253,8 @@
    "words": 87
   },
   {
-   "page": "15-alasrh-alkhamsh-ashrh",   "page_title": "الأسرة الخامسة عشرة",
+   "page": "15-alasrh-alkhamsh-ashrh",
+   "page_title": "الأسرة الخامسة عشرة",
    "section": "s6",
    "section_title": "دخولهم كان متدرجًا لا غزوًا مفاجئًا",
    "part": 1,
@@ -2085,18 +2035,6 @@
   {
    "page": "24-alasrh-alraabh-walashrun",
    "page_title": "الأسرة الرابعة والعشرون",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/24-alasrh-alraabh-walashrun/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى الْمَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الْأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
-  },
-  {
-   "page": "24-alasrh-alraabh-walashrun",
-   "page_title": "الأسرة الرابعة والعشرون",
    "section": "gaps",
    "section_title": "ما ينقص هذه الصفحة",
    "part": 1,
@@ -2345,18 +2283,6 @@
    "text_plain_say": "تسرد الهيئة العامة للاستعلامات ملوك الأسرة التاسعة والعشرين بين ثلاثمائة وثمانية وتسعون وثلاثمائة وثمانية وسبعون قبل الميلاد: نايف عاو رود (نفرتيس)، وهجر (ماعت خنم رَع)، وبساموت، ونايف عاو رود الثاني.",
    "est_seconds": 12,
    "words": 30
-  },
-  {
-   "page": "29-alasrh-altasgh-walashrun",
-   "page_title": "الأسرة التاسعة والعشرون",
-   "section": "kings",
-   "section_title": "ملوك هذه الأسرة",
-   "part": 1,
-   "out": "dynasties/29-alasrh-altasgh-walashrun/audio/kings-1.mp3",
-   "text_tashkeel": "لَمْ تُنْشَرْ بَعْدُ عَلَى الْمَوْقِعِ صَفْحَةٌ مُسْتَقِلَّةٌ لِأَيِّ مَلِكٍ مِنْ مُلُوكِ هَذِهِ الْأُسْرَةِ.",
-   "text_plain_say": "لم تُنشر بعدُ على الموقع صفحة مستقلة لأي ملك من ملوك هذه الأسرة.",
-   "est_seconds": 5,
-   "words": 13
   },
   {
    "page": "29-alasrh-altasgh-walashrun",

@@ -10,3 +10,4 @@
 # reasoning that the repair gets committed and then stops being a change; but a
 # sanction that no longer catches anything is a list that grows and ages, and the
 # gate it was meant to be is the gate that keeps it short.
+kings/049-amnmhat-althalth/index.html | sections:s98 | details -1 | owner: main | by: 2026-12-24 | why: قسم s98 «رقمان لسليم حسن» اتشال كتكرار صاف، والقسم اللي قبله فيه الرقمين بنصهما

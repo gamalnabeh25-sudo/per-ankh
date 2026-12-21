@@ -96,8 +96,11 @@ def in_base(rel, base):
 
 
 def load_known():
-    """path -> (paras_after, chars_after, owner, by, why, renewed, line_no)"""
-    out = {}
+    """One record per line, in file order. The same path may appear more than once: a file
+    can lose a paragraph in one window and another in a later one, and each line names its
+    own removal. Keying by path collapsed those lines into one, and the earlier line
+    vanished without a word, so the gate then reported the removal as unexplained."""
+    out = []
     if not os.path.exists(KNOWN):
         return out
     for n, line in enumerate(open(KNOWN, encoding='utf-8'), 1):
@@ -120,9 +123,11 @@ def load_known():
             got = [int(x) for x in __import__('re').findall(r'\d+', text or '')]
             return (got[-1] if got else None)
         expiry = fields.get('by') or fields.get('expiry') or ''
-        out[path] = (nums(fields.get('paragraphs')), nums(fields.get('chars')),
-                     fields.get('owner', ''), expiry, fields.get('why', ''),
-                     fields.get('renewed', ''), n)
+        out.append({'path': path,
+                    'p': nums(fields.get('paragraphs')), 'c': nums(fields.get('chars')),
+                    'owner': fields.get('owner', ''), 'by': expiry,
+                    'why': fields.get('why', ''), 'renewed': fields.get('renewed', ''),
+                    'line': n})
     return out
 
 
@@ -159,7 +164,8 @@ def main(argv):
     today = time.strftime('%Y-%m-%d')
     used = set()
     failed = False
-    for path, (_, _, owner, by, why, renewed, n) in known.items():
+    for rec in known:
+        path, owner, by, renewed, n = rec['path'], rec['owner'], rec['by'], rec['renewed'], rec['line']
         deadline = by
         if renewed:
             rdate = renewed.split()[0] if renewed.split() else ''
@@ -201,11 +207,17 @@ def main(argv):
                 warns += 1
                 print('WARN %-44s characters %d -> %d (-%d)' % (rel, c0, c1, c0 - c1))
             continue
-        entry = known.get(rel)
-        if entry and entry[0] == p1 and entry[1] == c1:
-            used.add(rel)
+        match = None
+        for i, rec in enumerate(known):
+            if i in used or rec['path'] != rel:
+                continue
+            if rec['p'] == p1 and rec['c'] == c1:
+                match = i
+                break
+        if match is not None:
+            used.add(match)
             print('KNOWN %-43s paragraphs %d -> %d  characters %d -> %d  why: %s'
-                  % (rel, p0, p1, c0, c1, entry[4] or '(none)'))
+                  % (rel, p0, p1, c0, c1, known[match]['why'] or '(none)'))
             continue
         if drop_p:
             para_drops += 1
@@ -215,16 +227,19 @@ def main(argv):
             print('FAIL %-44s characters %d -> %d (-%d)' % (rel, c0, c1, c0 - c1))
         failed = True
 
-    for path in sorted(set(known) - used):
-        print('STALE %-43s no such removal against %s: drop the line' % (path, a.base))
+    for i, rec in enumerate(known):
+        if i in used:
+            continue
+        print('STALE %-43s line %d no such removal against %s: drop the line'
+              % (rec['path'], rec['line'], a.base))
         # A line that matches nothing means the list no longer describes the tree,
         # and the first real removal in that file would pass without a word. Deleting
         # the line costs nothing, so a stale entry stops the gate.
         failed = True
 
     expired = 0
-    for path, (_, _, owner, by, why, renewed, n) in known.items():
-        deadline = renewed.split()[0] if renewed.split() else by
+    for rec in known:
+        deadline = rec['renewed'].split()[0] if rec['renewed'].split() else rec['by']
         if deadline and deadline < today:
             expired += 1
     print('data guard: %d files · %d compared · %d skipped · %d paragraph drops · '

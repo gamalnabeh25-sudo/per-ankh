@@ -1,0 +1,44 @@
+/* Per Ankh — reading column (65ch), start-aligned. Owner decision, 21 Dec 2026.
+   Was 866px on section pages = 110–113 characters per line; the readable range for long
+   Arabic text is 65–75. 65ch measured 69–74 on live king pages at innerWidth 1440, and
+   leaves 390px screens untouched (identical box before and after).
+
+   Why one !important, and what it beats (measured with CSS.getMatchedStylesForNode):
+     .acc .body, .acc .body p, .acc .body li { max-width:100% }   specificity 0-2-1
+   That rule is set per family and beats any plain .body p / .kp-sec p (0-1-1), so the cap
+   cannot win on specificity without naming every family. Only max-width carries it.
+   Margins do NOT: .kp-card p{margin:0} is satisfied by margin-inline:0, which is what we want
+   anyway — with a max-width and zero margins a block box sits on the inline-start edge (the
+   right in RTL), which is the alignment we need. No auto margin, no fight. */
+
+.body p, .body li, .body blockquote, .body h2, .body h3, .body h4,
+.panel p, .panel li, .panel blockquote, .panel h2, .panel h3,
+.tomb-page p, .tomb-page li, .tomb-page blockquote, .tomb-page h2, .tomb-page h3,
+.kp-sec p, .kp-sec li, .kp-sec h2, .kp-sec h3,
+.note p, .note li, .refs li, .rl li, .srcs li, .lead, div.w p, #about p {
+  max-width: 65ch !important;
+  margin-inline: 0;
+}
+
+.body h2, .body h3, .body h4, .panel h2, .panel h3,
+.tomb-page h2, .tomb-page h3, .kp-sec h2, .kp-sec h3 {
+  text-align: start;
+}
+
+/* never cap inside tables, figures or captions */
+.body td p, .body th p, .body td li, .body th li,
+.panel td p, .panel th p, .tomb-page td p, .tomb-page th p,
+figure p, figcaption, .body figcaption, .panel figcaption {
+  max-width: none !important;
+  margin-inline: 0;
+}
+
+/* Dialogs and the hieroglyph marker keep their own width.
+   No rule for the reference card yet: it is not on the site, and an exclusion that is not
+   measured against the real element is worse than none. Add its class here when it ships. */
+[role="dialog"] p, [role="dialog"] li,
+[popover] p, [popover] li,
+.pa-mark p, .pa-mark li {
+  max-width: none !important;
+  margin-inline: 0;
+}

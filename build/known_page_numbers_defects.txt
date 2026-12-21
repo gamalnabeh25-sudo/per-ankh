@@ -1,6 +1,6 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 70 sections. The gate reads that number and fails when it is not the number of lines
+# 67 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that
@@ -11,7 +11,6 @@
 014-zwsr/s13 | sig: page[38*1,62*1,156*1,208*1] data[38*1,63*1,141*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s14 | sig: page[31*1,32*1,277*1] data[31*1,32*1,281*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s15 | sig: page[209*1,219*1] data[213*1,219*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s5 | sig: page[15*1,59*1,146*1,157*1,212*1] data[15*1,59*1,142*1,146*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s6 | sig: page[39*1,59*1,158*1,208*1] data[39*1,59*1,158*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s7 | sig: page[90*1,158*1,194*1,208*1] data[90*1,158*1,194*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s8 | sig: page[41*1,82*1,131*1,159*1] data[41*1,84*1,131*1,159*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
@@ -21,8 +20,6 @@
 022-mnkawra/s6 | sig: page[7*1,197*1,243*1] data[7*1,182*1,247*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 028-nywsr-ra-eny/s2 | sig: page[53*1,203*1] data[51*1,188*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 028-nywsr-ra-eny/s3 | sig: page[8*1,97*1,203*1,310*1] data[8*1,95*1,188*1,310*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-028-nywsr-ra-eny/s4 | sig: page[53*1,204*1] data[51*1,189*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-030-wnys/s1 | sig: page[9*1,206*1] data[9*1,191*1,714*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 030-wnys/s3 | sig: page[9*1,266*1,507*1] data[9*1,266*1,513*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 030-wnys/s4 | sig: page[206*1,266*1,509*1] data[191*1,266*1,513*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 030-wnys/s5 | sig: page[266*1,508*1] data[266*1,514*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

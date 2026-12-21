@@ -3,5 +3,5 @@
 # Remove a line only when check_render_matches_live.py prints ok for it.
 058-thtms-althany
 059-htshbswt
-kings/070-syty-alawl/index.html | owner: main | by: 2026-12-20 | why: data has section s6b, the page does not; a rebuild would add it
+kings/070-syty-alawl/index.html | owner: main | by: 2026-12-20 | why: data carries 4 paragraphs the page does not — s4 ص١٢٦ «القرنة», s6 ص١٦٠, s6 ص١٦٣, and s6b ص١٦٦ «نب آمون», a section the page lacks entirely; a rebuild adds s6b (sections 10→11) and refuses s4 (page 5 paragraphs, data 6) and s6 (page 1, data 3), leaving those two as the page has it, and writes the page anyway, exiting 2. Measured 2026-12-21 by running build/render_king.py on the shipping tree
 kings/073-syty-althany/index.html | owner: main | by: 2026-12-20 | why: data has 12 sections the page does not; a rebuild would drop 5 of its 7 pictures

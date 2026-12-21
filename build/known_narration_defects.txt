@@ -60,3 +60,4 @@
 # known_orphan_clips.txt, which is the file that can name an mp3; a line here would read as a stale
 # data entry and fail the gate.
 [DEBT] 015-skhm-kht.json | owner: main | by: 2026-12-27
+[DEBT] 025-sahw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 120 | why: قسم s8 — تصحيح اسم المصدر (كتاب الموتى → كتالوج المتروبوليتان) على الصفحة، والـnarration لسه بالصياغة القديمة (21/12)

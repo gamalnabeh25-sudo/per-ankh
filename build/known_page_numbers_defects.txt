@@ -1,6 +1,6 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 67 sections. The gate reads that number and fails when it is not the number of lines
+# 68 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that
@@ -74,3 +74,4 @@
 128-khwtawyra-hwyh-ghyr-mhswmh/s1 | sig: page[27*1,38*1] data[27*1,37*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 140-swbk-htb-alsaba-mr-kaw-ra/s1 | sig: page[74*1] data[73*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 149-bsmatyk-althalth/s1 | sig: page[331*2] data[331*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+035-byby-althany/s2 | sig: page[11*1,211*1,287*1] data[11*1,14*1,211*1,287*1] | owner: main | by: 2026-12-24 | why: the data carries ص14 in s2 and the page never did; the disagreement was invisible while the page was unchanged and surfaced when the popover line made the page a changed page. The sentence or the number needs a decision on 035, not a silent drop

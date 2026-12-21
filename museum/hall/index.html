@@ -1,7 +1,7 @@
 <!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل على مقياس واحد</title>
-<meta name="description" content="ثلاثة أهرامات وواجهة معبد على مقياس واحد: القاعدة والارتفاع، وكل رقم مربوط بصفحته المطبوعة.">
+<title>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل والكرنك على مقياس واحد</title>
+<meta name="description" content="ثلاثة أهرامات وواجهة معبد وقاعة العمد الكبرى بالكرنك على مقياس واحد: القاعدة والارتفاع، وكل رقم مربوط بصفحته المطبوعة.">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <style>
 :root{--bg:#071321;--gold:#d8b56b;--gold2:#f0d79d;--teal:#55c4b5;--papyrus:#e8d8b5;--muted:#a9b7c5}
@@ -42,6 +42,13 @@ button[aria-pressed="true"]{background:rgba(216,181,107,.24);border-color:var(--
 border:1px solid rgba(85,196,181,.45);background:rgba(9,32,44,.85);font-size:12.5px;line-height:1.85;color:#e6f4f1}
 .srccard[hidden]{display:none}
 .srccard button{font-size:11px;padding:2px 9px;flex:none;margin-inline-start:auto}
+.modes{display:flex;gap:8px;justify-content:center;padding:8px 0 0;flex-wrap:wrap}
+.modes[hidden]{display:none}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding:10px 0 0}
+.lgd[hidden]{display:none}
+.chip{font-size:12.5px;font-weight:600;color:#0a1a28;background:rgba(240,215,157,.95);
+border:0;border-radius:999px;padding:4px 11px;cursor:pointer}
+.chip:hover{background:#fff3d4}
 #fb[hidden]{display:none}
 #stagewrap.nogl .stage,#stagewrap.nogl .bar,#stagewrap.nogl .hint{display:none}
 #fb{border:1px solid rgba(216,181,107,.22);border-radius:14px;padding:8px;background:#081826}
@@ -98,7 +105,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style><link rel="stylesheet" href="/assets/account.css?v=30">
 <link rel="stylesheet" href="/assets/pa-account.css?v=1">
-<link rel="stylesheet" href="/assets/cap-ship.css?v=1"></head><body>
+</head><body>
 
 <header class="pash">
   <div class="line"></div>
@@ -122,7 +129,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
     <nav class="crumbs" aria-label="مسار الصفحة">
       <a href="/">الرئيسية</a><span>›</span><a href="/#virtual-museum">المتحف الافتراضي</a><span>›</span>قاعة المقارنة
     </nav>
-    <h1>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل على مقياس واحد</h1>
+    <h1>قاعة المقارنة · زوسر والمنحني وخوفو وأبو سمبل والكرنك على مقياس واحد</h1>
 
     <div id="stagewrap">
       <div class="stage" id="stage">
@@ -130,9 +137,9 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
         <div id="labels"></div>
       </div>
       <div id="fb" hidden>
-        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: أهرامات زوسر وسنفرو وخوفو وواجهة معبد أبو سمبل على مقياس واحد"></picture>
+        <picture><source type="image/webp" srcset="museum-hall-fallback.400.webp 400w, museum-hall-fallback.720.webp 720w, museum-hall-fallback.816.webp 816w" sizes="(max-width:760px) 100vw, 32vw"><img src="museum-hall-fallback.webp" width="816" height="543" loading="lazy" alt="مشهد ثابت: أهرامات زوسر وسنفرو وخوفو وواجهة معبد أبو سمبل والكرنك على مقياس واحد"></picture>
         <p>لا يعمل الرسم التفاعلي على هذا الجهاز، فهذه صورة ثابتة للمشهد نفسه بالأرقام نفسها. <span id="fberr"></span></p>
-        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>المنحني:</b> القاعدة ١٨٩٫٤٦ م، الارتفاع نحو ١٠٥ م، وتغيّر الميل عند ٤٧٫١٧ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٥٩ م. <b>أبو سمبل:</b> الواجهة ٣٨ × ٣٣ م، والتماثيل نحو ٢٠ م، ورُفع المعبد ٦٥ م وأُزيح ٢٠٨ م.</p>
+        <p class="fbnum"><b>زوسر:</b> القاعدة ١٢١ × ١٠٩٫٢ م، الارتفاع ٦٠ م. <b>المنحني:</b> القاعدة ١٨٩٫٤٦ م، الارتفاع نحو ١٠٥ م، وتغيّر الميل عند ٤٧٫١٧ م. <b>خوفو:</b> القاعدة ٢٣٠٫٣٥ م، الارتفاع ١٤٦٫٥٩ م. <b>أبو سمبل:</b> الواجهة ٣٨ × ٣٣ م، والتماثيل نحو ٢٠ م، ورُفع المعبد ٦٥ م وأُزيح ٢٠٨ م. <b>الكرنك:</b> قاعة العمد ١٠٣ × ٥١٫٨ م، وسقف صحنها ٢١ م وجوانبها ١٢٫٩٥ م؛ والصرح الأول ١١٢٫٨ × ١٤٫٩ م وارتفاعه ٤٣٫٤ م وهو غير مكتمل، وعرض فتحته تخطيطي.</p>
       </div>
       <div class="bar" role="group" aria-label="اختيار الإطار">
         <button type="button" data-p="both" aria-pressed="true">الكل</button>
@@ -140,8 +147,15 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
         <button type="button" data-p="bent" aria-pressed="false">المنحني</button>
         <button type="button" data-p="khufu" aria-pressed="false">خوفو</button>
         <button type="button" data-p="abu" aria-pressed="false">أبو سمبل</button>
+        <button type="button" data-p="karnak" aria-pressed="false">الكرنك</button>
         <button type="button" data-p="human" aria-pressed="false">مقياس بشري</button>
       </div>
+      <div class="modes" id="knmodes" role="group" aria-label="طريقة عرض الكرنك" hidden>
+        <button type="button" data-m="persp" aria-pressed="true">منظور</button>
+        <button type="button" data-m="plan" aria-pressed="false">مسقط أفقي</button>
+        <button type="button" data-m="sect" aria-pressed="false">مقطع عرضي</button>
+      </div>
+      <div class="lgd" id="lgd" hidden></div>
       <p class="hint" id="hint"></p>
       <div class="srccard" id="srccard" hidden><span id="srctext"></span><button type="button" id="srcclose">إغلاق</button></div>
     </div>
@@ -150,8 +164,9 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
   <aside>
     <div class="card">
       <h2>ما يقارنه هذا المشهد</h2>
-      <p>الكتلتان زوسر وخوفو واقفتان على أرضية واحدة بمقياس واحد، ولا تصغير ولا تكبير لأحدهما، ومعهما المنحني وأبو سمبل بالمقياس نفسه، والمسافة بين كل كتلتين متجاورتين ٤٠ م. الغرض قراءة الفرق في القاعدة والارتفاع، لا إعادة بناء الشكل.
+      <p>الكتلتان زوسر وخوفو واقفتان على أرضية واحدة بمقياس واحد، ولا تصغير ولا تكبير لأحدهما، ومعهما المنحني وأبو سمبل والكرنك بالمقياس نفسه، والمسافة بين كل كتلتين متجاورتين ٤٠ م. الغرض قراءة الفرق في القاعدة والارتفاع، لا إعادة بناء الشكل.
 الفرق بين الكتلتين ١٫٩ × عرضًا و٢٫٤ × ارتفاعًا.</p>
+      <p>الكرنك وحده إطار له ثلاث طرق عرض: <b>منظور</b>، و<b>مسقط أفقي</b> بالمحور والمقياس، و<b>مقطع عرضي</b>. المسقط هو الذي يبيّن الاتجاه: الصرح يمتد عرضًا على المحور (١١٢٫٨ م شمالًا-جنوبًا)، والقاعة تمتد على المحور (١٠٣ م شرقًا-غربًا)، فالطولان متعامدان.</p>
       <p>أبو سمبل وحده يظهر في موضعين: موضعه الأصلي، ومثله بعد النقل. المسافة بينهما ٢٠٨ م، وهي مسافة النقل المنشورة لا فراغ للعرض، والفرق الرأسي بينهما ٦٥ م.</p>
       <p>الشبكة على الأرض كل ٥٠ م، وهي علامة مسافة لا ادّعاء أثري. وعلامة القياس البشرية في المشهد ١٧٠ سم، أي نحو <span class="k">١/٣٥</span> من ارتفاع زوسر.</p>
     </div>
@@ -159,17 +174,39 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
     <div class="card">
       <h2>الأرقام ومصادرها</h2>
       <table class="tbl">
-        <thead><tr><th></th><th>زوسر</th><th>المنحني</th><th>خوفو</th><th>أبو سمبل</th></tr></thead>
+        <thead><tr><th></th><th>الأبعاد (م)</th><th>الارتفاع (م)</th><th>ملاحظة</th></tr></thead>
         <tbody>
-          <tr><td>القاعدة (م)</td><td class="n">١٢١ × ١٠٩٫٢</td><td class="n">١٨٩٫٤٦</td><td class="n">٢٣٠٫٣٥</td><td class="n" rowspan="2">الواجهة<br>٣٨ × ٣٣</td></tr>
-          <tr><td>الارتفاع (م)</td><td class="n">٦٠</td><td class="n">نحو ١٠٥</td><td class="n">١٤٦٫٥٩ <span class="sch">محسوب</span></td></tr>
-          <tr><td>النسبة</td><td>—</td><td>—</td><td class="n">١٫٩ عرضًا<br>٢٫٤ ارتفاعًا</td><td>—</td></tr>
+          <tr><td>زوسر</td><td class="n">١٢١ × ١٠٩٫٢</td><td class="n">٦٠</td><td>ست مراحل</td></tr>
+          <tr><td>المنحني</td><td class="n">١٨٩٫٤٦</td><td class="n">نحو ١٠٥</td><td>الميل يتغيّر عند ٤٧٫١٧</td></tr>
+          <tr><td>خوفو</td><td class="n">٢٣٠٫٣٥</td><td class="n">١٤٦٫٥٩ <span class="sch">محسوب</span></td><td>الفرق ١٫٩ عرضًا و٢٫٤ ارتفاعًا</td></tr>
+          <tr><td>أبو سمبل</td><td class="n">الواجهة ٣٨ × ٣٣</td><td class="n">٣٣</td><td>عمق ٦٣، رُفع ٦٥ ونُقل ٢٠٨</td></tr>
+          <tr><td>الكرنك</td><td class="n">القاعة ١٠٣ × ٥١٫٨<br>الصرح ١١٢٫٨ × ١٤٫٩</td><td class="n">القاعة ٢١<br>الصرح ٤٣٫٤ <span class="sch">بايدكر</span><br>و٤٠ <span class="sch">الموسوعة</span></td><td>الصرح غير مكتمل، والرقمان بالاسم</td></tr>
         </tbody>
       </table>
-      <p><b>المصادر:</b> زوسر، ديكنسون ٢٠١٤، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>. المنحني، بيترى، <i>A Season in Egypt 1887</i>، ص٢٨ و٣٠. خوفو، بيترى ١٨٨٣، <i>The Pyramids and Temples of Gizeh</i>، ص39 و42. أبو سمبل، عدنان البني، وتسمية صورة في أرشيف اليونسكو.</p>
+      <p><b>المصادر:</b> زوسر، ديكنسون ٢٠١٤، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>. المنحني، بيترى، <i>A Season in Egypt 1887</i>، ص٢٨ و٣٠. خوفو، بيترى ١٨٨٣، <i>The Pyramids and Temples of Gizeh</i>، ص39 و42. أبو سمبل، عدنان البني (الواجهة ٣٨ × ٣٣ والعمق ٦٣)، و«The Salvage of the Abu Simbel Temples»، Monumentum XVII (ICOMOS)، ص٤ (التماثيل) وص٢٠ (الرفع ٦٥ م والإزاحة ٢٠٨ م). الكرنك، سليم حسن، <i>موسوعة مصر القديمة</i>، ج٦ ص٢٠–٢١؛ وبايدكر، <i>Egypt and the Sudan</i>، ١٩٠٨، ص٢٦٢ وص٢٦٦؛ والموسوعة العربية (دمشق)، مج١٦ ص١٧٩.</p>
+      <p><b>وللصرح الأول وحده: مفيش مصدر مصري مطبوع فيه مقاساته في إيدينا لحد الآن.</b> الرقم المصري الوحيد هو نصّ الموسوعة العربية، وهو نصّ منشور لا صورة صفحة، ويُقرأ على هذا الأساس.</p>
       <p>يظهر الفرق بين المنحني والهرمين الآخرين من منتصفه: عند نحو ٤٧٫١٧ م يتغيّر ميل الأوجه.</p>
       <p>واجهة أبو سمبل الكبير ٣٨ م عرضًا و٣٣ م ارتفاعًا، والمعبد يدخل في الصخر ٦٣ م، والتماثيل الأربعة نحو ٢٠ م لكل واحد. هذه من عدنان البني كما تنقلها صفحة الموقع، وتسمية صورة في أرشيف اليونسكو تعطي ١١٠ قدمًا ارتفاعًا و١٢٧ قدمًا عرضًا (نحو ٣٣٫٥ × ٣٨٫٧ م). ليست قياسًا أجرته القاعة.</p>
       <p>ارتفاع خوفو محسوب من القاعدة وزاوية الوجه الشمالي ٥١ درجة و٥٠ دقيقة و٤٠ ثانية، وليس قياسًا مباشرًا في المصدر. اضغط على أي رقم في المشهد ليظهر مصدره.</p>
+    </div>
+
+    <div class="card" id="karnak">
+      <h2>الكرنك: الصرح الأول وقاعة العمد الكبرى</h2>
+      <p><b>الصرح الأول:</b> ٣٧٠ قدماً عرضاً = <span class="k">١١٢٫٨ م</span> · ٤٩ قدماً سُمكاً = <span class="k">١٤٫٩ م</span> · ١٤٢٫٥ قدماً ارتفاعاً = <span class="k">٤٣٫٤ م</span>. المصدر: Baedeker، <i>Egypt and the Sudan</i>، ١٩٠٨، <a href="https://archive.org/download/00491772.5459.emory.edu/page/n530.jpg">ص٢٦٢</a>.</p>
+      <p>وعند الموسوعة العربية (دمشق، مج١٦، <a href="https://www.arab-ency.com.sy/details/11773">ص١٧٩</a>): ١١٣ × ٤٠ × ١٥ م. وهي <b>نصٌّ منشور لا صورة صفحة</b>، فتُقرأ على هذا الأساس. العرض والسُمك يتوافقان (١١٢٫٨ مع ١١٣، و١٤٫٩ مع ١٥)، والارتفاعان لا يتوافقان (٤٣٫٤ مع ٤٠)، فيُطبعان بالاسم ولا يُختار بينهما ولا يُتوسط.</p>
+      <p><b>مفيش مصدر مصري مطبوع فيه مقاسات الصرح الأول في إيدينا لحد الآن.</b> سليم حسن يسمّيه «البوابة» في الجزء السادس ولا يعطي مقاساً للأولى، والكتيّب المصري المطبوع عن الأقصر والكرنك لا يعطي مقاساً معمارياً. والرقم المصري الوحيد للصرح هو نصّ الموسوعة أعلاه.</p>
+      <p>والمصدران <b>متفقان على أنه غير مكتمل</b>، وهذا هو التفسير المرجَّح لاختلاف المسّاحين في ارتفاعه.</p>
+      <p><b>وفي تأريخه خلاف أكبر من أي رقم:</b> الموسوعة العربية تجعله من <b>الأسرة الثلاثين</b>، وBaedeker ١٩٠٨ يقول إنه <b>«dates from the Ptolemies»</b>. يُطبعان بالاسم كما هما. والفارق بينهما ليس متراً ولا مترين: الأسرة الثلاثين مصرية، والبطالمة دولة يونانية في مصر، وبينهما نحو مئتي سنة ومَن بنى الصرح.</p>
+      <p><b>وقاعة العمد الكبرى:</b> ٣٣٨ × ١٧٠ قدماً = <span class="k">١٠٣ × ٥١٫٨ م</span>، وسقف الصحن ٦٩ قدماً = <span class="k">٢١ م</span>، والجوانب ٤٢٫٥ قدماً = <span class="k">١٢٫٩٥ م</span>، أي فرق ٨ م بين السقفين. المصدر: سليم حسن، <i>موسوعة مصر القديمة</i>، ج٦، <a href="https://archive.org/download/Selim_hassan_ancientEgypt_06/page/n39.jpg">ص٢٠</a> و<a href="https://archive.org/download/Selim_hassan_ancientEgypt_06/page/n40.jpg">ص٢١</a>؛ وBaedeker ١٩٠٨ <a href="https://archive.org/download/00491772.5459.emory.edu/page/n534.jpg">ص٢٦٦</a>. والصفحة تقول إن مساحتها «نحو ٦٠٠٠ ياردة مربعة» أي ٥٠١٧ متراً مربعاً، والأبعاد تعطي ٥٣٣٩ متراً مربعاً، والرقمان كما هما والفارق ٦٪.</p>
+      <p>وعدد الأعمدة ١٣٤ عموداً، منها ١٢ في الصحن. المصدر: <a href="https://egymonuments.gov.eg/ar/archaeological-sites/karnak">صفحة الكرنك</a> بوزارة السياحة والآثار، و<a href="https://isac-assets.s3.amazonaws.com/isac-publications/oip142_2.pdf">OIP 142</a> ص١.</p>
+    </div>
+
+    <div class="card" id="who-built">
+      <h2>مَن بنى قاعة العمد الكبرى؟</h2>
+      <p><b>ثلاثة أسماء، لا اسم واحد.</b></p>
+      <p><b>سليم حسن</b> يسمّي فصله «آثار رمسيس الأول في الكرنك» وينسب القاعة إلى <b>رمسيس الأول</b>.</p>
+      <p><b>وبايدكر ١٩٠٨ ص٢٦٦</b> يقول إنها من عهدَي <b>سيتي الأول</b> الذي بنى النصف الشمالي حتى صف العمد العاشر، و<b>رمسيس الثاني</b> الذي بنى النصف الجنوبي، وإن <b>عموداً واحداً</b> فقط — الأول في الصف السادس — يحمل اسم <b>رمسيس الأول</b>.</p>
+      <p>تُذكر الأسماء الثلاثة صريحة، بلا «على الأرجح» وبلا دمج بينها. <b>والرسم لا يحمل إلا «قاعة العمد الكبرى»</b>، لأن هوية الأثر لا تُحلّ برسم.</p>
     </div>
 
     <div class="card">
@@ -177,7 +214,10 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
       <p>مقطع درجات زوسر مرسوم بستّ درجات متساوية الارتفاع (١٠ م لكل درجة) بين القاعدة والقمة التي عرضها ٢٦ م. المصدر يعطي عدد المراحل والقاعدة والارتفاع، ولا يعطي ارتفاع كل درجة على حدة، فتوزيع الدرجات <span class="sch">تخطيطي</span>.</p>
       <p>قاعدة الهرم المنحني مربّعة في الرسم، والمقطع عند تغيّر الميل مربّع أيضًا. الضلع الرابع غير محدد في جدول المسح؛ يستعمل الرسم متوسط الأضلاع الثلاثة المنشورة. حُسب عرض المقطع من متوسط الارتداد الأفقي الذي رصده بيترى شمالًا وشرقًا في ص٣٠. الارتفاعان محسوبان في المصدر، وليسا قياسًا مباشرًا.</p>
       <p>كتلة أبو سمبل صندوق مستطيل بالواجهة المنشورة وعمق ٦٣ م، والتماثيل الأربعة أعمدة بارتفاع ٢٠ م على الواجهة، والكتلة الصخرية تحتها شكل تخطيطي بلا مقاس. لا تفاصيل معمارية ولا مناظر ولا كسوة.</p>
-      <p>سطح الكتل الأربع ليس إعادة بناء: لا كسوة ولا تفاصيل معمارية ولا ألوان أصلية. هو كتلة قياس.</p>
+      <p><b>الكرنك:</b> عرض فتحة الصرح <span class="sch">تخطيطي</span>، لا مقاس منشور لها في المصدرين. والمسافة بين الصرح والقاعة <span class="sch">تخطيطية</span>: في الموقع فناء واسع بينهما، ولا قياس لعرضه في اليد. وفي المقطع: عرض الصحن وسُمك الحوائط <span class="sch">تخطيطيان</span>، لأن المصدرين يعطيان الارتفاعات والعرض الكلي ولا يعطيان هذين. وكل واحد من هذه مكتوب عليه في المشهد نفسه.</p>
+      <p>والترتيب في المسقط هو ترتيب الموقع: <b>الصرح الأول، ثم الفناء الكبير، ثم الصرح الثاني، ثم القاعة</b>. والصرح الثاني مرسوم كتلةً <span class="sch">بلا مقاس</span>، لأن المصادر التي في اليد لا تعطي له مقاساً، وارتفاعه وحجمه هنا شكل لا قياس. وعرض الفناءين حوله تخطيطي كذلك. أما القاعة نفسها فهي المقيسة.</p>
+      <p>أما أبعاد الكرنك الكبرى — ١٠٣ × ٥١٫٨ للقاعة، و١١٢٫٨ × ١٤٫٩ للصرح، و٢١ و١٢٫٩٥ و٤٣٫٤ ارتفاعاً — فمن الصفحات المذكورة أعلاه، ولا شيء منها محسوب في القاعة.</p>
+      <p>سطح الكتل الخمس ليس إعادة بناء: لا كسوة ولا تفاصيل معمارية ولا ألوان أصلية. هو كتلة قياس.</p>
     </div>
 
     <div class="card" id="khufu-height">
@@ -203,6 +243,10 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
       <p>و. م. فلندرز بيترى، <i>A Season in Egypt 1887</i>: <a href="https://archive.org/download/seasoninegypt18800petr/page/n35.jpg">ص٢٨</a> (قاعدة الهرم المنحني) و<a href="https://archive.org/download/seasoninegypt18800petr/page/n37.jpg">ص٣٠</a> (ارتفاعه وتغيّر الميل).</p>
       <p>و. م. فلندرز بيترى، <i>The Pyramids and Temples of Gizeh</i>، لندن ١٨٨٣: أطوال أضلاع القاعدة ص39، وزاوية الهرم ص42.</p>
       <p>«The Salvage of the Abu Simbel Temples»، <i>Monumentum</i> XVII (ICOMOS)، ص٤ (التماثيل نحو ٢٠ م، قاعة الفناء ١٨ × ١٦ × ٨ م) وص٢٠ (الرفع ٦٥ م و٦٧ م، والإزاحة ٢٠٨ م).</p>
+      <p>كارل بايدكر، <i>Egypt and the Sudan: Handbook for Travellers</i>، ليبزيغ ١٩٠٨: <a href="https://archive.org/download/00491772.5459.emory.edu/page/n530.jpg">ص٢٦٢</a> (الصرح الأول ٣٧٠ × ٤٩ × ١٤٢٫٥ قدماً، وتأريخه بالبطالمة، وغير مكتمل) و<a href="https://archive.org/download/00491772.5459.emory.edu/page/n534.jpg">ص٢٦٦</a> (قطر العمود ١١⅛ قدماً ومحيطه ٣٣، والارتفاع ٦٩، والجوانب ٤٢٫٥، و١٢٢ عموداً، ومَن بنى القاعة).</p>
+      <p>سليم حسن، <i>موسوعة مصر القديمة</i>، الجزء السادس، الهيئة المصرية العامة للكتاب: <a href="https://archive.org/download/Selim_hassan_ancientEgypt_06/page/n39.jpg">ص٢٠</a> (٣٣٨ × ١٧٠ قدماً، و«نحو ٦٠٠٠ ياردة مربعة»، و٦٩ قدماً) و<a href="https://archive.org/download/Selim_hassan_ancientEgypt_06/page/n40.jpg">ص٢١</a> (٤٢٫٥ قدماً).</p>
+      <p>الموسوعة العربية (دمشق)، المجلد السادس عشر، ٢٠٠٦، ص١٧٩: الصرح ١١٣ × ٤٠ × ١٥ م، والأسرة الثلاثين. نصّ منشور على <a href="https://www.arab-ency.com.sy/details/11773">صفحة الناشر</a>، لا صورة صفحة مطبوعة.</p>
+      <p>وزارة السياحة والآثار، <a href="https://egymonuments.gov.eg/ar/archaeological-sites/karnak">صفحة الكرنك</a>: ١٣٤ عموداً، وسقف ٢١ م، وبعض الأعمدة نحو ١٥ م (مقرّبة). و<a href="https://isac-assets.s3.amazonaws.com/isac-publications/oip142_2.pdf">OIP 142</a> ص١: ١٣٤ عموداً منها ١٢ في الصحن.</p>
       <p>عدنان البني، مدخل «أبو سمبل»: واجهة المعبد الكبير ٣٣ م ارتفاعًا و٣٨ م عرضًا، ودخوله في الصخر ٦٣ م، وهو المصدر الذي تنقله صفحة الموقع.</p>
     </div>
   </aside>
@@ -218,7 +262,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
       <a href="/gallery/">معرض الصور</a>
       <a href="#refs">مراجع هذه الصفحة</a>
     </nav>
-    <span class="pa-note">الكتلتان زوسر وخوفو، ومعهما المنحني وأبو سمبل، على مقياس واحد، وكل رقم بصفحته المطبوعة في قسم المراجع. الشكل البشري علامة قياس، لا يمثّل شخصًا بعينه.</span>
+    <span class="pa-note">الكتلتان زوسر وخوفو، ومعهما المنحني وأبو سمبل والكرنك، على مقياس واحد، وكل رقم بصفحته المطبوعة في قسم المراجع. الشكل البشري علامة قياس، لا يمثّل شخصًا بعينه.</span>
   </div>
 </footer>
 

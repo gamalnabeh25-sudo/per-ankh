@@ -1,4 +1,4 @@
-/* بر عنخ · قاعة المقارنة — أربع كتل على مقياس واحد: زوسر، المنحني، خوفو، أبو سمبل
+/* بر عنخ · قاعة المقارنة — خمس كتل على مقياس واحد: زوسر، المنحني، خوفو، أبو سمبل، الكرنك
    كل رقم على الشاشة مربوط بمصدره المطبوع، ويُفتح بالدوس عليه.
    الموديلات هندسية من المقاسات المنشورة، لا ملفات جاهزة. */
 (function () {
@@ -29,6 +29,19 @@
   var AS = { w: 38, h: 33, depth: 63, col: 20, lift: 65, shift: 208 };
   var asX0 = khX + KH.base / 2 + GAP + AS.w / 2;
   var asX1 = asX0 + AS.shift;
+  /* الكرنك: قاعة العمد الكبرى والصرح الأول. كل رقم محوّل من صفحة مطبوعة:
+     سليم حسن، موسوعة مصر القديمة ج٦ ص٢٠–٢١ (١٧٠ × ٣٣٨ قدماً، ٦٩، ٤٢٫٥)؛
+     Baedeker, Egypt and the Sudan 1908, ص٢٦٢ (٣٧٠ × ٤٩ × ١٤٢٫٥ قدماً) وص٢٦٦ (١١⅛، ٦٩، ١١، ٤٢٫٥، ٢٧٫٥). */
+  /* المحور شرق-غرب. الصرح يمتد عرضًا على المحور (١١٢٫٨ م شمالًا-جنوبًا، وسُمكه ١٤٫٩ م على المحور)،
+     والقاعة تمتد على المحور (١٠٣ م شرقًا-غربًا، و٥١٫٨ م عرضًا). فالطولان متعامدان لا متوازيان.
+     الفناء بينهما وبين القاعة بعرض تخطيطي، وعرض الصحن كذلك: لا قياس منشور لأي منهما. */
+  var KN = { L: 103.0, W: 51.8, nave: 21.0, aisle: 12.95, pyW: 112.8, pyD: 14.9, pyH: 43.4,
+             portal: 8, court: 40, court2: 22, naveW: 13.0,
+             py2W: 70, py2D: 12, py2H: 18 };
+  var knX = asX1 + AS.w / 2 + GAP + KN.pyD / 2;
+  var kn2X = knX + KN.pyD / 2 + KN.court + KN.py2D / 2;
+  var knHallX = kn2X + KN.py2D / 2 + KN.court2 + KN.L / 2;
+
   var humX = dzX - DZ.base / 2 - 1.6;
   var humZ = DZ.ns / 2 + 1.6;
 
@@ -45,6 +58,17 @@
     asLift: 'المعبد الكبير رُفع ٦٥ م رأسيًا عند إعادة بنائه، والصغير ٦٧ م. المصدر: Monumentum XVII، ص٢٠، نقلًا عن تقرير VBB النهائي.',
     asShift: 'النقل الأفقي للمعبدين ٢٠٨ م تقريبًا إلى الشمال الغربي، والاتجاهات وبُعد المعبدين عن بعضهما بقي كما كان. المصدر: Monumentum XVII، ص٢٠.',
     asRock: 'الكتلة الصخرية تحت الموضع الجديد شكل تخطيطي فقط: الغرض إظهار أن المعبد صار على ارتفاع ٦٥ م، وليس إعادة بناء للجرف الأصلي ولا للهضبة. لا مصدر هندسي لشكلها، فلا تُقرأ كمقاس.',
+    knHall: 'قاعة العمد الكبرى: ١٧٠ × ٣٣٨ قدماً = ٥١٫٨ × ١٠٣٫٠ م. المصدر: سليم حسن، موسوعة مصر القديمة، الجزء السادس، ص٢٠ (الهيئة المصرية العامة للكتاب). والصفحة تقول مساحتها «نحو ٦٠٠٠ ياردة مربعة» أي ٥٠١٧ م²، والأبعاد تعطي ٥٣٣٩ م² — الرقمان كما هما، والفارق ٦٪ داخل «حوالي».',
+    knNave: 'الصحن الأوسط ٦٩ قدماً = ٢١٫٠ م. المصدر: سليم حسن ج٦ ص٢٠؛ وBaedeker ١٩٠٨ ص٢٦٦. والموسوعة العربية (دمشق، مج١٦ ص١٧٩) تقول ١٩٫٢٥ م — الرقمان بالاسم، ولا يُختار بينهما ولا يُتوسط.',
+    knAisle: 'الجوانب ٤٢٫٥ قدماً = ١٢٫٩٥ م. المصدر: سليم حسن ج٦ ص٢١؛ وBaedeker ١٩٠٨ ص٢٦٦.',
+    knPyW: 'الصرح الأول: العرض ٣٧٠ قدماً = ١١٢٫٨ م، والسُمك ٤٩ قدماً = ١٤٫٩ م. المصدر: Baedeker, Egypt and the Sudan، ١٩٠٨، ص٢٦٢. وعند الموسوعة العربية (مج١٦ ص١٧٩) ١١٣ × ١٥ م — متوافقان.',
+    knPortal: 'الفتحة بين برجَي الصرح ليست بمقاس منشور في أي من المصدرين، فعرضها في الرسم تخطيطي ولا يُقرأ كمقاس. الصرح نفسه برجان بسُمك واحد وارتفاع واحد في المصدرين.',
+    knPy2: 'الصرح الثاني: كتلة تخطيطية بلا مقاس. في الموقع بين الصرح الأول والقاعة فناء كبير ثم الصرح الثاني، ولا مقاسات للصرح الثاني في المصادر التي في اليد. فحجمه وارتفاعه هنا شكل لا قياس، وكذلك الفراغات حوله.',
+    knCourt: 'المسافة بين الصرح وقاعة العمد تخطيطية: في الموقع فناء واسع بينهما، وليس في المصدرين اللذين في اليد قياس لعرضه، فالفراغ في المسقط لا يُقرأ كمقاس.',
+    knNaveW: 'عرض الصحن وسُمك الحوائط في المقطع تخطيطيان: المصدران يعطيان ارتفاع الصحن ٢١ م وارتفاع الجوانب ١٢٫٩٥ م وعرض القاعة ٥١٫٨ م، ولا يعطيان عرض الصحن ولا سُمك الحوائط، فلا يُقرأ العرضان في المقطع كمقاس.',
+    knScale: 'علامة ٥٠ م على الأرض: مسافة مرسومة للمقياس فقط، ولا ادّعاء أثري فيها.',
+    knAxis: 'المحور: الصرح يمتد عرضًا عليه ١١٢٫٨ م شمالًا-جنوبًا، والقاعة تمتد عليه ١٠٣ م شرقًا-غربًا. الاتجاه من وصف الموقع، والأرقام من بايدكر ١٩٠٨ ص٢٦٢ وسليم حسن ج٦ ص٢٠.',
+    knPyH: 'ارتفاع الصرح ١٤٢٫٥ قدماً = ٤٣٫٤ م، وهو غير مكتمل. المصدر: Baedeker ١٩٠٨ ص٢٦٢. والموسوعة العربية تقول ٤٠ م. الرقمان بالاسم، وكلاهما يقول إنه لم يكتمل. وفي تأريخه: الأسرة الثلاثين عند الموسوعة، والبطالمة عند Baedeker.',
     hum: '١٧٠ سم: علامة قياس بشرية موضوعة في المشهد، ولا تمثّل شخصًا بعينه، وليست قياسًا أثريًا فلا مصدر لها.'
   };
 
@@ -62,6 +86,25 @@
     { id: 'asLift', mon: 'as', txt: '٦٥ م', src: SRC.asLift, off: [34, 0], anchor: function () { return [asX1 + AS.w * 0.95 + 8, AS.lift / 2, 0]; }, minPx: 0.6 },
     { id: 'asShift', mon: 'as', txt: '٢٠٨ م', src: SRC.asShift, off: [0, 26], anchor: function () { return [(asX0 + asX1) / 2, 0.6, AS.depth / 2 + 8]; }, minPx: 0.6 },
     { id: 'asRock', mon: 'as', txt: 'تخطيطي', src: SRC.asRock, off: [0, 22], anchor: function () { return [asX1, AS.lift * 0.55, AS.depth * 0.62]; }, minPx: 0.6 },
+    { id: 'knPyH', mon: 'kn', mode: 'persp', txt: '٤٣٫٤ م', src: SRC.knPyH, off: [-56, -6], anchor: function () { return [knX, KN.pyH, 0]; }, minPx: 0.6 },
+    { id: 'knPyW', mon: 'kn', mode: 'persp', txt: '١١٢٫٨ م', src: SRC.knPyW, off: [0, 26], anchor: function () { return [knX, 0.6, KN.pyW / 2]; }, minPx: 0.6 },
+    { id: 'knPortal', mon: 'kn', mode: 'persp', txt: 'الفتحة تخطيطي', src: SRC.knPortal, off: [0, -16], anchor: function () { return [knX - KN.pyD / 2, KN.pyH * 0.30, 0]; }, minPx: 0.6 },
+    { id: 'knNave', mon: 'kn', mode: 'persp', txt: '٢١ م', src: SRC.knNave, off: [34, -10], anchor: function () { return [knHallX, KN.nave, 0]; }, minPx: 0.6 },
+    { id: 'knAisle', mon: 'kn', mode: 'persp', txt: '١٢٫٩٥ م', src: SRC.knAisle, off: [0, 18], anchor: function () { return [knHallX, KN.aisle, (KN.naveW + (KN.W - KN.naveW) / 2) / 2]; }, minPx: 0.6 },
+    { id: 'knHall', mon: 'kn', mode: 'persp', txt: '١٠٣ × ٥١٫٨ م', src: SRC.knHall, off: [-58, 44], anchor: function () { return [knHallX, 0.6, -KN.W / 2]; }, minPx: 0.6 },
+    { id: 'knPy2', mon: 'kn', mode: 'persp', txt: 'الصرح الثاني · بلا مقاس', src: SRC.knPy2, off: [34, -44], anchor: function () { return [kn2X, KN.py2H, 0]; }, minPx: 0.3 },
+    { id: 'knPlanPy2', mon: 'kn', mode: 'plan', txt: 'الصرح الثاني · بلا مقاس', src: SRC.knPy2, off: [0, -26], anchor: function () { return [kn2X, 0.2, 0]; } },
+    { id: 'knPlanPyW', mon: 'kn', mode: 'plan', txt: '١١٢٫٨ م', src: SRC.knPyW, off: [0, 26], anchor: function () { return [knX, 0.2, KN.pyW / 2]; } },
+    { id: 'knPlanPyD', mon: 'kn', mode: 'plan', txt: '١٤٫٩ م', src: SRC.knPyW, off: [52, 0], anchor: function () { return [knX + KN.pyD / 2, 0.2, -KN.pyW / 4]; } },
+    { id: 'knPlanL', mon: 'kn', mode: 'plan', txt: '١٠٣ م', src: SRC.knHall, off: [0, 26], anchor: function () { return [knHallX, 0.2, KN.W / 2]; } },
+    { id: 'knPlanW', mon: 'kn', mode: 'plan', txt: '٥١٫٨ م', src: SRC.knHall, off: [58, 0], anchor: function () { return [knHallX + KN.L / 2, 0.2, 0]; } },
+    { id: 'knPlanCourt', mon: 'kn', mode: 'plan', txt: 'الفناء تخطيطي', src: SRC.knCourt, off: [0, -26], anchor: function () { return [knX + KN.pyD / 2 + KN.court / 2, 0.2, 0]; } },
+    { id: 'knPlanAxis', mon: 'kn', mode: 'plan', txt: 'محور المعبد', src: SRC.knAxis, off: [-50, -22], anchor: function () { return [knX - KN.pyD / 2 - 10, 0.2, 0]; } },
+    { id: 'knPlan50', mon: 'kn', mode: 'plan', txt: '٥٠ م', src: SRC.knScale, off: [0, -20], anchor: function () { return [knHallX + KN.L / 2 - 25, 0.3, KN.pyW / 2 + 20]; } },
+    { id: 'knSectW', mon: 'kn', mode: 'sect', txt: '٥١٫٨ م', src: SRC.knHall, off: [0, 26], anchor: function () { return [knHallX, -3, 0]; }, minPx: 0.3 },
+    { id: 'knSectNave', mon: 'kn', mode: 'sect', txt: '٢١ م', src: SRC.knNave, off: [-58, -20], anchor: function () { return [knHallX, KN.nave, 0]; }, minPx: 0.3 },
+    { id: 'knSectAisle', mon: 'kn', mode: 'sect', txt: '١٢٫٩٥ م', src: SRC.knAisle, off: [-58, -24], anchor: function () { return [knHallX, KN.aisle, KN.W / 2]; }, minPx: 0.3 },
+    { id: 'knSectSch', mon: 'kn', mode: 'sect', txt: 'الصحن والحيطان تخطيطي', src: SRC.knNaveW, off: [0, 30], anchor: function () { return [knHallX, KN.nave * 0.40, 0]; }, minPx: 0.3 },
     { id: 'hum' , mon: 'hum', txt: '١٧٠ سم', src: SRC.hum, off: [0, -20], anchor: function () { return [humX, HUMAN, humZ]; }, minPx: 8 }
   ];
 
@@ -113,13 +156,15 @@
     scene.add(grid);
 
     /* ---------- خط القاعدة: إطار بالقاعدة الموثقة، علامة لا بناء ---------- */
-    function baseOutline(w, d, x, z) {
+    function baseOutline(w, d, x, z, group) {
       var g2 = new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(x - w / 2, 0.14, z - d / 2), new THREE.Vector3(x + w / 2, 0.14, z - d / 2),
         new THREE.Vector3(x + w / 2, 0.14, z + d / 2), new THREE.Vector3(x - w / 2, 0.14, z + d / 2),
         new THREE.Vector3(x - w / 2, 0.14, z - d / 2)
       ]);
-      scene.add(new THREE.Line(g2, new THREE.LineBasicMaterial({ color: 0xf0d79d, transparent: true, opacity: 0.95 })));
+      var ln = new THREE.Line(g2, new THREE.LineBasicMaterial({ color: 0xf0d79d, transparent: true, opacity: 0.95 }));
+      (group || scene).add(ln);
+      return ln;
     }
 
     /* ---------- الإضاءة ---------- */
@@ -188,6 +233,90 @@
       new THREE.LineBasicMaterial({ color: 0xf0d79d, transparent: true, opacity: 0.5 }));
     rockEdges.position.copy(rock.position);
     scene.add(rockEdges);
+
+    /* ---------- الكرنك: الصرح ثم قاعة العمد. كتل بحدودها المنشورة فقط ----------
+       المحور شرق-غرب: الصرح يمتد عرضًا عليه، والقاعة تمتد عليه. الطولان متعامدان. */
+    var knMat = new THREE.MeshLambertMaterial({ color: 0xcdb083 });
+    var knMat2 = new THREE.MeshLambertMaterial({ color: 0xbb9d6f });
+    var knGroup = new THREE.Group();
+    scene.add(knGroup);
+    /* الصرح برجان بينهما فتحة. عرض الفتحة ليس بمقاس منشور، فهي تخطيطية ومكتوب عليها. */
+    var knTower = (KN.pyW - KN.portal) / 2;
+    [-1, 1].forEach(function (sgn) {
+      var t = new THREE.Mesh(new THREE.BoxGeometry(KN.pyD, KN.pyH, knTower), knMat);
+      t.position.set(knX, KN.pyH / 2, sgn * (KN.portal + knTower) / 2);
+      knGroup.add(t);
+    });
+    /* القاعة: صحن مرفوع إلى ٢١ م وجناحان إلى ١٢٫٩٥ م. فرق الـ٨ م هو فرق السقفين،
+       فيظهر على الواجهة نفسها لا في رقم. عرض الصحن تخطيطي ومكتوب عليه. */
+    var knSideW = (KN.W - KN.naveW) / 2;
+    [-1, 1].forEach(function (sgn) {
+      var s = new THREE.Mesh(new THREE.BoxGeometry(KN.L, KN.aisle, knSideW), knMat2);
+      s.position.set(knHallX, KN.aisle / 2, sgn * (KN.naveW / 2 + knSideW / 2));
+      knGroup.add(s);
+    });
+    /* الصرح الثاني: برجان كالأول، لكن الحجم والارتفاع تخطيطيان — لا مقاس منشور له في اليد */
+    var kn2Mat = new THREE.MeshLambertMaterial({ color: 0x9a8058, transparent: true, opacity: 0.58 });
+    var kn2Edge = new THREE.LineBasicMaterial({ color: 0xf0d79d, transparent: true, opacity: 0.5 });
+    var kn2Tower = (KN.py2W - KN.portal) / 2;
+    [-1, 1].forEach(function (sgn) {
+      var t2 = new THREE.Mesh(new THREE.BoxGeometry(KN.py2D, KN.py2H, kn2Tower), kn2Mat);
+      t2.position.set(kn2X, KN.py2H / 2, sgn * (KN.portal + kn2Tower) / 2);
+      knGroup.add(t2);
+      var e2 = new THREE.LineSegments(new THREE.EdgesGeometry(t2.geometry), kn2Edge);
+      e2.position.copy(t2.position);
+      knGroup.add(e2);
+    });
+    var knNaveBox = new THREE.Mesh(new THREE.BoxGeometry(KN.L, KN.nave, KN.naveW), knMat);
+    knNaveBox.position.set(knHallX, KN.nave / 2, 0);
+    knGroup.add(knNaveBox);
+    baseOutline(KN.pyD, KN.pyW, knX, 0, knGroup);
+    baseOutline(KN.L, KN.W, knHallX, 0, knGroup);
+
+    /* ---------- مسقط أفقي: محور المعبد وعلامة ٥٠ م على الأرض ---------- */
+    var knPlanG = new THREE.Group();
+    knPlanG.visible = false;
+    scene.add(knPlanG);
+    (function () {
+      var axMat = new THREE.LineBasicMaterial({ color: 0x55c4b5, transparent: true, opacity: 0.9 });
+      var x0 = knX - KN.pyD / 2 - 14, x1 = knHallX + KN.L / 2 + 14;
+      knPlanG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(
+        [new THREE.Vector3(x0, 0.3, 0), new THREE.Vector3(x1, 0.3, 0)]), axMat));
+      var zs = KN.pyW / 2 + 20, s0 = knHallX + KN.L / 2 - 50, sb = [];
+      sb.push(new THREE.Vector3(s0, 0.3, zs), new THREE.Vector3(s0 + 50, 0.3, zs));
+      sb.push(new THREE.Vector3(s0, 0.3, zs - 5), new THREE.Vector3(s0, 0.3, zs + 5));
+      sb.push(new THREE.Vector3(s0 + 50, 0.3, zs - 5), new THREE.Vector3(s0 + 50, 0.3, zs + 5));
+      knPlanG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sb), axMat));
+    })();
+
+    /* ---------- مقطع عرضي: ارتفاع الصحن وارتفاع الجوانب في مستوى واحد ----------
+       الأبعاد الرأسية والعرض الكلي من المصادر؛ عرض الصحن وسُمك الحوائط تخطيطيان. */
+    var knSectG = new THREE.Group();
+    knSectG.visible = false;
+    scene.add(knSectG);
+    (function () {
+      var hw = KN.W / 2, nw = KN.naveW / 2, ai = KN.aisle, nv = KN.nave;
+      var pts = [[-hw, 0], [-hw, ai], [-nw, ai], [-nw, nv], [nw, nv], [nw, ai], [hw, ai], [hw, 0]];
+      var sh = new THREE.Shape();
+      sh.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
+      sh.closePath();
+      var fill = new THREE.Mesh(new THREE.ShapeGeometry(sh),
+        new THREE.MeshBasicMaterial({ color: 0xcdb083, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+      fill.rotation.y = -Math.PI / 2;
+      fill.position.set(knHallX, 0, 0);
+      knSectG.add(fill);
+      var v3 = pts.map(function (p) { return new THREE.Vector3(knHallX, p[1], p[0]); });
+      v3.push(v3[0].clone());
+      knSectG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v3),
+        new THREE.LineBasicMaterial({ color: 0xf0d79d })));
+      var dy = -3, dl = [];
+      dl.push(new THREE.Vector3(knHallX, dy, -hw), new THREE.Vector3(knHallX, dy, hw));
+      dl.push(new THREE.Vector3(knHallX, dy - 2, -hw), new THREE.Vector3(knHallX, dy + 2, -hw));
+      dl.push(new THREE.Vector3(knHallX, dy - 2, hw), new THREE.Vector3(knHallX, dy + 2, hw));
+      knSectG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dl),
+        new THREE.LineBasicMaterial({ color: 0x55c4b5, transparent: true, opacity: 0.85 })));
+    })();
 
     /* سهمان: الرأسي ٦٥ م، والأفقي ٢٠٨ م. يظهران في إطار أبو سمبل وحده،
        وفي الإطار الشامل خط طويل بلا لافتة يُقرأ خطأ. */
@@ -304,12 +433,15 @@
     }
 
     var BOX = {
-      both: [[dzX - DZ.base / 2, 0, -KH.base / 2], [asX1 + AS.w / 2, KH.hgt, KH.base / 2]],
+      both: [[dzX - DZ.base / 2, 0, -KH.base / 2], [knHallX + KN.L / 2, Math.max(KH.hgt, KN.pyH), KH.base / 2]],
       djoser: [[dzX - DZ.base / 2, 0, -DZ.ns / 2], [dzX + DZ.base / 2, DZ.hgt, DZ.ns / 2]],
       bent: [[bentX - BENT.base / 2, 0, -BENT.base / 2], [bentX + BENT.base / 2, BENT.height, BENT.base / 2]],
       khufu: [[khX - KH.base / 2, 0, -KH.base / 2], [khX + KH.base / 2, KH.hgt, KH.base / 2]],
       abu: [[asX0 - AS.w, 0, -AS.depth * 0.8], [asX1 + AS.w, AS.lift + AS.h, AS.depth * 0.8]],
-      human: [[humX - 9, 0, humZ - 9], [humX + 9, 15, humZ + 9]]
+      human: [[humX - 9, 0, humZ - 9], [humX + 9, 15, humZ + 9]],
+      karnak: [[knX - KN.pyD / 2, 0, -KN.pyW / 2], [knHallX + KN.L / 2, KN.pyH, KN.pyW / 2]],
+      knPlan: [[knX - KN.pyD / 2, 0, -KN.pyW / 2], [knHallX + KN.L / 2, 0, KN.pyW / 2 + 26]],
+      knSect: [[knHallX - 1, -8, -KN.W / 2], [knHallX + 1, KN.nave + 3, KN.W / 2]]
     };
     var VIEW = {
       both: { az: 0.42, el: 0.26, pad: 1.02 },
@@ -317,20 +449,62 @@
       bent: { az: 0.42, el: 0.17, pad: 1.10 },
       khufu: { az: 0.42, el: 0.17, pad: 1.10 },
       abu: { az: 0.42, el: 0.16, pad: 1.06 },
-      human: { az: 0.62, el: 0.10, pad: 1.12 }
+      human: { az: 0.62, el: 0.10, pad: 1.12 },
+      karnak: { az: -1.16, el: 0.46, pad: 1.05 }
     };
 
+    var curName = 'both', mode = 'persp';
+
+    /* الإطار الحالي: منظور، أو مسقط أفقي، أو مقطع — والثلاثة على المقاسات نفسها */
+    function applyFit() {
+      var b, v;
+      if (curName === 'karnak' && mode === 'plan') {
+        az = 0; el = 1.5509; b = BOX.knPlan; fitBox(b[0], b[1], 1.05); return;
+      }
+      if (curName === 'karnak' && mode === 'sect') {
+        az = -Math.PI / 2; el = 0.02; b = BOX.knSect; fitBox(b[0], b[1], 1.16); return;
+      }
+      v = VIEW[curName] || VIEW.both; b = BOX[curName] || BOX.both;
+      az = v.az; el = v.el; fitBox(b[0], b[1], v.pad);
+    }
+
+    /* في إطار الكرنك تُخفى الكتل الأخرى: الإطار مقارنة واحدة لا مشهد للموقع كله،
+       وفي المقطع تُخفى الأرض أيضًا ليصير الشكل رسمًا لا مشهدًا. */
+    function diagram(on) {
+      scene.children.forEach(function (o) {
+        if (o === knGroup || o === knPlanG || o === knSectG) return;
+        if (o === ground || o === grid) { o.visible = !(on && mode === 'sect'); return; }
+        if (o.isMesh || o.isLine || o.isLineSegments) {
+          if (on) { if (o.userData.v0 === undefined) o.userData.v0 = o.visible; o.visible = false; }
+          else if (o.userData.v0 !== undefined) { o.visible = o.userData.v0; delete o.userData.v0; }
+        }
+      });
+    }
+
+    function setMode(m) {
+      mode = (focus === 'kn') ? m : 'persp';
+      knGroup.visible = (mode !== 'sect');
+      knSectG.visible = (mode === 'sect');
+      knPlanG.visible = (mode === 'plan');
+      diagram(focus === 'kn');
+      var mb = document.getElementById('knmodes');
+      if (mb) mb.hidden = (focus !== 'kn');
+      var bm = document.querySelectorAll('#knmodes button[data-m]');
+      for (var i = 0; i < bm.length; i++) bm[i].setAttribute('aria-pressed', bm[i].getAttribute('data-m') === mode ? 'true' : 'false');
+      SRCCARD.hidden = true;
+      applyFit();
+      draw();
+    }
+
     function preset(name) {
-      var v = VIEW[name] || VIEW.both, b = BOX[name] || BOX.both;
-      az = v.az; el = v.el;
-      focus = (name === 'djoser') ? 'dz' : (name === 'khufu') ? 'kh' : (name === 'bent') ? 'bent' : (name === 'abu') ? 'as' : (name === 'human') ? 'hum' : 'both';
-      curId = name === 'both' ? 'khBase' : null;
+      curName = name;
+      focus = (name === 'djoser') ? 'dz' : (name === 'khufu') ? 'kh' : (name === 'bent') ? 'bent' : (name === 'abu') ? 'as' : (name === 'human') ? 'hum' : (name === 'karnak') ? 'kn' : 'both';
+      diagram(false);
       for (var gi = 0; gi < asGuides.length; gi++) asGuides[gi].visible = (focus === 'as');
       SRCCARD.hidden = true;
-      fitBox(b[0], b[1], v.pad);
       var bs = document.querySelectorAll('.bar button[data-p]');
       for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-p') === name ? 'true' : 'false');
-      draw();
+      setMode('persp');
     }
 
     /* ---------- اللافتات ---------- */
@@ -361,8 +535,27 @@
     }
     if (SRCCLOSE) SRCCLOSE.addEventListener('click', function () { SRCCARD.hidden = true; });
 
-    /* اختيار لافتة واحدة على الشاشة الضيقة */
-    var curId = 'khBase';
+    /* قائمة الأرقام تحت اللوحة على الشاشة الضيقة */
+    var LGD = document.getElementById('lgd');
+    var lgdSig = '', lastLegendLen = 0;
+    function renderLegend(list) {
+      lastLegendLen = list.length;
+      if (LGD) LGD.hidden = !list.length;
+      var sig = list.map(function (e) { return e.L.id; }).join(',');
+      if (sig === lgdSig) return;
+      lgdSig = sig;
+      if (!LGD) return;
+      LGD.innerHTML = '';
+      list.forEach(function (e) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip';
+        b.textContent = e.L.txt;
+        b.setAttribute('aria-label', e.L.txt + ' — اعرض المصدر');
+        b.addEventListener('click', function (ev) { ev.stopPropagation(); showSrc(e.L); });
+        LGD.appendChild(b);
+      });
+    }
+
     var focus = 'both';
     var eligible = [];
 
@@ -384,42 +577,56 @@
         }
         var inFrame = sx > -2 && sx < W + 2 && sy > -2 && sy < H + 2;
         /* لافتات أبو سمبل تظهر في إطاره وحده: في الإطار الشامل الكتلتان صغيرتان واللافتات تتزاحم */
-        var inFocus = (focus === 'both') ? (L.mon !== 'as') : (L.mon === focus);
-        st.push({ o: o, L: L, sx: sx, sy: sy, ok: !behind && okSize && inFrame && inFocus });
+        var inFocus = (focus === 'both') ? (L.mon !== 'as' && L.mon !== 'kn') : (L.mon === focus);
+        var modeOk = (L.mode || 'persp') === mode;
+        st.push({ o: o, L: L, sx: sx, sy: sy, inFocus: inFocus, modeOk: modeOk,
+                  ok: !behind && okSize && inFrame && inFocus && modeOk });
       }
 
       eligible = st.filter(function (entry) { return entry.ok; }).map(function (entry) { return entry.L.id; });
-      if (narrow) {
-        var vis = eligible;
-        if (vis.indexOf(curId) < 0) curId = vis.length ? vis[0] : null;
-      }
+      /* على الشاشة الضيقة تُرفع اللافتات من الرسم إلى قائمة تحت اللوحة:
+         لافتة صغيرة غير مقروءة أسوأ من لافتة غائبة، لأنها تشغل مساحة وتوهم بمعلومة. */
+      renderLegend(narrow ? st.filter(function (entry) { return entry.inFocus && entry.modeOk; }) : []);
 
-      var shown = 0;
+      var shown = 0, placed = [], ph;
       for (i = 0; i < st.length; i++) {
         o = st[i].o; L = st[i].L; sx = st[i].sx; sy = st[i].sy;
-        var show = st[i].ok;
-        if (narrow && show) show = (L.id === curId);
+        var show = st[i].ok && !narrow;
         o.el.style.display = show ? 'block' : 'none';
         o.lead.style.display = show ? 'block' : 'none';
         o.dot.style.display = show ? 'block' : 'none';
         if (!show) continue;
         shown++;
-        var lx = sx + L.off[0], ly = sy + L.off[1];
-        lx = Math.min(Math.max(lx, o.el.offsetWidth / 2 + 4), W - o.el.offsetWidth / 2 - 4);
-        ly = Math.min(Math.max(ly, 18), H - 18);
-        o.el.style.left = lx + 'px';
-        o.el.style.top = ly + 'px';
-        o.dot.style.left = sx + 'px';
-        o.dot.style.top = sy + 'px';
-        var dx = lx - sx, dy = ly - sy, len = Math.sqrt(dx * dx + dy * dy);
-        o.lead.style.left = sx + 'px';
-        o.lead.style.top = sy + 'px';
-        o.lead.style.width = Math.max(0, len - 14) + 'px';
-        o.lead.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+        var w = o.el.offsetWidth, h = o.el.offsetHeight;
+        var lx = Math.min(Math.max(sx + L.off[0], w / 2 + 4), W - w / 2 - 4);
+        var ly = Math.min(Math.max(sy + L.off[1], h / 2 + 4), H - h / 2 - 4);
+        placed.push({ o: o, sx: sx, sy: sy, lx: lx, ly: ly, w: w, h: h });
+      }
+      /* لا تتراكب لافتتان: تُدفع التانية لتحت، ولو خرجت من الإطار تطلع فوق الأولى */
+      for (i = 0; i < placed.length; i++) {
+        for (var j = i + 1; j < placed.length; j++) {
+          var A = placed[i], B = placed[j];
+          if (Math.abs(A.lx - B.lx) < (A.w + B.w) / 2 - 2 && Math.abs(A.ly - B.ly) < (A.h + B.h) / 2 - 2) {
+            B.ly = A.ly + (A.h + B.h) / 2 + 2;
+            if (B.ly > H - B.h / 2 - 4) B.ly = A.ly - (A.h + B.h) / 2 - 2;
+          }
+        }
+      }
+      for (i = 0; i < placed.length; i++) {
+        ph = placed[i];
+        ph.o.el.style.left = ph.lx + 'px';
+        ph.o.el.style.top = ph.ly + 'px';
+        ph.o.dot.style.left = ph.sx + 'px';
+        ph.o.dot.style.top = ph.sy + 'px';
+        var ddx = ph.lx - ph.sx, ddy = ph.ly - ph.sy, dlen = Math.sqrt(ddx * ddx + ddy * ddy);
+        ph.o.lead.style.left = ph.sx + 'px';
+        ph.o.lead.style.top = ph.sy + 'px';
+        ph.o.lead.style.width = Math.max(0, dlen - 14) + 'px';
+        ph.o.lead.style.transform = 'rotate(' + Math.atan2(ddy, ddx) + 'rad)';
       }
       if (HINT) {
         HINT.textContent = narrow
-          ? (shown ? 'اضغط على الرقم ليعرض مصدره، واضغط على الرسمة لعرض بقية الأرقام' : 'اضغط على الرسمة لعرض الأرقام')
+          ? (lastLegendLen ? 'كل رقم في القائمة تحته مصدره: اضغط عليه.' : '')
           : '';
       }
     }
@@ -429,10 +636,7 @@
     function resize() {
       var W = STAGE.clientWidth || 1, H = STAGE.clientHeight || 1;
       renderer.setSize(W, H, false);
-      var n = document.querySelector('.bar button[aria-pressed="true"]');
-      var name = n ? n.getAttribute('data-p') : 'both';
-      var b = BOX[name] || BOX.both, v = VIEW[name] || VIEW.both;
-      fitBox(b[0], b[1], v.pad);
+      applyFit();
       draw();
     }
 
@@ -440,6 +644,7 @@
     var drag = null;
     var cv = renderer.domElement;
     cv.addEventListener('pointerdown', function (e) {
+      if (mode !== 'persp') return;
       drag = { x: e.clientX, y: e.clientY, az: az, el: el, moved: 0 };
       cv.classList.add('drag');
       cv.setPointerCapture(e.pointerId);
@@ -457,19 +662,9 @@
       var moved = drag.moved;
       drag = null;
       cv.classList.remove('drag');
-      if (e.type === 'pointerup' && moved < 6) tapStage();
     }
     cv.addEventListener('pointerup', endDrag);
     cv.addEventListener('pointercancel', endDrag);
-
-    function tapStage() {
-      if (!NARROW()) return;
-      var vis = eligible;
-      if (!vis.length) return;
-      var at = vis.indexOf(curId);
-      curId = vis[(at + 1) % vis.length];
-      draw();
-    }
 
     var wheelT = 0;
     cv.addEventListener('wheel', function (e) {
@@ -487,6 +682,11 @@
     if (bar) bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-p]');
       if (b) preset(b.getAttribute('data-p'));
+    });
+    var modes = document.getElementById('knmodes');
+    if (modes) modes.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-m]');
+      if (b) setMode(b.getAttribute('data-m'));
     });
 
     window.addEventListener('resize', resize);

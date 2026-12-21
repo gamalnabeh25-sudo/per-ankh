@@ -70,11 +70,29 @@ def body_text(html):
 
 
 def subject_of(where):
-    """The subject a locator claims for its pages: the words before «في الصفحات» or «في ص»."""
+    """The subject a locator claims for its pages: the clause before «في الصفحات» or «في ص».
+
+    The nearest clause, not the whole run-up: a locator often opens with the volume's own span
+    («ص ٣٩٩–٤٣٠، ومقبرة ميري رع في ص ٤٠٢–٤٠٥»), and taking all of it puts the volume's range
+    into the subject. That is how this gate first reported «ومقبرة» as missing from a page that
+    says «مقبرة ميري رع» in its own text.
+    """
     m = re.search(r'^(.{3,80}?)\s+في\s+(?:الصفحات|ص)\b', where)
     if not m:
         return None
-    return m.group(1).strip(' ،.:')
+    return re.split(r'[،,]', m.group(1))[-1].strip(' ،.:')
+
+
+def present(word, body):
+    """Is this word on the page, allowing the conjunction Arabic glues to the front of it?"""
+    cands = {word}
+    if len(word) > 4 and word[0] in 'وفبل':
+        cands.add(word[1:])
+    if len(word) > 5 and word.startswith('وال'):
+        cands.add(word[3:])
+    if len(word) > 5 and word.startswith('بال'):
+        cands.add(word[3:])
+    return any(c in body for c in cands)
 
 
 def words(s):
@@ -106,6 +124,7 @@ def collect():
     pages = sorted(glob.glob(os.path.join(ROOT, 'sites', '*', 'tombs', '*', 'record.json')))
     findings = []
     checked = 0
+    unread = 0
     offsets, digits, by_vol = {}, {}, {}
     for rec_path in pages:
         d = json.load(open(rec_path, encoding='utf-8'))
@@ -124,11 +143,14 @@ def collect():
                 vol = mv.group(1)
             loc = PRINTED.search(where)
             if not loc:
+                # A source with no page locator is not a pass: this gate has nothing to say
+                # about it, and the count says so out loud.
+                unread += 1
                 continue
             checked += 1
             subj = subject_of(where)
             if subj:
-                missing = [w for w in words(subj) if w not in body]
+                missing = [w for w in words(subj) if not present(w, body)]
                 if missing:
                     findings.append(('unverified-subject', rel, s.get('n'),
                                      'locator names «%s», the page body never says: %s'
@@ -163,7 +185,7 @@ def collect():
         if f not in seen:
             seen.add(f)
             uniq.append(f)
-    return len(pages), checked, uniq
+    return len(pages), checked, unread, uniq
 
 
 def main(argv):
@@ -173,7 +195,7 @@ def main(argv):
         baseline_path = argv[argv.index('--baseline') + 1]
     baseline = load_baseline(baseline_path)
     today = datetime.date.today()
-    npages, checked, findings = collect()
+    npages, checked, unread, findings = collect()
     keys = [(f[0], f[1], str(f[2])) for f in findings]
     known, new, expired = [], [], []
     for f, k in zip(findings, keys):
@@ -192,10 +214,12 @@ def main(argv):
         else:
             known.append(f)
     stale = sorted(set(baseline) - set(keys))
-    summary = ('reference subject: %d page(s) · %d locator(s) · %d found | %d known | %d new | %d expired | %d stale'
-               % (npages, checked, len(findings), len(known), len(new), len(expired), len(stale)))
+    summary = ('reference subject: %d page(s) · %d locator(s) read · %d source(s) with no page locator, '
+               'not readable here · %d found | %d known | %d new | %d expired | %d stale'
+               % (npages, checked, unread, len(findings), len(known), len(new), len(expired), len(stale)))
     if as_json:
-        print(json.dumps({'pages': npages, 'locators': checked, 'found': len(findings), 'known': len(known),
+        print(json.dumps({'pages': npages, 'locators': checked, 'unread': unread,
+                          'found': len(findings), 'known': len(known),
                           'new': len(new), 'expired': len(expired), 'stale': len(stale),
                           'findings': [{'check': f[0], 'page': f[1], 'source': f[2], 'detail': f[3]} for f in findings]},
                          ensure_ascii=False, indent=1))

@@ -116,6 +116,12 @@ python3 build/check_ref_paren.py >/tmp/refparen.out 2>&1 || { echo 'GATE FAIL: c
 # tree a few times in a row.
 python3 build/check_ref_separator.py >/tmp/refsep.out 2>&1 || true
 grep -E 'guard' /tmp/refsep.out | tail -1
+# A locator that names a subject the page body never mentions, two tombs in one folder proving
+# different offsets, or a mix of digit systems: the page cites something it does not show. The
+# count prints on every run whether it is green or red, so the publish report carries
+# 12 pages / 18 locators / 1 found / 1 known even when the run passes.
+python3 build/check_reference_subject.py --baseline build/known_reference_subject_defects.txt >/tmp/refsubject.out 2>&1 || { echo 'GATE FAIL: check_reference_subject'; grep -E 'reference subject:|^  (new|expired|stale)' /tmp/refsubject.out | head -5; exit 1; }
+grep -E 'reference subject:' /tmp/refsubject.out | tail -1
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }

@@ -1,0 +1,6 @@
+# Reference entries that name a subject the page cannot show, or that read the wrong pages of a
+# volume. One line per finding:
+#   <check> | <page> | <source number> | owner: <id> | by: <YYYY-MM-DD> | why: <reason>
+# A finding not on this list fails the run. A line past its by date fails, and a line whose
+# finding is gone fails as stale, so the list cannot fill with ghosts. The count prints every run.
+order-conflict | sites/12-tl-alamarnh/tombs/amarna-t1-huya/index.html | 1 | owner: sections data | by: 2026-12-27 | why: tomb 1 cites vol 5 p.408 and tomb 4 cites vol 5 p.399, so the later tomb reads the earlier pages; the amarna-j5-refs patch that would settle it is rejected until it also fixes the body wording («وميري رع» vs «ومقبرة ميري رع») and the 402-405 range it leaves behind

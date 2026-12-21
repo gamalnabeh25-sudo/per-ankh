@@ -1,74 +1,79 @@
 # Page numbers in the HTML that differ from the number the data carries.
-# One line per section: <slug>/<section> | owner | by | why.
-# Measured on f59e7ce2: 75 sections. The number must not grow; a section that
-# stops differing prints STALE and fails, so a fixed one leaves the list.
-014-zwsr/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s7 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s8 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s12 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s13 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s14 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s15 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-015-skhm-kht/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-018-snfrw/s8 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-018-snfrw/s10 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-022-mnkawra/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-028-nywsr-ra-eny/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-028-nywsr-ra-eny/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-028-nywsr-ra-eny/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-030-wnys/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-030-wnys/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-030-wnys/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-030-wnys/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-034-mrn-ra-alawl/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-035-byby-althany/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-035-byby-althany/s8 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-041-mntwhtb-althany/s13 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-043-mntwhtb-alraba/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-044-amnmhat-alawl/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-045-snwsrt-alawl/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-049-amnmhat-althalth/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-052-swbk-htb-alraba/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-052-swbk-htb-alraba/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-053-sqnn-ra-taw/s8 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-059-htshbswt/s8 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-060-thtms-althalth/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-060-thtms-althalth/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-060-thtms-althalth/s9 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-070-syty-alawl/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-070-syty-alawl/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-085-bswsns-alawl/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-085-bswsns-alawl/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-085-bswsns-alawl/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-086-shwshnq-alawl/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-086-shwshnq-alawl/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-086-shwshnq-alawl/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-086-shwshnq-alawl/s7 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-086-shwshnq-alawl/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-087-awsrkwn-althany/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-089-bankhy/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-089-bankhy/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-089-bankhy/s4 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-089-bankhy/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-090-shbaka/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-090-shbaka/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-090-shbaka/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-091-thrqa/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-091-thrqa/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-091-thrqa/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-092-tnwt-amwn/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-092-tnwt-amwn/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-092-tnwt-amwn/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-093-bsmatyk-alawl/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-103-nfr-htb-alawl-kha-skhm-ra/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-111-shtb-eb-ra/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-113-snkh-eyb-ra/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-117-swbk-htb-alkhams/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-118-wah-eb-ra-ebyaw/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-119-mr-nfr-ra-ay/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-120-mr-htb-ra-eny/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-128-khwtawyra-hwyh-ghyr-mhswmh/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-140-swbk-htb-alsaba-mr-kaw-ra/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-149-bsmatyk-althalth/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+# One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
+# 70 sections. The gate reads that number and fails when it is not the number of lines
+# below, so the statement cannot drift from the list. A section that stops differing
+# prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
+# UNSIGNED and fails, because a line without its pair covers any number inside that
+# section.
+# The signature carries each number's value and how many times it appears, not their
+# order, by decision: order is not what this gate is about.
+014-zwsr/s12 | sig: page[4*1,92*1,164*1,165*1] data[4*1,92*1,149*1,165*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s13 | sig: page[38*1,62*1,156*1,208*1] data[38*1,63*1,141*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s14 | sig: page[31*1,32*1,277*1] data[31*1,32*1,281*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s15 | sig: page[209*1,219*1] data[213*1,219*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s5 | sig: page[15*1,59*1,146*1,157*1,212*1] data[15*1,59*1,142*1,146*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s6 | sig: page[39*1,59*1,158*1,208*1] data[39*1,59*1,158*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s7 | sig: page[90*1,158*1,194*1,208*1] data[90*1,158*1,194*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s8 | sig: page[41*1,82*1,131*1,159*1] data[41*1,84*1,131*1,159*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+015-skhm-kht/s5 | sig: page[209*1,219*1] data[213*1,219*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+018-snfrw/s10 | sig: page[247*1,519*1] data[247*1,504*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+018-snfrw/s8 | sig: page[66*1,84*1,230*1] data[66*1,84*1,234*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+022-mnkawra/s6 | sig: page[7*1,197*1,243*1] data[7*1,182*1,247*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+028-nywsr-ra-eny/s2 | sig: page[53*1,203*1] data[51*1,188*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+028-nywsr-ra-eny/s3 | sig: page[8*1,97*1,203*1,310*1] data[8*1,95*1,188*1,310*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+028-nywsr-ra-eny/s4 | sig: page[53*1,204*1] data[51*1,189*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+030-wnys/s1 | sig: page[9*1,206*1] data[9*1,191*1,714*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+030-wnys/s3 | sig: page[9*1,266*1,507*1] data[9*1,266*1,513*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+030-wnys/s4 | sig: page[206*1,266*1,509*1] data[191*1,266*1,513*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+030-wnys/s5 | sig: page[266*1,508*1] data[266*1,514*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+034-mrn-ra-alawl/s4 | sig: page[11*1,508*1] data[11*1,510*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+035-byby-althany/s4 | sig: page[221*1,288*1] data[206*1,288*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+035-byby-althany/s8 | sig: page[11*1,212*1,228*1,297*1] data[11*1,212*1,213*1,297*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+041-mntwhtb-althany/s13 | sig: page[242*1,509*1] data[242*1,515*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+043-mntwhtb-alraba/s3 | sig: page[135*1,137*1,251*1] data[135*1,137*1,236*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+044-amnmhat-alawl/s6 | sig: page[98*1,180*1,181*1,264*1] data[98*1,180*1,181*1,249*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+045-snwsrt-alawl/s1 | sig: page[191*2,265*1,711*2] data[191*1,250*1,711*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+049-amnmhat-althalth/s2 | sig: page[45*1,293*1,296*1] data[43*1,293*1,296*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+052-swbk-htb-alraba/s1 | sig: page[64*2,713*1] data[63*2,713*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+052-swbk-htb-alraba/s2 | sig: page[54*1,63*1,64*1] data[53*1,63*1,64*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+053-sqnn-ra-taw/s8 | sig: page[74*1,574*1] data[74*1,576*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+059-htshbswt/s8 | sig: page[46*1,371*1] data[44*1,371*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+060-thtms-althalth/s5 | sig: page[326*1,450*4] data[311*1,450*4] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+060-thtms-althalth/s6 | sig: page[95*1,325*1,449*3] data[95*1,310*1,449*3] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+060-thtms-althalth/s9 | sig: page[46*1] data[44*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+070-syty-alawl/s4 | sig: page[79*1,102*1] data[79*1,102*1,126*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+070-syty-alawl/s6 | sig: page[] data[160*1,163*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+085-bswsns-alawl/s1 | sig: page[27*1] data[25*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+085-bswsns-alawl/s2 | sig: page[27*1] data[25*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+085-bswsns-alawl/s3 | sig: page[27*2] data[25*2,27*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+086-shwshnq-alawl/s3 | sig: page[54*1,93*1,125*1,126*1] data[54*1,97*1,125*1,126*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+086-shwshnq-alawl/s4 | sig: page[93*1,127*1,128*2] data[97*1,126*1,128*2] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+086-shwshnq-alawl/s5 | sig: page[24*1,119*1,127*1,129*2] data[24*1,119*1,126*1,129*2] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+086-shwshnq-alawl/s6 | sig: page[129*1,130*1,133*2,145*1,146*2,148*2] data[129*1,130*1,132*2,145*1,146*2,148*2] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+086-shwshnq-alawl/s7 | sig: page[114*1,130*1,131*2,132*2,133*2] data[114*1,130*2,131*1,132*2,133*2] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+087-awsrkwn-althany/s5 | sig: page[] data[242*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+089-bankhy/s1 | sig: page[13*1] data[10*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+089-bankhy/s3 | sig: page[13*1,18*1,20*1] data[10*1,18*1,20*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+089-bankhy/s4 | sig: page[13*1] data[10*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+089-bankhy/s5 | sig: page[13*1] data[10*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+090-shbaka/s1 | sig: page[71*1] data[62*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+090-shbaka/s2 | sig: page[71*1] data[62*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+090-shbaka/s3 | sig: page[71*1] data[62*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+091-thrqa/s1 | sig: page[109*1] data[97*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+091-thrqa/s2 | sig: page[109*1] data[97*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+091-thrqa/s3 | sig: page[109*1] data[97*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+092-tnwt-amwn/s1 | sig: page[212*1,231*1] data[212*2] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+092-tnwt-amwn/s2 | sig: page[231*1] data[212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+092-tnwt-amwn/s3 | sig: page[103*1,212*1] data[90*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+093-bsmatyk-alawl/s3 | sig: page[231*1] data[212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/s1 | sig: page[50*1] data[49*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+103-nfr-htb-alawl-kha-skhm-ra/s1 | sig: page[54*1,105*1] data[53*1,105*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+111-shtb-eb-ra/s1 | sig: page[46*1] data[45*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+113-snkh-eyb-ra/s1 | sig: page[42*1] data[41*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+117-swbk-htb-alkhams/s1 | sig: page[70*1] data[69*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+118-wah-eb-ra-ebyaw/s1 | sig: page[80*1] data[79*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+119-mr-nfr-ra-ay/s1 | sig: page[82*1] data[81*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+120-mr-htb-ra-eny/s1 | sig: page[84*1] data[83*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+128-khwtawyra-hwyh-ghyr-mhswmh/s1 | sig: page[27*1,38*1] data[27*1,37*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+140-swbk-htb-alsaba-mr-kaw-ra/s1 | sig: page[74*1] data[73*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+149-bsmatyk-althalth/s1 | sig: page[331*2] data[331*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

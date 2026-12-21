@@ -54,7 +54,7 @@ python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 || { if gate_debt dat
 # page numbers themselves, which is a different claim: a number that moved sends the
 # reader to another page of the edition the sentence cites. 75 sections are on the
 # list, measured on this tree; the count must not grow.
-python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.txt --strict-baseline >/tmp/pagenumbers.out 2>&1 || { echo 'GATE FAIL: check_page_numbers'; grep -E '^  FAIL|^  STALE|page numbers:' /tmp/pagenumbers.out | head -4; exit 1; }
+python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.txt --strict-baseline >/tmp/pagenumbers.out 2>&1 || { echo 'GATE FAIL: check_page_numbers'; grep -E '^  FAIL|^  STALE|^  CHANGED|^  UNSIGNED|^  HEADER|page numbers:' /tmp/pagenumbers.out | head -6; exit 1; }
 # Two sections on one page saying the same thing. The gate prints pairs and removes
 # nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec
 # was «0 shared sentences on 0 pages, 7 pairs kept by decision», and this is where it

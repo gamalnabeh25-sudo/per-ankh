@@ -15,6 +15,3 @@
 
 
 
-data/kings/037-qa-ka-ra-eby.json | paragraphs 15 -> 14 | chars 2887 -> 2663 | owner: main | by: 2026-12-24 | why: s3 فقرة صالح (ص201) «الغموض شمل عصرا طويلا… سبعين ملكا» مكررة حرفيًا في s2، والمعلومة موجودة في s2
-data/kings/049-amnmhat-althalth.json | paragraphs 30 -> 29 | chars 6165 -> 5758 | owner: main | by: 2026-12-24 | why: قسم s98 «رقمان لسليم حسن» تكرار صاف لقسم الرقمين، والجملة التي كانت مفترضة فريدة موجودة هناك أصلًا
-data/kings/052-swbk-htb-alraba.json | paragraphs 28 -> 26 | chars 6283 -> 5850 | owner: main | by: 2026-12-24 | why: s4 فقرتا تمثال أرجو (ص65) ونقل إدورد مري مكررتان في s8، والإحالتان موجودتان في s8

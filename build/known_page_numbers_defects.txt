@@ -1,6 +1,6 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 68 sections. The gate reads that number and fails when it is not the number of lines
+# 75 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that
@@ -75,3 +75,11 @@
 140-swbk-htb-alsaba-mr-kaw-ra/s1 | sig: page[74*1] data[73*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 149-bsmatyk-althalth/s1 | sig: page[331*2] data[331*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 035-byby-althany/s2 | sig: page[11*1,211*1,287*1] data[11*1,14*1,211*1,287*1] | owner: main | by: 2026-12-24 | why: the data carries ص14 in s2 and the page never did; the disagreement was invisible while the page was unchanged and surfaced when the popover line made the page a changed page. The sentence or the number needs a decision on 035, not a silent drop
+065-smnkh-ka-ra/s7 | sig: page[293*1] data[] | owner: main | by: 2026-12-24 | why: the page carries ص293 in s7 and the data has no number there; the disagreement was invisible while the page was unchanged and surfaced when the popover line made it a changed page. Needs a decision on 065, not a silent drop
+
+028-nywsr-ra-eny/s4 | sig: page[53*1,189*1] data[51*1,189*1] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop
+056-amnhtb-alawl/s1 | sig: page[283*3,293*2,294*1,717*1] data[283*3,293*1,294*1,717*1] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop
+057-thtms-alawl/s1 | sig: page[293*2,305*1,307*1,717*1] data[293*1,305*1,307*1,717*1] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop
+057-thtms-alawl/s2 | sig: page[295*2,305*3] data[295*1,305*3] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop
+059-htshbswt/s1 | sig: page[293*1,308*1,360*1,717*1] data[308*1,360*1,717*1] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop
+060-thtms-althalth/s1 | sig: page[293*2,717*1] data[293*1,717*1] | owner: main | by: 2026-12-24 | why: the page and the data disagree on a page number; the disagreement was invisible while the page was unchanged and surfaced when the sweep/popover changed the page. Needs a decision on the page, not a silent drop

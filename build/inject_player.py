@@ -194,12 +194,22 @@ def build(page_rel, block, script, dry):
                         'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r8";' % page_rel, new_script, count=1)
 
     # one button per section that has a clip, right after its heading
+    # Running the injector twice used to leave two players on one section: the older one
+    # from a previous run, without a data-title, next to the new one. Both carry data-s,
+    # so the player script bound both and one press started two players. Every existing
+    # player for these sections goes first, then the positions are read again from the
+    # page the removals produced — removing text moves every offset after it.
     out = html
+    for key in wanted:
+        out = re.sub(r'<button\b[^>]*class="[^"]*lbtn[^"]*"[^>]*data-s="%s"[^>]*>.*?</button>'
+                     % re.escape(key), '', out, flags=re.S)
+    heads = sections(out)
     for key in sorted(wanted, key=lambda k: -wanted[k]['num']):
         v = wanted[key]
-        btn = ('<button class="lbtn" type="button" data-s="%s" data-title="%s">'
+        _t = v['title'].replace('"', '&quot;')
+        btn = ('<button class="lbtn" type="button" data-s="%s" data-title="%s" aria-label="استمع إلى قسم %s">'
                '<span>استمع لهذا القسم</span><small>صوت اصطناعي</small></button>'
-               % (key, v['title'].replace('"', '&quot;')))
+               % (key, _t, _t))
         pos = heads[v['num']][1]
         out = out[:pos] + btn + out[pos:]
 

@@ -101,8 +101,12 @@ def main(argv):
             continue
         proc = subprocess.run([sys.executable, os.path.join(HERE, "render_king.py"), slug],
                               capture_output=True, text=True)
-        if proc.returncode != 0:
+        refused_here = [l for l in (proc.stdout or '').splitlines() if 'BUILD REFUSED' in l]
+        if proc.returncode != 0 or refused_here:
             failed += 1
+            if refused_here and proc.returncode == 0:
+                print("FAILED %-40s %s" % (slug, refused_here[0]))
+                print("build_kings: a refusal that exits 0 is not a success")
             reason = (proc.stdout + proc.stderr).strip().splitlines()
             print("FAILED %-40s %s" % (slug, reason[-1] if reason else "(no output)"))
             print("build_kings: stopping at the first failure, %d page(s) not reached"

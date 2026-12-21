@@ -38,6 +38,20 @@ def titles(html):
                 if t:
                     out[sid] = t
                 break
+    # Pages that are not king pages keep the name in the <summary> that follows the
+    # id (beliefs, sites). Without this fallback those pages were counted as «unnamed»
+    # and skipped, which is how twelve generic labels survived a gate that was green.
+    for m in re.finditer(r'id="([^"]+)"', html):
+        sid = m.group(1)
+        if sid in out:
+            continue
+        tail = html[m.end():m.end() + 4000]
+        sm = re.search(r'<summary[^>]*>(.*?)</summary>', tail, re.S)
+        if sm:
+            t = re.sub(r"\s+", " ", TAG.sub(" ", sm.group(1))).strip()
+            t = re.sub(r"^\d+\s*", "", t).strip()
+            if t:
+                out[sid] = t
     return out
 
 
@@ -57,12 +71,20 @@ def scan(root, write=False):
         for m in hits:
             tag = m.group(0)
             ds = DATA_S.search(tag)
-            if not ds or HAS_ARIA.search(tag):
+            if not ds:
                 continue
             sid = ds.group(1)
             t = tmap.get(sid)
             if not t:
                 unnamed += 1
+                continue
+            if HAS_ARIA.search(tag):
+                # a label that does not carry the section's name is the same defect as
+                # no label: «استمع إلى هذا القسم» tells the listener nothing.
+                got = re.search(r'aria-label="([^"]*)"', tag)
+                if got and t in got.group(1):
+                    continue
+                need.append((m.start(), m.end(), tag, t))
                 continue
             need.append((m.start(), m.end(), tag, t))
         if not need:
@@ -73,7 +95,11 @@ def scan(root, write=False):
             out, last = [], 0
             for s, e, tag, t in need:
                 out.append(html[last:s])
-                out.append(tag[:-1] + ' aria-label="%s">' % (LABEL % t))
+                if 'aria-label="' in tag:
+                    tag = re.sub(r'aria-label="[^"]*"', 'aria-label="%s"' % (LABEL % t), tag)
+                    out.append(tag)
+                else:
+                    out.append(tag[:-1] + ' aria-label="%s">' % (LABEL % t))
                 last = e
             out.append(html[last:])
             open(p, "w", encoding="utf-8").write("".join(out))

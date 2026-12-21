@@ -41,6 +41,10 @@ for slug in $(cat "$LIST"); do
   if [ -f "data/quiz/kings/$slug.json" ]; then
     python3 build/quiz_build.py "kings/$slug" || { echo "stage-render: quiz_build refused for $slug"; exit 1; }
   fi
+  # Every word the page carried before the render has to be there after it, and the gate
+  # names the section a word went missing from. Paragraph counts did not catch 001 losing
+  # a sentence of its references or 030 losing page numbers in three sections.
+  python3 build/check_render_text.py "$slug" || { echo "stage-render: text loss in $slug"; exit 1; }
 done
 echo "stage-render: regenerated: $(wc -l < "$LIST" | tr -d ' ') page(s)"
 

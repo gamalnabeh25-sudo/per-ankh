@@ -6,25 +6,9 @@
 # section number higher than the page shows. The three cards the restore patch moved
 # (043 b06, 049 b06, 050 b04) were fixed in the manifest the same day; these 22 predate it
 # and need the banner rebuilt from the page, which is a design job, not a gate.
-[DEBT] kings/055-ahms-alawl/banners/b10 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/097-ahms-althany-amazys/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/066-twt-ankh-amwn/banners/b10 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/095-bsmatyk-althany/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/093-bsmatyk-alawl/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/094-nkhaw-althany/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/098-nkht-nbf-alawl/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/096-wah-eb-ra-abrys/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/048-snwsrt-althalth/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/113-snkh-eyb-ra/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/051-swbk-nfrw/banners/b04 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/119-mr-nfr-ra-ay/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/063-amnhtb-althalth/banners/b10 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/099-tyws/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/056-amnhtb-alawl/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/027-nfr-ef-ra/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/027-nfr-ef-ra/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/111-shtb-eb-ra/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/037-qa-ka-ra-eby/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/042-mntwhtb-althalth/banners/b04 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
 [DEBT] kings/058-thtms-althany/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/083-rmsys-alhady-ashr/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here

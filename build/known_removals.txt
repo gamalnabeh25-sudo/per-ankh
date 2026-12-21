@@ -15,3 +15,4 @@
 
 
 
+data/kings/084-smnds.json | paragraphs 29 -> 31 | chars 6881 -> 6575 | owner: main | by: 2027-01-05 | why: rewrite of 084 on the new sources: paragraphs were resplit (29 -> 31) and the citation apparatus moved into the references, so characters fell 306 while nothing was dropped — the offset claim «خمس عشرة صفحة» was replaced by «إزاحة صفر» with the read ranges, and the old Amarna citations by فصل «حويا» ٣٦٥–٣٦٩ وفصل «مري رع الثاني» ٣٨٢–٣٨٤

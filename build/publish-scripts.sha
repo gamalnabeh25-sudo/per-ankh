@@ -1,0 +1,8 @@
+569a6bf8ecb67933bd69db7ac9093726  build/base_commit.txt
+5dc73f0015deef7fa1797131d779d929  build/build_kings.py
+77a7a89527eed4ca42db4fe214cc1823  build/fix_audio_aria.py
+9d90c22c20be2ed19fa7e139ec484a17  build/inject_player.py
+a06aa12363b94db9b2497d8ef698177f  build/render_king.py
+4366f7cc1073e2486fc745cb109e016c  build/stage-render.sh
+ba279977e14276cf3d3d697f4aa30877  build/check_aria_names.py
+311baeb757938c8dc9fc1f75059bb3a2  build/check_render_text.py

@@ -20,6 +20,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = re.compile(r'(\S?)\[(\d+)\]')
 
+# مدى الأرقام في نص عربي بيتقفل في span معزول، وإلا الـRTL بيقلب طرفيه على الشاشة:
+# «(١–٦)» بتظهر «(٦–١)». القاعدة مطبَّقة على كل الموقع بالـspan ده، والقوالب هنا
+# كانت بتطبع المدى نصًّا عاديًا، فصفحات المقابر الجديدة كانت الوحيدة الخارجة عنه.
+RANGE = re.compile(r'([\u0660-\u0669\d]{1,4}\s*[\u2013\u2014-]\s*[\u0660-\u0669\d]{1,4})')
+ISO = '<span dir="ltr" style="unicode-bidi:isolate-override">%s</span>'
+
+
+def iso(text):
+    """يلفّ كل مدى أرقام في النص في span معزول. المدخل نص مُهرَّب جاهز للطباعة."""
+    return RANGE.sub(lambda m: ISO % m.group(1), text)
+
 
 def cite(text, valid=None):
     """[1] -> a superscript marker, only for a number that is a source on this page."""
@@ -28,7 +39,7 @@ def cite(text, valid=None):
         if valid is not None and n not in valid:
             return m.group(0)
         return '%s<sup class="ref"><a href="#src-%d">%d</a></sup>' % (m.group(1), n, n)
-    return REF.sub(rep, html.escape(text))
+    return iso(REF.sub(rep, html.escape(text)))
 
 
 def build_body(rec):
@@ -39,16 +50,16 @@ def build_body(rec):
         o.append('<span class="badge">%s</span>' % html.escape(rec['badge']))
     o.append('<h1>%s</h1>' % html.escape(rec['title_ar']))
     if rec.get('subtitle_ar'):
-        o.append('<p class="sub">%s</p>' % html.escape(rec['subtitle_ar']))
+        o.append('<p class="sub">%s</p>' % iso(html.escape(rec['subtitle_ar'])))
     if rec.get('badgenote'):
-        o.append('<p class="badgenote">%s</p>' % html.escape(rec['badgenote']))
+        o.append('<p class="badgenote">%s</p>' % iso(html.escape(rec['badgenote'])))
     o.append('</header>')
     if rec.get('lead_ar'):
-        o.append('<p class="lead">%s</p>' % html.escape(rec['lead_ar']))
+        o.append('<p class="lead">%s</p>' % iso(html.escape(rec['lead_ar'])))
     if rec.get('facts'):
         o.append('<div class="facts">%s</div>' % ''.join(
             '<div class="fact"><span class="k">%s</span><span class="v">%s</span></div>'
-            % (html.escape(f['k']), html.escape(f['v'])) for f in rec['facts']))
+            % (html.escape(f['k']), iso(html.escape(f['v']))) for f in rec['facts']))
     valid = {s['n'] for s in rec.get('sources', [])}
     photo = rec.get('photo') or {}
     if photo.get('src'):
@@ -93,7 +104,7 @@ def build_body(rec):
             emit_section(sec)
     if rec.get('silences'):
         o.append('<div class="note"><h2>ما لا تقوله المصادر</h2><ul>%s</ul></div>'
-                 % ''.join('<li>%s</li>' % html.escape(x) for x in rec['silences']))
+                 % ''.join('<li>%s</li>' % iso(html.escape(x)) for x in rec['silences']))
     srcs = []
     for lang, label in (('arabic', 'مصادر عربية'), ('foreign', 'مصادر أجنبية')):
         group = [s for s in rec.get('sources', []) if s.get('lang') == lang]
@@ -105,7 +116,7 @@ def build_body(rec):
             rows.append('<li id="src-%d"><span class="num">%d</span><span class="cit" dir="%s">%s</span>%s%s</li>' % (
                 s['n'], s['n'], direction,
                 s.get('cit_html') or html.escape(s.get('citation', '')),
-                '<span class="meta">%s</span>' % (s.get('meta_html') or html.escape(s.get('where', '')))
+                '<span class="meta">%s</span>' % (s.get('meta_html') or iso(html.escape(s.get('where', ''))))
                 if (s.get('meta_html') or s.get('where')) else '',
                 '<a class="u" dir="ltr" href="%s">%s</a>' % (html.escape(s['url']), html.escape(s['url']))
                 if s.get('url') else ''))

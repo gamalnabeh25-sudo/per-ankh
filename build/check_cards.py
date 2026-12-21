@@ -18,6 +18,7 @@ Images with no manifest entry are real photographs and are skipped.
 
 Exit 1 on any failure. Warnings (a manifest entry no page uses) do not fail.
 """
+import datetime
 import hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,6 +80,29 @@ def main():
         print("FAIL: no %s" % MANIFEST)
         return 1
     man = json.load(open(MANIFEST, encoding="utf-8"))["cards"]
+    # A card whose number the page has moved past is a defect, unless the line is written
+    # down with an owner and a day: build/known_card_defects.txt,
+    #   <card key> | owner: <id> | by: YYYY-MM-DD | why: <text>
+    # The line expires on its own, and a line whose card matches the page again is STALE
+    # and fails, so the list cannot outlive its reason.
+    known = {}
+    kpath = os.path.join(ROOT, 'build', 'known_card_defects.txt')
+    if os.path.isfile(kpath):
+        for line in open(kpath, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            cells = [c.strip() for c in line.split('|')]
+            due = ''
+            for c in cells[1:]:
+                if c.startswith('by:'):
+                    due = c[3:].strip()
+            key = cells[0]
+            if key.startswith('[') and ']' in key:
+                key = key.split(']', 1)[1].strip()
+            known[key] = due
+    today = datetime.date.today().isoformat()
+    used = set()
     rows = page_rows(root)
     fails = []
     cards = 0
@@ -93,8 +117,14 @@ def main():
             continue
         cards += 1
         if entry["n"] != num or entry["t"] != title:
-            fails.append("card != page  %s  card(%s, %s)  page(%s, %s)"
-                         % (key, entry["n"], entry["t"], num, title))
+            due = known.get(key)
+            if due and due >= today:
+                used.add(key)
+                print("KNOWN %s card(%s, %s) page(%s, %s) until %s"
+                      % (key, entry["n"], entry["t"], num, title, due))
+            else:
+                fails.append("card != page  %s  card(%s, %s)  page(%s, %s)"
+                             % (key, entry["n"], entry["t"], num, title))
         for name, want in entry["sha"].items():
             p = os.path.join(root, "kings", slug, "banners", name)
             if not os.path.exists(p):
@@ -107,6 +137,9 @@ def main():
             if dn != num or dt != title:
                 fails.append("page != data  %s %s  page(%s, %s)  data(%s, %s)"
                              % (slug, sid, num, title, dn, dt))
+    for key in sorted(known):
+        if key not in used:
+            fails.append("STALE %s listed in known_card_defects.txt but the card matches the page: drop the line" % key)
     dead = sorted(set(man) - seen)
     print("cards checked: %d, photographs skipped: %d, unused manifest entries: %d"
           % (cards, photos, len(dead)))

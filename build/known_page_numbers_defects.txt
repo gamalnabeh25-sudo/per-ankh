@@ -48,9 +48,6 @@
 086-shwshnq-alawl/s7 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 086-shwshnq-alawl/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 087-awsrkwn-althany/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-087-awsrkwn-althany/s2 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-087-awsrkwn-althany/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-087-awsrkwn-althany/s6 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 087-awsrkwn-althany/s5 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 089-bankhy/s1 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 089-bankhy/s3 | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

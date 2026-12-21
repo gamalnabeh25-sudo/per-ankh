@@ -1,0 +1,9 @@
+# Orphan pages, one line each: <url>	<why>
+# A line here says the page has no inbound link by decision, with the reason written down.
+# The four below are the homepage sections that exist as anchors (#academy-details,
+# #atlas-explorer, #interactive-lab, #digital-lab) but whose pages nothing links to;
+# the card that should link them lives on the homepage, which needs a decision.
+/academy/	no inbound link: section anchor only; card pending on the homepage decision (2026-12-21)
+/atlas/	no inbound link: section anchor only; card pending on the homepage decision (2026-12-21)
+/civilization-lab/	no inbound link: section anchor only; card pending on the homepage decision (2026-12-21)
+/lab/	no inbound link: section anchor only; card pending on the homepage decision (2026-12-21)

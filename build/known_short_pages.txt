@@ -1,0 +1,15 @@
+# King pages whose article text is under BODY_MIN (400 Arabic characters) for a reason
+# written here. One line per page:
+#
+#   <page> | owner: <id> | by: YYYY-MM-DD | why: <text>
+#
+# This is not a way past a thin page: it is a way to say, in public and with a date, that
+# the source itself stops where the page stops. An expired line fails the publish, and a
+# line whose page has grown past the floor is STALE and fails too.
+#
+# 2026-12-21: 115-ngm-eb-ra carries 397 characters against a floor of 400. Every tag on the
+# page balances, the data carries the same four sections and six paragraphs as its
+# neighbours 114 and 116, and nothing was lost: the king is known from the Turin list only,
+# and its third paragraph is 39 characters where 114 has 81 and 116 has 77. The fix, if the
+# source says more, is content; it is not a floor to lower.
+kings/115-ngm-eb-ra/index.html | owner: main | by: 2027-01-05 | why: 397 of 400; the data's own source notes stop at the Turin list entry and Rieholt's placement, and the page carries every paragraph the data has (4 sections, 6 paragraphs, same as 114 and 116) — the sources say no more about this king, not that nothing was lost

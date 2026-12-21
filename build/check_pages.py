@@ -17,6 +17,7 @@ Checks, per king page:
   - <div class="stats"> blocks are balanced and hold one <b>/<span> pair per cell
   - no block renders a cell narrower than 40px at 1440 (needs --render, off by default)
 """
+import datetime
 import glob
 import hashlib
 import html
@@ -633,17 +634,47 @@ def main():
 
     # a king page that renders as nav and a heading with no article is a defect,
     # not a thin page: the shortest real page carries 623 characters of Arabic
+    # A page under BODY_MIN because its source says no more is a debt with a name and a
+    # date, not a silent pass: build/known_short_pages.txt, one line per page,
+    #   <page> | owner: <id> | by: YYYY-MM-DD | why: <text>
+    # An expired line fails like a new page, and a line whose page is back over the floor
+    # is STALE and fails too, so the list cannot grow quietly or outlive its reason.
+    short_known = {}
+    short_path = os.path.join(ROOT, 'build', 'known_short_pages.txt')
+    if os.path.isfile(short_path):
+        for line in open(short_path, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            cells = [c.strip() for c in line.split('|')]
+            due = ''
+            for c in cells[1:]:
+                if c.startswith('by:'):
+                    due = c[3:].strip()
+            short_known[cells[0]] = due
+    today = datetime.date.today().isoformat()
     empty = 0
     body_checked = 0
+    still_short = set()
     for p in pages:
         n = body_text_length(p)
         if n is None:
             continue
         body_checked += 1
         if n < BODY_MIN:
+            rel = os.path.relpath(p, ROOT)
+            due = short_known.get(rel)
+            if due and due >= today:
+                still_short.add(rel)
+                print('KNOWN %-38s %d characters, under %d until %s' % (rel, n, BODY_MIN, due))
+                continue
             empty += 1
-            print('FAIL %-38s page carries %d characters of article text' % (
-                os.path.relpath(p, ROOT), n))
+            print('FAIL %-38s page carries %d characters of article text' % (rel, n))
+    for rel, due in sorted(short_known.items()):
+        if rel not in still_short:
+            empty += 1
+            print('STALE %-38s listed in known_short_pages.txt but not under %d: drop the line'
+                  % (rel, BODY_MIN))
     print('article text checked on %d pages, %d with no body' % (body_checked, empty))
 
     # the banned-word guard rides the same command, so a batch cannot ship

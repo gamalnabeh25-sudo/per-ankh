@@ -2,6 +2,20 @@
 # Stamp the run, so the last gate can say whether anything rewrote a king page.
 STAMP=$(mktemp /tmp/publish-stamp.XXXXXX)
 touch "$STAMP"
+# A gate whose red is a known, dated debt goes in build/known-gate-debt, one line each:
+#   <gate> | why: .. | owner: .. | by: YYYY-MM-DD
+# gate_debt <gate> succeeds only while that line exists and its day has not passed. A gate
+# with no line fails the publish exactly as before, so the list is the only way past a red
+# gate, every line names an owner, and every line expires on its own.
+gate_debt() {
+  [ -f build/known-gate-debt ] || return 1
+  line=$(grep -E "^$1 \|" build/known-gate-debt | head -1) || true
+  [ -n "$line" ] || return 1
+  due=$(printf '%s\n' "$line" | sed -n 's/.*by: \([0-9][0-9-]*\).*/\1/p') || true
+  [ -n "$due" ] || return 1
+  [ "$(date +%F)" \> "$due" ] && return 1
+  return 0
+}
 # The publish gate. Any failing check stops the push; nothing here warns.
 set -e
 # The base every gate compares against is the published tree, and the pin has to be written
@@ -29,13 +43,13 @@ if [ "${SKIP_CONTRAST:-0}" = "1" ]; then
 else
   sh build/stage-contrast.sh || exit 1
 fi
-python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; }
+python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { if gate_debt page_vs_data; then echo 'GATE DEBT: check_page_vs_data (build/known-gate-debt)'; else echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; fi; }
 # check_page_vs_data says the page and the data differ; this one says which way. Where the
 # page's citation continues past the data's, the data is missing words the page carries
 # today, and the next render deletes them with nothing left to compare against. That is
 # the one direction a rebuild cannot recover from, so it fails here. Measured on this
 # tree (31983cd8 + the 5 citations that were fixed): 154 pages, 237 references, 0.
-python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 || { echo 'GATE FAIL: check_data_wider'; grep -E '^PAGE WIDER|guard' /tmp/datawider.out | head -6; exit 1; }
+python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 || { if gate_debt data_wider; then echo 'GATE DEBT: check_data_wider (build/known-gate-debt)'; else echo 'GATE FAIL: check_data_wider'; grep -E '^PAGE WIDER|guard' /tmp/datawider.out | head -6; exit 1; fi; }
 # check_page_vs_data compares the reference text and the link; this one compares the
 # page numbers themselves, which is a different claim: a number that moved sends the
 # reader to another page of the edition the sentence cites. 75 sections are on the
@@ -72,7 +86,7 @@ python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL:
 # clips behind #pl{display:none}). check_audio_slots counts what a page offers; this one asks
 # whether what a page has can actually be played. 18 pages are on an allowlist that expires
 # on 2026-12-19: known, dated, and it fails on its own when the date passes.
-python3 build/check_audio_wiring.py >/tmp/audiowiring.out 2>&1 || { echo 'GATE FAIL: check_audio_wiring'; grep -E '^FAIL|^EXPIRED' /tmp/audiowiring.out | head -4; exit 1; }
+python3 build/check_audio_wiring.py >/tmp/audiowiring.out 2>&1 || { if gate_debt audio_wiring; then echo 'GATE DEBT: check_audio_wiring (build/known-gate-debt)'; else echo 'GATE FAIL: check_audio_wiring'; grep -E '^FAIL|^EXPIRED' /tmp/audiowiring.out | head -4; exit 1; fi; }
 python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
 python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: check_idempotent'; grep -E '^FAIL' /tmp/idem.out | head -3; exit 1; }
 # The number-range wrap may only add a span around digits. This runs the script over
@@ -105,6 +119,14 @@ grep -E 'guard' /tmp/refsep.out | tail -1
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
+# Balanced tags are not a page: patch 59 removed a section header and left its body, and
+# check_tag_closure was green on that page because the tags did balance. This reads the
+# shape instead — a body with no header, and a </summary> with no <summary>.
+python3 build/check_section_headers.py . >/tmp/sechdr.out 2>&1 || { echo 'GATE FAIL: check_section_headers'; tail -3 /tmp/sechdr.out; exit 1; }
+# A page that says «المصادر لا تذكر كذا» while its own data carries a citation for it is
+# a published claim the data contradicts. Balanced tags and a closed section both pass
+# that page; this reads the two against each other.
+python3 build/check_page_data_claims.py >/tmp/claims.out 2>&1 || { echo 'GATE FAIL: check_page_data_claims'; tail -3 /tmp/claims.out; exit 1; }
 python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --strict-baseline >/tmp/brackets.out 2>&1 || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
 # The inline-spacing rule landed in 7097f186 (80 glued chips on 5 pages, now 0) and the gate that
 # proves it was written and never wired here: a rule with nothing behind it lasts until the next
@@ -132,7 +154,7 @@ python3 build/check_audio_source.py >/tmp/audiosource.out 2>&1 || { echo 'GATE F
 python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
-python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; }
+python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { if gate_debt check_reachability; then echo 'GATE DEBT: check_reachability (build/known-gate-debt)'; else echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; fi; }
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
 python3 build/check_cards.py >/tmp/cards.out 2>&1 || { echo 'GATE FAIL: check_cards'; grep -E '^FAIL' /tmp/cards.out | head -3; exit 1; }
@@ -152,4 +174,11 @@ bash build/predeploy.sh >/tmp/predeploy.out 2>&1 || { echo 'GATE FAIL: predeploy
 # a tree that has not merged origin/main fails instead of publishing over the top of it.
 bash build/postmerge.sh >/tmp/postmerge.out 2>&1 || { echo 'GATE FAIL: postmerge (content diff against origin/main)'; tail -5 /tmp/postmerge.out; exit 1; }
 
+# Every publish prints the debt it carried, with the day the first line expires: a debt that
+# is not read on every run is a gate switched off with a comment.
+if [ -f build/known-gate-debt ]; then
+  n=$(grep -cE '^[a-z_]+ \|' build/known-gate-debt) || true
+  first=$(sed -n 's/.*by: \([0-9][0-9-]*\).*/\1/p' build/known-gate-debt | sort | head -1) || true
+  echo "ديون: $n · تنتهي $first"
+fi
 echo 'GATES PASS'

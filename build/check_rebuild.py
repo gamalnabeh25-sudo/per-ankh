@@ -5,10 +5,19 @@ A generator that emits less than the page it replaces is not a refactor, it is a
 deletion, and the diff will not show it because the lost markup is generated, not
 written. So compare the rendered page against the rendered page.
 
-    python3 build/check_rebuild.py                 # every page changed against HEAD
+    python3 build/check_rebuild.py                 # every page changed against the base
     python3 build/check_rebuild.py 069-rmsys-alawl # named pages
 
-The old page is read from git (HEAD:path) and the new one from disk, then six
+The base is build/base_commit.txt, the sha publish.sh writes down from origin/main
+before it runs the gates. It is not HEAD: publish.sh commits before it pushes, so at
+gate time the working tree is clean, `git diff HEAD` is empty, and the check compared
+HEAD with itself. Measured on 33e98f18, 20 Dec 2026: it printed
+«no page changed against HEAD» and exited 0 on a tree it was supposed to guard. It is
+not origin/main either, because the build tree's origin can be a local folder.
+If the base is missing or is not a commit in this repository the check fails instead
+of passing: a rebuild check with no tree to compare against checks nothing.
+
+The old page is read from git (base:path) and the new one from disk, then six
 counts are taken on each: banner images, <picture> elements, WebP sources,
 <details> sections, <img> elements and the length of the visible text.
 
@@ -55,17 +64,33 @@ def section_ids(html):
     return set(re.findall(r'<details[^>]*id="([a-z0-9-]+)"', html))
 
 
-def committed(path):
+BASE_FILE = os.path.join(ROOT, 'build', 'base_commit.txt')
+
+
+def base_commit():
+    """The tree to compare against: the sha publish.sh wrote into build/base_commit.txt."""
+    if not os.path.exists(BASE_FILE):
+        return None
+    sha = open(BASE_FILE, encoding='utf-8').read().strip()
+    if not re.match(r'^[0-9a-f]{7,40}$', sha):
+        return None
+    out = subprocess.run(['git', 'cat-file', '-t', sha], cwd=ROOT, capture_output=True)
+    if out.returncode != 0 or out.stdout.decode('utf-8').strip() != 'commit':
+        return None
+    return sha
+
+
+def committed(path, base):
     try:
-        out = subprocess.run(['git', 'show', 'HEAD:%s' % path], cwd=ROOT,
+        out = subprocess.run(['git', 'show', '%s:%s' % (base, path)], cwd=ROOT,
                              capture_output=True, check=True)
         return out.stdout.decode('utf-8')
     except subprocess.CalledProcessError:
         return None
 
 
-def changed_pages():
-    out = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'kings'],
+def changed_pages(base):
+    out = subprocess.run(['git', 'diff', '--name-only', base, '--', 'kings'],
                          cwd=ROOT, capture_output=True, check=True)
     slugs = set()
     for line in out.stdout.decode('utf-8').splitlines():
@@ -100,20 +125,30 @@ def sanctions():
 
 
 def main(argv):
-    slugs = argv or changed_pages()
+    base = base_commit()
+    if base is None:
+        print('FAIL base: build/base_commit.txt is missing, empty, or does not name a commit in '
+              'this repository. A rebuild check with no tree to compare against checks nothing.')
+        return 1
+    slugs = argv or changed_pages(base)
     if not slugs:
-        print('no page changed against HEAD')
+        print('no page changed against base %s' % base[:8])
         return 0
     failures = 0
     allowed = sanctions()
     used = set()
     for slug in slugs:
         path = 'kings/%s/index.html' % slug
-        old = committed(path)
+        old = committed(path, base)
         if old is None:
-            print('%-24s new page, nothing to compare' % slug)
+            print('%-24s new since base %s, nothing to compare' % (slug, base[:8]))
             continue
-        new = open(os.path.join(ROOT, path), encoding='utf-8').read()
+        on_disk = os.path.join(ROOT, path)
+        if not os.path.exists(on_disk):
+            failures += 1
+            print('FAIL %-24s the page is gone since base %s' % (slug, base[:8]))
+            continue
+        new = open(on_disk, encoding='utf-8').read()
         o, n = counts(old), counts(new)
         drops = {k: (o[k], n[k]) for k in ('bnr', 'picture', 'webp', 'details', 'img') if n[k] < o[k]}
         # a page can keep every image and still lose a section: the four counts
@@ -140,13 +175,19 @@ def main(argv):
         else:
             print('ok   %-24s bnr %d, picture %d, webp %d, details %d, img %d%s'
                   % (slug, n['bnr'], n['picture'], n['webp'], n['details'], n['img'], grown))
+    stale = 0
     for path, allow in allowed.items():
         for k in allow:
             if (path, k) not in used:
+                stale += 1
                 print('STALE sanction: %s %s -%d no longer happens; delete the line'
                       % (path, k, allow[k]))
     if failures:
         print('%d page(s) lose blocks. Push stops here.' % failures)
+    if stale:
+        print('%d sanction(s) no longer catch anything. A list that grows and ages is not a '
+              'list. Push stops here.' % stale)
+    if failures or stale:
         return 1
     return 0
 

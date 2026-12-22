@@ -105,6 +105,10 @@ python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity';
 python3 build/check_accordion_motion.py >/tmp/accmotion.out 2>&1 || { echo 'GATE FAIL: check_accordion_motion'; tail -3 /tmp/accmotion.out; exit 1; }
 python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
 python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
+# العلامة اللي بتفتح مربع المرجع لازم يكون معاها السكربت اللي بيرسمه. الشرط هيكلي: أنكور
+# هدفه عنصر جوّه حاوية المراجع (id="refs") — سواء الـid اسمه r12 أو 12. مش قايمة أسماء،
+# ومفيش استثناء بالاسم. الرقم الحالي: ٢٨ (٢٢/١٢).
+python3 build/check_refpop_scope.py >/tmp/refpopscope.out 2>&1 || { echo 'GATE FAIL: check_refpop_scope'; grep '^MISSING' /tmp/refpopscope.out | head -20; tail -1 /tmp/refpopscope.out; exit 1; }
 # قايمة المراجع بتوعد بترتيبها وبإن كل بند ليها إحالة. الاتنين بيتفحصوا هنا.
 python3 build/check_reference_order.py --baseline build/known_reference_order_defects.txt --strict-baseline >/tmp/reforder.out 2>&1 || { echo 'GATE FAIL: check_reference_order'; grep -E '^FAIL|^STALE|guard' /tmp/reforder.out | head -4; exit 1; }
 # A parenthesis that opens inside a Latin run and closes outside it is a text

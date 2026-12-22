@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Put the reference popover on the pages that have a citation marker.
 
-A marker is an anchor the page already carries — <a href="#4">[4]</a> — whose text is a
-short bracketed token and whose target is a list item. That is the component's own rule,
-restated here so the injector and the runtime cannot disagree about which pages need the
-script: a page with no marker gets nothing added, and the component's first line returns
-before it styles or listens.
+A marker is an anchor the page already carries — <a href="#4">[4]</a> — whose target is an
+id inside the page's reference container. The rule is taken from
+build/check_refpop_scope.py by importing its parser, so the injector and the gate cannot
+disagree about which pages need the script: a page with no marker gets nothing added, and
+the component's first line returns before it styles or listens.
 
 The script tag is deferred: the page's own words are the content, and a popover that
 blocks the first paint would be a component the reader pays for before reading.
@@ -22,6 +22,9 @@ commit of this change can never stage a page that is carrying work of its own.
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_refpop_scope import Page  # noqa: E402  (same directory)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = '/assets/ref-popover.js?v=1'
@@ -53,13 +56,21 @@ def target(html_ids, ident):
 
 
 def has_marker(html):
-    ids = li_ids(html)
-    for ident, text in A_HREF.findall(html):
+    """True when an anchor on the page resolves into the reference container.
+
+    This is the same rule build/check_refpop_scope.py gates on, and it imports that
+    gate's parser so the two cannot drift: the target must be an id inside the
+    container marked id="refs" (or class="refs"), the id may be r12 or 12, and the
+    anchor text may be [12], a bare numeral or nothing at all. A page whose markers
+    carry a bare Arabic-Indic numeral (sites/01-hdbh-algyzh) is a citing page.
+    """
+    page = Page()
+    page.feed(html)
+    page.close()
+    for ident in page.anchors:
         if not ident:
             continue
-        if not MARKER_TEXT.match(plain(text)):
-            continue
-        if target(ids, ident) is not None:
+        if target(page.inner_ids, ident) is not None:
             return True
     return False
 

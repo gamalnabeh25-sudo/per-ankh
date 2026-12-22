@@ -54,6 +54,20 @@ RANGE = re.compile(r'(?<![0-9A-Za-z_/])'
                    r'(?![0-9A-Za-z_/])')
 SPLIT = re.compile(r'(<(script|style)\b[^>]*>.*?</\2\s*>|<!--.*?-->|<[^>]*>)', re.S | re.I)
 
+# «ص248 — 19 سنة» is a page number and an age, not a range. 82069fdb unwrapped it by hand
+# because the wrap had invented a range out of a page and a lifespan, and this rule keeps
+# the tool from wrapping it back. The test is on the words around the match, because those
+# words are what make it a page-plus-age rather than two numbers joined by a dash: a
+# citation on the left (ص/صفحة) or a unit of time on the right (سنة/عام).
+PAGE_LEFT = re.compile(r'(?:^|[\s(«"])(?:ص|صفحة)\s*$')
+AGE_RIGHT = re.compile(r'\s*(?:سنة|سنوات|سنه|عام|عاما|عامًا)')
+
+
+def exempt(seg, m):
+    left = seg[max(0, m.start() - 14):m.start()]
+    right = seg[m.end():m.end() + 14]
+    return bool(PAGE_LEFT.search(left) or AGE_RIGHT.match(right))
+
 
 def pages():
     return sorted(p for p in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True)
@@ -73,7 +87,8 @@ def wrap(html):
         if inside:
             out.append(seg)
             return
-        new, n = RANGE.subn(lambda m: WRAP_OPEN + m.group(1) + '</span>', seg)
+        new, n = RANGE.subn(lambda m: m.group(0) if exempt(seg, m)
+                             else WRAP_OPEN + m.group(1) + '</span>', seg)
         changed += n
         out.append(new)
 

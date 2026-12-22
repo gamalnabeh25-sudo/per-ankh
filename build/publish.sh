@@ -199,4 +199,9 @@ if [ -f build/known-gate-debt ]; then
   first=$(sed -n 's/.*by: \([0-9][0-9-]*\).*/\1/p' build/known-gate-debt | sort | head -1) || true
   echo "ديون: $n · تنتهي $first"
 fi
+# No gate knew an institution's name. UCL (University College London) was printed as
+# University of London in 25 pages, 25 data files and 69 spoken files, and every gate above
+# was green. Agents build on trees they can see: a patch from an older tree puts the wrong
+# name back, and it would come back the same way it came the first time - quietly.
+python3 build/check_institution_name.py >/tmp/institution.out 2>&1 || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; exit 1; }
 echo 'GATES PASS'

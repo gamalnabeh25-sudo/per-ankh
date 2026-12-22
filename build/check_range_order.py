@@ -118,6 +118,10 @@ def scan(root):
             near = body[max(0, m.start() - 40):m.end() + 40]
             if '/' in near or 'www.' in near or '://' in near:
                 continue
+            # «ص248 — 19 سنة» is a page and a number of years, not a range: the word
+            # after it says so.
+            if re.match(r'\s*سنة', body[m.end():m.end() + 10]):
+                continue
             a, b = value(m.group(1)), value(m.group(2))
             out.append((rel, '%s-%s' % (m.group(1), m.group(2)), False, a < expand(a, b)))
     return out

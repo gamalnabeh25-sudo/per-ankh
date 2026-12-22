@@ -2,6 +2,12 @@
 # -*- coding: utf-8 -*-
 """Two different defects in a number range, two different names.
 
+Before counting a number, ask what it is part of: a page, a year, or an abbreviation.
+«216-18» is 216 to 218; «3100-2900 ق.م» is a year range that reads correctly with the
+larger number first; «…/expedition/29-1/» is a URL. Counting all four as "a range written
+backwards" produced 35 false defects in the first run of this gate, and a gate wired in
+that state would have stopped the publish 35 times over nothing.
+
 A page range is read by an eye that starts on the right. «ص19–20» reads correctly when
 19 sits on the right and 20 on the left. Two unrelated things can break that, and
 counting them together is how a number stops meaning anything:
@@ -97,12 +103,21 @@ def scan(root):
             post = re.sub(r'<[^>]+>', ' ', html[m.end():m.end() + 200])
             if re.match(r'\s*(ق\.?\s*م|م\b|BC)', post):
                 continue
+            # A wrapped number inside a link is part of a URL, not a citation:
+            # «…/expedition/29-1/The%20Earliest.pdf».
+            if html[m.start() - 1:m.start()] == '/' or html[m.end():m.end() + 1] == '/':
+                continue
             a, b = value(r.group(1)), value(r.group(2))
             out.append((rel, '%s-%s' % (r.group(1), r.group(2)), True, a < expand(a, b)))
         body = re.sub(r'<[^>]+>', ' ', NON_TEXT.sub(' ', html))
         # A URL in the text («expedition/29-1/The%20Ear») is not a citation.
         body = re.sub(r'\S*/\S*', ' ', body)
         for m in CITE.finditer(body):
+            # A number inside a URL or a file name is not a citation: «expedition/29-1/»,
+            # «g7660-kaemsekhem». A slash on either side settles it.
+            near = body[max(0, m.start() - 40):m.end() + 40]
+            if '/' in near or 'www.' in near or '://' in near:
+                continue
             a, b = value(m.group(1)), value(m.group(2))
             out.append((rel, '%s-%s' % (m.group(1), m.group(2)), False, a < expand(a, b)))
     return out
@@ -190,6 +205,8 @@ def main(argv):
                 verdict = classify(row, g)
                 if verdict in bad:
                     bad[verdict].append((rel, row[1], width))
+    for k in bad:
+        bad[k] = sorted(set(bad[k]))
     print('measured %d range(s) at 390 and 1440 on %d page(s)' % (checked, len(pages)))
     print('مقلوب عرضًا (display-inverted): %d' % len(bad['display-inverted']))
     for r in bad['display-inverted'][:12]:

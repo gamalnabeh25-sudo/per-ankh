@@ -72,7 +72,7 @@ ENGLISH = [
 # So each one is replaced with the Arabic the site itself uses for it, and a name
 # with no Arabic form on the site is KEPT AS IT IS and listed for review.
 SITE_AR = {
-    'UCL': 'جامعة لندن',            # the site's own words, 205 times
+    'UCL': 'كلية لندن الجامعية',            # the site's own words, 205 times
     'NMEC': 'المتحف القومي للحضارة المصرية',  # the site's own words, 29 times
     'Reuters': 'رويترز',            # 3 times
     'ScanPyramids': 'سكان بيراميدز',  # 2 times

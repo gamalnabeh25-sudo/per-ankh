@@ -19,6 +19,10 @@ thing.
 A slot with zero parts claims nothing and passes. A page whose player is switched off
 (hidden, «قريبًا», disabled button) may have no files at all.
 
+A section with no button is not a defect. A section that says narration: true and has no
+clip is the defect. (001's «المراجع» carried narration: true with no clip because a list
+of sources is not spoken text; the data was wrong, not the missing button — 22 Dec.)
+
   python3 build/check_audio_slots.py
 Exit 0 = every slot the player offers has its file, or claims none, or the player is off.
 Exit 1 = a slot that offers to play nothing.

@@ -212,3 +212,10 @@
 @media(min-width:851px){.pa-acc{padding:9px 14px;font-size:13px}}
 .pa-acc.has-av{padding:7px;display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .pa-acc .acc-av{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;border:1px solid #b9985c88}
+
+/* المعرض: التبويبات والشبكة والعودة لشعار اللقب تحت بعض، كل واحدة في سطر.
+   #avGallery كان flex، فزرار «العودة إلى شعار لقبي» كان بيطلع جنب الصور
+   على العرض الكبير بدل ما يقف تحتها. */
+#authModal #avGallery{display:block}
+#authModal #avGallery .avg-tabs{justify-content:center}
+#authModal #avGallery .avg-reset{display:block;margin:12px auto 0;text-align:center}

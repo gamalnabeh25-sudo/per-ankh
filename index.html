@@ -1157,6 +1157,7 @@ html[dir=ltr] #navlinks.open,#pash[dir=ltr] #navlinks.open{border-right:0!import
 <section class="content-section knowledge-section" id="daily-life-details"><div class="content-head"><div class="eyebrow">PART 06 · DAILY LIFE</div><h2>الحياة اليومية في مصر القديمة</h2><p>العمل والأسواق وقيمة الأشياء والأسرة، بنصوص سليم حسن وصفحاتها.</p></div><div class="content-grid"><article class="content-card"><div class="mini">PART 06</div><h3>صفحة الحياة اليومية</h3><p>العمل والصناع، والأسواق والشعت، والمرأة والميراث والنسب، مع بيان محل الخلاف.</p><a class="source-link" href="/daily-life/">فتح الصفحة ←</a></article></div></section>
 <section class="content-section academy-section" id="academy-details">
 <div class="content-head"><div class="eyebrow">PART 09 · PER ANKH ACADEMY</div><h2>أكاديمية بر عنخ</h2><p>مسار تعليمي مستقل يجمع بنك الأسئلة والمراجعة الذاتية وسجل النتائج. كل جولة تعرض تفسير الإجابة ومصدرها بعد الاختيار.</p></div>
+<p><a class="source-link" href="#academy-courses">المسارات التفاعلية في الصفحة الرئيسية — أربعة عشر مسارًا وأربعة وأربعون درسًا، لأعضاء الأكاديمية&nbsp;←</a></p>
 <div class="academy-hero"><div><span class="academy-kicker">LEARN · PRACTICE · REVIEW</span><h3>حوّل المعرفة إلى تقدّم يمكن قياسه</h3><p>اختر مجالًا وعددًا من الأسئلة. الأسئلة مأخوذة من بنك بر عنخ الحالي (300 سؤال)، والتصنيف الموضوعي آلي للمساعدة على المراجعة وليس حكمًا نهائيًا على موضوع السؤال.</p></div><div class="academy-stats"><div><b id="academyBankCount">300</b><span>سؤال في البنك</span></div><div><b>4</b><span>اختيارات لكل سؤال</span></div><div><b>100%</b><span>عرض التفسير والمصدر بعد الإجابة</span></div></div></div>
 <div class="academy-launch"><label for="academyTopic">مجال المراجعة</label><select id="academyTopic"><option value="all">كل الموضوعات</option><option value="kings">ملوك</option><option value="dynasties">أسرات</option><option value="sites">مواقع</option><option value="deities">معبودات</option><option value="beliefs">معتقدات</option><option value="art">العمارة والفنون</option><option value="evidence">المصادر والقراءة الأثرية</option></select><label for="academyLength">عدد الأسئلة</label><select id="academyLength"><option value="10">10 أسئلة · مراجعة سريعة</option><option selected="" value="20">20 سؤالًا · اختبار قياسي</option><option value="40">40 سؤالًا · تحدي متقدم</option></select><button class="tool-btn" id="academyStart" type="button">ابدأ الاختبار</button></div>
 <div class="academy-quiz-panel" hidden="" id="academyQuizPanel">
@@ -1760,7 +1761,7 @@ function paInitial(n){n=(n||'').trim();return n?Array.from(n)[0].toUpperCase():'
  /* الغلاف بقى في assets/pa-account.js — نسخة واحدة على كل الصفحات */
  
  function paBuildGallery(){const host=$('avGallery');if(!host)return;host.replaceChildren();const have=new Set(paTitles);const tabs=document.createElement('div');tabs.className='avg-tabs';const grid=document.createElement('div');grid.className='avg-grid';let cur=null;
-  const reset=document.createElement('button');reset.type='button';reset.className='avg-reset';reset.textContent='العودة إلى شعار لقبي';reset.onclick=()=>{paPending=null;$('avatarPreview').src=window.paAv.src(null,paTitles);$('avatarStatus').textContent='اضغط «حفظ التغييرات» لتثبيت اختيارك.';mark()};
+  const reset=document.createElement('button');reset.type='button';reset.className='avg-reset';reset.textContent='العودة إلى الشعار الافتراضي';reset.onclick=()=>{paPending=null;$('avatarPreview').src=window.paAv.src(null,paTitles);$('avatarStatus').textContent='اضغط «حفظ التغييرات» لتثبيت اختيارك.';mark()};
   function mark(){grid.querySelectorAll('.avg-it').forEach(b=>b.classList.toggle('on',b.dataset.v===(paPending!==undefined?paPending:paAvatarUrl)))}
   function show(k){cur=k;tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));grid.replaceChildren();const t=window.paAv.tiers.find(x=>x.key===k);const ok=true;if(!ok){const l=document.createElement('p');l.className='avg-lock';l.textContent='مقفل: يُفتح بلقب «'+t.title+'»: '+t.rule;grid.append(l)}
    for(let n=0;n<t.count;n++){const b=document.createElement('button');b.type='button';b.className='avg-it'+(ok?'':' lock');b.dataset.v=window.paAv.value(k,n);b.setAttribute('aria-label',t.title+' '+(n+1));const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=window.paAv.svg(k,n);b.append(im);if(ok)b.onclick=()=>{paPending=b.dataset.v;$('avatarFile').value='';$('avatarPreview').src=im.src;$('avatarStatus').textContent='اضغط «حفظ التغييرات» لتثبيت اختيارك.';mark()};else b.disabled=true;grid.append(b)}mark()}
@@ -2582,6 +2583,11 @@ if(lab&&!$('#pa-lab-tools')){
 .pa-rv-muted{font-size:12px!important;color:#91a8b6!important}
 @media(max-width:560px){.pa-rv-controls{grid-template-columns:1fr}.pa-rv-glyphs{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
 
+/* 20 Dec 2026: the map panel had a fixed 490px height with overflow:hidden, and the site
+   buttons row (.map-list) sat one pixel below its bottom edge, so 16 buttons were in the DOM
+   and never painted. The panel now takes the height its content needs. The map itself keeps
+   its ratio: .map-svg-wrap svg is width:100%;height:auto. */
+#learning-details .map-panel{height:auto}
 </style>
 <script id="per-ankh-research-lab-v3">
 (()=>{

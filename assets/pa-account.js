@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var MARKUP = "<div aria-labelledby=\"authTitle\" aria-modal=\"true\" class=\"auth-modal\" id=\"authModal\" role=\"dialog\"><div class=\"auth-card\"><div class=\"auth-head\"><h2 id=\"authTitle\">حساب بر عنخ</h2><button class=\"modal-x\" id=\"authClose\">إغلاق ✕</button></div><div id=\"authForms\"><div class=\"auth-tabs\"><button class=\"active\" data-auth-tab=\"login\">دخول</button><button data-auth-tab=\"signup\">حساب جديد</button></div><a class=\"auth-google\" id=\"googleSignIn\" href=\"#\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\" style=\"text-decoration:none;box-sizing:border-box\"><span aria-hidden=\"true\">G</span> المتابعة باستخدام Google</a><button class=\"auth-google hidden\" id=\"facebookSignIn\" type=\"button\" style=\"margin-top:8px\"><span aria-hidden=\"true\" style=\"color:#1877f2\">f</span> المتابعة باستخدام Facebook</button><div class=\"auth-divider\"><span>أو بالبريد الإلكتروني</span></div><div class=\"hidden\" id=\"signupNameWrap\"><label for=\"authName\">الاسم المعروض</label><input autocomplete=\"name\" id=\"authName\" placeholder=\"اسمك\"/><div class=\"su-av\"><span class=\"su-av-t\">اختر صورتك (تقدر تغيّرها بعدين)</span><div class=\"su-av-g\" id=\"signupAvGrid\" role=\"radiogroup\" aria-label=\"اختيار صورة الحساب\"></div></div></div><label for=\"authEmail\">البريد الإلكتروني</label><input autocomplete=\"email\" id=\"authEmail\" placeholder=\"name@example.com\" type=\"email\"/><label for=\"authPassword\">كلمة المرور</label><input autocomplete=\"current-password\" id=\"authPassword\" minlength=\"8\" placeholder=\"8 أحرف على الأقل\" type=\"password\"/><button class=\"auth-submit\" id=\"authSubmit\">تسجيل الدخول</button><div class=\"auth-links\"><button id=\"forgotPassword\">نسيت كلمة المرور؟</button></div><div class=\"auth-divider\"><span>أو بدون حساب</span></div><button class=\"auth-guest\" id=\"guestContinue\" type=\"button\">الدخول كزائر</button></div><div class=\"hidden\" id=\"authSignedIn\"><div class=\"acc-hero\"><input accept=\"image/jpeg,image/png,image/webp\" class=\"acc-file\" id=\"avatarFile\" type=\"file\"><div class=\"acc-name\" id=\"authDisplayName\"></div><div class=\"acc-mail\" id=\"authEmailView\"></div><div class=\"acc-hint\" id=\"avatarStatus\" aria-live=\"polite\"></div><details class=\"avg-box\" open><summary>معرض الصور الجاهزة</summary><div id=\"avGallery\"></div></details></div><div class=\"auth-profile acc-form\" id=\"authProfile\"><label class=\"acc-l\" for=\"profileName\">الاسم المعروض</label><input autocomplete=\"name\" id=\"profileName\" maxlength=\"40\" placeholder=\"اسمك\" type=\"text\"><label class=\"acc-l\" for=\"profileBio\">نبذة قصيرة <span class=\"acc-count\" id=\"bioCount\">0 / 300</span></label><textarea id=\"profileBio\" maxlength=\"300\" placeholder=\"سطر أو سطران عنك وعن اهتمامك بالحضارة المصرية\"></textarea><div class=\"acc-switch-row\"><div><b>ملفي عام</b><small>يظهر اسمي ونشاطي للزوار وفي لوحة الصدارة. عند إيقافه يبقى ملفي خاصًا.</small></div><span class=\"acc-switch\"><input aria-label=\"ملفي عام\" id=\"profilePublic\" type=\"checkbox\"><span class=\"acc-knob\"></span></span></div><button class=\"acc-save\" id=\"profileSave\" type=\"button\">حفظ التغييرات</button></div><div class=\"acc-orn\" aria-hidden=\"true\"><span>𓋹</span></div><div class=\"acc-links\"><a class=\"acc-link\" href=\"/community/me/\">صفحة حسابي ونشاطي</a><button class=\"acc-out\" id=\"authSignOut\" type=\"button\">تسجيل الخروج</button></div></div><div aria-live=\"polite\" class=\"auth-message\" id=\"authMessage\"></div></div></div";
+  var MARKUP = "<div aria-labelledby=\"authTitle\" aria-modal=\"true\" class=\"auth-modal\" id=\"authModal\" role=\"dialog\"><div class=\"auth-card\"><div class=\"auth-head\"><h2 id=\"authTitle\">حساب بر عنخ</h2><button class=\"modal-x\" id=\"authClose\">إغلاق ✕</button></div><div id=\"authForms\"><div class=\"auth-tabs\"><button class=\"active\" data-auth-tab=\"login\">دخول</button><button data-auth-tab=\"signup\">حساب جديد</button></div><a class=\"auth-google\" id=\"googleSignIn\" href=\"#\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\" style=\"text-decoration:none;box-sizing:border-box\"><span aria-hidden=\"true\">G</span> المتابعة باستخدام Google</a><button class=\"auth-google hidden\" id=\"facebookSignIn\" type=\"button\" style=\"margin-top:8px\"><span aria-hidden=\"true\" style=\"color:#1877f2\">f</span> المتابعة باستخدام Facebook</button><div class=\"auth-divider\"><span>أو بالبريد الإلكتروني</span></div><div class=\"hidden\" id=\"signupNameWrap\"><label for=\"authName\">الاسم المعروض</label><input autocomplete=\"name\" id=\"authName\" placeholder=\"اسمك\"/><div class=\"su-av\"><span class=\"su-av-t\">اختر صورتك (تقدر تغيّرها بعدين)</span><div class=\"su-av-g\" id=\"signupAvGrid\" role=\"radiogroup\" aria-label=\"اختيار صورة الحساب\"></div></div></div><label for=\"authEmail\">البريد الإلكتروني</label><input autocomplete=\"email\" id=\"authEmail\" placeholder=\"name@example.com\" type=\"email\"/><label for=\"authPassword\">كلمة المرور</label><input autocomplete=\"current-password\" id=\"authPassword\" minlength=\"8\" placeholder=\"8 أحرف على الأقل\" type=\"password\"/><button class=\"auth-submit\" id=\"authSubmit\">تسجيل الدخول</button><div class=\"auth-links\"><button id=\"forgotPassword\">نسيت كلمة المرور؟</button></div><div class=\"auth-divider\"><span>أو بدون حساب</span></div><button class=\"auth-guest\" id=\"guestContinue\" type=\"button\">الدخول كزائر</button></div><div class=\"hidden\" id=\"authSignedIn\"><div class=\"acc-hero\"><input accept=\"image/jpeg,image/png,image/webp\" class=\"acc-file\" id=\"avatarFile\" type=\"file\"><div class=\"acc-name\" id=\"authDisplayName\"></div><div class=\"acc-mail\" id=\"authEmailView\"></div><div class=\"acc-hint\" id=\"avatarStatus\" aria-live=\"polite\"></div><details class=\"avg-box\" open hidden><summary>معرض الصور الجاهزة</summary><div id=\"avGallery\"></div></details></div><div class=\"auth-profile acc-form\" id=\"authProfile\"><label class=\"acc-l\" for=\"profileName\">الاسم المعروض</label><input autocomplete=\"name\" id=\"profileName\" maxlength=\"40\" placeholder=\"اسمك\" type=\"text\"><label class=\"acc-l\" for=\"profileBio\">نبذة قصيرة <span class=\"acc-count\" id=\"bioCount\">0 / 300</span></label><textarea id=\"profileBio\" maxlength=\"300\" placeholder=\"سطر أو سطران عنك وعن اهتمامك بالحضارة المصرية\"></textarea><div class=\"acc-switch-row\"><div><b>ملفي عام</b><small>يظهر اسمي ونشاطي للزوار وفي لوحة الصدارة. عند إيقافه يبقى ملفي خاصًا.</small></div><span class=\"acc-switch\"><input aria-label=\"ملفي عام\" id=\"profilePublic\" type=\"checkbox\"><span class=\"acc-knob\"></span></span></div><button class=\"acc-save\" id=\"profileSave\" type=\"button\">حفظ التغييرات</button></div><div class=\"acc-orn\" aria-hidden=\"true\"><span>𓋹</span></div><div class=\"acc-links\"><a class=\"acc-link\" href=\"/community/me/\">صفحة حسابي ونشاطي</a><button class=\"acc-out\" id=\"authSignOut\" type=\"button\">تسجيل الخروج</button></div></div><div aria-live=\"polite\" class=\"auth-message\" id=\"authMessage\"></div></div></div";
 
   function $(id) { return document.getElementById(id); }
   function say(id, msg) { var e = $(id); if (e) e.textContent = msg; }
@@ -132,7 +132,10 @@
         paTitles = window.paTitlesFor ? window.paTitlesFor(user.id, (tr.data || []).map(function (x) { return x.badge; })) : [];
       } catch (e) { paTitles = []; }
       paApplyAvatar(p.display_name || user.email, p.avatar_approved);
-      if (window.paBuildGallery) window.paBuildGallery();
+      if (window.paBuildGallery) { window.paBuildGallery(); } else { paBuildGalleryLocal(); }
+      /* صندوق بحدود وفاضي بيبان مكسور أكتر من غيابه: لو المعرض مافيهوش ولا صورة، الصندوق مايترسمش */
+      var gHost = $('avGallery'), gBox = gHost ? gHost.closest('details') : null;
+      if (gBox) gBox.hidden = !(gHost && gHost.children.length);
       $('authForms').classList.add('hidden');
       $('authSignedIn').classList.remove('hidden');
     } catch (e) {
@@ -146,6 +149,82 @@
     } finally {
       announce();
     }
+  }
+
+  /* معرض الصور الجاهزة: الكود ده كان عايش في index.html بس، فكل صفحة تانية
+     كانت بتفتح صندوق «معرض الصور الجاهزة» بحدوده وفاضي تمامًا (٠ صورة).
+     اتنقل هنا عشان يبقى مكوّن واحد على كل الصفحات زي باقي البانل، وبيقرأ
+     paTitles و paPending بتوع المودال نفسه — يعني الاختيار بيمشي على نفس
+     زرار «حفظ التغييرات» من غير أي مسار تاني. */
+  function paBuildGalleryLocal() {
+    var host = $('avGallery');
+    if (!host || !window.paAv || !window.paAv.tiers) return;
+    host.replaceChildren();
+    var have = {};
+    (paTitles || []).forEach(function (t) { have[t] = 1; });
+    var tabs = document.createElement('div');
+    tabs.className = 'avg-tabs';
+    var grid = document.createElement('div');
+    grid.className = 'avg-grid';
+    function mark() {
+      grid.querySelectorAll('.avg-it').forEach(function (b) {
+        b.classList.toggle('on', b.dataset.v === (paPending !== undefined ? paPending : paAvatarUrl));
+      });
+    }
+    function pick(v, src) {
+      paPending = v;
+      var f = $('avatarFile');
+      if (f) f.value = '';
+      var pv = $('avatarPreview');
+      if (pv) pv.src = src;
+      paApplyAvatar(($('profileName') || {}).value, true);
+      say('avatarStatus', 'اضغط «حفظ التغييرات» لتثبيت اختيارك.');
+      mark();
+    }
+    function show(k) {
+      tabs.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
+      grid.replaceChildren();
+      var t = window.paAv.tiers.filter(function (x) { return x.key === k; })[0];
+      if (!t) return;
+      for (var n = 0; n < t.count; n++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'avg-it';
+        b.dataset.v = window.paAv.value(k, n);
+        b.setAttribute('aria-label', t.title + ' ' + (n + 1));
+        var im = document.createElement('img');
+        im.alt = '';
+        im.loading = 'lazy';
+        im.src = window.paAv.svg(k, n);
+        b.append(im);
+        b.onclick = (function (v, sc) { return function () { pick(v, sc); }; })(b.dataset.v, im.src);
+        grid.append(b);
+      }
+      mark();
+    }
+    window.paAv.tiers.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.k = t.key;
+      b.textContent = t.title;
+      b.onclick = function () { window.paGalTab = t.key; show(t.key); };
+      tabs.append(b);
+    });
+    var reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'avg-reset';
+    reset.textContent = 'العودة إلى الشعار الافتراضي';
+    reset.onclick = function () {
+      paPending = null;
+      var pv = $('avatarPreview');
+      if (pv) pv.src = window.paAv.src(null, paTitles);
+      paApplyAvatar(($('profileName') || {}).value, true);
+      say('avatarStatus', 'اضغط «حفظ التغييرات» لتثبيت اختيارك.');
+      mark();
+    };
+    host.append(tabs, grid, reset);
+    var first = window.paAv.tiers.slice().reverse().filter(function (t) { return have[t.title]; })[0] || window.paAv.tiers[0];
+    show(window.paGalTab && window.paAv.tiers.some(function (t) { return t.key === window.paGalTab; }) ? window.paGalTab : first.key);
   }
 
   function setTab(mode) {

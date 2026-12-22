@@ -372,7 +372,6 @@
 [DEBT] index.html | 1440x900 | P | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | P | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | P | 3.9 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
-[DEBT] index.html | 1440x900 | P | 4.0 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | SPAN | 2.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | SPAN | 2.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | SPAN | 2.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched

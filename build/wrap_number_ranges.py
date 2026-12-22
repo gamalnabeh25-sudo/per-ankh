@@ -66,7 +66,9 @@ AGE_RIGHT = re.compile(r'\s*(?:سنة|سنوات|سنه|عام|عاما|عامً
 def exempt(seg, m):
     left = seg[max(0, m.start() - 14):m.start()]
     right = seg[m.end():m.end() + 14]
-    return bool(PAGE_LEFT.search(left) or AGE_RIGHT.match(right))
+    # Only the right side decides: «ص248 — 19 سنة» is a page and an age, while «ص248 — 251»
+    # is two page numbers and a real range. Exempting on the citation alone would swallow it.
+    return bool(AGE_RIGHT.match(right))
 
 
 def pages():
@@ -80,26 +82,41 @@ def wrap(html):
     Idempotent: a range already inside <span dir="ltr"> is left as it is.
     """
     out, changed, pos = [], 0, 0
-    inside = False
+    # A range inside dir="ltr" is already protected from the bidi run around it, and that is
+    # the whole reason the wrap exists: wrapping it again would flip a BCE year range written
+    # larger-first (1985-1773 on dynasties/12) and change what it says. The state is a stack,
+    # not a flag, because a protected span can hold spans of its own and the first </span> is
+    # then not the one that ends the protection.
+    stack = []
 
     def emit_text(seg):
         nonlocal changed
-        if inside:
+        if stack:
             out.append(seg)
             return
-        new, n = RANGE.subn(lambda m: m.group(0) if exempt(seg, m)
-                             else WRAP_OPEN + m.group(1) + '</span>', seg)
-        changed += n
-        out.append(new)
+        def repl(m):
+            nonlocal changed
+            if exempt(seg, m):
+                return m.group(0)
+            changed += 1
+            return WRAP_OPEN + m.group(1) + '</span>'
+        # subn counts a match even when the replacement is the text itself, so an exempted
+        # range was counted as a wrap: the tree read "1 range" while nothing was wrapped.
+        out.append(RANGE.sub(repl, seg))
 
     for m in SPLIT.finditer(html):
         emit_text(html[pos:m.start()])
         tag = m.group(0)
         out.append(tag)
-        if tag in ('<span dir="ltr">', WRAP_OPEN):
-            inside = True
-        elif tag == '</span>':
-            inside = False
+        low = tag.lower()
+        if tag in ('<span dir="ltr">', WRAP_OPEN) or low.startswith('<bdi'):
+            stack.append('wrap')
+        elif low.startswith('<span') or low.startswith('<bdi'):
+            if stack:
+                stack.append('inner')
+        elif low.startswith('</span') or low.startswith('</bdi'):
+            if stack:
+                stack.pop()
         pos = m.end()
     emit_text(html[pos:])
     return ''.join(out), changed

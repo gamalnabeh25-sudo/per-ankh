@@ -128,6 +128,8 @@ def replace_element(html, open_tag, tag, new_html):
 
 
 REF_PREFIX = ''
+# The page's own reference ids, canonical -> as the page prints it (see REF_ID_MAP).
+REF_ID_MAP = {}
 REFUSALS = 0
 
 
@@ -142,7 +144,11 @@ def refs_sup(refs):
         # writes the other one leaves two id spaces and every marker points at one of
         # them, so the prefix is read from the page and not assumed here.
         target = REF_HREF.get(rid, rid)
-        if REF_PREFIX and not str(target).startswith(REF_PREFIX):
+        _canon = str(target)[1:] if str(target).startswith('r') else str(target)
+        if _canon in REF_ID_MAP:
+            # the id this page prints for this reference, whatever shape it is
+            target = REF_ID_MAP[_canon]
+        elif REF_PREFIX and not str(target).startswith(REF_PREFIX):
             target = REF_PREFIX + str(target)
         out += '<a href="#%s">[%s]</a>' % (target, label)
     return '<sup>' + out + '</sup>'
@@ -325,7 +331,7 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
                                  % (slug, sid, _r))
     body = old_body
     if paras:
-        old_ps = list(re.finditer(r'<p(?:\s[^>]*)?>.*?</p>', old_body, re.S))
+        old_ps = list(re.finditer(r'<p(?:\s(?![^>]*pa-nosource)[^>]*)?>.*?</p>', old_body, re.S))
         if old_body and len(paras) != len(old_ps):
             # Positional pairing is only safe when the two sides have the same number of
             # paragraphs. When they do not, zip() pairs the page's paragraphs with the
@@ -386,6 +392,10 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     # state, not written into the template: a section added tomorrow without a source
     # gets it without anyone remembering to add it, and a section that gains a source
     # loses it without anyone remembering to remove it.
+    # The page's own copy of this line is removed first and unconditionally: a section that
+    # gains a source would otherwise keep the line the page already carries, and the reader
+    # would be told "no source" about a section that has one.
+    body = re.sub(r'<p class="pa-nosource">.*?</p>', '', body)
     if paras and not any(p.get('refs') for p in paras) and sid not in ('refs', 'gal'):
         body += '<p class="pa-nosource">بلا مصدر (قسم ما لا نعرفه)</p>'
     banner = (orig_banners or {}).get(sid, '')
@@ -469,6 +479,16 @@ def main(slug):
     src = open(page, encoding='utf-8').read()
     _m = re.search(r'<li id="(r?)\d+"', src)
     REF_PREFIX = _m.group(1) if _m else ''
+    # A reference list can mix conventions on one page: r1, then 1a, then 2. One
+    # prefix for the whole page then sends the 1a marker to #r1a, where no id exists:
+    # the marker stays and the link dies. Read each line's own id instead.
+    REF_ID_MAP.clear()
+    _sec = (re.search(r'<section class="pa-refs" id="refs">.*?</section>', src, re.S)
+            or re.search(r'<details[^>]*id="refs"[^>]*>.*?</details>', src, re.S))
+    if _sec:
+        for _id in re.findall(r'<li\b[^>]*id="([^"]+)"', _sec.group(0)):
+            _canon = _id[1:] if _id.startswith('r') else _id
+            REF_ID_MAP.setdefault(_canon, _id)
 
     if '<article class="pa-article"' in src:
         a = src.index('<article class="pa-article"')

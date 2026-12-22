@@ -240,8 +240,19 @@ window.addEventListener('load', function(){
   var done=0, res={};
   function fin(){done++; if(done<fs.length) return; document.title='R='+JSON.stringify(res);}
   fs.forEach(function(f){
-    var go=function(){ try{ res[f.dataset.p]=measure(f.contentDocument); }
-      catch(e){ res[f.dataset.p]={error:String(e)}; } fin(); };
+    var go=function(){ try{
+      var d=f.contentDocument;
+      if(!d) throw new Error('frame document unavailable');
+      var requested=new URL(f.getAttribute('src'),location.origin);
+      var landed=new URL(d.URL);
+      if(landed.origin!==requested.origin) throw new Error('frame left the measurement origin');
+      if(landed.pathname!==requested.pathname || landed.search!==requested.search || landed.hash!==requested.hash){
+        // A navigation is not a measurement of the requested page. The destination
+        // must have its own successful direct measurement at the same viewport.
+        res[f.dataset.p]={redirect:decodeURIComponent(landed.pathname),
+                          variant:!!(landed.search || landed.hash)};
+      }else res[f.dataset.p]=measure(d);
+    }catch(e){ res[f.dataset.p]={error:String(e)}; } fin(); };
     // A scroll-then-measure pass was tried and made it worse: the reveal on this site is
     // scroll-linked, so scrolling to the bottom put the upper half back at opacity 0. An
     // element at opacity 0 is measured at the opacity the reveal ends on, and the finding
@@ -398,6 +409,7 @@ def main(argv):
                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     results = {}   # (page, width) -> res
+    redirects = {}  # (requested page, width) -> same-origin navigation metadata
     failed_pages = 0
     try:
         for w in widths:
@@ -409,14 +421,33 @@ def main(argv):
                     print('%-44s %-9s NO RESULT: the batch did not come back' % ('batch %d-%d' % (i, i + len(chunk)), w))
                     failed_pages += len(chunk)
                     continue
-                for p, r in res.items():
-                    if 'error' in r:
-                        print('%-44s %-9s ERROR %s' % (p, w, r['error'][:60]))
+                for p in chunk:
+                    r = res.get(p)
+                    if not isinstance(r, dict) or 'error' in r:
+                        detail = r.get('error', 'no result') if isinstance(r, dict) else 'no result'
+                        print('%-44s %-9s ERROR %s' % (p, w, detail[:60]))
+                        failed_pages += 1
+                        continue
+                    if 'redirect' in r:
+                        redirects[(p, w)] = r
+                        continue
+                    if not {'seen', 'unmeasured', 'revealed', 'bad', 'out'} <= r.keys():
+                        print('%-44s %-9s ERROR incomplete measurement' % (p, w))
                         failed_pages += 1
                         continue
                     results[(p, w)] = r
     finally:
         srv.terminate()
+
+    for (p, w), r in sorted(redirects.items()):
+        target = r['redirect'].lstrip('/')
+        if not target or target.endswith('/'):
+            target += 'index.html'
+        if r['variant'] or (target, w) not in results:
+            print('FAIL redirect %-38s %-9s no matching direct measurement: %s' % (p, w, target))
+            failed_pages += 1
+        else:
+            print('REDIRECT %-38s %-9s to %s (measured directly)' % (p, w, target))
 
     total_seen = total_unmeasured = total_bad = 0
     why_total = {}
@@ -496,7 +527,9 @@ def main(argv):
                             'ratio': o['ratio'], 'fg': o['fg'], 'bg': o['bg'],
                             'op': o['op'], 'text': o['text']} for p, w, o in new],
                    'stale': [list(k) for k in sorted(stale_lines)],
-                   'failed_pages': failed_pages, 'expired': [list(k) for k in expired]},
+                   'failed_pages': failed_pages, 'redirects': [
+                       {'page': p, 'width': w, **r} for (p, w), r in sorted(redirects.items())],
+                   'expired': [list(k) for k in expired]},
                   open(json_out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('wrote %s' % json_out)
 

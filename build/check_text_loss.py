@@ -23,12 +23,15 @@ real difference.
   python3 build/check_text_loss.py --before a/index.html --after b/index.html
 """
 import argparse
+from collections import Counter
 import datetime
 import difflib
 import html as htmllib
 import os
 import re
 import sys
+
+from number_normalization import normalize_numbers
 
 BLOCK = re.compile(r'</(?:p|li|h[1-6]|div|section|article|td|th|figcaption|blockquote|summary|dd|dt)>|<br\s*/?>', re.I)
 SCRIPT = re.compile(r'<script\b.*?</script>', re.S | re.I)
@@ -85,7 +88,14 @@ def sentences(html):
 
 
 def norm(s):
-    return re.sub(r'\s+', ' ', s).strip()
+    # In the same text, 10 and ١٠ are the same value, not a deletion and addition.
+    return re.sub(r'\s+', ' ', normalize_numbers(s)[0]).strip()
+
+
+def number_inventory(parts):
+    # Count repeated numeric tokens too. The sentence maps are sets, and would
+    # miss a duplicate number that disappeared from otherwise identical text.
+    return Counter(token for s in parts for token in normalize_numbers(s)[1])
 
 
 def clean_baseline(s):
@@ -283,6 +293,7 @@ def ratio(a, b):
 def compare(before, after):
     bs = sentences(before)
     as_ = sentences(after)
+    bn, an = number_inventory(bs), number_inventory(as_)
     bset = {}
     index = {}
     for i, s in enumerate(bs, 1):
@@ -328,7 +339,9 @@ def compare(before, after):
             removed.append(s)
     return {'before': len(bs), 'after': len(as_), 'removed': removed,
             'rewritten': rewritten, 'extended': extended, 'added': [a for a in pool],
-            'index': index, 'index_after': index_after}
+            'index': index, 'index_after': index_after,
+            'number_before': sum(bn.values()), 'number_after': sum(an.values()),
+            'number_lost': bn - an, 'number_added': an - bn}
 
 
 def pages(before_root, after_root):
@@ -409,11 +422,21 @@ def main(argv):
     bad = []
     norep = []
     n_pages = n_lost = n_rew = n_add = n_ext = n_known = 0
+    n_number_before = n_number_after = n_number_lost = n_number_added = 0
     after_root = os.path.abspath(a.after)
     for b, af in pages(a.before, a.after):
         rel = os.path.relpath(b, a.before)
         r = compare(open(b, encoding='utf-8', errors='replace').read(),
                     open(af, encoding='utf-8', errors='replace').read())
+        n_number_before += r['number_before']
+        n_number_after += r['number_after']
+        lost, added = r['number_lost'], r['number_added']
+        if lost or added:
+            n_number_lost += sum(lost.values())
+            n_number_added += sum(added.values())
+            summary = lambda counts: ', '.join('%s×%d' % (k, v) for k, v in counts.most_common(a.show)) or 'none'
+            print('NUMBER CHANGE %s | %d before / %d after | absent %s | added %s'
+                  % (rel, r['number_before'], r['number_after'], summary(lost), summary(added)))
         if not (r['removed'] or r['rewritten'] or r['extended'] or r['added']):
             continue
         fresh = []
@@ -543,7 +566,9 @@ def main(argv):
           ' · %d without a replacement on the page · %d overdue'
           % (n_pages, n_lost, n_rew, n_ext, n_add, n_known, len(present), len(stale),
              len(bad), len(norep), len(overdue)))
-    return 0 if a.warn_only else (1 if (n_lost or stale or bad or norep or overdue) else 0)
+    print('text guard: numeric tokens %d before · %d after · %d absent · %d added'
+          % (n_number_before, n_number_after, n_number_lost, n_number_added))
+    return 0 if a.warn_only else (1 if (n_lost or n_number_lost or n_number_added or stale or bad or norep or overdue) else 0)
 
 
 if __name__ == '__main__':

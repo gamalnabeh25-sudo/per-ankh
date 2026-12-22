@@ -17,6 +17,7 @@ Exit 0 = no word lost. Exit 1 = LOST TEXT. Exit 2 = bad usage.
 """
 import argparse, html as htmllib, os, re, subprocess, sys
 from collections import Counter
+from number_normalization import normalize_numbers
 import time
 
 TAG = re.compile(r'<[^>]+>')
@@ -56,7 +57,8 @@ EDGE = '«»\u2039\u203a[](){}<>.,\u060c\u061b:\u061f!?"\'\u2014\u2013-\u2026\u0
 
 def tokens(html):
     out = Counter()
-    for raw in visible_text(html).split():
+    # Display glyphs may change, but a missing token or changed numeric value still differs.
+    for raw in normalize_numbers(visible_text(html))[0].split():
         t = raw.strip(EDGE)
         if t and t not in UI_WORDS:
             out[t] += 1

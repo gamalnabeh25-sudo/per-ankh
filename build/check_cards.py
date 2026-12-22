@@ -21,10 +21,20 @@ Exit 1 on any failure. Warnings (a manifest entry no page uses) do not fail.
 import datetime
 import hashlib, json, os, re, sys
 
+from number_normalization import normalize_numbers
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "build", "cards-manifest.json")
 SPAN_N = (r'class="pa-sec-n"[^>]*>([^<]*)<', r'class="n"[^>]*>([^<]*)<')
 SPAN_T = (r'class="pa-sec-t"[^>]*>(.*?)</span>', r'class="t"[^>]*>(.*?)</span>')
+
+
+def same_number(expected, actual):
+    # The value and any suffix must agree. A missing or malformed number is not equal.
+    if not isinstance(expected, str) or not isinstance(actual, str):
+        return False
+    left, right = normalize_numbers(expected), normalize_numbers(actual)
+    return bool(left[1]) and left == right
 
 
 def page_rows(root):
@@ -116,7 +126,7 @@ def main():
             photos += 1
             continue
         cards += 1
-        if entry["n"] != num or entry["t"] != title:
+        if not same_number(entry["n"], num) or entry["t"] != title:
             due = known.get(key)
             if due and due >= today:
                 used.add(key)
@@ -134,7 +144,7 @@ def main():
         sec, ids = data_sections(root, slug)
         if sec is not None and sid in sec:
             dn, dt = sec[sid]
-            if dn != num or dt != title:
+            if not same_number(dn, num) or dt != title:
                 fails.append("page != data  %s %s  page(%s, %s)  data(%s, %s)"
                              % (slug, sid, num, title, dn, dt))
     for key in sorted(known):

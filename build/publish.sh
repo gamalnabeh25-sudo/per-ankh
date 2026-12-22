@@ -36,13 +36,8 @@ python3 build/check_narration.py --baseline build/known_narration_defects.txt --
 # Contrast at the desktop width, in batches of iframes so the whole site fits in about a
 # minute. The 390 width and the real-pixel reading run on the live site at night: a gate
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
-# Contrast is the slowest gate and lives in its own stage: build/stage-contrast.sh.
-# Set SKIP_CONTRAST=1 to run everything else, then run that stage separately.
-if [ "${SKIP_CONTRAST:-0}" = "1" ]; then
-  echo 'contrast: skipped here, run build/stage-contrast.sh'
-else
-  sh build/stage-contrast.sh || exit 1
-fi
+# The contrast stage may also be run by itself for diagnosis; do not bypass it here.
+sh build/stage-contrast.sh || exit 1
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { if gate_debt page_vs_data; then echo 'GATE DEBT: check_page_vs_data (build/known-gate-debt)'; else echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; fi; }
 # check_page_vs_data says the page and the data differ; this one says which way. Where the
 # page's citation continues past the data's, the data is missing words the page carries
@@ -147,7 +142,7 @@ python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 || { echo 'GA
 # 19 Dec references patch 161 lost tokens; a sentence count found 13 gone. The gate is
 # blocking: a lost sentence is content the reader had and does not have now, and it is
 # the one failure a build cannot notice by itself.
-python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT' /tmp/textloss.out | head -14; exit 1; }
+python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT|^NUMBER CHANGE' /tmp/textloss.out | head -14; exit 1; }
 # Six gates that were measured green and wired nowhere. A gate that runs in no path
 # guards nothing: each of these was written against a defect that shipped, and each of
 # them is read-only, so the only reason they were absent is that nobody added the line.
@@ -201,7 +196,7 @@ bash build/postmerge.sh >/tmp/postmerge.out 2>&1 || { echo 'GATE FAIL: postmerge
 if [ -f build/known-gate-debt ]; then
   n=$(grep -cE '^[a-z_]+ \|' build/known-gate-debt) || true
   first=$(sed -n 's/.*by: \([0-9][0-9-]*\).*/\1/p' build/known-gate-debt | sort | head -1) || true
-  echo "ديون: $n · تنتهي $first"
+  echo "ديون مسجّلة (توثيق): $n · أقرب تاريخ $first"
 fi
 # No gate knew an institution's name. UCL (University College London) was printed as
 # University of London in 25 pages, 25 data files and 69 spoken files, and every gate above

@@ -7,6 +7,9 @@
 """
 import json, os, re, sys, glob
 
+print("هذا الفاحص يغطي: حرف مش عربي · عنوانان متطابقان · مصدر بلا اسم · «فالـ» قبل اسم علم · اسم بصيغتين.")
+print("ولا يغطي باقي فحوص القراءة: أرقام الإحالات · النص المكرر · اسم مصدر غايب عن المراجع · مفاتيح الأقسام · صيغة الإحالة.")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINGDIR = os.path.join(ROOT, 'data', 'kings')
 NONARABIC = 'پچژگڤ'

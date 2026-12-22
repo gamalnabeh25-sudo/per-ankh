@@ -20,8 +20,11 @@ Exit 0 = every page is linked and listed. Exit 1 = at least one orphan or unlist
 """
 import argparse
 import glob
+import html
+import json
 import os
 import re
+import subprocess
 import sys
 from urllib.parse import urljoin, urlparse
 
@@ -55,52 +58,173 @@ def is_redirect_stub(path):
         and 'noindex' in html.lower()
 
 
-def rendered_links(url, port):
-    """What the visitor's DOM holds, not what the server sent. Half this site builds its links in
-    JavaScript (the home page draws 16 site cards from DATA.sites after load), so a gate that reads
-    the bytes sees a different page from the reader."""
-    import subprocess
-    r = subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox',
-                        '--virtual-time-budget=2500', '--dump-dom',
-                        'http://127.0.0.1:%d%s' % (port, url)],
-                       capture_output=True, text=True)
-    return set(HREF.findall(r.stdout))
+RENDER_PROBE = '''<!doctype html><meta charset="utf-8"><title>Orphan link probe</title>
+<body><pre id="result"></pre><script>
+const sources = __SOURCES__;
+const candidates = new Set(__CANDIDATES__);
+const width = 1440, height = 900;
+const production = 'https://per-ankh-egypt.vercel.app';
+function pathOf(url) {
+  let p = url.pathname.replace(/\\/index\\.html$/, '/');
+  if (!p.endsWith('/')) p += '/';
+  return p;
+}
+function read(source) {
+  return new Promise(resolve => {
+    const f = document.createElement('iframe');
+    f.width = width; f.height = height;
+    f.style = 'position:absolute;left:0;top:0;border:0';
+    let finished = false, settle = null, poll = null;
+    const deadline = setTimeout(() => done({error:'load timed out before DOM became readable'}), 9000);
+    function done(r) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(deadline); clearTimeout(settle); clearInterval(poll);
+      f.remove(); resolve(r);
+    }
+    function schedule() {
+      const d = f.contentDocument;
+      if (!d || d.URL === 'about:blank' || d.readyState === 'loading' || settle) return;
+      settle = setTimeout(() => {
+        try {
+          const d = f.contentDocument;
+          if (!d || d.URL === 'about:blank' || d.readyState === 'loading') {
+            settle = null; return;
+          }
+          const final = new URL(d.URL);
+          if (final.origin !== location.origin) return done({error:'navigation left the test site'});
+          const landed = pathOf(final);
+          if (landed !== source || final.search || final.hash) {
+            return done({redirect:landed, variant:!!(final.search || final.hash)});
+          }
+          const inbound = new Set(), resources = new Set();
+          let href = 0, src = 0, internalAnchors = 0;
+          for (const el of d.querySelectorAll('[href],[src]')) {
+            for (const attr of ['href','src']) {
+              if (!el.hasAttribute(attr)) continue;
+              if (attr === 'href') href++; else src++;
+              const value = el.getAttribute(attr);
+              if (!value || !value.trim()) continue;
+              let target;
+              try { target = new URL(value, d.baseURI); } catch { continue; }
+              if (target.origin !== location.origin && target.origin !== production) continue;
+              const page = pathOf(target);
+              const anchor = attr === 'href' && ['a','area'].includes(el.localName);
+              if (anchor) internalAnchors++;
+              if (page === source || !candidates.has(page)) continue;
+              // Resource references are inspected and reported, but are not inbound
+              // navigation. An image or preload does not make a page discoverable.
+              if (anchor) inbound.add(page); else resources.add(page);
+            }
+          }
+          done({href, src, internalAnchors, inbound:[...inbound], resources:[...resources]});
+        } catch (e) { done({error:String(e)}); }
+      }, 1100);
+    }
+    f.addEventListener('load', schedule);
+    poll = setInterval(schedule, 70);
+    f.src = source; document.body.append(f);
+  });
+}
+(async () => {
+  const results = [];
+  for (let i = 0; i < sources.length; i += 10) {
+    const group = sources.slice(i,i+10);
+    const measures = await Promise.all(group.map(read));
+    for (let j = 0; j < group.length; j++) results.push([group[j], measures[j]]);
+  }
+  document.getElementById('result').textContent = JSON.stringify(results);
+  document.title = 'Orphan link probe complete';
+})();
+</script></body>'''
+
+
+def read_render_batch(port, address):
+    return subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox',
+                           '--disable-dev-shm-usage', '--mute-audio',
+                           '--virtual-time-budget=100000', '--dump-dom', address.format(port),
+                           '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
+                          capture_output=True, text=True, timeout=95)
 
 
 def inbound_rendered(all_pages, candidates):
-    """Render only the pages that could plausibly link to a candidate: those whose source mentions
-    the candidate's slug. Rendering all 293 pages takes minutes; rendering the handful that name the
-    page takes seconds, and it answers the same question for the pages that matter."""
-    import subprocess, time as _t
-    port = 8792
-    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=ROOT,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    _t.sleep(1)
-    found = {c: set() for c in candidates}
-    try:
-        for cand in candidates:
-            slug = cand.strip('/').split('/')[-1]
-            for url, path in all_pages.items():
-                if url == cand:
-                    continue
-                try:
-                    src = open(path, encoding='utf-8', errors='replace').read()
-                except OSError:
-                    continue
-                if slug not in src:
-                    continue
-                for h in rendered_links(url, port):
-                    if h.startswith(('http', 'mailto:', 'javascript:', 'tel:', 'data:')):
-                        continue
-                    tgt = urlparse(urljoin(url, h)).path
-                    if not tgt.endswith('/'):
-                        tgt += '/'
-                    if tgt == cand:
-                        found[cand].add(url)
-    finally:
-        srv.terminate()
-    return found
+    """Read actual attributes after JavaScript, once per source. Never filter by slug text."""
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    from functools import partial
+    from threading import Thread
 
+    payloads = {}
+    source_paths = sorted(all_pages)
+    batches = [source_paths[i:i+75] for i in range(0, len(source_paths), 75)]
+    for i, batch in enumerate(batches):
+        payloads['/__orphan_probe_%d.html' % i] = RENDER_PROBE.replace(
+            '__SOURCES__', json.dumps(batch).replace('<', '\\u003c')).replace(
+            '__CANDIDATES__', json.dumps(sorted(candidates)).replace('<', '\\u003c')).encode()
+
+    class Handler(SimpleHTTPRequestHandler):
+        def log_message(self, *_args):
+            pass
+
+        def do_GET(self):
+            if self.path not in payloads:
+                return super().do_GET()
+            data = payloads[self.path]
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+    results = {}
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=ROOT)) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            for i, batch in enumerate(batches):
+                r = read_render_batch(server.server_port, 'http://127.0.0.1:{}/__orphan_probe_' + str(i) + '.html')
+                match = re.search(r'<pre id="result">(.*?)</pre>', r.stdout, re.S)
+                if r.returncode or not match:
+                    raise RuntimeError('render batch %d did not return a document (Chrome rc=%d)' % (i, r.returncode))
+                rows = json.loads(html.unescape(match[1]))
+                if [url for url, _ in rows] != batch:
+                    raise RuntimeError('render batch %d returned incomplete or unexpected coverage' % i)
+                results.update(rows)
+                print('orphans render: %d/%d paths returned' % (len(results), len(all_pages)), flush=True)
+        finally:
+            server.shutdown()
+            thread.join()
+
+    found = {c: set() for c in candidates}
+    resource_refs = {c: set() for c in candidates}
+    redirects = {}
+    href = src = internal_anchors = direct = pages_with_attrs = 0
+    errors = [(u, v['error']) for u, v in results.items() if 'error' in v]
+    if errors:
+        raise RuntimeError('%d failed paths: %s' % (len(errors), '; '.join('%s: %s' % item for item in errors[:8])))
+    for url, result in results.items():
+        if 'redirect' in result:
+            redirects[url] = result
+            continue
+        direct += 1
+        href += result['href']; src += result['src']; internal_anchors += result['internalAnchors']
+        pages_with_attrs += bool(result['href'] or result['src'])
+        for dest in result['inbound']:
+            found[dest].add(url)
+        for dest in result['resources']:
+            resource_refs[dest].add(url)
+    for url, result in redirects.items():
+        target = result['redirect']
+        landed = results.get(target, {})
+        if result['variant'] or 'href' not in landed:
+            raise RuntimeError('%s redirects to %s, without a direct measurement of the same destination' % (url, target))
+        print('orphans render REDIRECT %s -> %s (destination checked directly)' % (url, target))
+    print('orphans render coverage: %d requested | %d direct | %d redirect | %d pages with attributes | '
+          '%d href | %d src | %d internal anchor href' %
+          (len(all_pages), direct, len(redirects), pages_with_attrs, href, src, internal_anchors))
+    for dest, callers in resource_refs.items():
+        if callers:
+            print('orphans render RESOURCE ONLY %s from %d page(s); not an inbound link' % (dest, len(callers)))
+    return found
 
 def inbound(all_pages):
     links = {u: set() for u in all_pages}
@@ -161,8 +285,12 @@ def main():
         if site is not None and (base + url) not in site:
             unlisted.append(url)
 
-    if a.render and orphans:
-        rendered = inbound_rendered(all_pages, orphans)
+    if a.render:
+        try:
+            rendered = inbound_rendered(all_pages, orphans)
+        except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError, OSError) as exc:
+            print('FAIL   orphan browser measurement incomplete: %s' % exc)
+            return 1
         still = []
         for url in orphans:
             if rendered.get(url):

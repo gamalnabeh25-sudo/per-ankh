@@ -45,9 +45,13 @@ WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>'
 # change that produced the defect it was meant to remove. Latin ranges are still wrapped:
 # the same measurement on architecture/index.html gives 221 at 246.69 wrapped against
 # 282.14 unwrapped, which is the case the wrap was written for.
-RANGE = re.compile(r'(?<![\u0660-\u0669\dA-Za-z_])'
+# A number glued to a slash is part of a date, not a page range: «١١٣٤/٣٢–١١٢٦/٢٣» is
+# one expression of year/month on either side of the dash, and wrapping the middle of
+# it split the expression in three on kings/143, 144 and 145 (22 Dec). The guard is on
+# both sides, so neither end of a range may touch a slash.
+RANGE = re.compile(r'(?<![0-9A-Za-z_/])'
                    r'([0-9]{1,4}(?:\s*[–—-]\s*[0-9]{1,4})+)'
-                   r'(?![0-9A-Za-z_])')
+                   r'(?![0-9A-Za-z_/])')
 SPLIT = re.compile(r'(<(script|style)\b[^>]*>.*?</\2\s*>|<!--.*?-->|<[^>]*>)', re.S | re.I)
 
 

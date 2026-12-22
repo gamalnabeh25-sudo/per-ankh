@@ -14,6 +14,11 @@ Proven both ways. The version of wrap_number_ranges.py that shipped on main writ
 the tag name as text before some style tags (119 pages ended up with «style<style»)
 and fails here on those pages; the fixed one passes on every page.
 
+The tool's own cases run first (wrap_number_ranges.py --selftest): a Latin range and
+an Arabic-Indic one, and the year/month date that must not be touched. A tool that
+stops wrapping the Latin range still comes back byte for byte here, so identity
+alone cannot tell a working wrap from a switched-off one.
+
   python3 build/check_wrap_identity.py [path/to/wrap_number_ranges.py]
 """
 import glob
@@ -48,6 +53,10 @@ def load(path):
 def main(argv):
     path = argv[0] if argv else DEFAULT
     mod = load(path)
+    # The tool's own cases first: identity proves the wrap is harmless, not that it
+    # still wraps anything. A script switched off for every range passes identity.
+    if hasattr(mod, 'selftest') and mod.selftest() != 0:
+        return 1
     checked = changed = 0
     bad = []
     for p in pages():

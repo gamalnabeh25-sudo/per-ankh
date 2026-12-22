@@ -90,7 +90,34 @@ def wrap(html):
     return ''.join(out), changed
 
 
+SELFTEST = (
+    # (text, expected wraps) — the two shapes that must be wrapped, and the three that
+    # must not: an Arabic-Indic range reads correctly unwrapped, and a date written
+    # year/month is one expression, not three numbers.
+    ('«ص256-257»', 1),
+    ('ص(369-370)', 1),
+    ('«ص١٩–٢٠»', 0),
+    ('«١١٣٤/٣٢–١١٢٦/٢٣ق.م»', 0),
+    ('«١١٢٦/٢٣–١١٢٥/٢١»', 0),
+    ('«١١٠٧/٠٣–١٠٩٩/١٠٣»', 0),
+    ('«ج6 ص31–33»', 1),
+)
+
+
+def selftest():
+    bad = 0
+    for text, want in SELFTEST:
+        _, got = wrap(text)
+        if got != want:
+            bad += 1
+            print('FAIL %-28s wrapped %d, wanted %d' % (text, got, want))
+    print('wrap selftest: %d case(s) · %d failed' % (len(SELFTEST), bad))
+    return 1 if bad else 0
+
+
 def main(argv):
+    if '--selftest' in argv:
+        return selftest()
     restyle = '--restyle' in argv
     apply_ = '--apply' in argv or restyle
     total = pages_changed = 0

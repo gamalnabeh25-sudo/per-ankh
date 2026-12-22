@@ -389,9 +389,15 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     if paras and not any(p.get('refs') for p in paras) and sid not in ('refs', 'gal'):
         body += '<p class="pa-nosource">بلا مصدر (قسم ما لا نعرفه)</p>'
     banner = (orig_banners or {}).get(sid, '')
-    return ('<details class="acc pa-sec" id="%s"%s><summary class="pa-sec-head">%s<span class="pa-sec-n">%d</span>'
+    # A section with no banner picture is the one case the banner rules in
+    # assets/fonts.css must not reach: they hide the number, the title and the
+    # chevron, which is right when a picture is the header and leaves a 2px strip
+    # when there is none. The class is written from the section's own state, so a
+    # re-render cannot drop it and a section that gains a picture cannot keep it.
+    head_cls = 'pa-sec-head' if banner.strip() else 'pa-sec-head nob'
+    return ('<details class="acc pa-sec" id="%s"%s><summary class="%s">%s<span class="pa-sec-n">%d</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, ' open' if was_open else '', banner, n, html.escape(sec['title']),
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, ' open' if was_open else '', head_cls, banner, n, html.escape(sec['title']),
             '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
             listen, body)

@@ -36,9 +36,18 @@ WRAP_OPEN = '<span dir="ltr" style="unicode-bidi:isolate-override">'
 # by the identity gate to take the wrap apart again.
 WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>'
                   r'([\d\u0660-\u0669][^<]*)</span>')
+# 22 Dec 2026: an Arabic-Indic range is NOT wrapped. Measured by x coordinates, not by
+# eye, on kings/079-rmsys-alraba at 390 and 1440: unwrapped left(19)=275.27 and
+# left(20)=253.44, so 19 sits on the right and an RTL reader meets the smaller number
+# first; wrapped, left(19)=253.45 and left(20)=275.64, so the two numbers swap and the
+# reader meets 20 first. The old pattern also took a left-to-right scan of the line as the
+# reading order, which is the opposite of how an Arabic page is read, so it asked for a
+# change that produced the defect it was meant to remove. Latin ranges are still wrapped:
+# the same measurement on architecture/index.html gives 221 at 246.69 wrapped against
+# 282.14 unwrapped, which is the case the wrap was written for.
 RANGE = re.compile(r'(?<![\u0660-\u0669\dA-Za-z_])'
-                   r'([\u0660-\u0669\d]{1,4}(?:\s*[–—-]\s*[\u0660-\u0669\d]{1,4})+)'
-                   r'(?![\u0660-\u0669\dA-Za-z_])')
+                   r'([0-9]{1,4}(?:\s*[–—-]\s*[0-9]{1,4})+)'
+                   r'(?![0-9A-Za-z_])')
 SPLIT = re.compile(r'(<(script|style)\b[^>]*>.*?</\2\s*>|<!--.*?-->|<[^>]*>)', re.S | re.I)
 
 

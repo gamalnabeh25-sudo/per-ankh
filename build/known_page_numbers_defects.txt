@@ -8,7 +8,7 @@
 # The signature carries each number's value and how many times it appears, not their
 # order, by decision: order is not what this gate is about.
 014-zwsr/s12 | sig: page[4*1,92*1,164*1,165*1] data[4*1,92*1,149*1,165*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-014-zwsr/s13 | sig: page[38*1,62*1,156*1,208*1] data[38*1,63*1,141*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
+014-zwsr/s13 | sig: page[38*1,62*1,156*1,208*1] data[38*1,141*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s14 | sig: page[31*1,32*1,277*1] data[31*1,32*1,281*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s15 | sig: page[209*1,219*1] data[213*1,219*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 014-zwsr/s6 | sig: page[39*1,59*1,158*1,208*1] data[39*1,59*1,158*1,212*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

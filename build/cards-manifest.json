@@ -4736,300 +4736,300 @@
    "n": "1",
    "t": "من هو؟",
    "sha": {
-    "b01.jpg": "db9769856d968d4afed5c40ba7499465fa4dae70879d8e45abe4d036ddbc2e10",
-    "b01.1000.webp": "4b5fa3ea8214b51628e300c6a39eab78eb2c74e7ae261fee2823aeb0a989d391",
-    "b01.720.webp": "419bfb388687d80170832d610939f3ffa0bc1a1a8cbeec4325f8d851bef7b032",
-    "b01.400.webp": "9f71c4fca9b29998ebf01600427599bb22558984de4288bbf4d46e08fa3b67c5"
+    "b01.jpg": "01bd0052fb49a30af46cb3df23ec7fae5ffb463bd1d7d8c75e5b9d264a6ce692",
+    "b01.1000.webp": "2083004d945a2b2c5be9c3acd150e4643d618a9723c6020c25a86b44564c2a1a",
+    "b01.720.webp": "167cd97990c7ed4949a73f4d73585468d7a9b34f8448e30f74228f052e5ac1b2",
+    "b01.400.webp": "041740a84d4dd54d306279cf7397c6b1d41a00f2125d32eb1addeb92240cf744"
    }
   },
   "kings/079-rmsys-alraba/banners/b02": {
    "n": "2",
-   "t": "ظروف الحكم",
+   "t": "ورقة هاريس وتوليته",
    "sha": {
-    "b02.jpg": "cd8ea5dc1cb0cd2f3a1357594b61696601b71f79f3d3d0141a34502dfc4211f5",
-    "b02.1000.webp": "d2e6b4b1ffdb45a39fe90fd332cd3192209f8f32b150af38abed38c097a4da85",
-    "b02.720.webp": "f6661afeffa8b92704cfa3c1b1a3d00f287ac8db047c8547ce63ceb1789ba826",
-    "b02.400.webp": "8abba2bd5842cd940d1d67d3e5c829a934a24628c1cbb963bad4d3b219a3940f"
+    "b02.jpg": "b0c1e8cb67b3756693fda6d3254648a6d92575eaa54bd8b3cdfe8dd64f79aa94",
+    "b02.1000.webp": "30a3ee515c292473a4fbcc76bc479e6d0f4d9fb6b49816b26e0b4ea9df2a3dff",
+    "b02.720.webp": "3e698d6159d4d457aea51c670e124122593e9e121abeb87c1273ad802bc21110",
+    "b02.400.webp": "e9c9865fac28187d8d67cda600d071aa606e7c5e15fe91baec0c5a710d07e152"
    }
   },
   "kings/079-rmsys-alraba/banners/b03": {
    "n": "3",
-   "t": "ما يميزه",
+   "t": "أنشودة التتويج",
    "sha": {
-    "b03.jpg": "6d61952aad629275ad7e43667c01a6db604133362905920ebf1fbe02998fdb86",
-    "b03.1000.webp": "c4516ba224762225ffda85660a83eb71cff362c76c1d17b6a2672a8dad1b2ed1",
-    "b03.720.webp": "f8298b838da126845e4161df512c0f10e52bae9ab33a5f891a40727ae2fd165d",
-    "b03.400.webp": "5a33f2b704dcbf68a375bc1964c3b51455501be97546fd256d6cd82f58993959"
+    "b03.jpg": "cd4289853c1f56173a3ea89b3a070500fd660a83cd3e0b6dc10c06ddc1cfee51",
+    "b03.1000.webp": "f3c6e2a29eb79c943d7769a2bf7d1a3a61b081502adc5de2f58a35524f679c9b",
+    "b03.720.webp": "a4b0c561e72ad8f1fd69043ca54b601433ca6680318ba05768def2b85577683d",
+    "b03.400.webp": "1c1f55b228a162bfd66fcddce68daf96ab11c479e69910d486fdd915db874736"
    }
   },
   "kings/079-rmsys-alraba/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "يوم تغيير العرش",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "1e5e6b2874eac2c98890616cadb817963f1a7fe0254870d5aa5cd69e7776ad67",
+    "b04.1000.webp": "9a19351bf02e563f6087bc58d27fed0fcc7b7d3323095ca67acbae8851e72395",
+    "b04.720.webp": "7ce3fb61c3385f76dad394f98604b802d95c7158a3abe5e5af2c83dd50d3480e",
+    "b04.400.webp": "79343b64bb757217f427dcab58bda20995f82eb0842c4d19e2df5910214826dc"
    }
   },
   "kings/079-rmsys-alraba/banners/b05": {
    "n": "5",
-   "t": "المراجع",
+   "t": "مدة حكمه",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "f2c21eaa9c13c0790e99974f4b8d30fe342aa9e0a292b40c572abe99888c16f6",
+    "b05.1000.webp": "e11b40374f99b9b73502401f01cc18962bc0cadd43f41147f86091c806338e22",
+    "b05.720.webp": "cf601e70084161c457cb2a9a634c4538b30c517034b1e84744b31a3286d57444",
+    "b05.400.webp": "b7324dc6ce1d9328b8f8f06c201d1b3be4c3b22ecfc74caf68219d8b9e96a5d5"
    }
   },
   "kings/080-rmsys-alkhams/banners/b01": {
    "n": "1",
-   "t": "آثاره",
+   "t": "من هو؟",
    "sha": {
-    "b01.jpg": "c52ec9ade5bc1122aee3d609e4c76e00696185f5d2a22c8554e36efd81c86a29",
-    "b01.1000.webp": "0fd038b1f8ed3ffd22147f105ceb7ddc3f09cb3fb8bb67b3f98bc657a82ccb78",
-    "b01.720.webp": "fc96b261ce3704d50ce941c76f6a383d5de99156a63f21320b214cca2af6cd64",
-    "b01.400.webp": "31bc63c9c2d4ce818acfcea31fb7f7ff500ca55d14ab1d1337d514650838869c"
+    "b01.jpg": "01bd0052fb49a30af46cb3df23ec7fae5ffb463bd1d7d8c75e5b9d264a6ce692",
+    "b01.1000.webp": "2083004d945a2b2c5be9c3acd150e4643d618a9723c6020c25a86b44564c2a1a",
+    "b01.720.webp": "167cd97990c7ed4949a73f4d73585468d7a9b34f8448e30f74228f052e5ac1b2",
+    "b01.400.webp": "041740a84d4dd54d306279cf7397c6b1d41a00f2125d32eb1addeb92240cf744"
    }
   },
   "kings/080-rmsys-alkhams/banners/b02": {
    "n": "2",
-   "t": "قصر الحكم وقبره",
+   "t": "بردية الاتهام",
    "sha": {
-    "b02.jpg": "de8353767ec77a7b670fcb00039e6afd575f5d83d40d2f7f2344d61e2cbe9175",
-    "b02.1000.webp": "cf7b3308e251931d1e89142520413a5ea43cb82b684f09c6630cb9ab2bf9cec1",
-    "b02.720.webp": "ae010f54a9ac168854ed5cf924050be224514895eed3932165d5ea4c9629df25",
-    "b02.400.webp": "f2aa3b1bc70ad97b29671015441da06aace532b423daa9e6b1c18ff8a2ed8ac4"
+    "b02.jpg": "69fad07c146948d6ff7582b38779c96e7d5145a552c9b26fb75cbb449d626ca4",
+    "b02.1000.webp": "35e88efb0f6f3d8674631256888623506d42560a49183942347e9821e5489208",
+    "b02.720.webp": "6cb1e1fd2a7f3785bc6799f694074a6869aaf307011e7de63d169a28992d98a0",
+    "b02.400.webp": "d614ae7bf085a466267483057efec28dac27f4f0f34f15edbb6bbe5e74840313"
    }
   },
   "kings/080-rmsys-alkhams/banners/b03": {
    "n": "3",
-   "t": "بردية الاتهام",
+   "t": "ما في ورقة الاتهام",
    "sha": {
-    "b03.jpg": "c1a5d90ea8b44fc1feb43e02f633dcd7048dc84a2eee60c25338da87e0321f07",
-    "b03.1000.webp": "8aef6ccd06f483009a1ba70704eab2f11e242f5d391ea444eafcc1077f199b2e",
-    "b03.720.webp": "b80cad3fcb924d3dc97467553857ecc2e85dbad8348e6e1e0101f4fcef8977ae",
-    "b03.400.webp": "b423a306549888bb9716f3cd13b799856002c665a9af20dc8f83113b93535b88"
+    "b03.jpg": "e06073535c33952e7332b5599c010897e8e0190ea03aa2990bd1a5da38e03472",
+    "b03.1000.webp": "fc904a524b508402fe34920fa6bf648d7870e009182566bd2a8f4c643e0e6790",
+    "b03.720.webp": "c522aa0a91884507a2fbea5cfd3489a257552de667ce12e2dd7609fc7305ec65",
+    "b03.400.webp": "f6f062b3165e7f94492fd3bff651abf445e2735cb039795392ea245df597eb6f"
    }
   },
   "kings/080-rmsys-alkhams/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "حال البلاد في العصر",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "b5a556fedf8fc45e53f108fa180324ed1fbfd007f00c22d677318c4a168505b3",
+    "b04.1000.webp": "dec18f59078dbb60c88c8537a24d3c6b381272e0d890a2958c267961e56cf0cf",
+    "b04.720.webp": "2e67d829216326da9b017dbdf823c41c9ffa85dce5826b3bf633388ab735c009",
+    "b04.400.webp": "b05c3b0036350bd9e8745dcaa351551c751270d10b397bfe73d028c0ce493951"
    }
   },
   "kings/080-rmsys-alkhams/banners/b05": {
    "n": "5",
-   "t": "المراجع",
+   "t": "ورقة فلبور",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "777821e5b2c40a72c18dae7dc732b2aa1099f0919faba6d1dcdee91d6737c43b",
+    "b05.1000.webp": "4b866be50e1e3d9ce6a4021891196fe8e88611de9a4a9d300ddfaa4d9a1b45ff",
+    "b05.720.webp": "16d1f964cc6e3ce998fe9996173d573a597bc6f486f9833ca8796e922d4c971d",
+    "b05.400.webp": "136b7a0636356dbebfa07d0321c2fec46e71dbb6f1bab358d49f4a2e581606dc"
    }
   },
   "kings/081-rmsys-alsads/banners/b01": {
    "n": "1",
    "t": "من هو؟",
    "sha": {
-    "b01.jpg": "db9769856d968d4afed5c40ba7499465fa4dae70879d8e45abe4d036ddbc2e10",
-    "b01.1000.webp": "4b5fa3ea8214b51628e300c6a39eab78eb2c74e7ae261fee2823aeb0a989d391",
-    "b01.720.webp": "419bfb388687d80170832d610939f3ffa0bc1a1a8cbeec4325f8d851bef7b032",
-    "b01.400.webp": "9f71c4fca9b29998ebf01600427599bb22558984de4288bbf4d46e08fa3b67c5"
+    "b01.jpg": "01bd0052fb49a30af46cb3df23ec7fae5ffb463bd1d7d8c75e5b9d264a6ce692",
+    "b01.1000.webp": "2083004d945a2b2c5be9c3acd150e4643d618a9723c6020c25a86b44564c2a1a",
+    "b01.720.webp": "167cd97990c7ed4949a73f4d73585468d7a9b34f8448e30f74228f052e5ac1b2",
+    "b01.400.webp": "041740a84d4dd54d306279cf7397c6b1d41a00f2125d32eb1addeb92240cf744"
    }
   },
   "kings/081-rmsys-alsads/banners/b02": {
    "n": "2",
-   "t": "حكمه",
+   "t": "مقبرة بننوت في عنيبة",
    "sha": {
-    "b02.jpg": "cbbefa5e271a4139c8c0a274bdd1de842b8e2a862973f672d7c48746b4f01479",
-    "b02.1000.webp": "61f1d37fdfa93386a704ceb07099eb8505a729fd11dc5fd66fe838dd41b411fc",
-    "b02.720.webp": "1b66ff448b5b871c344229378572d980a81c7ca2e441b718630e5a808d3ebd98",
-    "b02.400.webp": "78dc68868a47d0c26fb83bba1d324f809538971a381444019efbec2e03be7195"
+    "b02.jpg": "ee9c5d1ea5d783925d2aac544a94e04303fc67681e34a91b09fa0571d546de77",
+    "b02.1000.webp": "23ea0207114d1dea64523df4a4653997795e365954a9dc1d7aa523a11547010c",
+    "b02.720.webp": "18c6d7d47300faad3c15e8f6b139e17c30fec6ce075c73a545707a5afb891dce",
+    "b02.400.webp": "22d28f95ed2d5c1d7c6af95f9d0c92b6884ac1e2082bb17b5b90bcd88ad43f39"
    }
   },
   "kings/081-rmsys-alsads/banners/b03": {
    "n": "3",
-   "t": "مقبرة بننوت",
+   "t": "مناظر المقبرة ونقوشها",
    "sha": {
-    "b03.jpg": "cdf79db1fa648a6c1fd2f713ee69581940cff3368e928854e13118f9f60cc350",
-    "b03.1000.webp": "ba6d4e802c1a0fb20136ebe505f9817820578d38689bb420949c6c71c8d811d8",
-    "b03.720.webp": "5f8091bb87c0d9d58f4a3a67cbec337864c541fb7f00b2b4543f72f9b6410ba4",
-    "b03.400.webp": "d1d9c73d16b557e44941dba3a2896b524f15270a5341ec9b18aea09eee9c2dc5"
+    "b03.jpg": "81419f967acedc29a37247ebb9c30782c5b1bc5bfbd7e04cd5e448c4ba1816c7",
+    "b03.1000.webp": "8be0acb3790034a8edc8f00d6be7f2f0fd5a3b823e030e91904aa795622db39e",
+    "b03.720.webp": "66d764ab4438b2400cff429a76f7b5d060ae4e0686dec33a7ce88582e77ee60d",
+    "b03.400.webp": "85d0bc99ec42fb417afb00e0cbed639b6a2bbaaefb29c1810f15572b4e6990fa"
    }
   },
   "kings/081-rmsys-alsads/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "أرض التمثال وأوقافه",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "693a14d75a272e053c988e544af804b079cf9e3e174ce8aa4b35ad17a9887bbe",
+    "b04.1000.webp": "8b367685a96271ead73fb52740852fede1957668bcbf0aceeee569c8c887f53b",
+    "b04.720.webp": "0ac716ede5a81c5e8097571ce94838645e0cbf316088ce154e94f39500749b9a",
+    "b04.400.webp": "98e932d89aad87f2f06201735591f1dccc94f75bd6ef393cc613b3a1cf5a489a"
    }
   },
   "kings/081-rmsys-alsads/banners/b05": {
    "n": "5",
-   "t": "المراجع",
+   "t": "وصف المقبرة",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "944a082c1e3eefbdf5b6af15ea535d04afd3dbd36547b692de00a71a72c4986c",
+    "b05.1000.webp": "4bb4b04aa32b867cfd82d0df5cb6256bd18a9e1c40440eab2b625d587659fcad",
+    "b05.720.webp": "3d573f4e15ff48e5374deb91fe151e85fc0485ef62aed75979c65f2b00c688be",
+    "b05.400.webp": "366ceab815df6a01f16de361b1c098861f882eb26adbd64d1f2abf9d5d958746"
    }
   },
   "kings/082-rmsys-altasa/banners/b01": {
    "n": "1",
-   "t": "مدة الحكم",
+   "t": "مدة حكمه",
    "sha": {
-    "b01.jpg": "918784c77624f36467f03f65442cda43700c018399cf86c3c7d0b21fc1b48428",
-    "b01.1000.webp": "076dbabcc8e598859c37b7cd13a07fc6ba59769f933c37cf9805571861e20aa1",
-    "b01.720.webp": "b2403431e7a8c330c48aa4306a4aa273ce43d34cfb3528806b56b120ba5a2e77",
-    "b01.400.webp": "bfd72e9b368dbcf475bfb11dbb769cfd43fb8c2eafc303d943eb2e2cca438729"
+    "b01.jpg": "e2f2f54e756e70c21a8500eb163a0633ff51903457bb5926616f582248ae0202",
+    "b01.1000.webp": "4ec39c4f93a700aeb1b991f50b3ad2365b144146f804e59cb5894fff666e4c61",
+    "b01.720.webp": "c1dbf96e9e66ab4a55164415f442362b13a930a5bf3e41e39f15783e70484a3c",
+    "b01.400.webp": "ab03e9626d7e6eda74f7b7437282e287f326aefb27f229023eb5aba2fcd9b2f9"
    }
   },
   "kings/082-rmsys-altasa/banners/b02": {
    "n": "2",
-   "t": "أحداث عهده",
+   "t": "الفقر ونهب القبور",
    "sha": {
-    "b02.jpg": "d04281e5206a2dde50832f790086c2f26fbd8e739bd714290c831a57da67233f",
-    "b02.1000.webp": "917bfc71cf8d9598f8e7769458627dc645683c1507367cfd08fde5dfbf1cfaee",
-    "b02.720.webp": "3c4bea94981c52e219f4a056b2f00d142dcbc66a7e2f206c5186a57d6474a4f1",
-    "b02.400.webp": "cb4fc428981d488bfe2e71d82278d59da1846a83f430fd7a89704f96a1ce59c5"
+    "b02.jpg": "999851673bb6cb82efbc5b547f7f4598699192b21b38b875a2d80dfd497b7214",
+    "b02.1000.webp": "55d77ae0b5a716d5e343ae7b1285f4296b0dc404ec13aee6e9252c93ac6f3530",
+    "b02.720.webp": "35641a80a717bce360c21eabf134b27cad8ef6b8a5e1d9d252f50feccce5a2bf",
+    "b02.400.webp": "819d5ceae09302989330b3b67deb4a6f46c115cc8bd29f595e97e24aadefb565"
    }
   },
   "kings/082-rmsys-altasa/banners/b03": {
    "n": "3",
-   "t": "ضعف الملوك",
+   "t": "تداول العرش وصعود الكهنة",
    "sha": {
-    "b03.jpg": "b372ea7d631b2fb52706cd94cc6b72d853ebf047c27ac613edf17adf8c7ca23b",
-    "b03.1000.webp": "f37f34c81b0d9b56e653ec37002b6801c9fb97a6778d8140f87491a17489fadd",
-    "b03.720.webp": "4196f309c856ae7c6c5d1c2225acc842c78e5e10c095eac0e96ac763b3b84dc5",
-    "b03.400.webp": "a469bcad112d6dcdb903b29294cfd973c3c084150db6795c96f61e1f850e5963"
+    "b03.jpg": "cde13fda9c8dc282b48b99932b1adfa759ebe0ad9069bd3a0e3042f3447372b7",
+    "b03.1000.webp": "ce0256a09871d0f1fa0feb17f6712ce7b6cae9c2510a6b5f906811f93a5884bb",
+    "b03.720.webp": "5fdafedc0f27ada28c608bc343dc9ed430f6a18ebddb1cb8df3019c482b40372",
+    "b03.400.webp": "947efbfa41465b08de8b23ac119c2601b230c3fd3e8f0144c9ea71a48ecf72ed"
    }
   },
   "kings/082-rmsys-altasa/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "أوراق سرقات القبور",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "182398409a46ee5262ed02868d94d9e74ef9b56814bbca61bb3b4a17f8a83932",
+    "b04.1000.webp": "410b4e3ef803d42cb94557ea67f148ad82e64964e0ab4164de0df805790f1ac4",
+    "b04.720.webp": "aaa8cb996ace29f58ccf054aa996b14f39e597d8e36ef9290572a9497b44d139",
+    "b04.400.webp": "f6f196b7b44af78859dffbaf2b78549aba4926273beb9ca4ed16bbf2842bea82"
    }
   },
   "kings/082-rmsys-altasa/banners/b05": {
    "n": "5",
-   "t": "المراجع",
+   "t": "المجموعات الباقية من الأوراق",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "de3ed0d80eaabe6a8cc0c34451c386e7ff99bcb968c86d06f4cd7011f2481314",
+    "b05.1000.webp": "fd2a291e6fdb36df81abf2077d4c3ad15e23074c14e549a694b6aa16958b5938",
+    "b05.720.webp": "c6f234bc92a9a177927154af0a759a420060695c122fc8f98e3a4811a97713f3",
+    "b05.400.webp": "84b4a124f87bf77ef1b20d55a7e416856c6accae755fe9740ec683acd2c16f04"
    }
   },
   "kings/083-rmsys-alhady-ashr/banners/b01": {
    "n": "1",
-   "t": "موضعه",
+   "t": "موضعه وترتيبه",
    "sha": {
-    "b01.jpg": "1caa38c3b26c70a359196022f6f91eb783b849716fdbbdd1f091734d3474a100",
-    "b01.1000.webp": "204353018d225c6d592b83df173889d721adc229b183368a4c53145069a69a08",
-    "b01.720.webp": "ae5de0eaaa1ac788d9fe810d357514ff4a474444e2ffd39e882ec80b0285fb65",
-    "b01.400.webp": "20c7093164d59633059ef3365750a9d770d682ec8101db266e6531ace000e9cb"
+    "b01.jpg": "496ef43692223f5edcc7d238e483da1c50e2cc07e2857b4ea0c3026d7236d879",
+    "b01.1000.webp": "af1316c804103f70410d7335de100492e6f9bf5bc5700fcb9bea365cd9b3dc75",
+    "b01.720.webp": "d0764246d0668955dd830e66ed34ac2843d034a2c40c07850b3715cca48dc4ae",
+    "b01.400.webp": "9af81167e4364ce4a991d966ec36d910438ad63f815079f9923e2df5ceb57a99"
    }
   },
   "kings/083-rmsys-alhady-ashr/banners/b02": {
    "n": "2",
-   "t": "ترتيب الملوك",
+   "t": "التواريخ المعروفة من عهده",
    "sha": {
-    "b02.jpg": "c2582b9ddf2c18403d2785403db92903230dc0e5a033fc4df0db1382e58b4972",
-    "b02.1000.webp": "c5e606e5c87d33125be9d966637e97b1c709c20e48075279eef84896070f94a2",
-    "b02.720.webp": "abc890e0d5b73fb729837b3affd76994918cc60760908b12be3b4893e88850f7",
-    "b02.400.webp": "fcc3e79180bceb09ae7a595e693542c7916323ba1df98f6e724ecb4da91cd63f"
+    "b02.jpg": "cadb956c639631a3f23ae722e7f61ebdc7cbeb8779e2bcb3b87dbfef0bd8e36f",
+    "b02.1000.webp": "3f69f895fd0fd260fb003103473be7d31d3ac8b6e849c08dc482c6bb80152bfb",
+    "b02.720.webp": "220f9f4270580d690dc58f1bffb478d418d5b1a91f38f0559252a4a7eda5895b",
+    "b02.400.webp": "4a37b05ad10c54283d932d4aef2a4b3fd0b6c3d613d1de5cb7b4c900e9338d46"
    }
   },
   "kings/083-rmsys-alhady-ashr/banners/b03": {
    "n": "3",
-   "t": "ورقة ونآمون",
+   "t": "عصر النهضة",
    "sha": {
-    "b03.jpg": "5755dfb1046db249db87bce609c39d33028aa33ae6a728889d83592fbffe12b4",
-    "b03.1000.webp": "256d416a421007d7ac54dc3fe195651a49f5f55d66f6256596a7b51aba78be16",
-    "b03.720.webp": "23ad2700d6dd152602484b49a8f545ef977253ee4590b6d2cea82e8afb873df5",
-    "b03.400.webp": "967bdf2490c0a5fcb4dc75f23943256331adb98fdbe4b49a5d4d19fe0744d56a"
+    "b03.jpg": "16dc90abd34790f687f219d9f5940a1af87218a74fc7d00aa1ee528b0fe51884",
+    "b03.1000.webp": "db72b01f7eead07b846b7fef63bee50b6339669328b36a35cd1fa0ae891168ba",
+    "b03.720.webp": "55a638f545d8d989be4034a403c4b313b5b8c3d0ab2f4ffd52a0876a792466a8",
+    "b03.400.webp": "2829b13a1188fe8d7d4aac1d94450d56b9d1625f59270774009fdf71b3e31013"
    }
   },
   "kings/083-rmsys-alhady-ashr/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "لماذا سمّى نفسه من ماعت رع؟",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "dc76bd8dcfaa23cb51a0c5df898bff456964d573edc086c9149785e27419a87d",
+    "b04.1000.webp": "4946c49668a9e32faff3b63de41e414cf6020432b2c5f6ea63a9f826336c8b58",
+    "b04.720.webp": "eac2c209ba96745009c862a53b81d0fe2e52a7154f5004d5368066516c82d06c",
+    "b04.400.webp": "f2a9eefd09def41f3cd0165ef9f4f8d509e338b7af23cadb49fef07c17c330e6"
    }
   },
   "kings/083-rmsys-alhady-ashr/banners/b05": {
    "n": "5",
-   "t": "المراجع",
+   "t": "حكاية أمنوفيس وحرب الأنجاس",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "ab82b10c5d7835a0a42c84fc484288f3df55260d80aec4a05202e3feda5c0cd5",
+    "b05.1000.webp": "666f281b733b9925a354b4e0f9175fb1a5a78a669b91f5b31a9ef0dc2a1a487c",
+    "b05.720.webp": "edcf27f6b9115552b8426fceb3d2aee373e7a5b2d73d4d22193ec2c5ae586dd3",
+    "b05.400.webp": "2128e7abd593a4d9e324cc151ff1e17784c9e6d64326ad9e2d10f3b0e7c6d720"
    }
   },
   "kings/084-smnds/banners/b01": {
    "n": "1",
    "t": "الاسم واللقب",
    "sha": {
-    "b01.jpg": "e61e413162bea64701d63bdfdae6ccf19144f96e3b7d7e4fd5ecec97c4b15372",
-    "b01.1000.webp": "0fec5e9d240d2a31cf9fa2025abd814f8bd71931024eb900d149ece694f3e9c9",
-    "b01.720.webp": "4ac29039e756675ecc926858eda372a3a19ae1197f6e95197cc851ffae02ffdf",
-    "b01.400.webp": "57879730db1ef87d43c41da3673e72bfb2fe9f8118aa1de92d67bdecd038f0f1"
+    "b01.jpg": "82c209008455545ed2918b4ced61e90accada9f855c50d402fd8e6adbd2c93f8",
+    "b01.1000.webp": "9ba10c17ee7be826e861c920a2b8f05fc6ec9a9e0eaa128551342e786a226545",
+    "b01.720.webp": "24f2556fe15c14fa9f6e37fc5d4d1a8a6719b360bd9a6764b35b5c8326dcc7b0",
+    "b01.400.webp": "c22be796689550aaca826566a1b6e6af3149d88b63721e187b0a8f790c9d0e2b"
    }
   },
   "kings/084-smnds/banners/b02": {
    "n": "2",
    "t": "مدة حكمه",
    "sha": {
-    "b02.jpg": "cf52439bc120ad3b3416911db70751a27c59f3e931185b9368d214313f71b541",
-    "b02.1000.webp": "cfc8a49de52d3b2eab6579a5a1df862c9f70ebd8c82e090b2245658063a05848",
-    "b02.720.webp": "9be9dfe9e58d583edd3345ec1f460cf8489ede8317f6f4594ecf014f2d7520f5",
-    "b02.400.webp": "6f4ccd979e0112e404b495a6292f194a2c6eb7fc4a00276bb5f824508b2f235f"
+    "b02.jpg": "012b5ff4aea86e3d1ea206aadaa9064cfbc24f17c8a277320a1a80fa8c4c9152",
+    "b02.1000.webp": "93a5e5e8caccb28ceda453cd65cf6fe6391355a25a8644c3d88038bfec86398c",
+    "b02.720.webp": "d067192fe97e68b95cfbd9bd59ec55460ec404cc2d02c76ee930f1aa07a19f6c",
+    "b02.400.webp": "084602c2d95e0dafac6e778008f2bb8b7683956ec0aeae915ebdd89af822bccc"
    }
   },
   "kings/084-smnds/banners/b03": {
    "n": "3",
-   "t": "سمندس وحريحور",
+   "t": "أصله وتواريخه",
    "sha": {
-    "b03.jpg": "2315ba950f8bedf30666f5362681cd8e6e03b8cf44d109cad1ba61be56bec1df",
-    "b03.1000.webp": "a5126d25455e2d94972f9bff01749675290f2af813b803bea67f9d5327fd7fa9",
-    "b03.720.webp": "62268b9ae8333669adae4db082a914c9b0bba1958d825f81fc93390390d80163",
-    "b03.400.webp": "bda3ba02c18309f7b260bbc0fce8de4cf4c4ee24367b52835432461c9d94fa0b"
+    "b03.jpg": "92cb134ad70659a021d47c4ad874e1d932e63de72068f5abb47ab8366a4ee289",
+    "b03.1000.webp": "7c9b5e44047104367ea30416a6ac4b6246c8dc56ac7b45737316655d74edadb9",
+    "b03.720.webp": "13e8eb607262fe331ad6e099527f8250e47736f964a09161de2effba0633e7ab",
+    "b03.400.webp": "00679691f603bf0827096b29238a29f150091a69191660b6c92d50172f7de562"
    }
   },
   "kings/084-smnds/banners/b04": {
    "n": "4",
-   "t": "ما لا نعرفه",
+   "t": "مانيتون وترتيب الأسرة",
    "sha": {
-    "b04.jpg": "ba307abd28073904067c0067a0e980df418021e3aa5842449f6c0b1853251480",
-    "b04.1000.webp": "cef22b5e82e1af8dcc39d383e2b999396d4ef2b6a3653d7f338264fd327b1d57",
-    "b04.720.webp": "adbd09d5dfe0a9987f1a539ad6f71e05f4a4ffc755c8e4204d5444b53464ad11",
-    "b04.400.webp": "eba2941a05049538c636aab9c4222d480af349eac77923dbb277d26d0440bfa9"
+    "b04.jpg": "3ca0aaf6a001c479b5d94acc34f4f9fdd70241962cedb961effe1342a322ccaf",
+    "b04.1000.webp": "7ba1d7df07fb3f4b4bcbc33ba7403f1d609593383e357400ddbc7b1e83b06a4f",
+    "b04.720.webp": "b8943d86944a4fd7f49a747388e91486e90da5eed0a5610322fcf748a4e51ff5",
+    "b04.400.webp": "4a532067fcc5ef0db90236ca6dcc65b552b35ea58942ae07a2fe8861bd0f32f8"
    }
   },
   "kings/084-smnds/banners/b05": {
-   "n": "10",
-   "t": "المراجع",
+   "n": "5",
+   "t": "سمندس وحريحور",
    "sha": {
-    "b05.jpg": "1b5e5df79257cfd4e0cbca6cb4713e3f02af3d8e467586ab3023efd444acbd65",
-    "b05.1000.webp": "7cc97c263d8c201a32ddbc3759d4e33713c76c3b60dfe3d1e3c9efeee123851e",
-    "b05.720.webp": "59e5d0874c9a3d04f0d2813533072baa31a08ceff8cf22d85545d23e1ee123a8",
-    "b05.400.webp": "bda3f794f4ea2ef6900df426721701329de56726f8824097b65a1b321de3157b"
+    "b05.jpg": "9ddbf6b441deb819c0c08ec934f8924e850d55b5b95d92d086df52a29467206b",
+    "b05.1000.webp": "9676a27cbd0778f4e0da4008f8607673f707946a438f894d62b729c841aef80e",
+    "b05.720.webp": "abd96296f40ec6d0a441bca5cef2ab6e942c0ce7ca0905a26e1351231e1655ce",
+    "b05.400.webp": "32cc3f01c7221423bc29e0ecbc212de1b8cfea5964434f582fac5ea39a64f178"
    }
   },
   "kings/085-bswsns-alawl/banners/b01": {

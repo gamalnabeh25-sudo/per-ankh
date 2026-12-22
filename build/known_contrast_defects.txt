@@ -25,7 +25,6 @@
 [DEBT] google-return.html | 1440x900 | A | 3.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | A | 3.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | A | 3.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
-[DEBT] google-return.html | 1440x900 | A | 3.8 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | B | 3.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | B | 3.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | B | 3.3 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
@@ -168,7 +167,6 @@
 [DEBT] google-return.html | 1440x900 | P | 3.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | P | 3.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | P | 3.9 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
-[DEBT] google-return.html | 1440x900 | P | 4.0 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | SPAN | 2.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | SPAN | 2.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
 [DEBT] google-return.html | 1440x900 | SPAN | 2.5 | owner: agent-01M9JCHHPA4D330MPAD283TKEV | by: 2027-01-15 | why: measured below 4.5:1, needs a look
@@ -232,7 +230,6 @@
 [DEBT] index.html | 1440x900 | A | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | A | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | A | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
-[DEBT] index.html | 1440x900 | A | 3.8 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | B | 3.3 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | B | 3.3 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | B | 3.3 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched

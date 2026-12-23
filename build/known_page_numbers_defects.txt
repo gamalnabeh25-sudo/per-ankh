@@ -1,6 +1,6 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 75 sections. The gate reads that number and fails when it is not the number of lines
+# 72 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that

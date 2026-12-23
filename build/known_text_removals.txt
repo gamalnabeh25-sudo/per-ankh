@@ -3,3 +3,6 @@
 # with an optional due: YYYY-MM-DD and patch: <name>.
 # كل سطر هنا مربوط برقعة وبقسم وبقرار — مفيش سطر متولّد من الفرق لوحده.
 
+kings/093-bsmatyk-alawl/index.html | sentence: مصادر فتحتُ صفحاتها وقرأتها: | kind: approved-removal | why: جملة عن الصفحة مش عن الموضوع، وبصيغة المتكلم — ممنوعة في نص الموقع | by: 2026-12-23 | patch: window-23dec
+kings/092-tnwt-amwn/index.html | sentence: موثّقالصفحة قائمة على سليم حسن في الجزء الحادي عشر، وأرقام الصفحات هنا أرقام صفحات ملف PDF، لأن النسخة التي قرأناها طبعة بلا أرقام صفحات مطبوعة، وقد تحققنا من ذلك بفتح الصفحات نفسها.[1][1a] | kind: approved-removal | why: الفقرة المكررة اللي اتبدلت بفقرة سليم عن كشف جيكييه ١٩٣٣ — والجملة نفسها عن الصفحة مش عن الموضوع | by: 2026-12-23 | patch: window-23dec
+kings/092-tnwt-amwn/index.html | sentence: مصادر فتحتُ صفحاتها وقرأتها: | kind: approved-removal | why: جملة عن الصفحة مش عن الموضوع، وبصيغة المتكلم — ممنوعة في نص الموقع | by: 2026-12-23 | patch: window-23dec

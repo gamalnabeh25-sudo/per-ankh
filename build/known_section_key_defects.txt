@@ -19,9 +19,7 @@
 [DEBT] 024-awsrkaf | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 025-sahw-ra | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 029-gd-ka-ra-esyzy | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
-[DEBT] 100-nkht-nbf-althany | s4 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 027-nfr-ef-ra | s4 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 063-amnhtb-althalth | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 066-twt-ankh-amwn | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 093-bsmatyk-alawl | s4 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
-[DEBT] 099-tyws | s5 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet

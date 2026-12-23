@@ -673,9 +673,12 @@ def main(slug):
                         html.escape(v.get('license') or '—'), v.get('source','#')))
         credits = '<section class="pa-credits" id="image-credits"><h2>مصادر الصور</h2><table><thead><tr><th>الموضوع</th><th>المؤلف</th><th>الرخصة</th><th>المصدر</th></tr></thead><tbody>%s</tbody></table></section>' % rows
 
-    tools = ('<div class="pa-tools"><button id="all" type="button">' + CHEV_OPEN +
-             '<span>فتح الكل</span></button><button id="none" type="button">' + CHEV_CLOSE +
-             '<span>إغلاق الكل</span></button></div>')
+    # The tools block belongs to the page, not to the renderer. The live site carries three
+    # states - 109 pages with the picture icon, 11 with this chevron, 35 with no block at
+    # all - so a renderer that writes its own changes the button on 155 pages for no gain.
+    # Same rule as a refused section: write it as the page has it.
+    m_tools = re.search(r'<div class="pa-tools">.*?</div>', src, re.S)
+    tools = m_tools.group(0) if m_tools else ''
     mcard = map_card(slug, data)
     # The quiz sits inside <article> and is the page's own block, built by its own
     # script. The article replacement took the region it lives in, so every render
@@ -688,7 +691,11 @@ def main(slug):
         out = re.sub(r'<style id="pa-standard">.*?</style>', '<style id="pa-standard">%s</style>' % CSS, out, flags=re.S)
     else:
         out = out.replace('</head>', '<style id="pa-standard">%s</style></head>' % CSS, 1)
-    out, _wrapped = wrap_number_ranges.wrap(out)
+    # 23 Dec 2026: the wrap was the defect, so a rebuild takes any that come back off
+    # instead of writing new ones. Leaving wrap() here would put every range back on
+    # every page the renderer touches, and the reading-order gate would fail on the
+    # first rebuild after the batch.
+    out, _unwrapped = wrap_number_ranges.unwrap(out)
     open(page, 'w', encoding='utf-8').write(out)
     print('rendered', slug, 'sections', len(data['sections']), 'refs', len(data.get('references',[])), 'bytes', len(out))
     if REFUSALS:

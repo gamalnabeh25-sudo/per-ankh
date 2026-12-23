@@ -1,234 +1,321 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Two different defects in a number range, two different names.
+"""Refuse a page whose number range the reader meets backwards.
 
-Before counting a number, ask what it is part of: a page, a year, or an abbreviation.
-«216-18» is 216 to 218; «3100-2900 ق.م» is a year range that reads correctly with the
-larger number first; «…/expedition/29-1/» is a URL. Counting all four as "a range written
-backwards" produced 35 false defects in the first run of this gate, and a gate wired in
-that state would have stopped the publish 35 times over nothing.
+A range is read in the order the reader meets it, and an Arabic page is read right to
+left, so the first number in DOM order must be the one on the right. That is not the
+same as "the smaller number", because a BCE range is written larger first
+(«٢٥٨٩–٢٥٦٦ ق.م»), and it is not a property of the digits: the rule is DOM order.
 
-A page range is read by an eye that starts on the right. «ص19–20» reads correctly when
-19 sits on the right and 20 on the left. Two unrelated things can break that, and
-counting them together is how a number stops meaning anything:
+Two passes, cheap first:
 
-  مقلوب عرضًا (display-inverted)
-      The text is written smaller-first and the page still shows the larger number on
-      the right. The words are right and the layout is wrong: a wrap that forces a
-      left-to-right run, or a neighbour that pulls the pair apart.
+  static    no range may be wrapped in a `<span dir="ltr">` on a page or in the data.
+            A wrap pins the run to the element's direction and puts the first number on
+            the left. This is a text scan, so it costs milliseconds.
+  measure   load every page that carries a range, at 390 and 1440, and compare the x
+            positions of the first and second number with the Range API. A range inside
+            an explicit LTR container (an English reference line, `<bdi dir="ltr">`) is
+            exempt: the container states its own direction, so left-to-right is correct
+            there. That is a rule about containers, not a list of pages.
 
-  مكتوب بالكبير أولًا (written-larger-first)
-      The text itself says «ص1528–1510». Nothing about the layout can fix that: either
-      the digits were typed in the wrong order, or the source prints them that way and
-      the page copied it. This is a text defect and it needs a reading of the source,
-      not a mechanical flip.
+Both are fail-closed: a missing browser or a page that will not load is a failure, not a
+skip. Nothing here belongs in build/known-gate-debt: a wrapped range and a backwards
+range are both defects the reader can see.
 
-Both are measured, not inferred: each number's own box is taken with Range rects at 390
-and 1440, and the smaller number's left edge is compared with the larger one's.
-
-  python3 build/check_range_order.py --scan      # what is on the pages, no browser
-  python3 build/check_range_order.py --measure   # the two widths, through Chrome
-  python3 build/check_range_order.py --check     # measure, compare with the baseline
-Baseline: build/known_range_order.txt, one line per range:
-  <page> | <range as written> | <category> | owner: .. | by: YYYY-MM-DD | why: ..
+  python3 build/check_range_order.py              # both passes
+  python3 build/check_range_order.py --static     # the text scan only
+  python3 build/check_range_order.py --jobs 6 --limit 20   # measure a sample
 """
+import argparse
 import glob
+import html as H
 import json
 import os
 import re
 import subprocess
 import sys
-import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASELINE = os.path.join(ROOT, 'build', 'known_range_order.txt')
-CHROME = '/usr/bin/google-chrome'
-SPAN = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>([^<]*)</span>')
-RANGE = re.compile(r'([\u0660-\u0669\d]{1,4})\s*([\u2013\u2014-])\s*([\u0660-\u0669\d]{1,4})')
+CHROME = os.environ.get('CHROME_BIN', 'google-chrome')
 
+# A wrap this tool could have written, on a page or in the escaped form the data carries.
+WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>([^<]*)</span>')
+WRAP_JSON = re.compile(r'<span dir=\\"ltr\\"(?: style=\\"unicode-bidi:isolate-override\\")?>([^<]*)</span>')
+RANGE_ANY = re.compile(r'^[\d\u0660-\u0669]{1,4}(?:\s*[–—-]\s*[\d\u0660-\u0669]{1,4})+$')
 
-def value(s):
-    return int(''.join(str(ord(c) - 0x660) if '\u0660' <= c <= '\u0669' else c for c in s))
-
-
-NON_TEXT = re.compile(r'<(script|style)\b[^>]*>.*?</\1\s*>|<!--.*?-->', re.S | re.I)
-# The same boundary the wrap tool uses, minus the digit system: a range is a number, a
-# dash and a number, not glued to a letter or a digit on either side and not touching a
-# slash (which makes it a date, «١١٣٤/٣٢–١١٢٦/٢٣», one expression rather than three).
-RANGE_FULL = re.compile(r'^([\u0660-\u0669\d]{1,4})\s*[\u2013\u2014-]\s*([\u0660-\u0669\d]{1,4})$')
-CITE = re.compile(r'ص\s*([\u0660-\u0669\d]{1,4})\s*[\u2013\u2014-]\s*([\u0660-\u0669\d]{1,4})(?![\u0660-\u0669\d])')
-RANGE_BODY = re.compile(r'(?<![\u0660-\u0669\dA-Za-z_/])'
-                        r'([\u0660-\u0669\d]{1,4}(?:\s*[\u2013\u2014-]\s*[\u0660-\u0669\d]{1,4})+)'
-                        r'(?![\u0660-\u0669\dA-Za-z_/])')
-
-
-def expand(a, b):
-    """«216-18» is 216 to 218 written short, not a range that runs backwards.
-
-    A second number with fewer digits continues the first one: 216-18, 83-4, 1099-100.
-    Expanding it before comparing keeps an abbreviation out of the defect count, which is
-    where it would otherwise land on every page that cites Lepsius.
-    """
-    sa, sb = str(a), str(b)
-    if len(sb) < len(sa):
-        return int(sa[:len(sa) - len(sb)] + sb)
-    return b
-
-
-def scan(root):
-    """(page, range as written, wrapped, smaller-first) for every page citation on a page.
-
-    Two shapes only, because a number is a citation here by one of two marks: it carries
-    the wrap the tool writes, or it follows «ص». Everything else on a page — a year in
-    BCE, a CSS value, a tomb number — is not a page range and must not be counted with
-    them; mixing the three is how a count stops saying anything.
-    """
-    out = []
-    for p in sorted(glob.glob(os.path.join(root, '**', 'index.html'), recursive=True)):
-        html = open(p, encoding='utf-8', errors='replace').read()
-        rel = os.path.relpath(p, root)
-        for m in SPAN.finditer(html):
-            inner = m.group(1).strip()
-            r = RANGE_FULL.match(inner)
-            if not r:
-                continue
-            # The wrap also lands on year ranges («3100-2900 ق.م»), so the wrap alone
-            # does not make a page citation: the word before it does, the same «ص» the
-            # unwrapped citations are found by.
-            # The wrap also lands on year ranges («3100-2900 ق.م»), so a wrapped range is
-            # a page only when it is small enough to be one and is not followed by a date
-            # marker. Everything else under «ص» is caught in the unwrapped pass below.
-            if value(r.group(1)) >= 1000 or value(r.group(2)) >= 1000:
-                continue
-            post = re.sub(r'<[^>]+>', ' ', html[m.end():m.end() + 200])
-            if re.match(r'\s*(ق\.?\s*م|م\b|BC)', post):
-                continue
-            # A wrapped number inside a link is part of a URL, not a citation:
-            # «…/expedition/29-1/The%20Earliest.pdf».
-            if html[m.start() - 1:m.start()] == '/' or html[m.end():m.end() + 1] == '/':
-                continue
-            a, b = value(r.group(1)), value(r.group(2))
-            out.append((rel, '%s-%s' % (r.group(1), r.group(2)), True, a < expand(a, b)))
-        body = re.sub(r'<[^>]+>', ' ', NON_TEXT.sub(' ', html))
-        # A URL in the text («expedition/29-1/The%20Ear») is not a citation.
-        body = re.sub(r'\S*/\S*', ' ', body)
-        for m in CITE.finditer(body):
-            # A number inside a URL or a file name is not a citation: «expedition/29-1/»,
-            # «g7660-kaemsekhem». A slash on either side settles it.
-            near = body[max(0, m.start() - 40):m.end() + 40]
-            if '/' in near or 'www.' in near or '://' in near:
-                continue
-            # «ص248 — 19 سنة» is a page and a number of years, not a range: the word
-            # after it says so.
-            if re.match(r'\s*سنة', body[m.end():m.end() + 10]):
-                continue
-            a, b = value(m.group(1)), value(m.group(2))
-            out.append((rel, '%s-%s' % (m.group(1), m.group(2)), False, a < expand(a, b)))
-    return out
-
-
-HARNESS = """
-<script>
-(function(){function run(){
-  var out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
-  var RE=/([\\u0660-\\u0669\\d]{1,4})\\s*[\\u2013\\u2014-]\\s*([\\u0660-\\u0669\\d]{1,4})/;
-  while((n=w.nextNode())){
-    var t=n.nodeValue||'', m=RE.exec(t);
-    if(!m) continue;
-    var a=m.index, b=m.index+m[0].length;
-    var mid=t.indexOf(m[2], a);
-    function rect(x,y){var r=document.createRange();r.setStart(n,x);r.setEnd(n,y);var q=r.getBoundingClientRect();return q.left;}
-    out.push({range:m[0], first:+rect(a,a+m[1].length).toFixed(2), second:+rect(mid,mid+m[2].length).toFixed(2)});
+JS = """
+window.addEventListener('load', function(){ setTimeout(function(){
+  document.querySelectorAll('details').forEach(function(d){d.open=true});
+  var R=/([0-9\\u0660-\\u0669]{1,4})\\s?[-\\u2013]\\s?([0-9\\u0660-\\u0669]{1,4})/g;
+  function strong(ch){ if(/[A-Za-z]/.test(ch)) return 'ltr'; if(/[\\u0600-\\u06FF]/.test(ch)) return 'rtl'; return null; }
+  // W2 of the Unicode bidi algorithm: the first strong character before a European number
+  // decides what that number is. The browser reports the facts and Python decides the
+  // expectation (expect_dir below), so the rule has one home and a selftest can reach it.
+  function facts(t,i){
+    var L=null,k,s;
+    for(k=i-1;k>=Math.max(0,i-40);k--){ s=strong(t[k]); if(s){L=s;break;} }
+    // A page marker before the range means an Arabic citation, whatever word precedes it.
+    // The list is the word shapes themselves, not a character count: «الصفحة» is seven
+    // characters with the space, and a fixed window would miss it and pass the range as a
+    // Latin citation. Longer shapes first so «صص» is not read as «ص».
+    var near=t.slice(Math.max(0,i-14),i);
+    var marker=/(?:^|[^\u0600-\u06FF])(?:الصفحات|صفحات|الصفحة|صفحة|صص|ص)\s*$/.test(near);
+    return {L:L, marker:marker};
   }
-  var pre=document.createElement('pre');pre.id='RANGES';pre.textContent=JSON.stringify(out);
-  document.documentElement.appendChild(pre);
-}
-if(document.readyState==='complete')run();else window.addEventListener('load',run);})();
-</script>
+  var out=[], w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
+  while((n=w.nextNode()) && out.length<12){
+    var pe=n.parentElement;
+    if(pe.closest('script,style,noscript')) continue;
+    var exempt=!!pe.closest('[dir="ltr"], bdi[dir="ltr"]');
+    var t=n.textContent, m, re=new RegExp(R.source,'g');
+    while((m=re.exec(t)) && out.length<12){
+      var dash=m[0].search(/[-\\u2013]/);
+      var a=document.createRange(); a.setStart(n,m.index); a.setEnd(n,m.index+dash);
+      var b=document.createRange(); b.setStart(n,m.index+dash+1); b.setEnd(n,m.index+m[0].length);
+      var ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
+      if(!ra.width && !rb.width) continue;
+      var f=facts(t,m.index), digits=/[\u0660-\u0669]/.test(m[0])?'arab':'lat';
+      var sep=m[0].indexOf('-')>=0?'hyphen':'dash';
+      out.push({t:m[0], exempt:exempt, L:f.L, marker:f.marker, digits:digits, sep:sep, before:t.slice(Math.max(0,m.index-40),m.index), after:t.slice(m.index+m[0].length,m.index+m[0].length+40), aL:+ra.left.toFixed(1), bL:+rb.left.toFixed(1), aT:+ra.top.toFixed(1), bT:+rb.top.toFixed(1)});
+    }
+  }
+  var pre=document.createElement('pre'); pre.id='pa-res'; pre.textContent=JSON.stringify(out);
+  document.body.appendChild(pre);
+},1400); });
 """
 
 
-def measure_page(path, width):
-    html = open(path, encoding='utf-8', errors='replace').read()
-    tmp = tempfile.NamedTemporaryFile('w', suffix='.html', delete=False, encoding='utf-8')
-    tmp.write(html.replace('</body>', HARNESS + '</body>'))
-    tmp.close()
-    try:
-        r = subprocess.run([CHROME, '--headless', '--disable-gpu', '--no-sandbox',
-                            '--window-size=%d,900' % width, '--virtual-time-budget=4000',
-                            '--dump-dom', 'file://' + tmp.name],
-                           capture_output=True, text=True, timeout=90)
-        m = re.search(r'<pre id="RANGES">([^<]*)</pre>', r.stdout)
-        return json.loads(m.group(1)) if m else []
-    except Exception:
-        return []
-    finally:
-        os.unlink(tmp.name)
+def pages():
+    return sorted(p for p in glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)
+                  if '/node_modules/' not in p and '/.git/' not in p)
 
 
-def classify(row, got):
-    """display-inverted or written-larger-first, from the measured boxes."""
-    a, b = value(row[1].split('-')[0].split('–')[0]), value(row[1].split('-')[-1].split('–')[-1])
-    b = expand(a, b)
-    smaller, larger = (a, b) if a < b else (b, a)
-    first_is_smaller = a < b
-    if not got:
+def data_files():
+    return sorted(glob.glob(os.path.join(ROOT, 'data', '**', '*.json'), recursive=True))
+
+
+def rel(p):
+    return os.path.relpath(p, ROOT)
+
+
+def static_scan():
+    """Every wrap that holds a number range, on pages and in the data."""
+    hits = []
+    for p in pages():
+        s = open(p, encoding='utf-8', errors='replace').read()
+        for m in WRAP.finditer(s):
+            if RANGE_ANY.match(m.group(1).strip()):
+                hits.append((rel(p), m.group(1).strip()))
+    for p in data_files():
+        s = open(p, encoding='utf-8', errors='replace').read()
+        for m in WRAP_JSON.finditer(s):
+            if RANGE_ANY.match(m.group(1).strip()):
+                hits.append((rel(p), m.group(1).strip()))
+    return hits
+
+
+def injected(path):
+    h = open(path, encoding='utf-8', errors='replace').read()
+    i = h.rfind('</body>')
+    if i < 0:
+        return (h + '<script>' + JS + '</script>').encode()
+    return (h[:i] + '<script>' + JS + '</script>' + h[i:]).encode()
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        u = self.path.split('?')[0]
+        p = os.path.join(ROOT, u.lstrip('/'))
+        if u.endswith('/'):
+            p = os.path.join(p, 'index.html')
+        if u in SERVED and os.path.isfile(p):
+            b = CACHE.get(u) or injected(p)
+            CACHE[u] = b
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+            return
+        return super().do_GET()
+
+
+SERVED = set()
+CACHE = {}
+
+
+def measure_one(port, url, width):
+    r = subprocess.run(
+        [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
+         '--mute-audio', '--hide-scrollbars', '--window-size=%d,900' % width,
+         '--virtual-time-budget=20000', '--dump-dom',
+         'http://127.0.0.1:%d%s' % (port, url),
+         '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
+        capture_output=True, text=True, timeout=90)
+    m = re.search(r'<pre id="pa-res">(.*?)</pre>', r.stdout, re.S)
+    if not m:
         return None
-    left_first, left_second = got['first'], got['second']
-    left_smaller = left_first if first_is_smaller else left_second
-    left_larger = left_second if first_is_smaller else left_first
-    if left_smaller > left_larger:
-        return 'ok'
-    return 'written-larger-first' if not first_is_smaller else 'display-inverted'
+    return json.loads(H.unescape(m.group(1)))
+
+
+SELFTEST = [
+    # (L, marker, digits, sep, expected). L is the nearest strong character before the
+    # range: 'rtl' Arabic, 'ltr' Latin, None when the range starts its own text run.
+    # sep is the character between the numbers: 'hyphen' is U+002D, 'dash' is U+2013.
+    (None, False, 'lat', 'hyphen', 'ltr'),   # dynasties/03 phone SVG, starts with «31-32»
+    (None, False, 'lat', 'dash', 'rtl'),     # «3100–30 قبل الميلاد» in the same page
+    ('rtl', False, 'lat', 'hyphen', 'rtl'),  # «ص 31-32»: an Arabic character before it
+    ('ltr', False, 'lat', 'hyphen', 'ltr'),  # «pp. 27-28» inside a Latin citation
+    ('rtl', False, 'arab', 'dash', 'rtl'),   # «ص ٣١–٣٢»: Arabic-Indic digits anyway
+    (None, True, 'lat', 'hyphen', 'rtl'),    # a page marker with nothing else before it
+]
+
+
+def expect_dir(row):
+    """Which number the reader reaches first, from the facts the page reports.
+
+    W2 of the Unicode bidi algorithm: the first strong character before a European number
+    decides what that number is. An Arabic character (AL) turns it into an Arabic number,
+    and the RTL line lays it out right to left, so the first number sits on the right. With
+    no strong character before it the number stays European (EN) and the range is an LTR
+    block of its own, so the first number sits on the left. Arabic-Indic digits are Arabic
+    numbers (AN) whatever precedes them and always read right to left.
+    """
+    if row.get('digits') == 'arab' or row.get('marker') or row.get('L') == 'rtl':
+        return 'rtl'
+    if row.get('L') == 'ltr':
+        return 'ltr'
+    # No strong character before the range. U+002D is a European separator (ES), and W4
+    # turns EN ES EN into one European number, so the range is a single LTR block and the
+    # first number sits on the left. U+2013 is a neutral (ON): it does not merge them, the
+    # two numbers stay separate runs, and the neutral takes the paragraph direction, so in
+    # Arabic text the first number sits on the right. Measured on dynasties/03 at 390 and
+    # 1440: «31-32» first number 346.0 against 377.4, «3100–30» 89.0 against 70.4.
+    return 'ltr' if row.get('sep') == 'hyphen' else 'rtl'
+
+
+def selftest():
+    bad = 0
+    for L, marker, digits, sep, want in SELFTEST:
+        got = expect_dir({'L': L, 'marker': marker, 'digits': digits, 'sep': sep})
+        if got != want:
+            bad += 1
+            print('  SELFTEST FAIL L=%r marker=%r digits=%r sep=%r got %s want %s'
+                  % (L, marker, digits, sep, got, want))
+    print('selftest: %d/%d cases pass' % (len(SELFTEST) - bad, len(SELFTEST)))
+    return 1 if bad else 0
 
 
 def main(argv):
-    rows = scan(ROOT)
-    if '--scan' in argv:
-        w = sum(1 for r in rows if r[2])
-        s = sum(1 for r in rows if not r[2])
-        big = [r for r in rows if not r[3]]
-        print('ranges: %d · wrapped %d · unwrapped %d · written larger first %d on %d page(s)'
-              % (len(rows), w, s, len(big), len(set(r[0] for r in big))))
-        for r in big[:20]:
-            print('  written-larger-first  %-46s %s' % (r[0], r[1]))
-        return 0
-    if not ('--measure' in argv or '--check' in argv):
-        print('usage: check_range_order.py --scan | --measure | --check')
-        return 2
-    pages = sorted(set(r[0] for r in rows))
-    bad = {'display-inverted': [], 'written-larger-first': []}
-    checked = 0
-    for rel in pages:
-        path = os.path.join(ROOT, rel)
-        for width in (390, 1440):
-            got = measure_page(path, width)
-            mine = [r for r in rows if r[0] == rel]
-            for row, g in zip(mine, got):
-                checked += 1
-                verdict = classify(row, g)
-                if verdict in bad:
-                    bad[verdict].append((rel, row[1], width))
-    for k in bad:
-        bad[k] = sorted(set(bad[k]))
-    print('measured %d range(s) at 390 and 1440 on %d page(s)' % (checked, len(pages)))
-    print('مقلوب عرضًا (display-inverted): %d' % len(bad['display-inverted']))
-    for r in bad['display-inverted'][:12]:
-        print('  %-46s %-12s @%d' % r)
-    print('مكتوب بالكبير أولًا (written-larger-first): %d' % len(bad['written-larger-first']))
-    for r in bad['written-larger-first'][:12]:
-        print('  %-46s %-12s @%d' % r)
-    if '--check' in argv:
-        known = set()
-        if os.path.exists(BASELINE):
-            for line in open(BASELINE, encoding='utf-8'):
-                if line.strip() and not line.startswith('#'):
-                    known.add(line.split('|')[0].strip() + '|' + line.split('|')[1].strip())
-        new = [r for k in ('display-inverted', 'written-larger-first') for r in bad[k]
-               if (r[0] + '|' + r[1]) not in known]
-        print('range order: %d new against the baseline of %d' % (len(new), len(known)))
-        return 1 if new else 0
-    return 0
+    if '--selftest' in argv:
+        return selftest()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--static', action='store_true', help='text scan only')
+    ap.add_argument('--measure', action='store_true', help='browser pass only')
+    ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--limit', type=int, default=0, help='measure at most N pages')
+    ap.add_argument('--skip', type=int, default=0, help='skip the first N pages (chunking)')
+    ap.add_argument('--widths', default='390,1440')
+    args = ap.parse_args(argv)
+
+    bad = 0
+    if not args.measure:
+        hits = static_scan()
+        files = len(set(h[0] for h in hits))
+        print('STATIC: %d wrapped range(s) across %d file(s)' % (len(hits), files))
+        for h in hits[:10]:
+            print('  FAIL %s holds a wrapped range: %s' % h)
+        bad += len(hits)
+        if hits or args.static:
+            return 1 if bad else 0
+
+    # Which pages carry a range at all: a page with none costs a browser load for nothing.
+    carry = []
+    for p in pages():
+        s = open(p, encoding='utf-8', errors='replace').read()
+        s = re.sub(r'<script.*?</script>', '', s, flags=re.S)
+        s = re.sub(r'<style.*?</style>', '', s, flags=re.S)
+        s = re.sub(r'<[^>]+>', '', s)
+        if re.search(r'[0-9\u0660-\u0669]{1,4}\s?[–—-]\s?[0-9\u0660-\u0669]{1,4}', s):
+            carry.append(p)
+    if args.skip:
+        carry = carry[args.skip:]
+    if args.limit:
+        carry = carry[:args.limit]
+    if not carry:
+        print('ORDER: no page carries a number range')
+        return 1 if bad else 0
+
+    for p in carry:
+        SERVED.add('/' + rel(p)[:-len('index.html')])
+
+    widths = [int(w) for w in args.widths.split(',')]
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=ROOT)) as srv:
+        port = srv.server_port
+        th = Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        jobs = [(p, w) for p in carry for w in widths]
+        results = []
+        try:
+            with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+                futs = {pool.submit(measure_one, port, '/' + rel(p)[:-len('index.html')], w): (p, w)
+                        for p, w in jobs}
+                for f, (p, w) in futs.items():
+                    results.append((p, w, f.result()))
+        finally:
+            srv.shutdown()
+            th.join()
+
+    total = measured = exempt = backwards = 0
+    ltr_cases = []
+    unloadable = []
+    for p, w, rows in results:
+        if rows is None:
+            unloadable.append((rel(p), w))
+            continue
+        for row in rows:
+            total += 1
+            if row['exempt']:
+                exempt += 1
+                print('  EXEMPT %s at %d: «%s»  [before] %s  [after] %s'
+                      % (rel(p), w, row['t'], row.get('before','')[-40:], row.get('after','')[:40]))
+                continue
+            measured += 1
+            row['expect'] = expect_dir(row)
+            # Right is larger x, so the first number is in the reader's path only when its
+            # left edge is to the right of the second number's. A range can break across a
+            # line, and then the line decides: the first number must be on the earlier line.
+            if abs(row['aT'] - row['bT']) > 2:
+                backwards_here = row['aT'] > row['bT']
+            elif row.get('expect') == 'ltr':
+                ltr_cases.append((rel(p), w, row['t'], row.get('before','')[-40:], row.get('after','')[:40]))
+                # The range sits in a Latin run inside an Arabic paragraph («pp. 27-28» in an
+                # English citation). The bidi algorithm lays that run left to right, so the
+                # first number belongs on the left and the rule inverts with the context.
+                backwards_here = row['aL'] > row['bL']
+            else:
+                backwards_here = row['aL'] < row['bL']
+            if backwards_here:
+                backwards += 1
+                if backwards <= 10:
+                    print('  ORDER %s at %d: «%s» first number at %.1f, second at %.1f'
+                          % (rel(p), w, row['t'], row['aL'], row['bL']))
+    for c in ltr_cases[:20]:
+        print('  LTR-CONTEXT %s at %d: «%s»  [before] %s  [after] %s' % c)
+    print('ORDER: %d range reading(s) over %d page(s) at %s · %d measured · %d in explicit LTR '
+          'containers (exempt) · %d read left-to-right inside a Latin citation · %d backwards'
+          % (total, len(carry), args.widths, measured, exempt, len(ltr_cases), backwards))
+    for u in unloadable[:5]:
+        print('  FAIL page did not load: %s at %d' % u)
+    if unloadable:
+        print('ORDER: %d page/width combination(s) did not load' % len(unloadable))
+    return 1 if (bad or backwards or unloadable) else 0
 
 
 if __name__ == '__main__':

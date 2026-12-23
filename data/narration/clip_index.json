@@ -1,0 +1,1919 @@
+{
+ "_base": "ed23e72",
+ "_caveat": "The hash is backfilled from git history, not recorded at generation time. It states what the text was, not proof of what the engine said. When a clip is recorded, rewrite its row with the text actually sent.",
+ "_note": "One row per kings clip: the hash of the spoken text that was current when the clip was written, and the hash of its substance (text with tashkeel and punctuation removed). check_clip_freshness.py compares both with the text today.",
+ "_rule": "The audio follows the page in information, not in letters: tashkeel and punctuation alone do not make a recording wrong, so they are reported as cosmetic, not stale.",
+ "clips": {
+  "kings/001-narmr/audio/intro-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "intro",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/map-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "map",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 175,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s1",
+   "sha256": "24c6ca80857857a1e9c1113268afce9aaf56e28b759c64bb218212029be1bfd1",
+   "substance_sha256": "b0463f30104d0515b0ed04523fc5579c53719538727175c25fd7d92d52880e25"
+  },
+  "kings/001-narmr/audio/s10-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "s10",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/s11-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "f92054fa92",
+   "section": "s11",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1397,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s2",
+   "sha256": "e00dbbda76171021e874ece64e2f4f7123cc462a6e09befbca4ae1f406e3e4fd",
+   "substance_sha256": "c4c52c5ea2170a049c08c57a80ba7b79a3de18d94f253739e9061014d503972b"
+  },
+  "kings/001-narmr/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 567,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s3",
+   "sha256": "98942dc155d822c4123c55ee3e9eca6d1bc705f353dc6b4a2324bb057c28837f",
+   "substance_sha256": "31f828dd1ac92f2d167150bb0130d9b05bc8df9a2573ddf05f0759bc3f671b77"
+  },
+  "kings/001-narmr/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 3291,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s4",
+   "sha256": "831c868563f18f233847d05e4022db3707ebc6e0980f0178cbbc099dd752249c",
+   "substance_sha256": "223f6983147cc1fc99ed9b91fca05228c3100c7c232f299e3e060fb1f4967db7"
+  },
+  "kings/001-narmr/audio/s4-2.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 3291,
+   "page": "001-narmr",
+   "part": 2,
+   "recorded_commit": "6e253945bb",
+   "section": "s4",
+   "sha256": "831c868563f18f233847d05e4022db3707ebc6e0980f0178cbbc099dd752249c",
+   "substance_sha256": "223f6983147cc1fc99ed9b91fca05228c3100c7c232f299e3e060fb1f4967db7"
+  },
+  "kings/001-narmr/audio/s5-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "s5",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 501,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s6",
+   "sha256": "0b153ee45301170239112d786676127ace91b18c782057ef2521588f0f97d9f8",
+   "substance_sha256": "20bf71f77d266c9b5a26249b11544313ea549f3d9ee4267f6cc70849b4847721"
+  },
+  "kings/001-narmr/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 601,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s7",
+   "sha256": "043c6ca07bc8b97037329f4ca21dc1751bc395c334f2bba61dcdc99aa04aa9bd",
+   "substance_sha256": "5def7ac5428ac54d0b67c992c02c2680a50145c7307307b6df8154038649cda8"
+  },
+  "kings/001-narmr/audio/s8-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "s8",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/001-narmr/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 586,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s9",
+   "sha256": "e46369173304791c25d181842faa33bbdecfc1d02f623455be7cc10aea4c0800",
+   "substance_sha256": "d29ce162919b4351a63ba4e00fb33f1a05e2efd9266f2607c8c9e5c92cb0f7d6"
+  },
+  "kings/001-narmr/audio/tl-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 101,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "tl",
+   "sha256": "5096238b7350ea02f865dca4cb0ddc011175dad40c7ab0794fb49c0a13a31cbd",
+   "substance_sha256": "fe05515d1daae61ba62bcb6c9dc32bfbfb6776775ac62dbc37f22210c8868472"
+  },
+  "kings/001-narmr/audio/views-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1835,
+   "page": "001-narmr",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "views",
+   "sha256": "f443eab6f6efeb1cc11ca3331ee239158259ad1b3dd0423c1c1959e61adee800",
+   "substance_sha256": "6835caf028ec40e5c9d6e29473c059d9e09a4b373f72118949f28bf059bb3a58"
+  },
+  "kings/001-narmr/audio/views-2.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1835,
+   "page": "001-narmr",
+   "part": 2,
+   "recorded_commit": "6e253945bb",
+   "section": "views",
+   "sha256": "f443eab6f6efeb1cc11ca3331ee239158259ad1b3dd0423c1c1959e61adee800",
+   "substance_sha256": "6835caf028ec40e5c9d6e29473c059d9e09a4b373f72118949f28bf059bb3a58"
+  },
+  "kings/002-hwr-aha/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 961,
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s2",
+   "sha256": "f88432ca64a8ff618ccc79f28371e97a93814994ad119f6a33e73d58563ff089",
+   "substance_sha256": "6044b6cd2f4bd8a6350e8ec4481a8b18b947bff59504b178e97f231f78884c31"
+  },
+  "kings/002-hwr-aha/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 555,
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s3",
+   "sha256": "7a93ffa1db32eb22fc7c1c9b55c2db5f9b9b952a2770a60583d3100852a6561b",
+   "substance_sha256": "02dd642949194b39237fd706f4c158f13be64d3cfd16bff5c412137543b267d5"
+  },
+  "kings/002-hwr-aha/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 915,
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s4",
+   "sha256": "509c467ed8ec4a7079d6f510df7b522044d56076e4b9370f5338beefcf74fa15",
+   "substance_sha256": "bf84a94521758e078ce28a82c71a9dec30f8f39e65443b1cd9e9dd96740b3ae3"
+  },
+  "kings/002-hwr-aha/audio/s5-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "2c7bb0fae9",
+   "section": "s5",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/002-hwr-aha/audio/s6-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "2c7bb0fae9",
+   "section": "s6",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/002-hwr-aha/audio/s7-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "2c7bb0fae9",
+   "section": "s7",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/002-hwr-aha/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1179,
+   "page": "002-hwr-aha",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "s8",
+   "sha256": "63ed82e8d759d699dd07319f09efde10b6a18c7b5f70dea64c4c89b149f07468",
+   "substance_sha256": "6e6fb74f91d4e98f6908e0f6e39df416a61be3578c4ac8968f5694f2873376e7"
+  },
+  "kings/019-khwfw/audio/build-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "f54daa1f94",
+   "section": "build",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/complex-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 600,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "complex",
+   "sha256": "ea2a17a26daa406bb1ff0e12dc35113fccaa3c11aaee5ab7f2ead042de62d7c0",
+   "substance_sha256": "debf5744d2598d3edb66c2aaf87f38a4011db0fb1808e31e0ceeaa266737cb36"
+  },
+  "kings/019-khwfw/audio/family-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "f54daa1f94",
+   "section": "family",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/hetepheres-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 645,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "hetepheres",
+   "sha256": "7970a3ffff3d806da47dd4cd0b3269bc595721970bdda820f09033e55ae5039e",
+   "substance_sha256": "ccd1d4c087066d7383300e9083c33cfed8168af158c0db6e436a2fbc78865605"
+  },
+  "kings/019-khwfw/audio/inside-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 706,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "inside",
+   "sha256": "41919c03e16596f4ab4efd774a7b7df671c6f42edd42290a665e335c13a22677",
+   "substance_sha256": "f8d4cd77774ec0a0fd78802a8683b7342417d92e9c6cf91cc6fe929a2652efa8"
+  },
+  "kings/019-khwfw/audio/intro-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "f54daa1f94",
+   "section": "intro",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/legacy-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "f54daa1f94",
+   "section": "legacy",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/merer-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1051,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "merer",
+   "sha256": "5972f8d504f5e0a33eb552ac15971f3dcc53586e2fed22d78fad1199b64f76c6",
+   "substance_sha256": "563c4a7b68d6cdf62e8aeeb1b42eb518f9ef9bd18ab8d0fe3ebbc5aaae4d6d91"
+  },
+  "kings/019-khwfw/audio/name-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "b5aa162a36",
+   "section": "name",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/pyramid-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1045,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "pyramid",
+   "sha256": "5695da992e59b4784c28078affd946c27fcbd714e6b136d54e9b563178fa6f89",
+   "substance_sha256": "1b03a175898647c8b1e41f894c5f8b8f241ddb8188e9ab7d9b0db87710a577a6"
+  },
+  "kings/019-khwfw/audio/reign-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1651,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "reign",
+   "sha256": "f4a4ad26afd7641f574cba8efe3c415ba72452d7bdced139e6b457a6c827d2ea",
+   "substance_sha256": "31f4c32a6f7d09488683e64c895f540f50b53fcff5dfaea17c83eb4fde6da282"
+  },
+  "kings/019-khwfw/audio/secrets-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1175,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "secrets",
+   "sha256": "aaeac95170407d22838f3160eac9514868f3a9d65417360ab61b6dcf0d9e118c",
+   "substance_sha256": "5700334f19c58be4be4939931e385cbd64a41e95d8b545839f21367e57969097"
+  },
+  "kings/019-khwfw/audio/ship-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1667,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "ship",
+   "sha256": "fc33594dc8cdac1efd6b13d08972a6e043e8506eab49641a2dee858055a21e4f",
+   "substance_sha256": "d2d48d95004d84120a2168c529ff7ea1281f28fc4b66ee65d1819b8850d79409"
+  },
+  "kings/019-khwfw/audio/sinai-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 188,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "sinai",
+   "sha256": "ef7a26f05af545bfc76e130007b9a3e568a8a061deb0101f944ed8e7e3dca7a2",
+   "substance_sha256": "e5294ec915be57e860bfd9ca1ee16912b51ac1f39d4a64a22990446eb074c652"
+  },
+  "kings/019-khwfw/audio/sphinx-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 597,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "sphinx",
+   "sha256": "71b2dbb080323efa6b85d23dde606978f5fa0a49724bf1a6352b7ee5beba1ee7",
+   "substance_sha256": "d0f471afc3908ae0dda3f04f66a0bab23b8169df0b66ac47145920f79bf97f01"
+  },
+  "kings/019-khwfw/audio/statue-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 412,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "statue",
+   "sha256": "4e9146346934752b527933347f3774e0c44aab102c7a70afe7e5919bd8f9cac9",
+   "substance_sha256": "93218cb307a018863c12697f13e2cee52b0a6e6c660a79c8f723eaaacead7587"
+  },
+  "kings/019-khwfw/audio/unknown-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 392,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "unknown",
+   "sha256": "bdb6eff6fa6b6a3f05001bd0eca205bb3139e0ef828559eaacfb5a1dffdd1ab1",
+   "substance_sha256": "51f8fa6803f2193e9a19b00872ad94a6117d7e5d1088121cd488542b83aa1820"
+  },
+  "kings/019-khwfw/audio/westcar-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 208,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "westcar",
+   "sha256": "c171078a500ff2e552227acf8bd83bfc7d78f563a98d169ae6a46b155d95a050",
+   "substance_sha256": "8ea53ab3d17b19a4e76aff732dbfcf03a576da46214966f37f59d7b9e844c571"
+  },
+  "kings/019-khwfw/audio/whoview-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 9253,
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "6e253945bb",
+   "section": "whoview",
+   "sha256": "f6b81de034ab1d238d68c8420875700e7965f51e18b4be258c648cdd468491c4",
+   "substance_sha256": "90d697ee60da69f80b93d13d399034f474c6895196be5020294857be56c09ba3"
+  },
+  "kings/019-khwfw/audio/whoview-2.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 9253,
+   "page": "019-khwfw",
+   "part": 2,
+   "recorded_commit": "6e253945bb",
+   "section": "whoview",
+   "sha256": "f6b81de034ab1d238d68c8420875700e7965f51e18b4be258c648cdd468491c4",
+   "substance_sha256": "90d697ee60da69f80b93d13d399034f474c6895196be5020294857be56c09ba3"
+  },
+  "kings/019-khwfw/audio/whoview-3.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 9253,
+   "page": "019-khwfw",
+   "part": 3,
+   "recorded_commit": "6e253945bb",
+   "section": "whoview",
+   "sha256": "f6b81de034ab1d238d68c8420875700e7965f51e18b4be258c648cdd468491c4",
+   "substance_sha256": "90d697ee60da69f80b93d13d399034f474c6895196be5020294857be56c09ba3"
+  },
+  "kings/019-khwfw/audio/whoview-4.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 9253,
+   "page": "019-khwfw",
+   "part": 4,
+   "recorded_commit": "6e253945bb",
+   "section": "whoview",
+   "sha256": "f6b81de034ab1d238d68c8420875700e7965f51e18b4be258c648cdd468491c4",
+   "substance_sha256": "90d697ee60da69f80b93d13d399034f474c6895196be5020294857be56c09ba3"
+  },
+  "kings/019-khwfw/audio/whoview-5.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 9253,
+   "page": "019-khwfw",
+   "part": 5,
+   "recorded_commit": "6e253945bb",
+   "section": "whoview",
+   "sha256": "f6b81de034ab1d238d68c8420875700e7965f51e18b4be258c648cdd468491c4",
+   "substance_sha256": "90d697ee60da69f80b93d13d399034f474c6895196be5020294857be56c09ba3"
+  },
+  "kings/019-khwfw/audio/whoview-6.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 6,
+   "recorded_commit": "f54daa1f94",
+   "section": "whoview",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/whoview-7.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 7,
+   "recorded_commit": "f54daa1f94",
+   "section": "whoview",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/whoview-8.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 8,
+   "recorded_commit": "f54daa1f94",
+   "section": "whoview",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/whoview-9.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 9,
+   "recorded_commit": "f54daa1f94",
+   "section": "whoview",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/019-khwfw/audio/workers-1.mp3": {
+   "basis": "no spoken file for this page at the commit that wrote this clip",
+   "page": "019-khwfw",
+   "part": 1,
+   "recorded_commit": "f54daa1f94",
+   "section": "workers",
+   "sha256": null,
+   "substance_sha256": null
+  },
+  "kings/024-awsrkaf/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 773,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s1",
+   "sha256": "b51a9fccb160d14986546a0b3e3aae5cc95877924c8adf9dbbad0566ea23d7f1",
+   "substance_sha256": "69b7a2ef0e9dcd31b516058f2b3a6c265eb61afc68ce59a8bde35b6240790bba"
+  },
+  "kings/024-awsrkaf/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 790,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "cdfd40ef8a",
+   "section": "s2",
+   "sha256": "9357c88f4a00eb4e80c14b2f3e5f11344b7509da8a630be430c352c357ab9f64",
+   "substance_sha256": "64be4678bb9b14e6279ec911f81fae24caaa6793ede6627b195562694ce6e635"
+  },
+  "kings/024-awsrkaf/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 793,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s3",
+   "sha256": "7572d7a842bd08a54f667712c637460a4c795e0b8a41da8803b11767c2369ed8",
+   "substance_sha256": "dfbc595fa35b8b749ad6b0b8bf69dde950868e7dfa3f682a62ba57c6b6bf39dc"
+  },
+  "kings/024-awsrkaf/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 672,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s4",
+   "sha256": "d05604d486f4c5e0b1aa288d6ee6d6c89379442a83fdab82cf48dbbdd9107aba",
+   "substance_sha256": "e9be23d8e5623cee501a41fd6c0b75ae4476496cfedf76bed40d21bd826ad46f"
+  },
+  "kings/024-awsrkaf/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 239,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s5",
+   "sha256": "84a6600ad6829c455b3cc74362c00eb9091deed22d2d2263ccec05aa87c59438",
+   "substance_sha256": "fc33bf940fe14181b15f57f64a19234f27c48f934bc2ff1cfd5b189c84c24818"
+  },
+  "kings/024-awsrkaf/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 200,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s6",
+   "sha256": "21f74af6571d213905c46b03d9ebb3d6440ed022e789da404255f96b5bc58ead",
+   "substance_sha256": "c7f2b56de185da04c55d16c708a3e23dbba6e2ca095c109f07f04d719b815cc0"
+  },
+  "kings/024-awsrkaf/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 111,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s7",
+   "sha256": "bed9a5dc62d379620b3f8947275bc6dbbc4569f9f7c4815034c5b90253b6dd0d",
+   "substance_sha256": "3aac9141bce523d4e627cd19435d98540babce49272f4ea8ef8f21aa6d2b34f9"
+  },
+  "kings/024-awsrkaf/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 192,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s8",
+   "sha256": "b0b409355579f625eecfceacbaad6ec2a6bfd9d511c8b15a3ff0b63258c26051",
+   "substance_sha256": "64e0636807d41480ad9b16447879877d7236cc8543c79965b66f37aa1b3047cb"
+  },
+  "kings/024-awsrkaf/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 172,
+   "page": "024-awsrkaf",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s9",
+   "sha256": "b317070478e4ec3ceea7b949fca040f372ccab1f1f379562e1dc3c181c36693d",
+   "substance_sha256": "32c688e6ff6624819883bc9105bd7777409c3723f6c99dddf5c5b68b8bcd6020"
+  },
+  "kings/032-awsr-ka-ra/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 592,
+   "page": "032-awsr-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "91f471c013d44fffed018491c6d5a5e9b257c7693507824362fcb04e1743bd35",
+   "substance_sha256": "276bb4a42937eb21033af35e3515d9829bed99e161594f9f71252e6c1efd013d"
+  },
+  "kings/032-awsr-ka-ra/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 336,
+   "page": "032-awsr-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "c34cfd50b313b132d482b622065cde6aa91465bdf31f90286f1830c08bf99f47",
+   "substance_sha256": "9b9fc0253e1ec14aabb4a13c08a9929fa9578e4e40b86b7c2960b2c78c3bed96"
+  },
+  "kings/032-awsr-ka-ra/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 254,
+   "page": "032-awsr-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "5f37477c8762fae6b3eebcc3d0e94f318569b035b311aa03dc7b315b5f1ea04d",
+   "substance_sha256": "8cfdb44a5608dfdb95b3cb574f3f319420cec4b89a5b71d0cacfaf5dd895e1b8"
+  },
+  "kings/032-awsr-ka-ra/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 109,
+   "page": "032-awsr-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "4ca34e7dc6fb3118f4b4cbb1990d1b2ba090e5df2beb1fdff7ec044c7dd39a98",
+   "substance_sha256": "47d4545f5cac5330f107b0d098fabe0031e7ab6df8435f9cabcf3e85f3892f31"
+  },
+  "kings/036-mrn-ra-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 470,
+   "page": "036-mrn-ra-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "ef37cbb6149fa8aacd1dae059ec894fd8dcd064de0c3608b0b7a66ddfb82f515",
+   "substance_sha256": "d73495c5d19cc7ae8ec2a04f3ce6c89ec5f63f3b29f2ee6325c264f4041a14ec"
+  },
+  "kings/036-mrn-ra-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 489,
+   "page": "036-mrn-ra-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "8a079010e78706d316a32b2f2eb3b8feaa8db7a7fd7fc2ec6ad4d9001f7faeed",
+   "substance_sha256": "d3b12d009a1075957ec03d2ba01843ab81a307a0899a90e906dab7682d16ef0f"
+  },
+  "kings/036-mrn-ra-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 242,
+   "page": "036-mrn-ra-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "979f2f285d80b898315319eac95a5c2f3277b116b97c10a8c2aebee9e77e3d49",
+   "substance_sha256": "6ff5ab03252d3649aee593c6a4d33cbf9de70f45b01b061a0f36b226db20b07b"
+  },
+  "kings/037-qa-ka-ra-eby/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 424,
+   "page": "037-qa-ka-ra-eby",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s1",
+   "sha256": "6b22df063aaa524460ba67ab2ec3ed51d7b65b84661c0dd0a4cb9446dfc85f43",
+   "substance_sha256": "2211cd127a24da881684638ba012c1b2782712566624b7ec12f7786dc2aa2384"
+  },
+  "kings/037-qa-ka-ra-eby/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1026,
+   "page": "037-qa-ka-ra-eby",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s2",
+   "sha256": "c1b1a60223712f8b9178b5adbb8d7850303158c179de61b3ba6e47891be7e8c2",
+   "substance_sha256": "9eb68a7a0e42b8ba19908f6e086fef412ea8d4be85b37cb386faf774e907feec"
+  },
+  "kings/037-qa-ka-ra-eby/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 478,
+   "page": "037-qa-ka-ra-eby",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s3",
+   "sha256": "09e0721bc5c83eb3173c1ff9bb0e0c2e4f4db904846d119b19a8fe805f65b00b",
+   "substance_sha256": "10fdda756710d3521bb2f9fe3d3981c01dc43b04dc769bd758b4502d7254c7af"
+  },
+  "kings/037-qa-ka-ra-eby/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 477,
+   "page": "037-qa-ka-ra-eby",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s4",
+   "sha256": "08f15f5200b43638142a93789c689efce1dbea7048c0b02b2bbff488680a69de",
+   "substance_sha256": "92c2bb673f29698e09c62999236f25a70874696fccfadf050ead278afbf5195c"
+  },
+  "kings/037-qa-ka-ra-eby/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 122,
+   "page": "037-qa-ka-ra-eby",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s5",
+   "sha256": "d16246127fd36ca01049776c99633ca059f7551ff4844885c3ce373b6d168c7f",
+   "substance_sha256": "358c56b9a3436462f343716f6af393f96f0cdddf428be1a7166d29e52b5982ca"
+  },
+  "kings/038-entf-alawl/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 874,
+   "page": "038-entf-alawl",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s1",
+   "sha256": "9a535df7fe93db901d9281fc4b427114bcf6959ba9313cf0941c340ffaafe0e0",
+   "substance_sha256": "5e93fa3d77bc9cfcb4e7f36094ac480ff4a9802265b2d7c3530391b6cf41017e"
+  },
+  "kings/038-entf-alawl/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1296,
+   "page": "038-entf-alawl",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s2",
+   "sha256": "9c0325bb8c311643050e3959eff4d1df91798fe0653df7a86b98e6731d42945c",
+   "substance_sha256": "754bd2c160db2c7086850b1a9860cee30323493bdb308a85f5603cde403300b8"
+  },
+  "kings/038-entf-alawl/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 426,
+   "page": "038-entf-alawl",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s3",
+   "sha256": "679566fbbaf63d2b0207e5cc6edfc32dd9b7e4c26af2a4020aabe086eaabd1d6",
+   "substance_sha256": "6910f85d90d026730140dcf4d0877272097ad9b9700aa03c667c9c25430665a3"
+  },
+  "kings/038-entf-alawl/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 454,
+   "page": "038-entf-alawl",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s4",
+   "sha256": "2ea6276553c55772527d5f9f2f6b2572ef46b2f262db21e1117d5c73cf199dc5",
+   "substance_sha256": "2604f1eccfe65186bc3374ac9e158f1c34f87c6ea2d21f8b30e0d9ae18f2ad58"
+  },
+  "kings/038-entf-alawl/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 215,
+   "page": "038-entf-alawl",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s5",
+   "sha256": "6d3a4e77523962f186a7063723b1917c05471ff96b5d816ded1fac631b0da96f",
+   "substance_sha256": "f14ecf6575b88826268cc234a22d601a436810d751642d3ea859097155ea0f5b"
+  },
+  "kings/039-entf-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 542,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s1",
+   "sha256": "3261a70671deadcb621bddce659a24cd0a92115a95abc0d4990a415a6bae070e",
+   "substance_sha256": "25cd919a509c1ffc766635f3c6f420ba84d48e2dd68f727293326b21f2066a44"
+  },
+  "kings/039-entf-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 704,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s2",
+   "sha256": "a678e56cd0f0293965a019ea93185f9292ba92e80a559277dae1d7a00d5b56a9",
+   "substance_sha256": "fce4d7b31b5c5e04844d1e01769b033ede6d851f29cc13bf260f69f6444aef46"
+  },
+  "kings/039-entf-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 881,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s3",
+   "sha256": "f2e97a7d03c0bedd0c21e40f170dabde1e62460fb32fbe893349066e459161a7",
+   "substance_sha256": "59d0b5758f2f9845766f99a4fac00bab52bfccd2095141fc4b075e114805ab94"
+  },
+  "kings/039-entf-althany/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 666,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s4",
+   "sha256": "2dd6c9685747f18cf34299f602100c68d8922eca4ee446b0bbefc3bbc245a145",
+   "substance_sha256": "3f960cf52dafa2306c993422145cd1116e32405d6a4b2f485ed888416af55114"
+  },
+  "kings/039-entf-althany/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 612,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s5",
+   "sha256": "8a3bbc4130e6f42b59edb8d088abe439e9e12e2c9f4836d5599512f1ef28025e",
+   "substance_sha256": "29b6e380f314639e8d6f1d79ce3f2c068f5266f7de7ec54829820ac45c36e278"
+  },
+  "kings/039-entf-althany/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 531,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s6",
+   "sha256": "451611d6d0c630c1951589ed63f6e1b8452eca638560261bcdb74d925dd697d0",
+   "substance_sha256": "b07b848374739fe7544ff7b1a3a3efcfe24bfdd3d68fa26f9d43fd87852b7997"
+  },
+  "kings/039-entf-althany/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 152,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s7",
+   "sha256": "f7796cce1b4a2219e919c4d8be5d5e9b410c5c8ddd9856a5de05a5150723fcf2",
+   "substance_sha256": "4c474cc650f1258d3ea8d45e10cb94943e2b861517b8a96fe4a9ee69b564c37c"
+  },
+  "kings/039-entf-althany/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 882,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s8",
+   "sha256": "33aea1c5d14c49b52e5317112dcc38790ded960d778775eeac05c222d9cbc5b4",
+   "substance_sha256": "f059e10739ecc00caf83a763ee29fe5503f6e763236e5da48ebd00d029ead446"
+  },
+  "kings/039-entf-althany/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 410,
+   "page": "039-entf-althany",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s9",
+   "sha256": "3f04421a1033a28994e1d07bad297953c8168b6dfd43c57aeb1d6866a8056923",
+   "substance_sha256": "ea1e6988f3ad68053b35955fdd117f926a2d2298c6cf8b5362c6b702964792e3"
+  },
+  "kings/040-entf-althalth/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 647,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "d2662726ac",
+   "section": "s1",
+   "sha256": "34c73103675a141291b6cadf6ba25ba9b9cbef967d9d47164a16e3b0c057edc9",
+   "substance_sha256": "b959fc60f9da84eabd290f932ef7c79c75ca8816bed8e35cc27ccab62755a303"
+  },
+  "kings/040-entf-althalth/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 568,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s2",
+   "sha256": "220beb7b4a8d848a080f464cc12ca09f17df50a2fb20b411dcfa14d4228c97f1",
+   "substance_sha256": "b6843d4558fedb89892e2bbaf4c5e19d6541b91517b9c656c047cf9367db2563"
+  },
+  "kings/040-entf-althalth/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 746,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s3",
+   "sha256": "59fc62d64c3d62c0c4a37de49f9b43f98625ba7f9a747b64f2e36243d9befc73",
+   "substance_sha256": "3f74ed933fea8db6c536d453f3e2fb9aa2051feec936b7393136d37cc5368be7"
+  },
+  "kings/040-entf-althalth/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 480,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s4",
+   "sha256": "16f8ef26e59c9781532f433150a2d178b184091061e4539a62c26bc1fd10fafd",
+   "substance_sha256": "d05e13e9922a4f694d36a903ce2867c79f15aa083da27712026dba3c31012aa8"
+  },
+  "kings/040-entf-althalth/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 335,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s5",
+   "sha256": "da0bb7bb7e7391113827c51dab4cfab56f572f24e8ff78326469e7d39bab6be2",
+   "substance_sha256": "66b3cf0cc877bde9c4dd20cb92935964a10dbd33c929fe04a1576859f1fbe0f2"
+  },
+  "kings/040-entf-althalth/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 66,
+   "page": "040-entf-althalth",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s6",
+   "sha256": "b21280ed3f69393e7944f292cf6bb7b94101c1e18405b9222c31f946b98ca8d0",
+   "substance_sha256": "05a7d9537e67eac8cf3f5e7834a7358251a8475f6a6e37b9fc110e7b7fc2f4f5"
+  },
+  "kings/041-mntwhtb-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 583,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s1",
+   "sha256": "701416d7eaec10d0a833d8ab5fb0576ae2e03b097167c8e38e3a5520c627c034",
+   "substance_sha256": "dab2913a57c93d44dd572fa3886a5854b0f8515979892c5e74d531a61cbfd58c"
+  },
+  "kings/041-mntwhtb-althany/audio/s10-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 881,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s10",
+   "sha256": "fa0ba668644a36083ecc42eba0731afa88e736a2940b1a60b4d51cc2500ef8d7",
+   "substance_sha256": "9b2e38bf95666ffa465393b1714b10326f84e11a86e2c5a752a6649598200565"
+  },
+  "kings/041-mntwhtb-althany/audio/s11-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 701,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s11",
+   "sha256": "45d4de3c0309e1341dcc53ebcb9290d6ba6396edcb6b1b44e4b396c11e748fe1",
+   "substance_sha256": "70b25810b1d2760c7f95c480d0797d8f3839e2a9d34de593a7cff064da10dbef"
+  },
+  "kings/041-mntwhtb-althany/audio/s12-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 150,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s12",
+   "sha256": "72a5ebb76233b150af49167b877f7909d539a81a5d6e00317633fbaea4747c2b",
+   "substance_sha256": "37ffb957a0357a9d0755ba1a1b2292d38f1c374468d6f66f783a9c8189c20d89"
+  },
+  "kings/041-mntwhtb-althany/audio/s13-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 309,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s13",
+   "sha256": "bd1f42b77004349785b2c82f7121d77d7666dba5a0fa8b7ff83dcf528a726d09",
+   "substance_sha256": "8009cffbf25857d899f1a3cb47f987f456b0c553c815f46206268ba6a6b93c2f"
+  },
+  "kings/041-mntwhtb-althany/audio/s14-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 200,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s14",
+   "sha256": "ba0adca81829f5a0f82a61ac9d4c6988285c0714a9a9f21f730d16cda36a7ecb",
+   "substance_sha256": "80e49ecf0c261c285a87e4129c0feebc0b71f2a420322717ce9c809fdc2f6b6e"
+  },
+  "kings/041-mntwhtb-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 862,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s2",
+   "sha256": "1ffd0e4e7e1a7e3acfd2f9cabb2c14ddd8c43d483ec848c601dcdfb40781ddde",
+   "substance_sha256": "95aef9692e620975bd11331c7242f85529964821d0e9fab67eb47470e92917aa"
+  },
+  "kings/041-mntwhtb-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 914,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s3",
+   "sha256": "c763f51fcd58342028883e1df5107818fb390539d1e1a4da5b7f36c4379b7440",
+   "substance_sha256": "87f234cd390e6da8bdeec32e5282ef27527257ba9071c32b104e373e45360019"
+  },
+  "kings/041-mntwhtb-althany/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1038,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s4",
+   "sha256": "9fb15b61efdb821d4b1dfa662ba48ac259ae3f307643d792ffd940e47acca2ff",
+   "substance_sha256": "4ee989c6130ba97a9b6be1ed82cfe1399406746001cf0c92bea757d9e7adaf89"
+  },
+  "kings/041-mntwhtb-althany/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 907,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s5",
+   "sha256": "1730ebe4cb148e3a80d0ad9de6e90e66073a673963267b49b3ab2b765f76eb68",
+   "substance_sha256": "96ec20b4194705074948c5c7666093b92d08d22f3a8c78fb71f1e873275aade1"
+  },
+  "kings/041-mntwhtb-althany/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 819,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s6",
+   "sha256": "0b7c718eb7dd64cffa1ac565f7688515e26f87882169153ad1056ea0550f3001",
+   "substance_sha256": "4a8b5030c0878d64c381ec5806d49e22f325d9f09cab3cb6554105631cfda9a3"
+  },
+  "kings/041-mntwhtb-althany/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 764,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s7",
+   "sha256": "448b0a7d325e1d53673c344b47a06d194b52d21c173d851740604bf29b034722",
+   "substance_sha256": "0e03bdc349ebbf90435490e26aeb941ced2a908f61d8a6ad644d34bded2fe027"
+  },
+  "kings/041-mntwhtb-althany/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 936,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s8",
+   "sha256": "be00ba2e4cbb959cb2ff25875de16efb46a75738203d474e22ec66f1f1eb7638",
+   "substance_sha256": "745377d52ff84dfc21bcc0b558bcbb54ccb0674b8b4143f694e51e342059d98f"
+  },
+  "kings/041-mntwhtb-althany/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 499,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "s9",
+   "sha256": "84e9243d8187d1002bdd4485d3e0bea19a60f208383437c9c629a678e0517cd9",
+   "substance_sha256": "a5b9393236ce137d082685e50b757a98b0f6a4b84a3146ce91f3cedde1a96587"
+  },
+  "kings/041-mntwhtb-althany/audio/shatt-elrigal-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1096,
+   "page": "041-mntwhtb-althany",
+   "part": 1,
+   "recorded_commit": "bd454a2b11",
+   "section": "shatt-elrigal",
+   "sha256": "6109a99153965e7161518053f10d3fcc22cc4e084a17b0656c63a746952d0efa",
+   "substance_sha256": "dc94327dfe92aa46efbc96b919faa4c5a5710cfa7e96089fb0f24789a4f06f53"
+  },
+  "kings/043-mntwhtb-alraba/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 866,
+   "page": "043-mntwhtb-alraba",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s3",
+   "sha256": "d5e4a46f674e164c10ba1eab5084d3a770ea84de7bdd727cb2a9b9e30c7d7e6e",
+   "substance_sha256": "d774487cce74edb4656a1ffc3120a7b918d012d9e578986231a549e2282e9f36"
+  },
+  "kings/043-mntwhtb-alraba/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 342,
+   "page": "043-mntwhtb-alraba",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s5",
+   "sha256": "7b571c144deafe185c42c6680f92e59cbca53da28d3f8a446e9f7b2f2e08aabf",
+   "substance_sha256": "718adba4b9f29da7ac83fccf68ddfaae1f9dd207a7a2a6a344eee1f8e20c026e"
+  },
+  "kings/043-mntwhtb-alraba/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 135,
+   "page": "043-mntwhtb-alraba",
+   "part": 1,
+   "recorded_commit": "d0aa34849d",
+   "section": "s6",
+   "sha256": "792512ac58a3019169877239effcc5e82eb0605837d84a50224c9ae83827ced7",
+   "substance_sha256": "8732ea5a9f847ecd2b1c7db779973170ec405e04f4a3ffd19d2c864bfb4a495f"
+  },
+  "kings/053-sqnn-ra-taw/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 725,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s1",
+   "sha256": "91433da179aa1a42e6da2723eb53511ccda46bca22523d893a96817b6dd701be",
+   "substance_sha256": "13abe605b32cf0ce0ce3cfcd79502a7722720d02e2500587a703cec79487f20a"
+  },
+  "kings/053-sqnn-ra-taw/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 539,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s2",
+   "sha256": "27812b6a8e9db1b92657d81a959c24b27fb13913c65eca032d511322689eca59",
+   "substance_sha256": "693354795d322a1cddcb8b8266a3d12f298b2473c5465a1c6b842f8f46d40d65"
+  },
+  "kings/053-sqnn-ra-taw/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 765,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s3",
+   "sha256": "300216145975178d4ab7694912c62af8a09bbef7bc35951e47b5e49d421a2a1c",
+   "substance_sha256": "0fe17387841eadb00b825cb9f3da91ec174dc5e2c7a13535d373ee5d4457f24e"
+  },
+  "kings/053-sqnn-ra-taw/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1274,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "81c7fa3feb",
+   "section": "s4",
+   "sha256": "95f52d2ee264a0d3a4e7a0c70adc401f645709626faf41ba0d9133d9b63c5429",
+   "substance_sha256": "bc4aca753b894aa99910cb8dea554b155b84da551b099987e8ba301c6162281e"
+  },
+  "kings/053-sqnn-ra-taw/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 957,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s5",
+   "sha256": "080268ad5be1791ee91c9cacdf182d808fd7023a70f7499ce710d85fcde9b3f5",
+   "substance_sha256": "e608be88f4b863a9ebd0093c224217903797aaccb9da4e30495d5f93c7da14d9"
+  },
+  "kings/053-sqnn-ra-taw/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 591,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "3d2ae7c157",
+   "section": "s6",
+   "sha256": "a5ec80d63f04990cb6d5b858e10b73dd1c7e6ea0a42485652109f29652007ab3",
+   "substance_sha256": "0e30d4afd24d02c2b1f07392c1f7a7c7f814c8d42d00bee538807fc6293b1416"
+  },
+  "kings/053-sqnn-ra-taw/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 425,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s7",
+   "sha256": "d93e3fb030be8b257653f3aa94e1641217293f91c9fe19dbe74367081d5968a0",
+   "substance_sha256": "ea3059388074090f60112327b0d0db0cadf249df93a073424fe89c5929fdb243"
+  },
+  "kings/053-sqnn-ra-taw/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 275,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s8",
+   "sha256": "89a2a71b735df1b482551ace4cddafe39d30752e627d4293b130e089adf9acc0",
+   "substance_sha256": "c699e2a392af1deb9c8b09c537df719c5d8158d4f76d6d8a6a7d79091dc631af"
+  },
+  "kings/053-sqnn-ra-taw/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 161,
+   "page": "053-sqnn-ra-taw",
+   "part": 1,
+   "recorded_commit": "693911c29b",
+   "section": "s9",
+   "sha256": "dbe238283d14e737f57da005a9700e7c2fa71a968b00c9600ff0a99258a0eca8",
+   "substance_sha256": "1c81d32f9c5598b01d2900e37bf31b82120b08bbc0af5bc1362cbc0459be1616"
+  },
+  "kings/055-ahms-alawl/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1290,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s1",
+   "sha256": "4712dafb14ce720399f55990dd47109098bef91cb0a7bba0fec9d2c57442bdc8",
+   "substance_sha256": "66293659c6dbc990d02313b796b4afd542e233f3dcd1841889fb73007d99b81d"
+  },
+  "kings/055-ahms-alawl/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 711,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s3",
+   "sha256": "bb875b83752fdfe72772a40453b5b2f3ab679879a542a70f989cd9ed7ccdbc63",
+   "substance_sha256": "4b9ab14a0bf37822f710e5646e9ce49b6d793bdd26fc016b0821624390d19d76"
+  },
+  "kings/055-ahms-alawl/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 595,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s4",
+   "sha256": "156bb461047bddab856b6b497db1b9649f38235593912a851ec4d6b1920b86e1",
+   "substance_sha256": "fa19c95d6379e93748ab5149f023ab35f3645d1e2e10e202e06ce7bf8b38d387"
+  },
+  "kings/055-ahms-alawl/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 943,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s5",
+   "sha256": "b2a4bb1e65f3b58e6386f10fd645c326a3be07f6fc3b923b4858ed284f6d377f",
+   "substance_sha256": "14757fbbc94a6e3bcd6fea2a4978ce80d8ddc6eaf1650399d618128ea3128d77"
+  },
+  "kings/055-ahms-alawl/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 902,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s6",
+   "sha256": "3222377f550cc73a058fc570f2b28a3f3146b6fd69de0ca8f7c21f99ae1e0439",
+   "substance_sha256": "e0c2c9696406ba3164cf446c6fffa3c5eebd0ff66023f48232ccda4c7a79d8f2"
+  },
+  "kings/055-ahms-alawl/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 737,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s7",
+   "sha256": "e77063c0ab33d95c3fc08fb135c35a4043b60d2ecb58954fa12566972882ee4a",
+   "substance_sha256": "fa3b1c53441b8b3d97a11ad8894ce63e9f62ff0fca62d7395a97780d50de88bf"
+  },
+  "kings/055-ahms-alawl/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 307,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s8",
+   "sha256": "a740f0fce14e98597ea3914571ba1237c0d7bf6ee708698cef5b629017d49fdf",
+   "substance_sha256": "baab727eff98aa2f67e8a0fe0c8fd359a4499713419ed775b4575912dde432ba"
+  },
+  "kings/055-ahms-alawl/audio/s9-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 186,
+   "page": "055-ahms-alawl",
+   "part": 1,
+   "recorded_commit": "b5a4006049",
+   "section": "s9",
+   "sha256": "cad7cfbc165b50b26d743e90e3e6f44838c134e55884f2632330830437543f41",
+   "substance_sha256": "158c64d1e04a4bafcd4f3afe405eed3f58d15f7f623377890abc597195f58266"
+  },
+  "kings/070-syty-alawl/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 181,
+   "page": "070-syty-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "6610024b98efae4b0e3b469ae6be211a95e1048fd66a1ba4e286c16091b5c62f",
+   "substance_sha256": "b808ffb10be1d2e2aa2dd58702e325f6d066ec9edcee884a3291b716d0226e34"
+  },
+  "kings/070-syty-alawl/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 337,
+   "page": "070-syty-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "36921d4658df5ce632520bbf5dcb8cd894ef1be54c88752a38772474aec3bb0d",
+   "substance_sha256": "4a8bffdaeeddd5d6a67dd27a9d2f7bf797e80039f06fbf81e64fcad03d673733"
+  },
+  "kings/070-syty-alawl/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 269,
+   "page": "070-syty-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "d41d0dc70db8d71d679b10168d2c3d71fc764f76056b2ac5f224e9090dc5e5d3",
+   "substance_sha256": "1414325bd5685a12c7bf80757546256bae4eaf158abb86bfd09fb0f4677f616d"
+  },
+  "kings/070-syty-alawl/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 214,
+   "page": "070-syty-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "23bafc7c964f7ba686cd27df431ba0f664b2497c698f203583bb57e7c74ac28d",
+   "substance_sha256": "592febc3b1a2130c4e1dcd1b783aa9b495f50ae765ddee4c0fa350fe6e76d483"
+  },
+  "kings/087-awsrkwn-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 837,
+   "page": "087-awsrkwn-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "61f448aaba637a56f34f050e495dc05b4636c6ec8fc3b88f93a3c2b23559d8a2",
+   "substance_sha256": "6ec00872e1c67970effb98ad94bb47697b0dbabd027d9d82be9c1c103bbbdacf"
+  },
+  "kings/087-awsrkwn-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 734,
+   "page": "087-awsrkwn-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "d9b2b58859691eae127d33c741e379f919002c19e5fff840036fed800572220c",
+   "substance_sha256": "358e9e1a7f9daa74fcb6f830057caf5aa9fd6cb623e96e47661ac8aefac61f70"
+  },
+  "kings/087-awsrkwn-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 649,
+   "page": "087-awsrkwn-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "ca7a4c8cc7d530c31defeee0708266a858af7df9ca3c34e4a2368a5456fd32c3",
+   "substance_sha256": "e8f333737c4420fb8eea61ea0401472728e500814e1e2edf34c018b9780358d9"
+  },
+  "kings/087-awsrkwn-althany/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 555,
+   "page": "087-awsrkwn-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "c53456779c18ff704c0f398a869f28f1186fb330536dae4a06859a6fd52457b1",
+   "substance_sha256": "97a4fa4b61a5a3990bc70db1f72fec881b6e2aedc331d32984e98b28d5c7ba56"
+  },
+  "kings/094-nkhaw-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 110,
+   "page": "094-nkhaw-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "11885a216950d93cc0775e9245427443a60cb2de9e34503adac898b5616232f2",
+   "substance_sha256": "a05db2d44bf8e5b71c7621c9ccfda85721d267c9ad418405376ef8072636316e"
+  },
+  "kings/094-nkhaw-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 247,
+   "page": "094-nkhaw-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "657b50728907904b270fad8639967eef9db28fbc2720d808044131dcb19efe2d",
+   "substance_sha256": "a7d7826acb9b4a35f4ebde7a624ef9ea91be2a2618eb23baab81bf8fc9e27c01"
+  },
+  "kings/094-nkhaw-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 130,
+   "page": "094-nkhaw-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "41a1897b9f2c3e39b86951144eb9d76e79cd3212f0ee7147accae1077d8e58f1",
+   "substance_sha256": "b73dc9a40ab6f5b085808b9e7fd1356c78c5de7fea07c0f23bd3d18e73c31724"
+  },
+  "kings/094-nkhaw-althany/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 124,
+   "page": "094-nkhaw-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "362918c08471ad3811a82d24c65410d1bd9cdbff1040a0443ad91cd5534aab81",
+   "substance_sha256": "b96c76081219c73766323d89ba11e937c8741b031d7237a0b35a9c0c51549e63"
+  },
+  "kings/095-bsmatyk-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 179,
+   "page": "095-bsmatyk-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "624640a97068936a66b870f2d850f73398812cae18477b799bc320c434ddaea2",
+   "substance_sha256": "89664d630713d9f47790e6051ace1c9367e643fe11dfbe47426dec4b9aa7e0f8"
+  },
+  "kings/095-bsmatyk-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 87,
+   "page": "095-bsmatyk-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "8682ce6c1bd856b4c72076fccb8414cabcba03248ba55345e2bf6540b200de39",
+   "substance_sha256": "8c80b85920c77693c6a24d02976c604082f225bb9f35eae76964275d7e73f108"
+  },
+  "kings/095-bsmatyk-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 163,
+   "page": "095-bsmatyk-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "4c3a310f255cfffa2ac05241bbad753f234b9294279d42a30bacd8766fabb178",
+   "substance_sha256": "23aea6ff99a5fecc0902ba60952ea060a6a30ada9c12b637276c13af13973aec"
+  },
+  "kings/095-bsmatyk-althany/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 81,
+   "page": "095-bsmatyk-althany",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "33300511e76fa1b4b234b7ceee0027909877f884104aa05baf46da022f6e0b50",
+   "substance_sha256": "957a0dffd4eabe96853b2a4004f032b56cd7627bedd620c10f2e317f65d40368"
+  },
+  "kings/096-wah-eb-ra-abrys/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 73,
+   "page": "096-wah-eb-ra-abrys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "1445aba9d8cf3d676fa48217d3dbf9eb41b058912de8e800506a4a64510417b6",
+   "substance_sha256": "cf9f6936b123577d4acc72dc58296da52c819c34140d5accf4bc6472afd2e273"
+  },
+  "kings/096-wah-eb-ra-abrys/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 56,
+   "page": "096-wah-eb-ra-abrys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "48017ee730beebbb9825a159a9cc8b5204094bd8dc6a1db2bae13a3c962badcd",
+   "substance_sha256": "dc55f80c11b9a83bc5adf48d7325e365f7123911bf307818ae795173b1a789f6"
+  },
+  "kings/096-wah-eb-ra-abrys/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 341,
+   "page": "096-wah-eb-ra-abrys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "000cde0bdfe32b3e8f53ba215238cae43dee2d34a1292faa8e0ff451d68cfece",
+   "substance_sha256": "7fd7ec494bd0de45940076d7669719a86fb89cd78953d5f1c85c7e1b4064b9da"
+  },
+  "kings/096-wah-eb-ra-abrys/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 75,
+   "page": "096-wah-eb-ra-abrys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "89fbe808a39fcc6885f8e9225e1ebdc46064d266320321ef81b3bbf9e8138f14",
+   "substance_sha256": "0977f4673838abfdaeb9ee0f5fc15e19b2e30dcaa23ed7ae805a3fb352ff402c"
+  },
+  "kings/097-ahms-althany-amazys/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 116,
+   "page": "097-ahms-althany-amazys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "48b2c2d3abd926004f53b8f45ae2a0fca4b0ea32505b41175c100219794d028a",
+   "substance_sha256": "0b715950a667a6db060882d8cd014af66b3a0dc913af76bc37ec8a32dc5b485f"
+  },
+  "kings/097-ahms-althany-amazys/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 178,
+   "page": "097-ahms-althany-amazys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "80b963a1175b78d62cafc8a9553698c486ec74430284da30d1754c1c479faf87",
+   "substance_sha256": "2fdf915fff2d22c79359786c93f418b78eb4a388b0d54aacc5db087656e7c978"
+  },
+  "kings/097-ahms-althany-amazys/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 162,
+   "page": "097-ahms-althany-amazys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "0bad6c54add815da8041369c75251d740d30d55f770d179186fa64f37431b484",
+   "substance_sha256": "89b08c2d4cd3e1dfa2af342aed6df6306aeaacb0433965ac04e67b39250f2cb9"
+  },
+  "kings/097-ahms-althany-amazys/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 81,
+   "page": "097-ahms-althany-amazys",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "33300511e76fa1b4b234b7ceee0027909877f884104aa05baf46da022f6e0b50",
+   "substance_sha256": "957a0dffd4eabe96853b2a4004f032b56cd7627bedd620c10f2e317f65d40368"
+  },
+  "kings/098-nkht-nbf-alawl/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 200,
+   "page": "098-nkht-nbf-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "73c386c286fc5b6f39449d5cc3eb1d88ceb714144a0b2eb0b7d09a93e9631aa8",
+   "substance_sha256": "555e99ec31330dd160c89efc9425b716d8fb0676596b6320e30823062fef275e"
+  },
+  "kings/098-nkht-nbf-alawl/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 94,
+   "page": "098-nkht-nbf-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "08b426a4fa48364f99e3803613cfd7f38533ac44ffa144bd84be596e4d7a97a6",
+   "substance_sha256": "12c908c56fc528c52c97e41b2b06da7fad08828502ea9015da4afc98e6ffec73"
+  },
+  "kings/098-nkht-nbf-alawl/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 182,
+   "page": "098-nkht-nbf-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "8d9c44a539ed731ce8827cc3ba45dc02ecee3c6d214799dfae74574d1a3f490d",
+   "substance_sha256": "4b322b2128e93abf8e1acfde0db7a9cf1abcb78141a0e7311d1be0a31f6c3d14"
+  },
+  "kings/098-nkht-nbf-alawl/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 233,
+   "page": "098-nkht-nbf-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "f46ca4422bdd2989e7664f45018a773025c99d7e96e4629a2b5d53bb14dcb944",
+   "substance_sha256": "8d7c32fb1730cd1f8f5921390543a47e53f40c73cbaec6ef0f52e57b89e53084"
+  },
+  "kings/098-nkht-nbf-alawl/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 81,
+   "page": "098-nkht-nbf-alawl",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s5",
+   "sha256": "33300511e76fa1b4b234b7ceee0027909877f884104aa05baf46da022f6e0b50",
+   "substance_sha256": "957a0dffd4eabe96853b2a4004f032b56cd7627bedd620c10f2e317f65d40368"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 410,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s1",
+   "sha256": "cc8fc103a8ffe6cfcb908b40f511acd243e62ffeb1bce49810f87b6aebaa6022",
+   "substance_sha256": "89f50e9fc443d9b0184a67b9ba7077d4387a4d79d5ffaedbd96ebe4876793332"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 459,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s2",
+   "sha256": "f440c3b47e199251156d2aae6f23e13ae8518ec0135dde4ac11aad2b8dad971d",
+   "substance_sha256": "1e7923ab52161c075424a1f3d40fb666382dc710670a588169c7ab0001e57114"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 292,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s3",
+   "sha256": "f3ef5069d35d299e3c4df7d62a1f0c8df27ebf0a2073c49dffced75ff904fd76",
+   "substance_sha256": "eb34749ef0c74c2ea4eb940ec933d57555f8cdb5447b8eace5141dd514d5e58d"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 280,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s4",
+   "sha256": "ec1e3813a5b3cbeb254a65582308d7b81246827ec6e26e1885393b19db5eeb09",
+   "substance_sha256": "61961e3838693fa54419083ef7169e862639861a32fd870173a40029688fc1e2"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 282,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s5",
+   "sha256": "3844417ea9f6a4df3346555c1cc8b791a5ccdc80e31ebd2007fee1bb35528f7a",
+   "substance_sha256": "21100f19bb9d9c11471be9b35da76be078e96f2ffe62204c79a3de0e406ede1d"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s6-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 170,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s6",
+   "sha256": "d501bd7d7558010ba0d85b2c2ebe3a2bd2bf957ef076456d6da2028ebd318d3c",
+   "substance_sha256": "aef66eac1da4beb5f078ca6ddf7b0383b8a82f415982b1a7614ea35c9abda95a"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s7-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 279,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s7",
+   "sha256": "f98f8d1b8e86a90527484b7ae89b77732351469731d65b68d5ce124989940a02",
+   "substance_sha256": "4469f977c111440815c91ada65aa34f5b447377c503a915a28434601ccde24a5"
+  },
+  "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s8-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 318,
+   "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
+   "part": 1,
+   "recorded_commit": "feba66ad3c",
+   "section": "s8",
+   "sha256": "885357aad0f59c2089a19ec7447fdabf56ee51a368254c3179bcee9ebea86988",
+   "substance_sha256": "091ea5f77e23c1d1bd2defd16649cdeb78098e0ecb8b4e65870c63e96b7cee49"
+  },
+  "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 310,
+   "page": "106-eymyrymshaw-smnkh-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "7dbaf12a5b1edd81e9362166680daf67d4e15482b2654ef8ade731280af2fb78",
+   "substance_sha256": "77f3439ec982e05f183f186682a7b03828b51e69c25692d565904e166bcd7c19"
+  },
+  "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 271,
+   "page": "106-eymyrymshaw-smnkh-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "20410499fb9c2e715e4c08739129a6b9fc38c5b19463325311d12b5e8f6aeac8",
+   "substance_sha256": "8d55a0921fa62417590a480687c3896f7665e57e1d4df67be1a4051f3b8cea00"
+  },
+  "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 233,
+   "page": "106-eymyrymshaw-smnkh-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "b2c115e6af50a9ee231057e21e82651fc112114f7e93597583cfd1706544655b",
+   "substance_sha256": "dba7a07b810119e11bb81c16216fe1a97f1b8debc2ddc0882c89770685a8aac3"
+  },
+  "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 104,
+   "page": "106-eymyrymshaw-smnkh-ka-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "64c6b05a7d9c3d39bcb9e2bf3e22aa4e8bb56329b00364d1bfc89ee9aaef764c",
+   "substance_sha256": "ceac303467926815cad7da3dbf3f9292f02e84ed7e3c17395bb4a3e15ed5ef1c"
+  },
+  "kings/111-shtb-eb-ra/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 191,
+   "page": "111-shtb-eb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "4523710b2a8706e0b58643ff3e2547312a9fba419a6caf0a9d55e38a3425e1bb",
+   "substance_sha256": "800662b53d954bb483f0858571fbc7dce761f813e42e5872562e069253c9ad95"
+  },
+  "kings/111-shtb-eb-ra/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 165,
+   "page": "111-shtb-eb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "fe9e58478770d5d0faa5dcf1b06e77fff835ec3d1d5c71d3336f41034fb409ec",
+   "substance_sha256": "e34c8303a7eb9fb29f9da777f64d787351dee7515a7a5aa63f2a78070509f285"
+  },
+  "kings/111-shtb-eb-ra/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 227,
+   "page": "111-shtb-eb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "2f512003ee831419876bd5e475f5fd0c87b114bb981582b6498194d356aded2d",
+   "substance_sha256": "c715e68e9ca819a7c44adc0e8450a0ccaa2dcdc0f999315116cfc036b60c9feb"
+  },
+  "kings/111-shtb-eb-ra/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 47,
+   "page": "111-shtb-eb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "42714d01a1942c79f3f7b89f297322afdb260f770e7fcd5527aaf71f25aa50ad",
+   "substance_sha256": "6d2e2943b15695440a9816e28b31d8ea17187abcc4a21ba9ebc51320fddaf864"
+  },
+  "kings/113-snkh-eyb-ra/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 198,
+   "page": "113-snkh-eyb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "667b7546c1c846330cbecbe4fa0e79f2612da6b02dbd6f0ce7c12282fb0b18c7",
+   "substance_sha256": "624fa14b6c03129bbb9f2c5973ef21db367c6cd9300049f389af999b6415a694"
+  },
+  "kings/113-snkh-eyb-ra/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 279,
+   "page": "113-snkh-eyb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "ed8ffb2d04495f19b6d68c4e9c37f61446ca33a6b35becaf6185c54aaca9bfe5",
+   "substance_sha256": "eceacfb75cad9d347f65e1515c615bafdffdae3d8a72829343b9b8bb6abcbae8"
+  },
+  "kings/113-snkh-eyb-ra/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 337,
+   "page": "113-snkh-eyb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "5e03da297e6ccb7899405d8b4e9550866e5c9d6cfbbdf01beffb9119213574fb",
+   "substance_sha256": "eab0208d782ed84d938bcf0854de824c41feb8f4a55af1f00b5a5a365ca45c70"
+  },
+  "kings/113-snkh-eyb-ra/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 56,
+   "page": "113-snkh-eyb-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "83817738e168281e4e5ecd0b8a4e288976804c969b02b78e3ae19ba0383ea75b",
+   "substance_sha256": "7953ce72c1ba08c994c2bd53056806f7bdb73d591219a4788693d89affe5ff29"
+  },
+  "kings/117-swbk-htb-alkhams/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 288,
+   "page": "117-swbk-htb-alkhams",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "b6a2af514689dd641350c673e7b81ecd5d99334f032dc466bb206355dc38aa21",
+   "substance_sha256": "c36deac689867f3b16e0bfc8f6fca9f42c15deee0fd158e1e621194b1df93ed0"
+  },
+  "kings/117-swbk-htb-alkhams/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 243,
+   "page": "117-swbk-htb-alkhams",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "8ca5e4d441a5a36aca5a582b67a86545230d0652e2a3efbca4dc385e83d9255f",
+   "substance_sha256": "c1100248c52b88f873852f2e9770b51bbbefa5d625c36ca5da7130c8459ad86d"
+  },
+  "kings/117-swbk-htb-alkhams/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 60,
+   "page": "117-swbk-htb-alkhams",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "c4d7e754e1b3143e303c0de98396816d111126859ec641e67cd1d8bf0fc1c0ac",
+   "substance_sha256": "22e1cff008f15d81385b970343d9c2f09414dcded79d3b73ba2a17347065d659"
+  },
+  "kings/117-swbk-htb-alkhams/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 326,
+   "page": "117-swbk-htb-alkhams",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "84ffe2db5e1439c9436a19818405023952d41887948074dc9770fba0439ea4f8",
+   "substance_sha256": "6a6f4e59f03eee372d5ac6a605ab360bc7d3ca62dfc0d1283a7d68cf6a706b81"
+  },
+  "kings/119-mr-nfr-ra-ay/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 292,
+   "page": "119-mr-nfr-ra-ay",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "05a9fe9c31a6f52e35e9a150aaf1088dcffee3725aaacb8f3388c38ce1925de8",
+   "substance_sha256": "f3dda19bf6673e4d953f6c682e4a5663be964f770545d17e4d2254566f603bcc"
+  },
+  "kings/119-mr-nfr-ra-ay/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 302,
+   "page": "119-mr-nfr-ra-ay",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "40ef4bfdbc6f4bcea125e520c0a3dc2a54fa092609b552189ee9f32c3b489e09",
+   "substance_sha256": "5d389f9fe71a06fb32406c5a15a840c807b147c88b3a35dedd94ee83d52c7d38"
+  },
+  "kings/119-mr-nfr-ra-ay/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 235,
+   "page": "119-mr-nfr-ra-ay",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "6d77505994cb3b945f7a3a0df20891f97ea588281c9e5a8eb234982f4f5f0b1f",
+   "substance_sha256": "8161a5d45ade0082a4a65049b2035ba7c49c816cd40a671d1ba947c5e166ac2e"
+  },
+  "kings/119-mr-nfr-ra-ay/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 46,
+   "page": "119-mr-nfr-ra-ay",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "ce668d16db8d4b53d13f91da7d7a08e4e29f9dd3ccc43d5c92fb5d26d1bc696d",
+   "substance_sha256": "e5f159925f2552df370b27c008b85839e44dff686ec84fab1866821856f76530"
+  },
+  "kings/138-nb-eyraw-althany/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 267,
+   "page": "138-nb-eyraw-althany",
+   "part": 1,
+   "recorded_commit": "d6f7be1533",
+   "section": "s1",
+   "sha256": "d9634df46cd10362919effa0f7e2d5bc8aecea52fb99e90c4e1782a655efbee1",
+   "substance_sha256": "4e143e325602fe2878951893f41a5418906d9e665e76b3fa188510afc3425f8f"
+  },
+  "kings/138-nb-eyraw-althany/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 131,
+   "page": "138-nb-eyraw-althany",
+   "part": 1,
+   "recorded_commit": "d6f7be1533",
+   "section": "s2",
+   "sha256": "ee4d270c933683402fbd3047b04ac423110a81e13b4e06c32d0b1bf1cff1b7c7",
+   "substance_sha256": "4106ebba6bb6e91c49b90c74c3627185d775f6f56a2f5fa6a341de5076a55484"
+  },
+  "kings/138-nb-eyraw-althany/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 1308,
+   "page": "138-nb-eyraw-althany",
+   "part": 1,
+   "recorded_commit": "9333345571",
+   "section": "s3",
+   "sha256": "ea63683e63f32e5d9872912cd7446b69475055f329b8ee2715e8c63dd8b83ebf",
+   "substance_sha256": "535d26f19c4d76b39805b513e76b0b521c26dfb22675bae95ab8adecb3d3431e"
+  },
+  "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s1-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 279,
+   "page": "140-swbk-htb-alsaba-mr-kaw-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s1",
+   "sha256": "c74fc2127872275db157abf0b9152f49f12a3b99d685cf903890e984fee97d71",
+   "substance_sha256": "ea9b6e945508d513dbcf866a30f9f59f1f8f4e7cdc8ecc7564526a79a67bff67"
+  },
+  "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s2-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 143,
+   "page": "140-swbk-htb-alsaba-mr-kaw-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s2",
+   "sha256": "d1586e03bca27459894b04c500e8156bee003b9ca2171a741141d76075cd0773",
+   "substance_sha256": "b9f763ed59f184ba4b6e3e03c9fc808f2fc99dd49a629a6b198a0b36ced04b63"
+  },
+  "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s3-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 207,
+   "page": "140-swbk-htb-alsaba-mr-kaw-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s3",
+   "sha256": "013668023b9d1067b2297f6e1d35b3671b846b9383f80b1771b27262d9039bc7",
+   "substance_sha256": "fa723d66edc13577535ab11c1f1b5b54a84e5f01821a6b33f9fd87d05b7064ad"
+  },
+  "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s4-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 66,
+   "page": "140-swbk-htb-alsaba-mr-kaw-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s4",
+   "sha256": "f96cd595162eeb6006dea16031a9da09abd774cdb4e4423ec46db763ebf41f26",
+   "substance_sha256": "015cab35bb7fc72e027e52bae29a13668e7dedfccc6984515f6cea86ef0b62bd"
+  },
+  "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s5-1.mp3": {
+   "basis": "spoken text at the commit that wrote this clip",
+   "chars": 126,
+   "page": "140-swbk-htb-alsaba-mr-kaw-ra",
+   "part": 1,
+   "recorded_commit": "c897bfd682",
+   "section": "s5",
+   "sha256": "ca2bbbbee0c08de31fbe0f6b478dbc568a428d1ddf63d37cc7eaa677c3e801b7",
+   "substance_sha256": "e7884da4e4ab9b8e494bb88895e4a8e60ddb08b4e12191042c80272235f00d36"
+  }
+ }
+}

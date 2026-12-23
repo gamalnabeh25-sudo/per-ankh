@@ -38,12 +38,15 @@
 [DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 25 | chars: 2327
-[DEBT] 073-syty-althany.json | owner: main | by: 2027-01-15 | paragraphs: 10 | chars: 900
+[DEBT] 073-syty-althany.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 13 | chars: 1170 | why: حزمة ٠٧٣ (٢٣/١٢): فقرة نطاق جديدة + تصحيح النطاق، فزادت الفقرات من ١٠ لـ١٣
 [DEBT] 085-bswsns-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
 [DEBT] 087-awsrkwn-althany.json | owner: main | by: 2027-01-15 | paragraphs: 4 | chars: 360
 [DEBT] 096-wah-eb-ra-abrys.json | owner: main | by: 2027-01-15 | paragraphs: 15 | chars: 1339
-[DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
-[DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270
+[DEBT] 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 2 | chars: 180 | why: حزمة ١٠٢ (٢٣/١٢): الفقرات اللي بتختلف نزلت من ٣ لـ٢ — السطر اتجدد على الرقم الجديد
+[DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 2 | chars: 180 | why: حزمة ١٠٣ (٢٣/١٢): الفقرات اللي بتختلف نزلت من ٣ لـ٢ — السطر اتجدد على الرقم الجديد
+[DEBT] 092-tnwt-amwn.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٢ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
+[DEBT] 093-bsmatyk-alawl.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٣ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
+[DEBT] 094-nkhaw-althany.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٤ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
 [DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
 [DEBT] 130-antf-alkhams.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
 [DEBT] 133-swbk-em-saf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
@@ -61,3 +64,5 @@
 # data entry and fail the gate.
 [DEBT] 015-skhm-kht.json | owner: main | by: 2026-12-27
 [DEBT] 025-sahw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 120 | why: قسم s8 — تصحيح اسم المصدر (كتاب الموتى → كتالوج المتروبوليتان) على الصفحة، والـnarration لسه بالصياغة القديمة (21/12)
+[DEBT] 099-tyws.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٩ (٢٣/١٢): أقسام جديدة سردها أطول من متنها بعد التنظيف
+[DEBT] 100-nkht-nbf-althany.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ١٠٠ (٢٣/١٢): أقسام جديدة سردها أطول من متنها بعد التنظيف

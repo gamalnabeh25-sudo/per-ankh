@@ -87,12 +87,22 @@ python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: chec
 # The number-range wrap may only add a span around digits. This runs the script over
 # every page in memory, takes the result apart again and requires the page back byte
 # for byte: a version of the script that writes a tag name as text fails here.
-# Any page generated from the data has to pass through the number-range wrap, or the wrap comes back
-# plain (dir="ltr" without the style) and the next merge conflicts on 210 pages again. This runs the
-# generator in check mode and fails if it finds a range it would have to wrap.
+# The ranges read in the order the reader meets them only while nothing wraps them. This line
+# flipped on 23 Dec: it used to require zero ranges waiting to be wrapped, and it now requires
+# zero ranges wrapped. Same place, opposite meaning - read the output, not the line.
 python3 build/wrap_number_ranges.py --check >/tmp/wrapcheck.out 2>&1 || true
-grep -q '^0 ranges would be wrapped' /tmp/wrapcheck.out || { echo 'GATE FAIL: wrap_number_ranges'; tail -2 /tmp/wrapcheck.out; exit 1; }
+grep -q '^0 wrapped range(s)' /tmp/wrapcheck.out || { echo 'GATE FAIL: wrap_number_ranges'; tail -2 /tmp/wrapcheck.out; exit 1; }
 python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity'; exit 1; }
+# The gate above reads the markup; this one reads the rendered page. A range whose first number
+# in DOM order is not the one on the right is a range the reader meets backwards, and no tag
+# count sees it. The cheap static pass runs first and the browser pass runs only if it is clean.
+python3 build/check_range_order.py >/tmp/rangeorder.out 2>&1 || { echo 'GATE FAIL: check_range_order'; grep -E '^STATIC|^ORDER|^FAIL' /tmp/rangeorder.out | head -6; tail -1 /tmp/rangeorder.out; exit 1; }
+# A king entry is three files or it is not done: the data, the page, the spoken text. The spoken
+# file lagged the data five times on 22 Dec, and a rebuild from stale spoken text puts the wrong
+# words back. A deliberate one-sided change is declared on the command line, so the machine sees
+# it; an undeclared gap stops the publish.
+REPO="$PWD" python3 build/check_triplet.py --range "$BASE..HEAD" --triplet-line >/tmp/triplet.out 2>&1 || { echo 'GATE FAIL: check_triplet'; tail -6 /tmp/triplet.out; exit 1; }
+grep -q '^TRIPLET:' /tmp/triplet.out || { echo 'GATE FAIL: check_triplet (no TRIPLET line)'; exit 1; }
 # A patch repairs a page; a gate holds a state. 138 lost the accordion motion rule when
 # a merge took another branch's page whole, and every gate passed while the page was
 # silent. This reads the pages themselves: a king page that opens a section must carry

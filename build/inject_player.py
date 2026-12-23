@@ -130,7 +130,7 @@ def build_k1(page_rel, block, script, dry):
     # the whole src expression, not just its first literal: replacing the literal alone
     # left the original "+id+"-"+n+".mp3" in place and built .../s1-1.mp3s1-1.mp3
     new_script = re.sub(r'au\.src="[^"]*"\+id\+"-"\+n\+"\.mp3[^;]*;',
-                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r8";' % page_rel, new_script, count=1)
+                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r20261223";' % page_rel, new_script, count=1)
     out = html
     for sid in sorted(wanted, key=lambda k: -secs[k][1]):
         title = secs[sid][0]
@@ -191,7 +191,7 @@ def build(page_rel, block, script, dry):
     # the whole src expression, not just its first literal: replacing the literal alone
     # left the original "+id+"-"+n+".mp3" in place and built .../s1-1.mp3s1-1.mp3
     new_script = re.sub(r'au\.src="[^"]*"\+id\+"-"\+n\+"\.mp3[^;]*;',
-                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r8";' % page_rel, new_script, count=1)
+                        'au.src="/%s/audio/"+id+"-"+n+".mp3?v=r20261223";' % page_rel, new_script, count=1)
 
     # one button per section that has a clip, right after its heading
     # Running the injector twice used to leave two players on one section: the older one

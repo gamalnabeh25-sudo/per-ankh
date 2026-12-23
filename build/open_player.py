@@ -108,9 +108,9 @@ def main(argv):
             problems += 1
             continue
         audiodir = '/' + rel + '/audio/'
-        new_block = SRC.sub('au.src="%s"+id+"-"+n+".mp3?v=r8";' % audiodir, block)
+        new_block = SRC.sub('au.src="%s"+id+"-"+n+".mp3?v=r20261223";' % audiodir, block)
         new_block = SMAP.sub(lambda m: m.group(1) + smap + m.group(2), new_block, count=1)
-        if 'au.src="%s"+id+"-"+n+".mp3?v=r8";' % audiodir not in new_block:
+        if 'au.src="%s"+id+"-"+n+".mp3?v=r20261223";' % audiodir not in new_block:
             print('SKIP %-42s audio path not replaced' % rel)
             problems += 1
             continue

@@ -1,50 +1,42 @@
 #!/usr/bin/env python3
-"""Keep a number range reading left to right inside an Arabic sentence.
+"""Keep a number range reading in the order the reader meets it.
 
-«ص369-370» renders as ٣٧٠ on the left of ٣٦٩: in RTL text the browser lays a run of
-digits joined by a hyphen right to left, so the smaller number appears second. The
-mechanism was measured on the live site at 390 and 1440 (by x coordinates, not by
-eye). The fix is the one this site already uses for Latin text: an explicit
-`<span dir="ltr">` in the markup, visible in the source, never a hidden control
-character.
+«ص369-370» in an Arabic sentence: the browser lays the digits in the paragraph's
+direction, so the first number in the DOM sits on the right and an RTL reader meets it
+first. Wrapping the range in `<span dir="ltr">` reverses that, and the reversal was
+measured on the live site at 390 and 1440 by x coordinates, not by eye.
 
-A page citation is written without a space: «(ص256-257)». The character before the
-number is an Arabic letter, so a boundary that rejects any word character rejected
-exactly the citations this is for. The boundary now rejects only a digit or a Latin
-letter, which is what would make the run part of a bigger number or a code.
+So the tree carries no wrap at all, and this tool now measures the opposite of what it
+was written for: it counts the ranges that are wrapped and takes them off. The rule and
+the measurement behind it are recorded at the WRAP pattern below.
 
-It must not touch markup. So it walks the HTML, skips tags, comments, script and
-style bodies, and wraps only digit ranges that sit in text:
+It must not touch markup. The unwrap replaces a wrap with the text it holds and leaves
+every other tag, comment, script and style body exactly as it was.
 
-    <span dir="ltr" style="unicode-bidi:isolate-override">369-370</span>
-
-The style is not decoration. dir="ltr" alone puts Latin digits in the written
-order and leaves Arabic-Indic digits (٠-٩) reversed: they are Arabic numbers,
-the hyphen between them resolves as a right-to-left neighbour, and the two runs
-swap. Measured in Chrome and Firefox, same result in both. isolate-override
-pins the run to the element's own direction, which is what the reader sees.
-
-  python3 build/wrap_number_ranges.py --check     # count what would change
-  python3 build/wrap_number_ranges.py --apply     # change the pages
-  python3 build/wrap_number_ranges.py --restyle   # upgrade plain wraps in place
+  python3 build/wrap_number_ranges.py --check     # count what is wrapped (0 is green)
+  python3 build/wrap_number_ranges.py --apply     # take the wraps off pages and data
+  python3 build/wrap_number_ranges.py --selftest  # the cases this tool must get right
 """
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WRAP_OPEN = '<span dir="ltr" style="unicode-bidi:isolate-override">'
-# A wrap this script could have written, old form or new: used by --restyle and
-# by the identity gate to take the wrap apart again.
+# A wrap this script could have written, old form or new: used by --apply and by the
+# identity gate to take the wrap apart again.
+WRAP_JSON = re.compile(r'<span dir=\\"ltr\\"(?: style=\\"unicode-bidi:isolate-override\\")?>'
+                       r'([^<]*)</span>')
+RANGE_ANY = re.compile(r'^[\d\u0660-\u0669]{1,4}(?:\s*[–—-]\s*[\d\u0660-\u0669]{1,4})+$')
 WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>'
                   r'([\d\u0660-\u0669][^<]*)</span>')
-# 22 Dec 2026: an Arabic-Indic range is NOT wrapped. Measured by x coordinates, not by
-# eye, on kings/079-rmsys-alraba at 390 and 1440: unwrapped left(19)=275.27 and
-# left(20)=253.44, so 19 sits on the right and an RTL reader meets the smaller number
-# first; wrapped, left(19)=253.45 and left(20)=275.64, so the two numbers swap and the
-# reader meets 20 first. The old pattern also took a left-to-right scan of the line as the
-# reading order, which is the opposite of how an Arabic page is read, so it asked for a
-# change that produced the defect it was meant to remove. Latin ranges are still wrapped:
-# the same measurement on architecture/index.html gives 221 at 246.69 wrapped against
-# 282.14 unwrapped, which is the case the wrap was written for.
+# 23 Dec 2026: no range is wrapped, of either digit system. The rule is one rule, and it
+# is measured, not argued: the first number in DOM order must be the one on the right.
+# Same range, same page, both widths (beliefs/amduat «507-511», 390 and 1440): wrapped,
+# 511 sits on the right and the reader meets the second number first; unwrapped, 507 sits
+# on the right and the reader meets the first. Arabic-Indic behaves the same way
+# (kings/079: unwrapped 19 at 275.27 and 20 at 253.44, wrapped the two swap), and so do
+# BCE ranges written larger-first («٢٥٨٩–٢٥٦٦ ق.م»), which is why the rule is DOM order and
+# not "the smaller number". The earlier note here justified wrapping Latin ranges with
+# positions on architecture/index.html instead of with a reading test; it is withdrawn.
 # A number glued to a slash is part of a date, not a page range: «١١٣٤/٣٢–١١٢٦/٢٣» is
 # one expression of year/month on either side of the dash, and wrapping the middle of
 # it split the expression in three on kings/143, 144 and 145 (22 Dec). The guard is on
@@ -122,50 +114,65 @@ def wrap(html):
     return ''.join(out), changed
 
 
+def unwrap(html):
+    """Take off every wrap that holds a number range; leave every other span alone."""
+    changed = 0
+
+    def repl(m):
+        nonlocal changed
+        inner = m.group(1)
+        if RANGE_ANY.match(inner.strip()):
+            changed += 1
+            return inner
+        return m.group(0)
+
+    html = WRAP.sub(repl, html)
+    html = WRAP_JSON.sub(repl, html)
+    return html, changed
+
+
 SELFTEST = (
-    # (text, expected wraps) — the two shapes that must be wrapped, and the three that
-    # must not: an Arabic-Indic range reads correctly unwrapped, and a date written
-    # year/month is one expression, not three numbers.
-    ('«ص256-257»', 1),
-    ('ص(369-370)', 1),
-    ('«ص١٩–٢٠»', 0),
+    # (html, expected unwraps) — a wrapped range comes off in both digit systems and in
+    # the escaped form the data files carry; a date written year/month, a plain range and
+    # a wrap that holds words rather than numbers are all left exactly as they are.
+    ('«ص<span dir="ltr" style="unicode-bidi:isolate-override">369-370</span>»', 1),
+    ('«ص<span dir="ltr">١٩–٢٠</span>»', 1),
+    ('<span dir=\\"ltr\\">507-511</span>', 1),
+    ('«ص256-257»', 0),
     ('«١١٣٤/٣٢–١١٢٦/٢٣ق.م»', 0),
-    ('«١١٢٦/٢٣–١١٢٥/٢١»', 0),
-    ('«١١٠٧/٠٣–١٠٩٩/١٠٣»', 0),
-    ('«ج6 ص31–33»', 1),
+    ('<span dir="ltr">PER ANKH</span>', 0),
 )
 
 
 def selftest():
     bad = 0
     for text, want in SELFTEST:
-        _, got = wrap(text)
+        _, got = unwrap(text)
         if got != want:
             bad += 1
-            print('FAIL %-28s wrapped %d, wanted %d' % (text, got, want))
-    print('wrap selftest: %d case(s) · %d failed' % (len(SELFTEST), bad))
+            print('FAIL %-40s unwrapped %d, wanted %d' % (text[:40], got, want))
+    print('unwrap selftest: %d case(s) · %d failed' % (len(SELFTEST), bad))
     return 1 if bad else 0
+
+
+def data_files():
+    return sorted(p for p in glob.glob(os.path.join(ROOT, 'data', '**', '*.json'), recursive=True))
 
 
 def main(argv):
     if '--selftest' in argv:
         return selftest()
-    restyle = '--restyle' in argv
-    apply_ = '--apply' in argv or restyle
-    total = pages_changed = 0
-    for p in pages():
+    apply_ = '--apply' in argv or '--restyle' in argv
+    total = files_changed = 0
+    for p in pages() + data_files():
         html = open(p, encoding='utf-8', errors='replace').read()
-        if restyle:
-            # Take the old plain wrap apart first, so an existing span is upgraded
-            # to the styled one instead of being left as it is.
-            html = WRAP.sub(r'\1', html)
-        new, n = wrap(html)
+        new, n = unwrap(html)
         if n:
-            pages_changed += 1
+            files_changed += 1
             total += n
             if apply_:
                 open(p, 'w', encoding='utf-8').write(new)
-    print('%d ranges %s across %d pages' % (total, 'wrapped' if apply_ else 'would be wrapped', pages_changed))
+    print('%d wrapped range(s) across %d file(s)' % (total, files_changed))
     return 0
 
 

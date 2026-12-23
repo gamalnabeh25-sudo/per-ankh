@@ -29,6 +29,13 @@ KNOWN_QUESTIONS = {
         'the right answer rests on the 3100-2890 BC comparison, and the element the question '
         'compares against is not in the page text; owner decision 20 Dec: skip this question, '
         'keep the page in the build with the rest of its questions',
+    # Permanent exemption, not a pass: the gate will never look at this question again. If the
+    # quiz is regenerated or the option's wording changes, this line must be re-checked and
+    # removed — otherwise it hides a real gap under a recorded reason.
+    ('kings/028-nywsr-ra-eny', 6):
+        'the page says «مسلة يزيد ارتفاعها عن 20 مترا» and the option says «تزيد عن 20 مترا»: '
+        'the fact is on the page, the verb differs; owner decision 23 Dec: skip this question, '
+        'keep the page in the build with the rest of its questions',
 }
 
 DIACRITICS = re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]')

@@ -1,17 +1,10 @@
-# Data removals that were decided, one line per removal. A removal is a paragraph that
-# left a data file or more than 200 characters that left it. Anything smaller prints a
-# warning and needs no line here.
-#
-#   <path> | paragraphs <before> -> <after> | chars <before> -> <after> | owner: <id> | by: <date> | why: <reason>
-#
-# A removal that is not in this file fails the guard. A line past its by date fails.
-# A line with no owner or no date prints UNOWNED, and fails under --strict-baseline.
-# A line whose removal no longer happens prints STALE, so an entry cannot sit here for
-# ever. Renewal is written on the line: renewed: YYYY-MM-DD <written reason>.
-
-
-
-
-
-
-
+data/kings/019-khwfw.json | paragraphs 234 -> 234 | chars 32673 -> 32434 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/022-mnkawra.json | paragraphs 24 -> 23 | chars 5428 -> 5347 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/023-shbskaf.json | paragraphs 15 -> 14 | chars 2573 -> 2483 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/028-nywsr-ra-eny.json | paragraphs 19 -> 18 | chars 3586 -> 3482 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/030-wnys.json | paragraphs 22 -> 21 | chars 4287 -> 4196 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/034-mrn-ra-alawl.json | paragraphs 24 -> 23 | chars 4798 -> 4711 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/054-kams.json | paragraphs 25 -> 24 | chars 5189 -> 5121 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/106-eymyrymshaw-smnkh-ka-ra.json | paragraphs 8 -> 7 | chars 1016 -> 912 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
+data/kings/052-swbk-htb-alraba.json | paragraphs 26 -> 22 | chars 5850 -> 5262 | owner: main | by: 2026-12-24 | why: s1 كان فيه 5 فقرات تلاتة منهم بيعيدوا التانيين والمعلومة نفسها موضوع s4 برقمها (ص63)؛ وs2 كان فيه فقرتين بيعيدوا نفس وقائع تماثيل سبك حتب (تانيس · بتاح · الاغتصاب · منف · رعمسيس الثاني · المعلة/حمن) والاتنين كانوا معروضين على الصفحة. اتشالت اللي بلا رقم صفحة واللي معاه (ص63) فضل
+data/kings/146-awsrkwn-althalth.json | paragraphs 27 -> 25 | chars 7260 -> 6743 | owner: main | by: 2026-12-24 | why: s1 كانت فيها جملة منسوبة للجران خطأ (٢٤ سنة وخلف أباه) وسليم حسن ج9 ص371 ينسبها لدارسي وهي في s2 بإحالتها؛ وبعد شيلها فضلت فقرة بتعيد التعريف بلا إحالة فاتشالت؛ والأم اتقدّمت مرة واحدة. وتفصيل نقوش الفيضان كان في الداتا مش على الصفحة فاتضاف للصفحة (٨→٩ فقرة في الصفحة، ١→٢ في القسم)

@@ -217,6 +217,94 @@ def transliterated_only(text, nar):
     return True
 
 
+# ---- fidelity: the rule this gate is moving to (decided 23 Dec 2026) ----
+#
+# The old rule asked the narration to BE the paragraph text with the apparatus removed, so a
+# writer who wrote for the ear failed it and a writer who copied the page passed. 305 of 1291
+# sections on 00998152 were the page copied word for word, «(قسم 2)» and «هذا القسم» included.
+#
+# The rule now is fidelity: every number the narration speaks has to exist in the section's
+# own text, and the number it attaches to a word has to be a number the page attaches to that
+# same word. A spoken rewrite passes; a spoken invention fails; a spoken contradiction fails.
+# Numbers are the measurable half of «every piece of information»: a name or a claim with no
+# number in it is not covered yet, and this docstring says so rather than pretending.
+# A unit is the word after a number. These are grammar, not measure: a number followed by
+# «من» or «في» says nothing about which quantity it belongs to.
+UNIT_STOP = set('من في على إلى عن أن إن ثم قد كان مع بعد قبل بين'.split())
+
+from number_normalization import normalize_numbers  # noqa: E402
+
+# The digits are the site's own problem, not this gate's: 9 pages are Arabic-Indic, 125 are
+# Latin, 14 are mixed, and the renderer changes the form on rebuild. normalize_numbers is the
+# shared answer, so a date written «٨٧٤-٨٥٠» and the same date spoken as «874-850» compare
+# equal here for the same reason they compare equal in check_content_diff.
+NUM = re.compile(r'[\d\u0660-\u0669]+(?:\s*[-\u2013]\s*[\d\u0660-\u0669]+)?')
+
+
+def spoken_numbers(text):
+    return list(normalize_numbers(text or '')[1])
+
+
+def endpoints(nums):
+    """A range and its two ends are the same information, said two ways.
+
+    The page writes «1076-1052» and the narration says «1076» and «1052» as two numbers; the
+    first fidelity run called that a missing number on 084-smnds s1, and the mirror case on
+    087-awsrkwn-althany s5. Both were this, not a defect.
+    """
+    out = set(nums)
+    for n in nums:
+        if '-' in n:
+            a, b = n.split('-', 1)
+            out.add(a)
+            out.add(b)
+    return out
+
+
+def fidelity(section):
+    """(missing, contradictions) for one section. Both empty means the narration is faithful.
+
+    missing: a number spoken that the section's text never carries.
+    contradiction: the narration attaches number N to word W, the page attaches a different
+    number to the same W, and N is not one of them.
+    """
+    # Raw text on both sides, NOT clean(). clean() strips any parenthesis holding digits,
+    # because that is how a citation looks - and a date range in parentheses looks the same
+    # way. On 087-awsrkwn-althany s5 that deleted «(874-850 ق.م)» from the body and made the
+    # narration look like it invented a date the page carries. The apparatus a listener must
+    # not hear is checked by narration_defects(); this function compares information.
+    body = ' '.join(p.get('text') or '' for p in (section.get('paragraphs') or []))
+    nar = section.get('narration') or ''
+    if not clean(nar):
+        return None
+    body_nums = set(spoken_numbers(body))
+    missing = [n for n in spoken_numbers(nar) if n not in body_nums]
+    # The unit that follows the number is the load-bearing part: «2600 مترا» against a page
+    # that says «60 مترا» is the same measure with a different value. Looking at the word
+    # BEFORE the number missed it (the page says «ارتفاع الهرم 60» and the narration says
+    # «ارتفاعه 2600»), and the first version of this check passed that case.
+    by_unit = {}
+    for m in NUM.finditer(body):
+        tail = body[m.end():].split()
+        if not tail:
+            continue
+        unit = tail[0].strip('«»"\'()،؛:.!؟')
+        if len(unit) < 3 or unit in UNIT_STOP:
+            continue
+        by_unit.setdefault(unit, set()).update(spoken_numbers(m.group(0)))
+    contradictions = []
+    for m in NUM.finditer(nar):
+        tail = nar[m.end():].split()
+        if not tail:
+            continue
+        unit = tail[0].strip('«»"\'()،؛:.!؟')
+        seen = by_unit.get(unit)
+        nums = spoken_numbers(m.group(0))
+        if seen and not (set(nums) & seen):
+            contradictions.append((unit, nums[0] if nums else '', sorted(seen)[0]))
+    return missing, contradictions
+
+
 def check_file(path):
     d = json.load(open(path, encoding='utf-8'))
     bad, benign, sections, defects = [], [], 0, []
@@ -270,6 +358,24 @@ def self_test():
         got = 1 if bad else 0
         print('%-4s %-28s flagged %d (wanted %d)' % ('PASS' if got == want else 'FAIL', name, got, want))
         ok = ok and got == want
+    # The fidelity rule's three cases. The negative one is the reason the rule exists, and
+    # the contradiction case is the one a first version of this check passed by accident:
+    # the page said «ارتفاع الهرم 60 مترا» and the narration said «ارتفاعه 2600 مترا», and
+    # comparing the word before the number found no match at all.
+    page = 'ارتفاع الهرم 60 مترا، وقد بناه سنفرو نحو 2600 قبل الميلاد، وفي وسطه غرفة دفن واحدة.'
+    fid = (
+        ('faithful spoken rewrite', 'قبل أربعة آلاف سنة، بنى سنفرو هرما ارتفاعه 60 مترا، وجوّه غرفة دفن واحدة.', 0, 0),
+        ('narration invents a number', 'بنى سنفرو هرما ارتفاعه 75 مترا، وجوّه غرفة دفن واحدة.', 1, 1),
+        ('narration contradicts the page', 'بنى سنفرو هرما ارتفاعه 2600 مترا، وجوّه غرفة دفن واحدة.', 0, 1),
+    )
+    for name, nar, want_missing, want_contra in fid:
+        sec = {'id': 's1', 'paragraphs': [{'text': page}], 'narration': nar}
+        missing, contra = fidelity(sec)
+        got = (1 if missing else 0, 1 if contra else 0)
+        want = (want_missing, want_contra)
+        print('%-4s %-28s missing/contradiction %s (wanted %s)'
+              % ('PASS' if got == want else 'FAIL', name, got, want))
+        ok = ok and got == want
     return 0 if ok else 1
 
 KNOWN = os.path.join(ROOT, 'build', 'known_narration_defects.txt')
@@ -318,6 +424,59 @@ def load_baseline(path, strict):
     return known, expired
 
 
+# Speech for the ear does not say «this section» or «(قسم 2)»: those point at the page. The
+# fidelity rule below does not fail on them (a copy is faithful), so they are counted and
+# printed here as their own measure — the original complaint of 22 Dec 2026, kept visible
+# instead of being dropped when the rule changed.
+PAGE_SPEAK = re.compile(r'\(قسم[^)]{0,8}\)|هذا القسم|هذه الصفحة|القسم (?:التالي|السابق)|'
+                        r'كما (?:قلنا|ذكرنا)|في هذا (?:الجزء|الفصل)')
+
+
+def fidelity_pass(paths):
+    """Report the fidelity rule across the tree. Unit: one section with a narration."""
+    checked = silent = 0
+    missing_rows, contra_rows, page_speak = [], [], []
+    for p in paths:
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        for s in d.get('sections') or []:
+            r = fidelity(s)
+            if r is None:
+                silent += 1
+                continue
+            checked += 1
+            missing, contra = r
+            hit = PAGE_SPEAK.search(clean(s.get('narration') or ''))
+            if hit:
+                page_speak.append((os.path.basename(p), s.get('id'), hit.group(0)))
+            if missing:
+                missing_rows.append((os.path.basename(p), s.get('id'), missing))
+            if contra:
+                contra_rows.append((os.path.basename(p), s.get('id'), contra))
+    for name, sid, missing in missing_rows[:20]:
+        print('FAIL %-34s section %-5s speaks %d number(s) the page never carries: %s'
+              % (name, sid, len(missing), ', '.join(missing[:6])))
+    if len(missing_rows) > 20:
+        print('     ... and %d more file(s)' % (len(missing_rows) - 20))
+    for name, sid, contra in contra_rows[:20]:
+        w, n, page = contra[0]
+        print('FAIL %-34s section %-5s says «%s %s» where the page says «%s %s»'
+              % (name, sid, w, n, w, page))
+    if len(contra_rows) > 20:
+        print('     ... and %d more file(s)' % (len(contra_rows) - 20))
+    print('fidelity: %d of %d section(s) carry a number the page does not · %d section(s) '
+          'contradict the page · %d section(s) with no narration, not compared'
+          % (len(missing_rows), checked, len(contra_rows), silent))
+    print('page-speak: %d section(s) narrate the page instead of the subject (%s) - printed, '
+          'not failed: a copy is faithful, and this is the ear problem, not a fidelity one'
+          % (len(page_speak), ', '.join(sorted(set(x[2] for x in page_speak))) or 'none'))
+    print('definition: one section with a narration; a number spoken must exist in the section '
+          'text, and the number attached to a word must be one the page attaches to that word')
+    return 1 if (missing_rows or contra_rows) else 0
+
+
 def main(argv):
     if '--self-test' in argv:
         return self_test()
@@ -342,6 +501,8 @@ def main(argv):
     if not paths:
         paths = sorted(p for p in glob.glob(os.path.join(ROOT, 'data/kings/*.json'))
                        if not p.endswith(('index.json', 'old-kingdom.json')) and '.images.' not in p)
+    if '--fidelity' in argv:
+        return fidelity_pass(paths)
     total = flagged = 0
     benign_total = 0
     silent_total = 0

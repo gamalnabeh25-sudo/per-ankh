@@ -450,3 +450,21 @@ Counted on `137ec21f` with the 2026-12-14 window patches applied. Every number w
   are written); deletion waits on renumbering. Delete this entry when the eight are gone and
   `check_cards` passes on the renumbered pages.
 
+
+## 15. Philae, two sections: the banner search did not reach a specific file (2026-12-23)
+
+- **Where:** `sites/16-fylh/index.html`, sections `s1` and `s3`.
+- **What it is:** both sections carry a banner on the `283e9c63` branch whose Commons source was never pinned. The
+  branch's own credit line for `s1` names Yasser.mahmoud and links `File:Philae Temple 2022-01.jpg`, which is a land
+  view of the pylon and colonnade, not the photograph used as the banner; the best match found for that banner was
+  0.777, which is not the same frame. For `s3` the branch names Panegyrics of Granovetter, and none of that
+  photographer's twenty Philae files matched the banner (best 0.654); subject searches with Raddato reached 0.676.
+- **Why they were not shipped with the other thirteen (2026-12-23):** a banner without a credit line whose file is
+  identified is exactly what the site's rule forbids, and a wrong credit is worse than a missing banner. The two
+  sections keep an ordinary card, with no image.
+- **What this entry does not say:** it does not say Philae has no free photograph. It says **the search did not reach
+  a specific file**. Free photographs of Philae are plentiful; what failed is the identification of which file these
+  two banners came from. The distinction matters: one is a state of the search, the other is a state of the world.
+- **What a fix would need:** either the source of the two branch banners is recovered (the person who made them, or a
+  copy with its metadata), or the banners are rebuilt from files chosen and credited from `imageinfo` at build time.
+  Until then the two sections stay without a banner and this entry stays open.

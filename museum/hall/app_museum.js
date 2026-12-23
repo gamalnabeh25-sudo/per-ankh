@@ -73,6 +73,9 @@
   };
 
   /* ---------- الأرقام على الشاشة ---------- */
+  /* اسم المنشأة بيُقرأ مع الرقم في قارئ الشاشة: رقم بلا صاحبه = صفر. */
+  var MONNAME = { dz: 'زوسر', bent: 'المنحني', kh: 'خوفو', as: 'أبو سمبل', kn: 'الكرنك', hum: 'المقياس البشري' };
+
   var LABELS = [
     { id: 'khBase', mon: 'kh', txt: '٢٣٠٫٣٥ م', src: SRC.khBase, off: [0, 30], anchor: function () { return [khX, 0.6, KH.base / 2]; } },
     { id: 'khH', mon: 'kh', txt: '١٤٦٫٥٩ م', src: SRC.khH, off: [66, -6], anchor: function () { return [khX, KH.hgt, 0]; } },
@@ -360,6 +363,7 @@
         new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
       m.rotation.x = -Math.PI / 2;
       m.position.set(x, 0.02, z);
+      m.userData.noPick = true;
       scene.add(m);
     }
     contactShadow(DZ.base, DZ.ns, dzX, 0);
@@ -515,7 +519,7 @@
       b.className = 'lbl' + (L.id === 'hum' ? ' hum' : '');
       b.type = 'button';
       b.textContent = L.txt;
-      b.setAttribute('aria-label', L.txt + ' — اعرض المصدر');
+      b.setAttribute('aria-label', (MONNAME[L.mon] || '') + ': ' + L.txt + ' — اعرض المصدر');
       b.addEventListener('click', function (ev) { ev.stopPropagation(); showSrc(L); });
       host.appendChild(b);
       var lead = document.createElement('i');
@@ -550,7 +554,7 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'chip';
         b.textContent = e.L.txt;
-        b.setAttribute('aria-label', e.L.txt + ' — اعرض المصدر');
+        b.setAttribute('aria-label', (MONNAME[e.L.mon] || '') + ': ' + e.L.txt + ' — اعرض المصدر');
         b.addEventListener('click', function (ev) { ev.stopPropagation(); showSrc(e.L); });
         LGD.appendChild(b);
       });
@@ -578,21 +582,39 @@
         var inFrame = sx > -2 && sx < W + 2 && sy > -2 && sy < H + 2;
         /* لافتات أبو سمبل تظهر في إطاره وحده: في الإطار الشامل الكتلتان صغيرتان واللافتات تتزاحم */
         var inFocus = (focus === 'both') ? (L.mon !== 'as' && L.mon !== 'kn') : (L.mon === focus);
+        /* نطاق القائمة أوسع من نطاق الرسم: الرسم بيستبعد اللي بيتزاحم، والقائمة ما تستبعدش حاجة.
+           في «الكل» كل المنشآت الخمسة داخلة، وفي إطار واحد منشأته وحدها. */
+        var inScope = (focus === 'both') ? true : (L.mon === focus);
         var modeOk = (L.mode || 'persp') === mode;
-        st.push({ o: o, L: L, sx: sx, sy: sy, inFocus: inFocus, modeOk: modeOk,
+        st.push({ o: o, L: L, sx: sx, sy: sy, inFocus: inFocus, inScope: inScope, modeOk: modeOk,
                   ok: !behind && okSize && inFrame && inFocus && modeOk });
       }
 
       eligible = st.filter(function (entry) { return entry.ok; }).map(function (entry) { return entry.L.id; });
       /* على الشاشة الضيقة تُرفع اللافتات من الرسم إلى قائمة تحت اللوحة:
          لافتة صغيرة غير مقروءة أسوأ من لافتة غائبة، لأنها تشغل مساحة وتوهم بمعلومة. */
-      renderLegend(narrow ? st.filter(function (entry) { return entry.inFocus && entry.modeOk; }) : []);
+      /* على الضيقة: قائمة الأرقام تحت اللوحة في إطار «الكل» وحده.
+         في إطار أثر واحد الأرقام ترجع تُرسم جنب جسمها، فالقائمة تُخفى عشان ما تتكررش. */
+      renderLegend(narrow && focus === 'both' ? st.filter(function (entry) { return entry.inScope && entry.modeOk; }) : []);
 
       var shown = 0, placed = [], ph;
       for (i = 0; i < st.length; i++) {
         o = st[i].o; L = st[i].L; sx = st[i].sx; sy = st[i].sy;
-        var show = st[i].ok && !narrow;
-        o.el.style.display = show ? 'block' : 'none';
+        var show = st[i].ok && (!narrow || focus !== 'both');
+        /* الرقم بيفضل في الـDOM ومقروء بقارئ الشاشة حتى وهو مش مرسوم:
+           الإخفاء بصري (opacity + clip) مش display:none، وtabindex=-1 عشان ما يبقاش وقفة تاب في مكان مش ظاهر.
+           في إطار «الكل» على الضيقة القائمة تحت اللوحة هي البديل المقروء، فاللافتات تتشال من الشجرة عشان ما تتقريش مرتين. */
+        var inA11y = st[i].inScope && st[i].modeOk && !(narrow && focus === 'both');
+        o.el.style.display = inA11y ? 'block' : 'none';
+        if (inA11y) {
+          o.el.removeAttribute('aria-hidden');
+          o.el.classList[show ? 'remove' : 'add']('vh');
+          o.el.tabIndex = show ? 0 : -1;
+        } else {
+          o.el.setAttribute('aria-hidden', 'true');
+          o.el.classList.remove('vh');
+          o.el.tabIndex = -1;
+        }
         o.lead.style.display = show ? 'block' : 'none';
         o.dot.style.display = show ? 'block' : 'none';
         if (!show) continue;
@@ -626,7 +648,9 @@
       }
       if (HINT) {
         HINT.textContent = narrow
-          ? (lastLegendLen ? 'كل رقم في القائمة تحته مصدره: اضغط عليه.' : '')
+          ? (focus === 'both'
+              ? 'دوس على أي أثر: الإطار يقرب عليه وأرقامه تظهر جنبه.'
+              : 'كل رقم دوس عليه يوريك مصدره، ودوس على مكان فاضي ترجع للكل.')
           : '';
       }
     }
@@ -643,6 +667,62 @@
     /* ---------- التفاعل: سحب مباشر، بلا تنعيم ---------- */
     var drag = null;
     var cv = renderer.domElement;
+
+    /* ---------- الدوس على الأثر نفسه (الشاشة الضيقة) ----------
+       على ٣٩٠ الأرقام بتقع في صف تحت اللوحة، فمش باين أي رقم لأي جسم.
+       فالدوس على الجسم يقرب الإطار عليه ويرسم أرقامه جنبه بخط، والدوس على فراغ يرجع للكل. */
+    var ray = new THREE.Raycaster();
+    var PICK_PRESET = { dz: 'djoser', bent: 'bent', kh: 'khufu', as: 'abu', kn: 'karnak', hum: 'human' };
+
+    function monAt(x) {
+      if (x < dzX - DZ.base / 2 - 0.5) return 'hum';
+      if (Math.abs(x - dzX) <= DZ.base / 2 + 0.5) return 'dz';
+      if (Math.abs(x - bentX) <= BENT.base / 2 + 0.5) return 'bent';
+      if (Math.abs(x - khX) <= KH.base / 2 + 0.5) return 'kh';
+      if (x >= asX0 - AS.w / 2 - 0.5 && x <= asX1 + AS.w / 2 + 0.5) return 'as';
+      if (x >= knX - KN.pyD / 2 - 0.5 && x <= knHallX + KN.L / 2 + 0.5) return 'kn';
+      return null;
+    }
+
+    function shown(o) {
+      for (; o; o = o.parent) { if (o.visible === false) return false; }
+      return true;
+    }
+
+    function rayMon(cx, cy) {
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -(((cy - r.top) / r.height) * 2 - 1) }, cam);
+      var hits = ray.intersectObjects(scene.children, true), i, o, p, mon;
+      for (i = 0; i < hits.length; i++) {
+        o = hits[i].object;
+        if (!o.isMesh || o === ground || o.userData.noPick || !shown(o)) continue;
+        p = new THREE.Vector3();
+        o.getWorldPosition(p);
+        mon = monAt(p.x);
+        if (mon) return mon;
+      }
+      return null;
+    }
+
+    /* الإصبع مش دقيق زي المؤشر: في الإطار الشامل الكرنك على ٣٩٠ كتل رفيعة،
+       فالدوسة بتتجرب في نقطة وحواليها ١٨ بكسل قبل ما تتقرا «فراغ». */
+    var TAP_OFFS = [[0, 0], [0, -9], [0, 9], [-9, 0], [9, 0], [-7, -7], [7, -7], [-7, 7], [7, 7], [0, -18], [0, 18], [-18, 0], [18, 0]];
+
+    function pickMon(cx, cy) {
+      for (var i = 0; i < TAP_OFFS.length; i++) {
+        var mon = rayMon(cx + TAP_OFFS[i][0], cy + TAP_OFFS[i][1]);
+        if (mon) return mon;
+      }
+      return null;
+    }
+
+    function tapAt(cx, cy) {
+      var mon = pickMon(cx, cy);
+      if (!mon) { if (focus !== 'both') preset('both'); return; }
+      var nm = PICK_PRESET[mon];
+      if (nm && curName !== nm) preset(nm);
+    }
     cv.addEventListener('pointerdown', function (e) {
       if (mode !== 'persp') return;
       drag = { x: e.clientX, y: e.clientY, az: az, el: el, moved: 0 };
@@ -662,6 +742,8 @@
       var moved = drag.moved;
       drag = null;
       cv.classList.remove('drag');
+      /* دوسة قصيرة بلا سحب = اختيار أثر، مش تدوير */
+      if (e && e.type === 'pointerup' && moved < 8 && NARROW()) tapAt(e.clientX, e.clientY);
     }
     cv.addEventListener('pointerup', endDrag);
     cv.addEventListener('pointercancel', endDrag);

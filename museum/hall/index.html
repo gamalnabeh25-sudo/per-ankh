@@ -29,6 +29,8 @@ color:#0a1a28;background:rgba(240,215,157,.95);border:0;padding:3px 10px;border-
 pointer-events:auto;cursor:pointer;display:none;box-shadow:0 2px 10px rgba(4,12,20,.5)}
 .lbl:hover{background:#fff3d4}
 .lbl.hum{background:rgba(85,196,181,.95);color:#04201c;font-weight:500}
+/* إخفاء بصري فقط: الرقم يفضل في شجرة الوصول ومقروء بقارئ الشاشة مع اسم جسمه */
+.lbl.vh{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);pointer-events:none;box-shadow:none}
 .lead{position:absolute;z-index:2;height:1px;background:rgba(126,101,60,.85);transform-origin:0 50%;display:none;pointer-events:none}
 .dot{position:absolute;z-index:2;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold2);
 box-shadow:0 0 0 3px rgba(240,215,157,.16);display:none;pointer-events:none}
@@ -183,7 +185,7 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
           <tr><td>الكرنك</td><td class="n">القاعة ١٠٣ × ٥١٫٨<br>الصرح ١١٢٫٨ × ١٤٫٩</td><td class="n">القاعة ٢١<br>الصرح ٤٣٫٤ <span class="sch">بايدكر</span><br>و٤٠ <span class="sch">الموسوعة</span></td><td>الصرح غير مكتمل، والرقمان بالاسم</td></tr>
         </tbody>
       </table>
-      <p><b>المصادر:</b> زوسر، ديكنسون ٢٠١٤، ص144–146؛ لوير ١٩٣٩، ص39–40. المنحني، بيترى، <i>A Season in Egypt 1887</i>، ص٢٨ و٣٠. خوفو، بيترى ١٨٨٣، <i>The Pyramids and Temples of Gizeh</i>، ص39 و42. أبو سمبل، عدنان البني (الواجهة ٣٨ × ٣٣ والعمق ٦٣)، و«The Salvage of the Abu Simbel Temples»، Monumentum XVII (ICOMOS)، ص٤ (التماثيل) وص٢٠ (الرفع ٦٥ م والإزاحة ٢٠٨ م). الكرنك، سليم حسن، <i>موسوعة مصر القديمة</i>، ج٦ ص٢٠–٢١؛ وبايدكر، <i>Egypt and the Sudan</i>، ١٩٠٨، ص٢٦٢ وص٢٦٦؛ والموسوعة العربية (دمشق)، مج١٦ ص١٧٩.</p>
+      <p><b>المصادر:</b> زوسر، ديكنسون ٢٠١٤، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ لوير ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>. المنحني، بيترى، <i>A Season in Egypt 1887</i>، ص٢٨ و٣٠. خوفو، بيترى ١٨٨٣، <i>The Pyramids and Temples of Gizeh</i>، ص39 و42. أبو سمبل، عدنان البني (الواجهة ٣٨ × ٣٣ والعمق ٦٣)، و«The Salvage of the Abu Simbel Temples»، Monumentum XVII (ICOMOS)، ص٤ (التماثيل) وص٢٠ (الرفع ٦٥ م والإزاحة ٢٠٨ م). الكرنك، سليم حسن، <i>موسوعة مصر القديمة</i>، ج٦ ص٢٠–٢١؛ وبايدكر، <i>Egypt and the Sudan</i>، ١٩٠٨، ص٢٦٢ وص٢٦٦؛ والموسوعة العربية (دمشق)، مج١٦ ص١٧٩.</p>
       <p><b>وللصرح الأول وحده: مفيش مصدر مصري مطبوع فيه مقاساته في إيدينا لحد الآن.</b> الرقم المصري الوحيد هو نصّ الموسوعة العربية، وهو نصّ منشور لا صورة صفحة، ويُقرأ على هذا الأساس.</p>
       <p>يظهر الفرق بين المنحني والهرمين الآخرين من منتصفه: عند نحو ٤٧٫١٧ م يتغيّر ميل الأوجه.</p>
       <p>واجهة أبو سمبل الكبير ٣٨ م عرضًا و٣٣ م ارتفاعًا، والمعبد يدخل في الصخر ٦٣ م، والتماثيل الأربعة نحو ٢٠ م لكل واحد. هذه من عدنان البني كما تنقلها صفحة الموقع، وتسمية صورة في أرشيف اليونسكو تعطي ١١٠ قدمًا ارتفاعًا و١٢٧ قدمًا عرضًا (نحو ٣٣٫٥ × ٣٨٫٧ م). ليست قياسًا أجرته القاعة.</p>
@@ -238,8 +240,8 @@ aside{min-width:0;overflow-wrap:break-word;padding-bottom:6px}
 
     <div class="card" id="refs">
       <h2>المراجع</h2>
-      <p>تيسا ديكنسون، <i>A Landscape and Materials-based Approach to Royal Mortuary Architecture in Early Third Millennium BC Egypt</i>، أطروحة دكتوراه، معهد الآثار، كلية لندن الجامعية، ٢٠١٤، المجلد الأول: النص، ص144–146؛ وفيها نقلًا عن لوير ١٩٣٦أ: مخطط ١٢١ × ١٠٩٫٢ م والمراحل الست والارتفاع ٦٠ م.</p>
-      <p>كريم لوير، <i>La pyramide à degrés III: Compléments</i>، القاهرة ١٩٣٩، ص39–40، واللوحة XXI (المقطع الشرقي-غربي بمقياس 0.005).</p>
+      <p>تيسا ديكنسون، <i>A Landscape and Materials-based Approach to Royal Mortuary Architecture in Early Third Millennium BC Egypt</i>، أطروحة دكتوراه، معهد الآثار، كلية لندن الجامعية، ٢٠١٤، المجلد الأول: النص، ص<span dir="ltr" style="unicode-bidi:isolate-override">144–146</span>؛ وفيها نقلًا عن لوير ١٩٣٦أ: مخطط ١٢١ × ١٠٩٫٢ م والمراحل الست والارتفاع ٦٠ م.</p>
+      <p>كريم لوير، <i>La pyramide à degrés III: Compléments</i>، القاهرة ١٩٣٩، ص<span dir="ltr" style="unicode-bidi:isolate-override">39–40</span>، واللوحة XXI (المقطع الشرقي-غربي بمقياس 0.005).</p>
       <p>و. م. فلندرز بيترى، <i>A Season in Egypt 1887</i>: <a href="https://archive.org/download/seasoninegypt18800petr/page/n35.jpg">ص٢٨</a> (قاعدة الهرم المنحني) و<a href="https://archive.org/download/seasoninegypt18800petr/page/n37.jpg">ص٣٠</a> (ارتفاعه وتغيّر الميل).</p>
       <p>و. م. فلندرز بيترى، <i>The Pyramids and Temples of Gizeh</i>، لندن ١٨٨٣: أطوال أضلاع القاعدة ص39، وزاوية الهرم ص42.</p>
       <p>«The Salvage of the Abu Simbel Temples»، <i>Monumentum</i> XVII (ICOMOS)، ص٤ (التماثيل نحو ٢٠ م، قاعة الفناء ١٨ × ١٦ × ٨ م) وص٢٠ (الرفع ٦٥ م و٦٧ م، والإزاحة ٢٠٨ م).</p>

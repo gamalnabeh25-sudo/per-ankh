@@ -168,7 +168,7 @@ a{color:var(--teal)}.brand{color:var(--gold)}
 body.pl-on body.pl-on .wrap{padding-bottom:130px}
 .acc{transition:border-color .2s,box-shadow .2s}.acc[open]{box-shadow:0 0 0 1px rgba(226,180,87,.35),0 10px 30px rgba(0,0,0,.45)}
 .acc summary:hover{background:rgba(226,180,87,.07)}
-.acc[open]>.body,.acc[open]>.pa-sec-body>.body{animation:rv .28s ease-out}@keyframes rv{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc[open]>.body,.acc[open]>.pa-sec-body>.body{animation:rv .28s ease-out}@keyframes rv{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}.pa-sec-ch svg{transition:transform .2s ease}.acc[open] .pa-sec-ch svg{transform:rotate(180deg)}@media(prefers-reduced-motion:reduce){.pa-sec-ch svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.acc[open]>.body{animation:none}.pl{transition:none}html{scroll-behavior:auto}}
 @media(min-width:768px){.facts{grid-template-columns:repeat(4,1fr)}.listen{font-size:19px}.pl .in{grid-template-columns:auto 1fr auto}.pl .ex{grid-column:auto}}
 @media(max-width:380px){.pl .ex .sp{display:none}}
@@ -448,19 +448,7 @@ function closeP(){au.pause();pl.classList.remove("on");document.body.classList.r
 $("cl").addEventListener("click",closeP);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pl.classList.contains("on"))closeP()});
 var pb=$("pbar");function sc(){var d=document.documentElement,h=d.scrollHeight-d.clientHeight;pb.style.width=(h>0?d.scrollTop/h*100:0)+"%";0}
 addEventListener("scroll",sc,{passive:true});sc();
-})();</script><script>(function(){var K='perAnkhLanguage',h=document.getElementById('pash'),nav=document.getElementById('panav'),mb=document.getElementById('paMenu'),lb=document.getElementById('paLang'),note=document.getElementById('paNote');
-function closeM(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}
-mb.addEventListener('click',function(e){e.stopPropagation();var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
-nav.addEventListener('click',function(e){if(e.target.closest('a'))closeM()});
-document.addEventListener('click',function(e){if(!h.contains(e.target))closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-function setL(l){var en=l==='en';h.setAttribute('dir',en?'ltr':'rtl');document.getElementById('paCrumb').setAttribute('dir',en?'ltr':'rtl');lb.textContent=en?'AR':'EN';
-document.querySelectorAll('#pash [data-ar],#paCrumb [data-ar]').forEach(function(a){a.textContent=en?a.dataset.en:a.dataset.ar});if(note)note.hidden=!en;
-mb.setAttribute('aria-label',en?'Open site sections menu':'فتح قائمة أقسام الموقع');}
-var hasEn=document.documentElement.getAttribute('data-en')==='1';if(!hasEn){lb.hidden=true;if(note)note.hidden=true;}var cur='ar';if(hasEn){try{cur=localStorage.getItem(K)==='en'?'en':'ar'}catch(e){}}
-setL(cur);
-lb.addEventListener('click',function(){cur=cur==='ar'?'en':'ar';try{localStorage.setItem(K,cur)}catch(e){}setL(cur)});
-})();</script>
+})();</script><script src="/assets/pa-shell.js"></script>
 <script>(function(){function w(){document.querySelectorAll('#navlinks a,#panav a').forEach(function(a){if(a.querySelector('.pa-t'))return;var t=a.firstChild;if(!t)return;var s=document.createElement('span');s.className='pa-t';while(a.firstChild)s.appendChild(a.firstChild);a.appendChild(s)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',w);else w()})();</script><div aria-label="التنقل السريع بالصفحة" class="back-controls"><button aria-label="الانتقال إلى أسفل الصفحة" class="back-top" id="backBottom" title="إلى أسفل الصفحة">↓</button><button aria-label="العودة إلى أعلى الصفحة" class="back-top" id="backTop" title="إلى أعلى الصفحة">↑</button></div><script>(function(){var $=function(s){return document.querySelector(s)};const back=$('#backTop'),down=$('#backBottom');const syncScrollControls=()=>{const y=window.scrollY||document.documentElement.scrollTop||0,max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);if(back)back.classList.toggle('visible',y>220);if(down)down.classList.toggle('visible',max-y>220)};window.addEventListener('scroll',syncScrollControls,{passive:true});window.addEventListener('resize',syncScrollControls);syncScrollControls();if(back)back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));if(down)down.addEventListener('click',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}))})();</script>
 <link rel="stylesheet" href="/assets/page-community.css">
 <section id="pageCommunity" dir="rtl" aria-label="التعليقات والإعجابات"></section>

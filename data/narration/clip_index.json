@@ -51,44 +51,44 @@
    "substance_sha256": null
   },
   "kings/001-narmr/audio/s2-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1397,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1315,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s2",
-   "sha256": "e00dbbda76171021e874ece64e2f4f7123cc462a6e09befbca4ae1f406e3e4fd",
-   "substance_sha256": "c4c52c5ea2170a049c08c57a80ba7b79a3de18d94f253739e9061014d503972b"
+   "sha256": "b3c0d95763bb81c440d20b444408d2f2c8b6105fb05575317b9ff2dd5c7aa827",
+   "substance_sha256": "c5949f23951e493a6d3c11d7404ec2f7f352262bab9070d62bd5c61e969a63a0"
   },
   "kings/001-narmr/audio/s3-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 567,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 553,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s3",
-   "sha256": "98942dc155d822c4123c55ee3e9eca6d1bc705f353dc6b4a2324bb057c28837f",
-   "substance_sha256": "31f828dd1ac92f2d167150bb0130d9b05bc8df9a2573ddf05f0759bc3f671b77"
+   "sha256": "a5f9510ebcccaf03f4d3eb950cf7b77e9d0326ea97bc6ca69977b1e77e16f2da",
+   "substance_sha256": "d61d7df1cb87eaed708668f6fcd4719b7e211fe43e81f0f7da9e363215e458aa"
   },
   "kings/001-narmr/audio/s4-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 3291,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 3213,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s4",
-   "sha256": "831c868563f18f233847d05e4022db3707ebc6e0980f0178cbbc099dd752249c",
-   "substance_sha256": "223f6983147cc1fc99ed9b91fca05228c3100c7c232f299e3e060fb1f4967db7"
+   "sha256": "318231e5c498c5fde601614123839ceeafe683f2657e1e930474f3d736f5e8b0",
+   "substance_sha256": "1f438fd881ce5812dfec924bb5e7235b3f7cd5fa46a159b78eb135a702b745e1"
   },
   "kings/001-narmr/audio/s4-2.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 3291,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 3213,
    "page": "001-narmr",
    "part": 2,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s4",
-   "sha256": "831c868563f18f233847d05e4022db3707ebc6e0980f0178cbbc099dd752249c",
-   "substance_sha256": "223f6983147cc1fc99ed9b91fca05228c3100c7c232f299e3e060fb1f4967db7"
+   "sha256": "318231e5c498c5fde601614123839ceeafe683f2657e1e930474f3d736f5e8b0",
+   "substance_sha256": "1f438fd881ce5812dfec924bb5e7235b3f7cd5fa46a159b78eb135a702b745e1"
   },
   "kings/001-narmr/audio/s5-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -110,14 +110,14 @@
    "substance_sha256": "20bf71f77d266c9b5a26249b11544313ea549f3d9ee4267f6cc70849b4847721"
   },
   "kings/001-narmr/audio/s7-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 601,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 559,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s7",
-   "sha256": "043c6ca07bc8b97037329f4ca21dc1751bc395c334f2bba61dcdc99aa04aa9bd",
-   "substance_sha256": "5def7ac5428ac54d0b67c992c02c2680a50145c7307307b6df8154038649cda8"
+   "sha256": "346cd7c197a6701845f4b1abd7a71f4dce22d38754804bb21d0d8e94970e1fc7",
+   "substance_sha256": "fc393d1a9e641561e3981ae0944dad43e970a037e04d35e6ed496b15bbddc57f"
   },
   "kings/001-narmr/audio/s8-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -129,14 +129,14 @@
    "substance_sha256": null
   },
   "kings/001-narmr/audio/s9-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
    "chars": 586,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s9",
-   "sha256": "e46369173304791c25d181842faa33bbdecfc1d02f623455be7cc10aea4c0800",
-   "substance_sha256": "d29ce162919b4351a63ba4e00fb33f1a05e2efd9266f2607c8c9e5c92cb0f7d6"
+   "sha256": "0c1723b247837332ab004fcfe4730bb055fc8cbfb5d10123b8f258c6636ecaea",
+   "substance_sha256": "6d7b823fb9e33024b82fb9776108d8e4c1b49e00cc82782bd002bf57ef93bcdd"
   },
   "kings/001-narmr/audio/tl-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -149,54 +149,54 @@
    "substance_sha256": "fe05515d1daae61ba62bcb6c9dc32bfbfb6776775ac62dbc37f22210c8868472"
   },
   "kings/001-narmr/audio/views-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1835,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1896,
    "page": "001-narmr",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "views",
-   "sha256": "f443eab6f6efeb1cc11ca3331ee239158259ad1b3dd0423c1c1959e61adee800",
-   "substance_sha256": "6835caf028ec40e5c9d6e29473c059d9e09a4b373f72118949f28bf059bb3a58"
+   "sha256": "00ebfc7c15c1593182ca9e5f313ae503d34bdcfba713d03c096eed9eb26d8216",
+   "substance_sha256": "13be74c2d8ab0388064aea2e2044af6daeab5a2becd17a6458397fb6eb363736"
   },
   "kings/001-narmr/audio/views-2.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1835,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1896,
    "page": "001-narmr",
    "part": 2,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "views",
-   "sha256": "f443eab6f6efeb1cc11ca3331ee239158259ad1b3dd0423c1c1959e61adee800",
-   "substance_sha256": "6835caf028ec40e5c9d6e29473c059d9e09a4b373f72118949f28bf059bb3a58"
+   "sha256": "00ebfc7c15c1593182ca9e5f313ae503d34bdcfba713d03c096eed9eb26d8216",
+   "substance_sha256": "13be74c2d8ab0388064aea2e2044af6daeab5a2becd17a6458397fb6eb363736"
   },
   "kings/002-hwr-aha/audio/s2-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 961,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 969,
    "page": "002-hwr-aha",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s2",
-   "sha256": "f88432ca64a8ff618ccc79f28371e97a93814994ad119f6a33e73d58563ff089",
-   "substance_sha256": "6044b6cd2f4bd8a6350e8ec4481a8b18b947bff59504b178e97f231f78884c31"
+   "sha256": "11bab9c8f15371884d54ca292a7b1d1259d1fb559f155093c19e1f48ecd232f6",
+   "substance_sha256": "e94756f76639f96a2d8e884ba3d4c0dab3fedec70a759543aead0c92fce9e303"
   },
   "kings/002-hwr-aha/audio/s3-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 555,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 563,
    "page": "002-hwr-aha",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s3",
-   "sha256": "7a93ffa1db32eb22fc7c1c9b55c2db5f9b9b952a2770a60583d3100852a6561b",
-   "substance_sha256": "02dd642949194b39237fd706f4c158f13be64d3cfd16bff5c412137543b267d5"
+   "sha256": "2e92b534a3a5df338bcaeb32dcea95f75e6496cf094eb4e05f1aa0ef623fa2e9",
+   "substance_sha256": "9a46cebd015ba21204838f3451180a8eff6cf6f1e34c1ff453cb8a08cf8fb289"
   },
   "kings/002-hwr-aha/audio/s4-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 915,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 923,
    "page": "002-hwr-aha",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s4",
-   "sha256": "509c467ed8ec4a7079d6f510df7b522044d56076e4b9370f5338beefcf74fa15",
-   "substance_sha256": "bf84a94521758e078ce28a82c71a9dec30f8f39e65443b1cd9e9dd96740b3ae3"
+   "sha256": "60470c899e9ae083e27bc256cec3dbc9464be1c2211f11c41f457c6cd3069f4c",
+   "substance_sha256": "1e262cc74d5b11275769e5eca560415f35b1ad7aa23e3f6b2d24eddb03c148a7"
   },
   "kings/002-hwr-aha/audio/s5-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -226,14 +226,14 @@
    "substance_sha256": null
   },
   "kings/002-hwr-aha/audio/s8-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1179,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1187,
    "page": "002-hwr-aha",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "s8",
-   "sha256": "63ed82e8d759d699dd07319f09efde10b6a18c7b5f70dea64c4c89b149f07468",
-   "substance_sha256": "6e6fb74f91d4e98f6908e0f6e39df416a61be3578c4ac8968f5694f2873376e7"
+   "sha256": "4b54788bbc80e0d0391afe0e621761d5d9fb05a71d707fc8dcbc6d1daf74636d",
+   "substance_sha256": "4d7ebb70cd33a5ef3b7b863ce6fc171e7935f690f832601eb07f4ce338fd6bed"
   },
   "kings/019-khwfw/audio/build-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -264,24 +264,24 @@
    "substance_sha256": null
   },
   "kings/019-khwfw/audio/hetepheres-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
    "chars": 645,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "hetepheres",
-   "sha256": "7970a3ffff3d806da47dd4cd0b3269bc595721970bdda820f09033e55ae5039e",
-   "substance_sha256": "ccd1d4c087066d7383300e9083c33cfed8168af158c0db6e436a2fbc78865605"
+   "sha256": "e74a32f7c4a7fb0bd7f7749ad446f7f8bef735bcee68d9decce5280609e055e7",
+   "substance_sha256": "5d9e195e6650d40bfdebf9d3bfabdd6e7a35ce58d44b263bbf97cdaf9cabe62a"
   },
   "kings/019-khwfw/audio/inside-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 706,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 817,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "inside",
-   "sha256": "41919c03e16596f4ab4efd774a7b7df671c6f42edd42290a665e335c13a22677",
-   "substance_sha256": "f8d4cd77774ec0a0fd78802a8683b7342417d92e9c6cf91cc6fe929a2652efa8"
+   "sha256": "251e912fd9a376f5a4cc05a3a44e3234e5c1d927bb803bee576caa44f1c49eca",
+   "substance_sha256": "1d2208c64e5f927a685e07ba31f96e669a658336c482aa241e15b8a48427f3ba"
   },
   "kings/019-khwfw/audio/intro-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -302,14 +302,14 @@
    "substance_sha256": null
   },
   "kings/019-khwfw/audio/merer-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
    "chars": 1051,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "merer",
-   "sha256": "5972f8d504f5e0a33eb552ac15971f3dcc53586e2fed22d78fad1199b64f76c6",
-   "substance_sha256": "563c4a7b68d6cdf62e8aeeb1b42eb518f9ef9bd18ab8d0fe3ebbc5aaae4d6d91"
+   "sha256": "ccf159aaacb5dffe4e5f6d99d97a63d551e811681ff234e36315d0b8bf74566e",
+   "substance_sha256": "66d25b9f07bf81129901de05ea66caf6062e13a9705f00e4cd43aedec7b30787"
   },
   "kings/019-khwfw/audio/name-1.mp3": {
    "basis": "no spoken file for this page at the commit that wrote this clip",
@@ -321,44 +321,44 @@
    "substance_sha256": null
   },
   "kings/019-khwfw/audio/pyramid-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1045,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1065,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "pyramid",
-   "sha256": "5695da992e59b4784c28078affd946c27fcbd714e6b136d54e9b563178fa6f89",
-   "substance_sha256": "1b03a175898647c8b1e41f894c5f8b8f241ddb8188e9ab7d9b0db87710a577a6"
+   "sha256": "4d5fe31e17a2e29cae68ee0dd485766fc3094f8c8d30d9fe7835dd430f5dc5ed",
+   "substance_sha256": "a73132574c96e536614d8bc6121478794c49ff27640614af22ef81f930832142"
   },
   "kings/019-khwfw/audio/reign-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1651,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1600,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "reign",
-   "sha256": "f4a4ad26afd7641f574cba8efe3c415ba72452d7bdced139e6b457a6c827d2ea",
-   "substance_sha256": "31f4c32a6f7d09488683e64c895f540f50b53fcff5dfaea17c83eb4fde6da282"
+   "sha256": "438d8076851ae362bce0774c7ff5259efd653081878520f22aad3005aba0b2c3",
+   "substance_sha256": "f393bc6a2477b2586e000e7dd1b58e2ca352ac8eeb3abe089f5491c2eb8c7aaf"
   },
   "kings/019-khwfw/audio/secrets-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1175,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1165,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "secrets",
-   "sha256": "aaeac95170407d22838f3160eac9514868f3a9d65417360ab61b6dcf0d9e118c",
-   "substance_sha256": "5700334f19c58be4be4939931e385cbd64a41e95d8b545839f21367e57969097"
+   "sha256": "ef5257ead6f1dbf12e940ffdabbb3637d462a6bc074811341b583652bcebec0c",
+   "substance_sha256": "235d28e848c05b5657080043cc53f96271cb36208e3acc8014698d918b5b8e7c"
   },
   "kings/019-khwfw/audio/ship-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1667,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1645,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "ship",
-   "sha256": "fc33594dc8cdac1efd6b13d08972a6e043e8506eab49641a2dee858055a21e4f",
-   "substance_sha256": "d2d48d95004d84120a2168c529ff7ea1281f28fc4b66ee65d1819b8850d79409"
+   "sha256": "620ed3248dade13e2c6e57af3be3839fa2e0ab8442d2dee8a08b7b7d7ff782b4",
+   "substance_sha256": "61e64773a64c3a119f09ce2538ebedfa863e140251afa0936beb25e534a911f9"
   },
   "kings/019-khwfw/audio/sinai-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -371,24 +371,24 @@
    "substance_sha256": "e5294ec915be57e860bfd9ca1ee16912b51ac1f39d4a64a22990446eb074c652"
   },
   "kings/019-khwfw/audio/sphinx-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 597,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 593,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "sphinx",
-   "sha256": "71b2dbb080323efa6b85d23dde606978f5fa0a49724bf1a6352b7ee5beba1ee7",
-   "substance_sha256": "d0f471afc3908ae0dda3f04f66a0bab23b8169df0b66ac47145920f79bf97f01"
+   "sha256": "601df406757d78da5e5cad5328e350cfbd6b8353fac93d79363e7fd41fbd86d7",
+   "substance_sha256": "45df003f09298c19918a0231df213b1e3149e60044650510b97fcefa7d8ddce2"
   },
   "kings/019-khwfw/audio/statue-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 412,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 450,
    "page": "019-khwfw",
    "part": 1,
-   "recorded_commit": "6e253945bb",
+   "recorded_commit": "00998152de",
    "section": "statue",
-   "sha256": "4e9146346934752b527933347f3774e0c44aab102c7a70afe7e5919bd8f9cac9",
-   "substance_sha256": "93218cb307a018863c12697f13e2cee52b0a6e6c660a79c8f723eaaacead7587"
+   "sha256": "9806ec8992d5640b1cc4634f24ce745ea21215d351055ed509d11df22160b69f",
+   "substance_sha256": "712e6d155637154e26d73313deaa49c22c99a7b9a8f562aabff450edbe8817c1"
   },
   "kings/019-khwfw/audio/unknown-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -516,14 +516,14 @@
    "substance_sha256": "69b7a2ef0e9dcd31b516058f2b3a6c265eb61afc68ce59a8bde35b6240790bba"
   },
   "kings/024-awsrkaf/audio/s2-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 790,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 759,
    "page": "024-awsrkaf",
    "part": 1,
-   "recorded_commit": "cdfd40ef8a",
+   "recorded_commit": "00998152de",
    "section": "s2",
-   "sha256": "9357c88f4a00eb4e80c14b2f3e5f11344b7509da8a630be430c352c357ab9f64",
-   "substance_sha256": "64be4678bb9b14e6279ec911f81fae24caaa6793ede6627b195562694ce6e635"
+   "sha256": "72094d5899aae99f5c8389831bf8beceb36965936fb8fac9545c17ddb7df3d7d",
+   "substance_sha256": "b07515e7b92efcf3bf67d20bad07f952b4b529f3f6b94f2ddccb0774987ab48d"
   },
   "kings/024-awsrkaf/audio/s3-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -836,14 +836,14 @@
    "substance_sha256": "4c474cc650f1258d3ea8d45e10cb94943e2b861517b8a96fe4a9ee69b564c37c"
   },
   "kings/039-entf-althany/audio/s8-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 882,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 890,
    "page": "039-entf-althany",
    "part": 1,
-   "recorded_commit": "d2662726ac",
+   "recorded_commit": "00998152de",
    "section": "s8",
-   "sha256": "33aea1c5d14c49b52e5317112dcc38790ded960d778775eeac05c222d9cbc5b4",
-   "substance_sha256": "f059e10739ecc00caf83a763ee29fe5503f6e763236e5da48ebd00d029ead446"
+   "sha256": "0ff274bec71191a6d6af8259fcb31609d2289d43c3e25d12dc8d218cfae50183",
+   "substance_sha256": "f6a830e72a73512b2a3186fa916ead4a57885796a9b0626a3674f258084759be"
   },
   "kings/039-entf-althany/audio/s9-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -926,24 +926,24 @@
    "substance_sha256": "dab2913a57c93d44dd572fa3886a5854b0f8515979892c5e74d531a61cbfd58c"
   },
   "kings/041-mntwhtb-althany/audio/s10-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 881,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 889,
    "page": "041-mntwhtb-althany",
    "part": 1,
-   "recorded_commit": "bd454a2b11",
+   "recorded_commit": "00998152de",
    "section": "s10",
-   "sha256": "fa0ba668644a36083ecc42eba0731afa88e736a2940b1a60b4d51cc2500ef8d7",
-   "substance_sha256": "9b2e38bf95666ffa465393b1714b10326f84e11a86e2c5a752a6649598200565"
+   "sha256": "d2c4ea2339965dde5a760f428e5245ee07c6dd11f5827b9e9ef797b7610b8159",
+   "substance_sha256": "6bad9cd8f5fd941c066a4b5316e5e0a14269b8d74f0a0ae0247f910fddc9bf8c"
   },
   "kings/041-mntwhtb-althany/audio/s11-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 701,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 709,
    "page": "041-mntwhtb-althany",
    "part": 1,
-   "recorded_commit": "bd454a2b11",
+   "recorded_commit": "00998152de",
    "section": "s11",
-   "sha256": "45d4de3c0309e1341dcc53ebcb9290d6ba6396edcb6b1b44e4b396c11e748fe1",
-   "substance_sha256": "70b25810b1d2760c7f95c480d0797d8f3839e2a9d34de593a7cff064da10dbef"
+   "sha256": "affcbce180c73af9b0a290e5d5df0546c90650606d98b68c0be5f055aab07708",
+   "substance_sha256": "80e5b6496a02104e9b4ac92ee57a40b20510d2d6296ee35b6fd1a94eedf1b0ec"
   },
   "kings/041-mntwhtb-althany/audio/s12-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1126,14 +1126,14 @@
    "substance_sha256": "0fe17387841eadb00b825cb9f3da91ec174dc5e2c7a13535d373ee5d4457f24e"
   },
   "kings/053-sqnn-ra-taw/audio/s4-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1274,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1158,
    "page": "053-sqnn-ra-taw",
    "part": 1,
-   "recorded_commit": "81c7fa3feb",
+   "recorded_commit": "00998152de",
    "section": "s4",
-   "sha256": "95f52d2ee264a0d3a4e7a0c70adc401f645709626faf41ba0d9133d9b63c5429",
-   "substance_sha256": "bc4aca753b894aa99910cb8dea554b155b84da551b099987e8ba301c6162281e"
+   "sha256": "1debc960ad7f4f72075adf6d26dc59069cbdfe30357e3a9007bc669de06e0459",
+   "substance_sha256": "f384c6dc9866d57a31d14de5ccc4b4a4cdbc6f8b3888f771e80c3369e5220745"
   },
   "kings/053-sqnn-ra-taw/audio/s5-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1146,14 +1146,14 @@
    "substance_sha256": "e608be88f4b863a9ebd0093c224217903797aaccb9da4e30495d5f93c7da14d9"
   },
   "kings/053-sqnn-ra-taw/audio/s6-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 591,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 586,
    "page": "053-sqnn-ra-taw",
    "part": 1,
-   "recorded_commit": "3d2ae7c157",
+   "recorded_commit": "00998152de",
    "section": "s6",
-   "sha256": "a5ec80d63f04990cb6d5b858e10b73dd1c7e6ea0a42485652109f29652007ab3",
-   "substance_sha256": "0e30d4afd24d02c2b1f07392c1f7a7c7f814c8d42d00bee538807fc6293b1416"
+   "sha256": "49e6d01f5569af277d2b14cee6b31f3f5a4a5af20bfac5a596d68f225b7d867e",
+   "substance_sha256": "902b25dfe76503334ad3bfc4d3e340ec9ff08627448496eaa60b43632ad0c392"
   },
   "kings/053-sqnn-ra-taw/audio/s7-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1186,14 +1186,14 @@
    "substance_sha256": "1c81d32f9c5598b01d2900e37bf31b82120b08bbc0af5bc1362cbc0459be1616"
   },
   "kings/055-ahms-alawl/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1290,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 1298,
    "page": "055-ahms-alawl",
    "part": 1,
-   "recorded_commit": "b5a4006049",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "4712dafb14ce720399f55990dd47109098bef91cb0a7bba0fec9d2c57442bdc8",
-   "substance_sha256": "66293659c6dbc990d02313b796b4afd542e233f3dcd1841889fb73007d99b81d"
+   "sha256": "6cf32ed632e5a4b31c39ba473a6ef7236bd9c7634cc43e4392c443dd9d6baf0f",
+   "substance_sha256": "58fca5515582d7258d9814a85b0bd46322bcf1770b846d8161419d8dae448862"
   },
   "kings/055-ahms-alawl/audio/s3-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1226,34 +1226,34 @@
    "substance_sha256": "14757fbbc94a6e3bcd6fea2a4978ce80d8ddc6eaf1650399d618128ea3128d77"
   },
   "kings/055-ahms-alawl/audio/s6-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 902,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 918,
    "page": "055-ahms-alawl",
    "part": 1,
-   "recorded_commit": "b5a4006049",
+   "recorded_commit": "00998152de",
    "section": "s6",
-   "sha256": "3222377f550cc73a058fc570f2b28a3f3146b6fd69de0ca8f7c21f99ae1e0439",
-   "substance_sha256": "e0c2c9696406ba3164cf446c6fffa3c5eebd0ff66023f48232ccda4c7a79d8f2"
+   "sha256": "5f20efbb4c49e1517604050ec17004b19c7921c21c871fb02ea2747c64aa1a2f",
+   "substance_sha256": "a8359e2f913ec71a613b7bef9ce2c77008a5042e84fc35eae720c1beee642ce4"
   },
   "kings/055-ahms-alawl/audio/s7-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 737,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 745,
    "page": "055-ahms-alawl",
    "part": 1,
-   "recorded_commit": "b5a4006049",
+   "recorded_commit": "00998152de",
    "section": "s7",
-   "sha256": "e77063c0ab33d95c3fc08fb135c35a4043b60d2ecb58954fa12566972882ee4a",
-   "substance_sha256": "fa3b1c53441b8b3d97a11ad8894ce63e9f62ff0fca62d7395a97780d50de88bf"
+   "sha256": "a8522ed89d8fd02ce5395f26f74a921516968fcbcc23dbaa27a4d5552a41fc94",
+   "substance_sha256": "4c6eb44bc2ee5dd3b0a4e80111b17fce46385033eb323ce31bc2fb4596bfaf7d"
   },
   "kings/055-ahms-alawl/audio/s8-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 307,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 315,
    "page": "055-ahms-alawl",
    "part": 1,
-   "recorded_commit": "b5a4006049",
+   "recorded_commit": "00998152de",
    "section": "s8",
-   "sha256": "a740f0fce14e98597ea3914571ba1237c0d7bf6ee708698cef5b629017d49fdf",
-   "substance_sha256": "baab727eff98aa2f67e8a0fe0c8fd359a4499713419ed775b4575912dde432ba"
+   "sha256": "f1705235e51e4c9372f4082403ab2ca43d97c6bb45b25038638e535dada96afc",
+   "substance_sha256": "2cbddf66fa1b04aa1bc7259ac93d912f5bc7231143214291468483ab6b252b2c"
   },
   "kings/055-ahms-alawl/audio/s9-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1306,44 +1306,44 @@
    "substance_sha256": "592febc3b1a2130c4e1dcd1b783aa9b495f50ae765ddee4c0fa350fe6e76d483"
   },
   "kings/087-awsrkwn-althany/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 837,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 853,
    "page": "087-awsrkwn-althany",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "61f448aaba637a56f34f050e495dc05b4636c6ec8fc3b88f93a3c2b23559d8a2",
-   "substance_sha256": "6ec00872e1c67970effb98ad94bb47697b0dbabd027d9d82be9c1c103bbbdacf"
+   "sha256": "ac4d5045b3a438e8f7311c75b599b731ff1163b12b1a524301eddeec087a166f",
+   "substance_sha256": "c6242675aae362fd4a319e3809a02f1cf90800c20b0ab1d38daed0da28b47c6a"
   },
   "kings/087-awsrkwn-althany/audio/s2-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 734,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 766,
    "page": "087-awsrkwn-althany",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s2",
-   "sha256": "d9b2b58859691eae127d33c741e379f919002c19e5fff840036fed800572220c",
-   "substance_sha256": "358e9e1a7f9daa74fcb6f830057caf5aa9fd6cb623e96e47661ac8aefac61f70"
+   "sha256": "9ffb80b020569277584c6460973c0114aad8d3d9f85db21d7502513af2ef0eb4",
+   "substance_sha256": "87a91f6b8e861ad4dd5422563f22f1c221c89378154b023bb1b3daae3df7b4a5"
   },
   "kings/087-awsrkwn-althany/audio/s3-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 649,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 657,
    "page": "087-awsrkwn-althany",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s3",
-   "sha256": "ca7a4c8cc7d530c31defeee0708266a858af7df9ca3c34e4a2368a5456fd32c3",
-   "substance_sha256": "e8f333737c4420fb8eea61ea0401472728e500814e1e2edf34c018b9780358d9"
+   "sha256": "c22b0821f3fb6a437024d03d7d620952a3878288e7581efd9ee77cb2d8da5355",
+   "substance_sha256": "c07a2e757c70f7e1220ca7a6195a19a3d21a6bbf264fe0f1a7fa8d3e6ccd3239"
   },
   "kings/087-awsrkwn-althany/audio/s4-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 555,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 563,
    "page": "087-awsrkwn-althany",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s4",
-   "sha256": "c53456779c18ff704c0f398a869f28f1186fb330536dae4a06859a6fd52457b1",
-   "substance_sha256": "97a4fa4b61a5a3990bc70db1f72fec881b6e2aedc331d32984e98b28d5c7ba56"
+   "sha256": "f1d3c40eed8befc350f80930d818ec7acbc26fbe9ced010f32af5e64b104ce23",
+   "substance_sha256": "f9867127512a53057f0665eaebbee69229f657c51bd339abc70dc8bebcc7ef46"
   },
   "kings/094-nkhaw-althany/audio/s1-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1556,14 +1556,14 @@
    "substance_sha256": "957a0dffd4eabe96853b2a4004f032b56cd7627bedd620c10f2e317f65d40368"
   },
   "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 410,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 418,
    "page": "102-swbk-htb-althalth-skhm-ra-swa-dg-tawy",
    "part": 1,
-   "recorded_commit": "feba66ad3c",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "cc8fc103a8ffe6cfcb908b40f511acd243e62ffeb1bce49810f87b6aebaa6022",
-   "substance_sha256": "89f50e9fc443d9b0184a67b9ba7077d4387a4d79d5ffaedbd96ebe4876793332"
+   "sha256": "e4d54d3390a227d721a11d6f2a9ebfd95bd35b7911fddbe48f403bf42e2a332e",
+   "substance_sha256": "1626750dd12d99a28ea1dd9064c68f522c23eb5bc9ea5413cb2bb94ae4d9ce35"
   },
   "kings/102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1636,14 +1636,14 @@
    "substance_sha256": "091ea5f77e23c1d1bd2defd16649cdeb78098e0ecb8b4e65870c63e96b7cee49"
   },
   "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 310,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 318,
    "page": "106-eymyrymshaw-smnkh-ka-ra",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "7dbaf12a5b1edd81e9362166680daf67d4e15482b2654ef8ade731280af2fb78",
-   "substance_sha256": "77f3439ec982e05f183f186682a7b03828b51e69c25692d565904e166bcd7c19"
+   "sha256": "b9a57b2277f3c462aec0e499ee1dff2a8eda68073d58fe794a594868157f7e2a",
+   "substance_sha256": "263d7dff15abdfe300bf992e364207d7e28639bfbb0eb16a98d188ed09d30ab2"
   },
   "kings/106-eymyrymshaw-smnkh-ka-ra/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1676,14 +1676,14 @@
    "substance_sha256": "ceac303467926815cad7da3dbf3f9292f02e84ed7e3c17395bb4a3e15ed5ef1c"
   },
   "kings/111-shtb-eb-ra/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 191,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 199,
    "page": "111-shtb-eb-ra",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "4523710b2a8706e0b58643ff3e2547312a9fba419a6caf0a9d55e38a3425e1bb",
-   "substance_sha256": "800662b53d954bb483f0858571fbc7dce761f813e42e5872562e069253c9ad95"
+   "sha256": "36272772a8a422fdffeae3f25f54a200c282bd05ea950c597ca018ae6ce908e7",
+   "substance_sha256": "4322a5897ecc87913b869ffaabcb00e77f579dd789bbc663b70ba60f4781b270"
   },
   "kings/111-shtb-eb-ra/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1716,14 +1716,14 @@
    "substance_sha256": "6d2e2943b15695440a9816e28b31d8ea17187abcc4a21ba9ebc51320fddaf864"
   },
   "kings/113-snkh-eyb-ra/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 198,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 206,
    "page": "113-snkh-eyb-ra",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "667b7546c1c846330cbecbe4fa0e79f2612da6b02dbd6f0ce7c12282fb0b18c7",
-   "substance_sha256": "624fa14b6c03129bbb9f2c5973ef21db367c6cd9300049f389af999b6415a694"
+   "sha256": "59333391ea177c05db7f6e9e6494b2ed038869740697b1b1810c5083c183aa45",
+   "substance_sha256": "6260dd050b7d5a03fee6fde8dc9c0d9c0314188301c4639b9b55b45375dbba64"
   },
   "kings/113-snkh-eyb-ra/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1756,14 +1756,14 @@
    "substance_sha256": "7953ce72c1ba08c994c2bd53056806f7bdb73d591219a4788693d89affe5ff29"
   },
   "kings/117-swbk-htb-alkhams/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 288,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 296,
    "page": "117-swbk-htb-alkhams",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "b6a2af514689dd641350c673e7b81ecd5d99334f032dc466bb206355dc38aa21",
-   "substance_sha256": "c36deac689867f3b16e0bfc8f6fca9f42c15deee0fd158e1e621194b1df93ed0"
+   "sha256": "79df1c04be18833938c428362bde61127ca4aae1fb662900d1465e48bb18795a",
+   "substance_sha256": "d2fb47207f4b27b47d2264d36292ba6c715bec090267bdc8bba3e36801dabe9f"
   },
   "kings/117-swbk-htb-alkhams/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1796,14 +1796,14 @@
    "substance_sha256": "6a6f4e59f03eee372d5ac6a605ab360bc7d3ca62dfc0d1283a7d68cf6a706b81"
   },
   "kings/119-mr-nfr-ra-ay/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 292,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 300,
    "page": "119-mr-nfr-ra-ay",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "05a9fe9c31a6f52e35e9a150aaf1088dcffee3725aaacb8f3388c38ce1925de8",
-   "substance_sha256": "f3dda19bf6673e4d953f6c682e4a5663be964f770545d17e4d2254566f603bcc"
+   "sha256": "92042be92befcc24359fac5eb010e29e805668fbc2a0cab6df549bc41bd05dab",
+   "substance_sha256": "0424ceabfb6c97924a31d78aec769b66c483adcedde1ddfb079429989341fa93"
   },
   "kings/119-mr-nfr-ra-ay/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1836,14 +1836,14 @@
    "substance_sha256": "e5f159925f2552df370b27c008b85839e44dff686ec84fab1866821856f76530"
   },
   "kings/138-nb-eyraw-althany/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 267,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 273,
    "page": "138-nb-eyraw-althany",
    "part": 1,
-   "recorded_commit": "d6f7be1533",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "d9634df46cd10362919effa0f7e2d5bc8aecea52fb99e90c4e1782a655efbee1",
-   "substance_sha256": "4e143e325602fe2878951893f41a5418906d9e665e76b3fa188510afc3425f8f"
+   "sha256": "1686382f9796ebe367e0496fe4738d992320ca4294a571100326f2cbd74f2470",
+   "substance_sha256": "4d6b41b0cee23e1fa24841c845efec6c1cb8f21d3153da2f37c8f808894cd666"
   },
   "kings/138-nb-eyraw-althany/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
@@ -1856,24 +1856,24 @@
    "substance_sha256": "4106ebba6bb6e91c49b90c74c3627185d775f6f56a2f5fa6a341de5076a55484"
   },
   "kings/138-nb-eyraw-althany/audio/s3-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 1308,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 935,
    "page": "138-nb-eyraw-althany",
    "part": 1,
-   "recorded_commit": "9333345571",
+   "recorded_commit": "00998152de",
    "section": "s3",
-   "sha256": "ea63683e63f32e5d9872912cd7446b69475055f329b8ee2715e8c63dd8b83ebf",
-   "substance_sha256": "535d26f19c4d76b39805b513e76b0b521c26dfb22675bae95ab8adecb3d3431e"
+   "sha256": "7ec607bf3d4f7beb7ab25d59c6309397f1eabcd8384bc338339a1079105a15e3",
+   "substance_sha256": "3fdf5e714eae24930cab3676f6df36382a8d45521f3146f353c517cd34271f6e"
   },
   "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s1-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 279,
+   "basis": "spoken text in speak-manifest-43-v3.tsv (md5 1c51015ad581bd76a18580a49b229c96), recorded from the tree at 00998152",
+   "chars": 287,
    "page": "140-swbk-htb-alsaba-mr-kaw-ra",
    "part": 1,
-   "recorded_commit": "c897bfd682",
+   "recorded_commit": "00998152de",
    "section": "s1",
-   "sha256": "c74fc2127872275db157abf0b9152f49f12a3b99d685cf903890e984fee97d71",
-   "substance_sha256": "ea9b6e945508d513dbcf866a30f9f59f1f8f4e7cdc8ecc7564526a79a67bff67"
+   "sha256": "980fec7e27fc3e6a927124dcb79f9ca4918a6fd426f75ecbe6e5ad6ca42dbdf4",
+   "substance_sha256": "92a5c68f9091a47856c57be4564ced217494ca7578be68209b5e86f8377b0065"
   },
   "kings/140-swbk-htb-alsaba-mr-kaw-ra/audio/s2-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",

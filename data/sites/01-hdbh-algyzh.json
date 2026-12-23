@@ -3240,102 +3240,97 @@
  "lead": "جبانة منف الملكية في عصر الأسرة الرابعة، وفيها الهرم الأكبر وهرما خفرع ومنكاورع وأبو الهول.",
  "gallery": {
   "h2": "صور الهرم الأكبر (خوفو) <span class=\"wc s\">موثّق</span>",
-  "intro": "ثماني عشرة صورة للهرم الأكبر: منظر عام له مع الهضبة، وقاعدته وكتله، ومدخله، ووجهه الشرقي. اضغط أي صورة ليفتح المعرض كله وتتنقل بين صوره.",
+  "intro": "سبع عشرة صورة للهرم الأكبر: منظر عام له مع الهضبة، وقاعدته وكتله، ومدخله، ووجهه الشرقي. اضغط أي صورة ليفتح المعرض كله وتتنقل بين صوره.",
   "cards": [
    {
     "href": "/gallery/?m=khwfw&amp;i=1",
-    "src": "صورة 1 من 18",
+    "src": "صورة 1 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-01-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=2",
-    "src": "صورة 2 من 18",
+    "src": "صورة 2 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-02-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=3",
-    "src": "صورة 3 من 18",
+    "src": "صورة 3 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-03-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=4",
-    "src": "صورة 4 من 18",
+    "src": "صورة 4 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-04-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=5",
-    "src": "صورة 5 من 18",
+    "src": "صورة 5 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-05-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=6",
-    "src": "صورة 6 من 18",
+    "src": "صورة 6 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-06-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=7",
-    "src": "صورة 7 من 18",
+    "src": "صورة 7 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-07-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=8",
-    "src": "صورة 8 من 18",
+    "src": "صورة 8 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-08-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=9",
-    "src": "صورة 9 من 18",
+    "src": "صورة 9 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-09-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=10",
-    "src": "صورة 10 من 18",
+    "src": "صورة 10 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-10-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=11",
-    "src": "صورة 11 من 18",
+    "src": "صورة 11 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-11-480.webp"
    },
    {
     "href": "/gallery/?m=khwfw&amp;i=12",
-    "src": "صورة 12 من 18",
-    "label": "/gallery/assets/gallery/img/khwfw-12-480.webp"
-   },
-   {
-    "href": "/gallery/?m=khwfw&amp;i=13",
-    "src": "صورة 13 من 18",
+    "src": "صورة 12 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-13-480.webp"
    },
    {
-    "href": "/gallery/?m=khwfw&amp;i=14",
-    "src": "صورة 14 من 18",
+    "href": "/gallery/?m=khwfw&amp;i=13",
+    "src": "صورة 13 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-14-480.webp"
    },
    {
-    "href": "/gallery/?m=khwfw&amp;i=15",
-    "src": "صورة 15 من 18",
+    "href": "/gallery/?m=khwfw&amp;i=14",
+    "src": "صورة 14 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-15-480.webp"
    },
    {
-    "href": "/gallery/?m=khwfw&amp;i=16",
-    "src": "صورة 16 من 18",
+    "href": "/gallery/?m=khwfw&amp;i=15",
+    "src": "صورة 15 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-16-480.webp"
    },
    {
-    "href": "/gallery/?m=khwfw&amp;i=17",
-    "src": "صورة 17 من 18",
+    "href": "/gallery/?m=khwfw&amp;i=16",
+    "src": "صورة 16 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-17-480.webp"
    },
    {
-    "href": "/gallery/?m=khwfw&amp;i=18",
-    "src": "صورة 18 من 18",
+    "href": "/gallery/?m=khwfw&amp;i=17",
+    "src": "صورة 17 من 17",
     "label": "/gallery/assets/gallery/img/khwfw-18-480.webp"
    }
   ],
   "more": {
    "href": "/gallery/?m=khwfw",
-   "text": "كل الصور مع سجلها: 18 صورة"
+   "text": "كل الصور مع سجلها: 17 صورة"
   },
   "provenance_note": "كل صورة في المعرض بسجلها: مؤلفها ورخصتها وصفحة ملفها في ويكيميديا كومنز."
  }

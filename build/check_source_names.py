@@ -15,8 +15,19 @@ import json
 import os
 import re
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# How many bare mentions to print by name. 20 is a page of output, not a sample.
+MENTION_PRINT = 20
+
+# A name is a source for a sentence when a verb of saying sits next to it. «يقول ويلكنسون إن…»
+# is a claim the reader cannot follow without a page; «لم نجد في المصادر…» is prose with a
+# name in it. Counting both as one number («255 mentioned without a page») read as «all of it
+# is passing prose» on 23 Dec 2026, and 47 of the 255 were claims.
+CLAIM_BEFORE = re.compile(r'(يقول|يرى|ذكر|أورد|يرجّح|يرجح|عند|حسب|نقل|أشار|قال)\s*$')
+CLAIM_AFTER = re.compile(r'^\s*(يقول|يرى|ذكر|أورد|قال|نقل|أشار|حسب|عند)')
 
 # Names that appear in the site's references today. A name outside this list is not
 # checked; adding one is a decision, and it prints in the header so it stays visible.
@@ -65,13 +76,35 @@ def files(target):
 
 
 def baseline():
+    """The lines this gate already knows, each with an owner and a date.
+
+    The date is a deadline, not a permission: a line past its `by:` is dropped, its finding
+    counts as new and the gate fails. Before 23 Dec 2026 the file carried the words
+    «measured, not yet fixed» and no owner and no date, so every line was permanent and
+    nothing here would ever have expired.
+    """
     path = os.path.join(ROOT, 'build', 'known_source_name_defects.txt')
     known = set()
-    if os.path.isfile(path):
-        for line in open(path, encoding='utf-8'):
-            line = line.split('  |  ')[0].strip()
-            if line and not line.startswith('#'):
-                known.add(line)
+    if not os.path.isfile(path):
+        return known
+    today = time.strftime('%Y-%m-%d')
+    for n, raw in enumerate(open(path, encoding='utf-8'), 1):
+        if not raw.strip() or raw.startswith('#'):
+            continue
+        key, _, rest = raw.partition('  |  ')
+        key = key.strip()
+        if not key:
+            continue
+        fields = dict((k, v.strip()) for k, v in
+                      re.findall(r'(owner|by)\s*:\s*([^|]+)', rest))
+        by, owner = fields.get('by', ''), fields.get('owner', '')
+        if not by or not owner:
+            print('BASELINE UNOWNED line %d: %s' % (n, key[:70]))
+            continue
+        if by < today:
+            print('BASELINE EXPIRED %-52s by: %s  owner: %s' % (key[:52], by, owner))
+            continue
+        known.add(key)
     return known
 
 
@@ -79,7 +112,10 @@ def main():
     target = sys.argv[1] if len(sys.argv) > 1 else ''
     known = baseline()
     new_findings = []
+    produced = set()
     named, mentioned, unknown_id, unused, pages = 0, 0, 0, 0, 0
+    claims = 0
+    mentions = []
     seen_pages = 0
     for path in files(target):
         try:
@@ -107,6 +143,7 @@ def main():
                         page_bad = True
                         line = '%-52s %s refs id %s has no entry' % (rel, sec.get('id'), i)
                         print(line)
+                        produced.add(line)
                         if line not in known:
                             new_findings.append(line)
                         line = '%-52s %s refs id %s has no entry' % (rel, sec.get('id'), i)
@@ -128,18 +165,31 @@ def main():
                             line = ('%-52s %s cites %s with a page, refs %s do not carry it'
                                     % (rel, sec.get('id'), a, ids or '[]'))
                             print(line)
+                            produced.add(line)
                             if line not in known:
                                 new_findings.append(line)
                             break
                     else:
                         if canon(a) not in have:
                             mentioned += 1
+                            # A count with no names is a number that reads like a fact and
+                            # is not one (23 Dec 2026: «255 mentioned without a page» and
+                            # nobody could say who). The first MENTION_PRINT are printed
+                            # with their page and section, and the rest stay a count.
+                            i = text.find(a)
+                            is_claim = bool(CLAIM_BEFORE.search(text[max(0, i - 9):i])
+                                            or CLAIM_AFTER.match(text[i + len(a):i + len(a) + 10]))
+                            if is_claim:
+                                claims += 1
+                            mentions.append((is_claim, rel, str(sec.get('id')), a,
+                                             text[max(0, i - 45):i + len(a) + 55]))
         for r in refs:
             if str(r.get('id')) not in cited:
                 unused += 1
                 page_bad = True
                 line = '%-52s reference %s is never cited' % (rel, r.get('id'))
                 print(line)
+                produced.add(line)
                 if line not in known:
                     new_findings.append(line)
                 page_bad = True
@@ -149,13 +199,26 @@ def main():
                     new_findings.append(line)
         if page_bad:
             pages += 1
+    ordered = [x for x in mentions if x[0]] + [x for x in mentions if not x[0]]
+    for is_claim, rel_, sec_, who, snip in ordered[:MENTION_PRINT]:
+        print('  %s %-46s %-4s %-22s %s'
+              % ('CLAIM  ' if is_claim else 'MENTION', rel_, sec_, who, snip[:60]))
+    if len(ordered) > MENTION_PRINT:
+        print('  ... and %d more (not printed)' % (len(ordered) - MENTION_PRINT))
     print('source names: %d page(s) checked | %d name(s) cited with a page whose refs do not '
-          'carry them | %d name(s) mentioned without a page (printed, not counted as a defect) | '
+          'carry them | %d name(s) without a page: %d claim(s) + %d mention(s) (printed, not counted as a defect) | '
           '%d refs id(s) with no entry | %d reference(s) never cited | %d page(s) with a finding'
-          % (seen_pages, named, mentioned, unknown_id, unused, pages))
-    print('source names: %d known · %d new · 0 named exceptions'
-          % (len(known) if not target else max(0, len(known) - 0), len(new_findings)))
-    return 1 if new_findings else 0
+          % (seen_pages, named, mentioned, claims, mentioned - claims, unknown_id, unused, pages))
+    # A baseline line that matches nothing is a gate pretending somebody is watching: the
+    # defect it names is gone, the count still says «31 known», and the next reader works on
+    # something that is not broken. Same rule as check_reference_order: stale fails.
+    # Skipped on a single-target run, where the other pages' findings are simply not read.
+    stale = sorted(known - produced) if not target else []
+    for key in stale:
+        print('STALE %-70s matches no finding on this tree: drop the line' % key[:70])
+    print('source names: %d known · %d new · %d stale · 0 named exceptions'
+          % (len(known) if not target else max(0, len(known) - 0), len(new_findings), len(stale)))
+    return 1 if (new_findings or stale) else 0
 
 
 if __name__ == '__main__':

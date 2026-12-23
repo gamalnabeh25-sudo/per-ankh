@@ -520,19 +520,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:v
 <link rel="stylesheet" href="/assets/fonts.css?v=1"><link rel="stylesheet" href="/assets/page-community.css">
 <section id="pageCommunity" dir="rtl" aria-label="التعليقات والإعجابات"></section>
 <script src="/assets/page-community.js" defer></script>
-<script>(function(){var K='perAnkhLanguage',h=document.getElementById('pash'),nav=document.getElementById('panav'),mb=document.getElementById('paMenu'),lb=document.getElementById('paLang'),note=document.getElementById('paNote');
-function closeM(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}
-mb.addEventListener('click',function(e){e.stopPropagation();var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
-nav.addEventListener('click',function(e){if(e.target.closest('a'))closeM()});
-document.addEventListener('click',function(e){if(!h.contains(e.target))closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-function setL(l){var en=l==='en';h.setAttribute('dir',en?'ltr':'rtl');document.getElementById('paCrumb').setAttribute('dir',en?'ltr':'rtl');lb.textContent=en?'AR':'EN';
-document.querySelectorAll('#pash [data-ar],#paCrumb [data-ar]').forEach(function(a){a.textContent=en?a.dataset.en:a.dataset.ar});if(note)note.hidden=!en;
-mb.setAttribute('aria-label',en?'Open site sections menu':'فتح قائمة أقسام الموقع');}
-var hasEn=document.documentElement.getAttribute('data-en')==='1';if(!hasEn){lb.hidden=true;if(note)note.hidden=true;}var cur='ar';if(hasEn){try{cur=localStorage.getItem(K)==='en'?'en':'ar'}catch(e){}}
-setL(cur);
-lb.addEventListener('click',function(){cur=cur==='ar'?'en':'ar';try{localStorage.setItem(K,cur)}catch(e){}setL(cur)});
-})();</script>
+<script src="/assets/pa-shell.js"></script>
 <script>(function(){function w(){document.querySelectorAll('#navlinks a,#panav a').forEach(function(a){if(a.querySelector('.pa-t'))return;var t=a.firstChild;if(!t)return;var s=document.createElement('span');s.className='pa-t';while(a.firstChild)s.appendChild(a.firstChild);a.appendChild(s)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',w);else w()})();</script><script src="/assets/avatars.js?v=4"></script>
 <script src="/assets/banners.js?v=17"></script><script src="/assets/pa-auth.js" defer></script>
 <script src="/assets/pa-account.js?v=2" defer></script>

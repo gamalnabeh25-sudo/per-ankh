@@ -18,6 +18,13 @@ gate_debt() {
 }
 # The publish gate. Any failing check stops the push; nothing here warns.
 set -e
+# Every gate that reports is counted, and the count is what "GATES PASS" states. A gate that
+# runs and prints nothing is indistinguishable from a gate that never ran, and on 2026-12-23
+# 53 of 56 gates in this file were silent on success: the publish log said PASS about gates
+# nobody had seen. The number below is the evidence, not the absence of a FAIL line.
+GATE_REPORT=$(mktemp)
+gate_reported() { printf '%s\n' "$1" >>"$GATE_REPORT"; }
+
 # The base every gate compares against is the published tree, and the pin has to be written
 # or it goes stale by itself: build/base_commit.txt sat on 4bc4afbe while origin/main moved
 # 88 commits to a0e058d3, so check_data_guard was measuring the window against 19 Dec.
@@ -27,63 +34,63 @@ set -e
 BASE=$(git rev-parse --verify origin/main 2>/dev/null) || { echo 'GATE FAIL: base_commit (no origin/main)'; exit 1; }
 git merge-base --is-ancestor "$BASE" HEAD || { echo "GATE FAIL: base_commit (origin/main $BASE is not an ancestor of HEAD)"; exit 1; }
 printf '%s\n' "$BASE" > build/base_commit.txt
-python3 build/validate_data.py | grep -q '0 with errors' || { echo 'GATE FAIL: validate_data'; exit 1; }
+python3 build/validate_data.py | grep -q '0 with errors' && gate_reported validate_data || { echo 'GATE FAIL: validate_data'; exit 1; }
 # «_checks does not get published» was a sentence in a plan, and the whole of sites/
 # is copied to the host. Any path under sites/ with an underscore segment is material
 # for us and would be readable at a URL nobody meant to publish.
-python3 build/check_no_internal_paths.py >/tmp/internalpaths.out 2>&1 || { echo 'GATE FAIL: check_no_internal_paths'; tail -3 /tmp/internalpaths.out; exit 1; }
-python3 build/check_narration.py --baseline build/known_narration_defects.txt --strict-baseline >/tmp/narration.out 2>&1 || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
+python3 build/check_no_internal_paths.py >/tmp/internalpaths.out 2>&1 && gate_reported check_no_internal_paths || { echo 'GATE FAIL: check_no_internal_paths'; tail -3 /tmp/internalpaths.out; exit 1; }
+python3 build/check_narration.py --baseline build/known_narration_defects.txt --strict-baseline >/tmp/narration.out 2>&1 && gate_reported check_narration || { echo 'GATE FAIL: check_narration'; tail -1 /tmp/narration.out; exit 1; }
 # Contrast at the desktop width, in batches of iframes so the whole site fits in about a
 # minute. The 390 width and the real-pixel reading run on the live site at night: a gate
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
 # The contrast stage may also be run by itself for diagnosis; do not bypass it here.
-sh build/stage-contrast.sh || exit 1
-python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 || { if gate_debt page_vs_data; then echo 'GATE DEBT: check_page_vs_data (build/known-gate-debt)'; else echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; fi; }
+sh build/stage-contrast.sh && gate_reported stage-contrast || exit 1
+python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 && gate_reported check_page_vs_data || { if gate_debt page_vs_data; then echo 'GATE DEBT: check_page_vs_data (build/known-gate-debt)'; else echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; fi; }
 # check_page_vs_data says the page and the data differ; this one says which way. Where the
 # page's citation continues past the data's, the data is missing words the page carries
 # today, and the next render deletes them with nothing left to compare against. That is
 # the one direction a rebuild cannot recover from, so it fails here. Measured on this
 # tree (31983cd8 + the 5 citations that were fixed): 154 pages, 237 references, 0.
-python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 || { if gate_debt data_wider; then echo 'GATE DEBT: check_data_wider (build/known-gate-debt)'; else echo 'GATE FAIL: check_data_wider'; grep -E '^PAGE WIDER|guard' /tmp/datawider.out | head -6; exit 1; fi; }
+python3 build/check_data_wider.py >/tmp/datawider.out 2>&1 && gate_reported check_data_wider || { if gate_debt data_wider; then echo 'GATE DEBT: check_data_wider (build/known-gate-debt)'; else echo 'GATE FAIL: check_data_wider'; grep -E '^PAGE WIDER|guard' /tmp/datawider.out | head -6; exit 1; fi; }
 # check_page_vs_data compares the reference text and the link; this one compares the
 # page numbers themselves, which is a different claim: a number that moved sends the
 # reader to another page of the edition the sentence cites. 75 sections are on the
 # list, measured on this tree; the count must not grow.
-python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.txt --strict-baseline >/tmp/pagenumbers.out 2>&1 || { echo 'GATE FAIL: check_page_numbers'; grep -E '^  FAIL|^  STALE|^  CHANGED|^  UNSIGNED|^  HEADER|page numbers:' /tmp/pagenumbers.out | head -6; exit 1; }
+python3 build/check_page_numbers.py --baseline build/known_page_numbers_defects.txt --strict-baseline >/tmp/pagenumbers.out 2>&1 && gate_reported check_page_numbers || { echo 'GATE FAIL: check_page_numbers'; grep -E '^  FAIL|^  STALE|^  CHANGED|^  UNSIGNED|^  HEADER|page numbers:' /tmp/pagenumbers.out | head -6; exit 1; }
 # Two sections on one page saying the same thing. The gate prints pairs and removes
 # nothing: a claim and its rebuttal can look alike. The acceptance condition of 17 Dec
 # was «0 shared sentences on 0 pages, 7 pairs kept by decision», and this is where it
 # is held. It reads pages only; it does not touch the data.
-python3 build/check_duplicate_sections.py --baseline build/known_duplicate_sections.txt --strict-baseline >/tmp/dupsections.out 2>&1 || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
-python3 build/check_sentence_complete.py --baseline build/known_sentence_defects.txt --strict-baseline >/tmp/sentence.out 2>&1 || { echo 'GATE FAIL: check_sentence_complete'; grep -E '^FAIL|^STALE|guard' /tmp/sentence.out | head -4; exit 1; }
+python3 build/check_duplicate_sections.py --baseline build/known_duplicate_sections.txt --strict-baseline >/tmp/dupsections.out 2>&1 && gate_reported check_duplicate_sections || { echo 'GATE FAIL: check_duplicate_sections'; tail -3 /tmp/dupsections.out; exit 1; }
+python3 build/check_sentence_complete.py --baseline build/known_sentence_defects.txt --strict-baseline >/tmp/sentence.out 2>&1 && gate_reported check_sentence_complete || { echo 'GATE FAIL: check_sentence_complete'; grep -E '^FAIL|^STALE|guard' /tmp/sentence.out | head -4; exit 1; }
 # The render guard is not here: it lives in build/stage-render.sh, in front of the thing
 # that writes a king page. This file writes nothing — 31 python3 lines, 29 of them
 # check_/validate_, the other two --check — so a guard against the renderer here could
 # only ever print «not applicable», and a gate that always says that is furniture.
 # What this file can prove is that the build it just gated did not rewrite a page:
-python3 build/check_nothing_regenerated.py --stamp "$STAMP" >/tmp/noregen.out 2>&1 || { echo 'GATE FAIL: nothing_regenerated'; tail -3 /tmp/noregen.out; exit 1; }
-python3 build/check_section_keys.py --baseline build/known_section_key_defects.txt --strict-baseline >/tmp/seckeys.out 2>&1 || { echo 'GATE FAIL: check_section_keys'; grep -E '^FAIL|^STALE|guard' /tmp/seckeys.out | head -4; exit 1; }
-python3 build/check_words.py | grep -q '0 banned-word hits' || { echo 'GATE FAIL: check_words'; exit 1; }
+python3 build/check_nothing_regenerated.py --stamp "$STAMP" >/tmp/noregen.out 2>&1 && gate_reported check_nothing_regenerated || { echo 'GATE FAIL: nothing_regenerated'; tail -3 /tmp/noregen.out; exit 1; }
+python3 build/check_section_keys.py --baseline build/known_section_key_defects.txt --strict-baseline >/tmp/seckeys.out 2>&1 && gate_reported check_section_keys || { echo 'GATE FAIL: check_section_keys'; grep -E '^FAIL|^STALE|guard' /tmp/seckeys.out | head -4; exit 1; }
+python3 build/check_words.py | grep -q '0 banned-word hits' && gate_reported check_words || { echo 'GATE FAIL: check_words'; exit 1; }
 # Agreement between a subject and its verb, which reading for meaning does not catch:
 # «المثالين أظهروا» and «الأسدين كانوا» both read fine and both are wrong. Found by hand
 # on 20 Dec (2 real defects in 185 pages, 81 raw hits); the 79 correct lines — sound
 # masculine plurals like الباحثين, names like مانيتون — are written down with reasons in
 # build/grammar_exceptions.txt and build/grammar_known_hits.txt, so a hit here is new.
-python3 build/check_grammar_agreement.py >/tmp/grammar.out 2>&1 || { echo 'GATE FAIL: check_grammar_agreement'; grep -E '^AGREEMENT|^STALE' /tmp/grammar.out | head -6; exit 1; }
+python3 build/check_grammar_agreement.py >/tmp/grammar.out 2>&1 && gate_reported check_grammar_agreement || { echo 'GATE FAIL: check_grammar_agreement'; grep -E '^AGREEMENT|^STALE' /tmp/grammar.out | head -6; exit 1; }
 # A count typed by hand drifts from the array it describes, and the drift hides whenever the
 # totals agree: 07-virtual-museum.json had 41 records twice, split two different ways. The
 # summary prints counters, conflicts and unchecked separately, because a counter with nothing
 # to compare against has not passed. content/sections-data joins this list once it is on main.
-python3 build/check_counts.py data audio build/cards-manifest.json || { echo 'GATE FAIL: check_counts'; exit 1; }
-python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
+python3 build/check_counts.py data audio build/cards-manifest.json && gate_reported check_counts || { echo 'GATE FAIL: check_counts'; exit 1; }
+python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 && gate_reported check_data_guard || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
 # The other half of the audio question: a clip on disk that no player can reach, a button
 # that plays nothing, and a player hidden by a rule while clips sit beside it (002 had eight
 # clips behind #pl{display:none}). check_audio_slots counts what a page offers; this one asks
 # whether what a page has can actually be played. 18 pages are on an allowlist that expires
 # on 2026-12-19: known, dated, and it fails on its own when the date passes.
-python3 build/check_audio_wiring.py >/tmp/audiowiring.out 2>&1 || { if gate_debt audio_wiring; then echo 'GATE DEBT: check_audio_wiring (build/known-gate-debt)'; else echo 'GATE FAIL: check_audio_wiring'; grep -E '^FAIL|^EXPIRED' /tmp/audiowiring.out | head -4; exit 1; fi; }
-python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
-python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: check_idempotent'; grep -E '^FAIL' /tmp/idem.out | head -3; exit 1; }
+python3 build/check_audio_wiring.py >/tmp/audiowiring.out 2>&1 && gate_reported check_audio_wiring || { if gate_debt audio_wiring; then echo 'GATE DEBT: check_audio_wiring (build/known-gate-debt)'; else echo 'GATE FAIL: check_audio_wiring'; grep -E '^FAIL|^EXPIRED' /tmp/audiowiring.out | head -4; exit 1; fi; }
+python3 build/check_audio_slots.py >/tmp/audioguard.out 2>&1 && gate_reported check_audio_slots || { echo 'GATE FAIL: check_audio_slots'; grep -E '^FAIL' /tmp/audioguard.out | head -3; exit 1; }
+python3 build/check_idempotent.py >/tmp/idem.out 2>&1 && gate_reported check_idempotent || { echo 'GATE FAIL: check_idempotent'; grep -E '^FAIL' /tmp/idem.out | head -3; exit 1; }
 # The number-range wrap may only add a span around digits. This runs the script over
 # every page in memory, takes the result apart again and requires the page back byte
 # for byte: a version of the script that writes a tag name as text fails here.
@@ -92,34 +99,34 @@ python3 build/check_idempotent.py >/tmp/idem.out 2>&1 || { echo 'GATE FAIL: chec
 # zero ranges wrapped. Same place, opposite meaning - read the output, not the line.
 python3 build/wrap_number_ranges.py --check >/tmp/wrapcheck.out 2>&1 || true
 grep -q '^0 wrapped range(s)' /tmp/wrapcheck.out || { echo 'GATE FAIL: wrap_number_ranges'; tail -2 /tmp/wrapcheck.out; exit 1; }
-python3 build/check_wrap_identity.py || { echo 'GATE FAIL: check_wrap_identity'; exit 1; }
+python3 build/check_wrap_identity.py && gate_reported check_wrap_identity || { echo 'GATE FAIL: check_wrap_identity'; exit 1; }
 # The gate above reads the markup; this one reads the rendered page. A range whose first number
 # in DOM order is not the one on the right is a range the reader meets backwards, and no tag
 # count sees it. The cheap static pass runs first and the browser pass runs only if it is clean.
-python3 build/check_range_order.py >/tmp/rangeorder.out 2>&1 || { echo 'GATE FAIL: check_range_order'; grep -E '^STATIC|^ORDER|^FAIL' /tmp/rangeorder.out | head -6; tail -1 /tmp/rangeorder.out; exit 1; }
+python3 build/check_range_order.py >/tmp/rangeorder.out 2>&1 && gate_reported check_range_order || { echo 'GATE FAIL: check_range_order'; grep -E '^STATIC|^ORDER|^FAIL' /tmp/rangeorder.out | head -6; tail -1 /tmp/rangeorder.out; exit 1; }
 # A king entry is three files or it is not done: the data, the page, the spoken text. The spoken
 # file lagged the data five times on 22 Dec, and a rebuild from stale spoken text puts the wrong
 # words back. A deliberate one-sided change is declared on the command line, so the machine sees
 # it; an undeclared gap stops the publish.
-REPO="$PWD" python3 build/check_triplet.py --range "$BASE..HEAD" --triplet-line >/tmp/triplet.out 2>&1 || { echo 'GATE FAIL: check_triplet'; tail -6 /tmp/triplet.out; exit 1; }
+REPO="$PWD" python3 build/check_triplet.py --range "$BASE..HEAD" --triplet-line >/tmp/triplet.out 2>&1 && gate_reported check_triplet || { echo 'GATE FAIL: check_triplet'; tail -6 /tmp/triplet.out; exit 1; }
 grep -q '^TRIPLET:' /tmp/triplet.out || { echo 'GATE FAIL: check_triplet (no TRIPLET line)'; exit 1; }
 # A patch repairs a page; a gate holds a state. 138 lost the accordion motion rule when
 # a merge took another branch's page whole, and every gate passed while the page was
 # silent. This reads the pages themselves: a king page that opens a section must carry
 # the rule, and the wrapped selector where the body sits inside .pa-sec-body.
-python3 build/check_accordion_motion.py >/tmp/accmotion.out 2>&1 || { echo 'GATE FAIL: check_accordion_motion'; tail -3 /tmp/accmotion.out; exit 1; }
-python3 build/check_link_names.py >/tmp/linknames.out 2>&1 || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
-python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
+python3 build/check_accordion_motion.py >/tmp/accmotion.out 2>&1 && gate_reported check_accordion_motion || { echo 'GATE FAIL: check_accordion_motion'; tail -3 /tmp/accmotion.out; exit 1; }
+python3 build/check_link_names.py >/tmp/linknames.out 2>&1 && gate_reported check_link_names || { echo 'GATE FAIL: check_link_names'; head -1 /tmp/linknames.out; exit 1; }
+python3 build/check_reference_blocks.py >/tmp/refblocks.out 2>&1 && gate_reported check_reference_blocks || { echo 'GATE FAIL: check_reference_blocks'; head -1 /tmp/refblocks.out; exit 1; }
 # العلامة اللي بتفتح مربع المرجع لازم يكون معاها السكربت اللي بيرسمه. الشرط هيكلي: أنكور
 # هدفه عنصر جوّه حاوية المراجع (id="refs") — سواء الـid اسمه r12 أو 12. مش قايمة أسماء،
 # ومفيش استثناء بالاسم. الرقم الحالي: ٢٨ (٢٢/١٢).
-python3 build/check_refpop_scope.py >/tmp/refpopscope.out 2>&1 || { echo 'GATE FAIL: check_refpop_scope'; grep '^MISSING' /tmp/refpopscope.out | head -20; tail -1 /tmp/refpopscope.out; exit 1; }
+python3 build/check_refpop_scope.py >/tmp/refpopscope.out 2>&1 && gate_reported check_refpop_scope || { echo 'GATE FAIL: check_refpop_scope'; grep '^MISSING' /tmp/refpopscope.out | head -20; tail -1 /tmp/refpopscope.out; exit 1; }
 # قايمة المراجع بتوعد بترتيبها وبإن كل بند ليها إحالة. الاتنين بيتفحصوا هنا.
-python3 build/check_reference_order.py --baseline build/known_reference_order_defects.txt --strict-baseline >/tmp/reforder.out 2>&1 || { echo 'GATE FAIL: check_reference_order'; grep -E '^FAIL|^STALE|guard' /tmp/reforder.out | head -4; exit 1; }
+python3 build/check_reference_order.py --baseline build/known_reference_order_defects.txt --strict-baseline >/tmp/reforder.out 2>&1 && gate_reported check_reference_order || { echo 'GATE FAIL: check_reference_order'; grep -E '^FAIL|^STALE|guard' /tmp/reforder.out | head -4; exit 1; }
 # A parenthesis that opens inside a Latin run and closes outside it is a text
 # defect, not a rendering opinion: on an RTL line the pair reorders and the reader
 # cannot tell where the citation ends. 28 entries carried it until c7b1ff27.
-python3 build/check_ref_paren.py >/tmp/refparen.out 2>&1 || { echo 'GATE FAIL: check_ref_paren'; grep -E '^FAIL|guard' /tmp/refparen.out | head -4; exit 1; }
+python3 build/check_ref_paren.py >/tmp/refparen.out 2>&1 && gate_reported check_ref_paren || { echo 'GATE FAIL: check_ref_paren'; grep -E '^FAIL|guard' /tmp/refparen.out | head -4; exit 1; }
 # The separator between a citation and its link: warned, not enforced, until the
 # shape has held still for a week. Flip to --blocking once it reads 0 on a clean
 # tree a few times in a row.
@@ -129,71 +136,71 @@ grep -E 'guard' /tmp/refsep.out | tail -1
 # different offsets, or a mix of digit systems: the page cites something it does not show. The
 # count prints on every run whether it is green or red, so the publish report carries
 # 12 pages / 18 locators / 1 found / 1 known even when the run passes.
-python3 build/check_reference_subject.py --baseline build/known_reference_subject_defects.txt >/tmp/refsubject.out 2>&1 || { echo 'GATE FAIL: check_reference_subject'; grep -E 'reference subject:|^  (new|expired|stale)' /tmp/refsubject.out | head -5; exit 1; }
+python3 build/check_reference_subject.py --baseline build/known_reference_subject_defects.txt >/tmp/refsubject.out 2>&1 && gate_reported check_reference_subject || { echo 'GATE FAIL: check_reference_subject'; grep -E 'reference subject:|^  (new|expired|stale)' /tmp/refsubject.out | head -5; exit 1; }
 grep -E 'reference subject:' /tmp/refsubject.out | tail -1
-python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
-python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
-python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
+python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 && gate_reported check_internal_links || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; exit 1; }
+python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 && gate_reported check_head_integrity || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; exit 1; }
+python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 && gate_reported check_tag_closure || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; exit 1; }
 # Balanced tags are not a page: patch 59 removed a section header and left its body, and
 # check_tag_closure was green on that page because the tags did balance. This reads the
 # shape instead — a body with no header, and a </summary> with no <summary>.
-python3 build/check_section_headers.py . >/tmp/sechdr.out 2>&1 || { echo 'GATE FAIL: check_section_headers'; tail -3 /tmp/sechdr.out; exit 1; }
+python3 build/check_section_headers.py . >/tmp/sechdr.out 2>&1 && gate_reported check_section_headers || { echo 'GATE FAIL: check_section_headers'; tail -3 /tmp/sechdr.out; exit 1; }
 # A page that says «المصادر لا تذكر كذا» while its own data carries a citation for it is
 # a published claim the data contradicts. Balanced tags and a closed section both pass
 # that page; this reads the two against each other.
-python3 build/check_page_data_claims.py >/tmp/claims.out 2>&1 || { echo 'GATE FAIL: check_page_data_claims'; tail -3 /tmp/claims.out; exit 1; }
-python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --strict-baseline >/tmp/brackets.out 2>&1 || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
+python3 build/check_page_data_claims.py >/tmp/claims.out 2>&1 && gate_reported check_page_data_claims || { echo 'GATE FAIL: check_page_data_claims'; tail -3 /tmp/claims.out; exit 1; }
+python3 build/check_brackets.py --baseline build/known_bracket_defects.txt --strict-baseline >/tmp/brackets.out 2>&1 && gate_reported check_brackets || { echo 'GATE FAIL: check_brackets'; grep -E '^FAIL' /tmp/brackets.out | head -3; exit 1; }
 # The inline-spacing rule landed in 7097f186 (80 glued chips on 5 pages, now 0) and the gate that
 # proves it was written and never wired here: a rule with nothing behind it lasts until the next
 # edit. It counts a badge or a reference mark with no separator in the DOM, which is the shape a
 # screen reader and a copy-paste both read as one word.
-python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 || { echo 'GATE FAIL: check_inline_spacing'; grep -E '^FAIL|glued' /tmp/inlinespacing.out | head -3; exit 1; }
+python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 && gate_reported check_inline_spacing || { echo 'GATE FAIL: check_inline_spacing'; grep -E '^FAIL|glued' /tmp/inlinespacing.out | head -3; exit 1; }
 # A sentence that used to be on a page and is not any more. Token counting called the
 # 19 Dec references patch 161 lost tokens; a sentence count found 13 gone. The gate is
 # blocking: a lost sentence is content the reader had and does not have now, and it is
 # the one failure a build cannot notice by itself.
-python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT|^NUMBER CHANGE' /tmp/textloss.out | head -14; exit 1; }
+python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 && gate_reported check_text_loss || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT|^NUMBER CHANGE' /tmp/textloss.out | head -14; exit 1; }
 # Six gates that were measured green and wired nowhere. A gate that runs in no path
 # guards nothing: each of these was written against a defect that shipped, and each of
 # them is read-only, so the only reason they were absent is that nobody added the line.
 # check_site is the one that matters most: check_pages reads the king pages only, and the
 # 138 non-king pages had no structural guard at all.
-python3 build/check_site.py >/tmp/site.out 2>&1 || { echo 'GATE FAIL: check_site'; tail -3 /tmp/site.out; exit 1; }
-python3 build/check_opinion_attribution.py >/tmp/opinion.out 2>&1 || { echo 'GATE FAIL: check_opinion_attribution'; tail -3 /tmp/opinion.out; exit 1; }
+python3 build/check_site.py >/tmp/site.out 2>&1 && gate_reported check_site || { echo 'GATE FAIL: check_site'; tail -3 /tmp/site.out; exit 1; }
+python3 build/check_opinion_attribution.py >/tmp/opinion.out 2>&1 && gate_reported check_opinion_attribution || { echo 'GATE FAIL: check_opinion_attribution'; tail -3 /tmp/opinion.out; exit 1; }
 # WARN is a paragraph that reports without naming its holder. It is the shape of the text,
 # not a defect, so this gate passes on it; it fails on a holder named on the wrong page.
-python3 build/check_holders.py >/tmp/holders.out 2>&1 || { echo 'GATE FAIL: check_holders'; tail -3 /tmp/holders.out; exit 1; }
-python3 build/check_holder_on_page.py >/tmp/holderpage.out 2>&1 || { echo 'GATE FAIL: check_holder_on_page'; tail -3 /tmp/holderpage.out; exit 1; }
-python3 build/check_sentence_join.py >/tmp/sentencejoin.out 2>&1 || { echo 'GATE FAIL: check_sentence_join'; tail -3 /tmp/sentencejoin.out; exit 1; }
-python3 build/check_audio_source.py >/tmp/audiosource.out 2>&1 || { echo 'GATE FAIL: check_audio_source'; tail -3 /tmp/audiosource.out; exit 1; }
-python3 build/check_spoken.py >/tmp/spoken.out 2>&1 || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
-python3 build/check_theme_block.py >/tmp/theme.out 2>&1 || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
-python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
-python3 build/check_reachability.py >/tmp/reach.out 2>&1 || { if gate_debt check_reachability; then echo 'GATE DEBT: check_reachability (build/known-gate-debt)'; else echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; fi; }
+python3 build/check_holders.py >/tmp/holders.out 2>&1 && gate_reported check_holders || { echo 'GATE FAIL: check_holders'; tail -3 /tmp/holders.out; exit 1; }
+python3 build/check_holder_on_page.py >/tmp/holderpage.out 2>&1 && gate_reported check_holder_on_page || { echo 'GATE FAIL: check_holder_on_page'; tail -3 /tmp/holderpage.out; exit 1; }
+python3 build/check_sentence_join.py >/tmp/sentencejoin.out 2>&1 && gate_reported check_sentence_join || { echo 'GATE FAIL: check_sentence_join'; tail -3 /tmp/sentencejoin.out; exit 1; }
+python3 build/check_audio_source.py >/tmp/audiosource.out 2>&1 && gate_reported check_audio_source || { echo 'GATE FAIL: check_audio_source'; tail -3 /tmp/audiosource.out; exit 1; }
+python3 build/check_spoken.py >/tmp/spoken.out 2>&1 && gate_reported check_spoken || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
+python3 build/check_theme_block.py >/tmp/theme.out 2>&1 && gate_reported check_theme_block || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
+python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 && gate_reported check_header_blocks || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
+python3 build/check_reachability.py >/tmp/reach.out 2>&1 && gate_reported check_reachability || { if gate_debt check_reachability; then echo 'GATE DEBT: check_reachability (build/known-gate-debt)'; else echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; fi; }
 python3 build/check_pages.py >/tmp/pages.out 2>&1 || true
 if grep -qE '^FAIL' /tmp/pages.out; then echo 'GATE FAIL: check_pages'; grep -cE '^FAIL' /tmp/pages.out; exit 1; fi
-python3 build/check_cards.py >/tmp/cards.out 2>&1 || { echo 'GATE FAIL: check_cards'; grep -E '^FAIL' /tmp/cards.out | head -3; exit 1; }
+python3 build/check_cards.py >/tmp/cards.out 2>&1 && gate_reported check_cards || { echo 'GATE FAIL: check_cards'; grep -E '^FAIL' /tmp/cards.out | head -3; exit 1; }
 # A listen button that shows only an icon is announced as «استمع لهذا القسم» and nothing
 # else, so the screen-reader user never learns which section it plays. The section title is
 # on the page; this checks every button that carries a section id and has no name of its own.
-python3 build/fix_audio_aria.py --check >/tmp/audioaria.out 2>&1 || { echo 'GATE FAIL: audio_aria'; tail -3 /tmp/audioaria.out; exit 1; }
+python3 build/fix_audio_aria.py --check >/tmp/audioaria.out 2>&1 && gate_reported fix_audio_aria || { echo 'GATE FAIL: audio_aria'; tail -3 /tmp/audioaria.out; exit 1; }
 # A play button whose name is not the section it plays is silent in a screenshot and
 # wrong in a screen reader, and a page rebuilt from data used to lose the name. This
 # reads the page's own words, and compares the counts against the base so a change of
 # type between before and after fails instead of passing quietly.
-python3 build/check_aria_names.py >/tmp/arianames.out 2>&1 || { echo 'GATE FAIL: aria_names'; tail -4 /tmp/arianames.out; exit 1; }
+python3 build/check_aria_names.py >/tmp/arianames.out 2>&1 && gate_reported check_aria_names || { echo 'GATE FAIL: aria_names'; tail -4 /tmp/arianames.out; exit 1; }
 # One listen button per section key. Two buttons with the same data-s both start the same
 # clip, and kings/001-narmr shipped that way: 25 buttons for 15 sections, from a generator
 # that never looked at what the page already had.
-python3 build/check_listen_buttons.py >/tmp/lbtn.out 2>&1 || { echo 'GATE FAIL: listen_buttons'; grep -E '^FAIL' /tmp/lbtn.out | head -3; exit 1; }
+python3 build/check_listen_buttons.py >/tmp/lbtn.out 2>&1 && gate_reported check_listen_buttons || { echo 'GATE FAIL: listen_buttons'; grep -E '^FAIL' /tmp/lbtn.out | head -3; exit 1; }
 # The player must not call a file missing because play() was refused: preload="none" means
 # the first press starts the fetch, and the catch used to accuse the file for it.
-python3 build/check_player_promise.py >/tmp/playerpromise.out 2>&1 || { echo 'GATE FAIL: player_promise'; grep -E '^FAIL' /tmp/playerpromise.out | head -3; exit 1; }
-python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 || { echo 'GATE FAIL: sitemap'; tail -3 /tmp/sitemap.out; exit 1; }
+python3 build/check_player_promise.py >/tmp/playerpromise.out 2>&1 && gate_reported check_player_promise || { echo 'GATE FAIL: player_promise'; grep -E '^FAIL' /tmp/playerpromise.out | head -3; exit 1; }
+python3 build/gen_sitemap.py --check >/tmp/sitemap.out 2>&1 && gate_reported gen_sitemap || { echo 'GATE FAIL: sitemap'; tail -3 /tmp/sitemap.out; exit 1; }
 # predeploy.sh holds the guards that were written and never wired: check_rebuild,
 # check_content_diff, check_letters, check_orphans and the font guards. A gate that
 # runs nowhere protects nothing.
-bash build/predeploy.sh >/tmp/predeploy.out 2>&1 || { echo 'GATE FAIL: predeploy'; tail -5 /tmp/predeploy.out; exit 1; }
+bash build/predeploy.sh >/tmp/predeploy.out 2>&1 && gate_reported predeploy || { echo 'GATE FAIL: predeploy'; tail -5 /tmp/predeploy.out; exit 1; }
 
 # The content diff compares the tree against the published branch, so it can only be honest after
 # the merge: before it, every page the published tree carries and this one has not reads as lost.
@@ -212,5 +219,11 @@ fi
 # University of London in 25 pages, 25 data files and 69 spoken files, and every gate above
 # was green. Agents build on trees they can see: a patch from an older tree puts the wrong
 # name back, and it would come back the same way it came the first time - quietly.
-python3 build/check_institution_name.py >/tmp/institution.out 2>&1 || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; exit 1; }
-echo 'GATES PASS'
+python3 build/check_institution_name.py >/tmp/institution.out 2>&1 && gate_reported check_institution_name || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; exit 1; }
+EXPECTED=54
+INSTRUMENTED=$(grep -c 'gate_reported ' "$0" | awk '{print $1-1}')
+REPORTED=$(wc -l <"$GATE_REPORT")
+if [ "$REPORTED" -ne "$EXPECTED" ] || [ "$INSTRUMENTED" -ne "$EXPECTED" ]; then
+  echo "GATES SHORTFALL: $REPORTED of $EXPECTED gates reported ($INSTRUMENTED instrumented) - report only tonight"
+fi
+echo "GATES PASS $REPORTED/$EXPECTED reported"

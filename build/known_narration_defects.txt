@@ -30,7 +30,7 @@
 [POLICY] 012-br-eb-sn.json | paragraphs: 2 | chars: 156
 [POLICY] 013-kha-skhmwy.json | paragraphs: 2 | chars: 156
 
-[DEBT] 019-khwfw.json | owner: main | by: 2027-01-15 | paragraphs: 46 | chars: 4108
+[DEBT] 019-khwfw.json | owner: agent-01M9JCY56WVVD7FG7VMMRYQGKQ | by: 2027-01-15 | paragraphs: 47 | chars: 4196 | why: s5 title «الهرم الأكبر» → «الهرم الأكبر كما وصفه سليم حسن» لتفادي تعارض العنوان مع القسم الرئيسي «الهرم الأكبر (أخت-خوفو)» على نفس الصفحة؛ التغيير مقصود في data+page+spoken، وعدد فقرات الداتا ٢٣٤ قبل و٢٣٤ بعد
 [DEBT] 031-tyty.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 036-mrn-ra-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 038-entf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90

@@ -2163,13 +2163,13 @@
    }
   },
   "kings/037-qa-ka-ra-eby/banners/b05": {
-   "n": "6",
+   "n": "5",
    "t": "المراجع",
    "sha": {
-    "b05.jpg": "180b0d699c06153e69d60f32d5cfc360cb97d7c277ad891458d184cad9e6a918",
-    "b05.1000.webp": "65a0d09c481fbeab235ff6f7b6602977d26eab62e20dd194dbf387d0325bb767",
-    "b05.720.webp": "1fe3f4cfc3345e7d9643a58b386ba9e389d336343085b364e5a4f87175e1946a",
-    "b05.400.webp": "d1cabace978e2d7209e28c76a583086232366bfc364626192fa7531ef1d67eff"
+    "b05.jpg": "f6930549b43a81a432fd6f157348ac46f915fae12911d8717aeaf7513c21583d",
+    "b05.1000.webp": "3699bf5f56dc99dff22cc5a53ded8f4dd392025f00fdfdf7b80501809e78eb99",
+    "b05.720.webp": "5056122f1eed832de545f7c4f18136483e1d09c73a3da31675b37ad8e186f229",
+    "b05.400.webp": "4f2d14eca86d085a3fe13a6fc06a04ad2855fd2f8f97456e2988ef69f8220764"
    }
   },
   "kings/038-entf-alawl/banners/b01": {
@@ -2513,13 +2513,13 @@
    }
   },
   "kings/042-mntwhtb-althalth/banners/b04": {
-   "n": "8",
+   "n": "7",
    "t": "المراجع",
    "sha": {
-    "b04.jpg": "e421eb9ddbd12f1bcde3b111eff9cb9f01a82173efbf4a0f56a87f3624f65b35",
-    "b04.1000.webp": "f8a8d6eee89c7242aa4f05f05444d6b9a3213c9927fb83b6c97f2ee0ae1c4aae",
-    "b04.720.webp": "246bc0c3756369a3c816085f9deda076de36b0082ffdbab95a3e33cc48d6344e",
-    "b04.400.webp": "0e6c72b384760b4e556780fd6e4b8458fd020c85ce14f86dcfc68ac150d12e33"
+    "b04.jpg": "22f9fa76f2cd3caf29887006d4c87347fb7cd991aeaeb305cc710614ecacdc02",
+    "b04.1000.webp": "77ab17402e8bebade80665572bae23b9d33dd8c0b0fc02a686de508aeb1f19c6",
+    "b04.720.webp": "a05cd260632369af679df0f6d09b988a750bba82b04e983d163960b2152be2cc",
+    "b04.400.webp": "aeb594545784f199e240f54b6e635b16dc635b7ad60b56aad00d7ec38e4a78bb"
    }
   },
   "kings/043-mntwhtb-alraba/banners/b01": {
@@ -2576,10 +2576,10 @@
    "n": "6",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "3fe7f75851a703cc27df9295c5916dec9c9c0111fc384ef8e6b80fa79f01432f",
-    "b06.1000.webp": "4dc11605ee741a8d6a141b69124bffb79ad262ec90fb8f83a6af2a1c1711fe89",
-    "b06.720.webp": "30350cd533ae76d265d52153cdf8e9c4d0b5dbb14bd8dc63b38da3daec1c48f7",
-    "b06.400.webp": "f83cec99ee24328780c3b49b5e48577fd8858a06c3d0b05783646d2f0004cdea"
+    "b06.jpg": "18c3719d75e45c4cc8f2d86d1ce37be271476df837dfa4d098fd0405a03fd0e2",
+    "b06.1000.webp": "8bb43c389e94af34da8b67f9532081de4143e535c4b70cea192343dbff7cff23",
+    "b06.720.webp": "cebb5457973e97ce6027626fa7593f617e42228c692e0a46377df4ba5dc715a2",
+    "b06.400.webp": "97a7a7d32bfa473ca4718a5df604be7d268bafadc40b0bc173e46cddd1162f1a"
    }
   },
   "kings/044-amnmhat-alawl/banners/b01": {
@@ -2913,13 +2913,13 @@
    }
   },
   "kings/048-snwsrt-althalth/banners/b06": {
-   "n": "11",
+   "n": "10",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "7eadf95bac1032724a9515bae4bc3434ee1a06c31ce1522269157eaaf7db597a",
-    "b06.1000.webp": "790f99ff7dca810c2d499d9c65fd9f64b232e9dfc5fe3a6561c34b5bf59aaf1d",
-    "b06.720.webp": "ed227aeb0a6c8ab19f38f59cb8dc73e4eb38c25b7db94a6c483625c9f935cc3f",
-    "b06.400.webp": "46ba6d6c92692df7686a0c44bad1c3cd908ca9f60f73abfdeff4418d38577342"
+    "b06.jpg": "96b0db67855b345ebe723ee8e6df82c4fbdc0357f2bc7cd2fb736fbac01b13df",
+    "b06.1000.webp": "eb5fe33340ff95d9d75cf7832dc840feea4dddb35a658129cbad6a6c2af178b9",
+    "b06.720.webp": "8dceb2950e6d87505ec8a8f5588692f93f8475f916a352e3ec1188ba6af4cc80",
+    "b06.400.webp": "19917d788a3f7e6c9d40585a67338540b09123c3ae35c73e6db716eec9150171"
    }
   },
   "kings/049-amnmhat-althalth/banners/b01": {
@@ -2976,10 +2976,10 @@
    "n": "10",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "c4f2fb653b121bc69d8c66824ec11fad993976df30174942d4848d8d779fe311",
-    "b06.1000.webp": "7c64ee889644448fbad336170c395d49dd5774741431f8695ba3cfe30270b201",
-    "b06.720.webp": "d052e840f8b3532c352d527295b75a79247d923a54b91df2ba985905b706d106",
-    "b06.400.webp": "5169e5746410d2c6e7d5e7e5932dae0b266fc5fc60a37cf8ff3eeefe4f98721e"
+    "b06.jpg": "676bdecad0e170e64f2e3b5c4efd1690db0c128a0a2538c6a97364736ee72500",
+    "b06.1000.webp": "8f99d5704faf0654f6bfb95e717014fdb604e29a8746e776bb80333f377e619c",
+    "b06.720.webp": "12ac1b6074b95f2383c605a87dc183c4e203514eea47a32948f15ff1ddf793e4",
+    "b06.400.webp": "f48efeedaac0decd4d39dc29c419cb09bc14a78ae678796224fada79429f6b89"
    }
   },
   "kings/050-amnmhat-alraba/banners/b01": {
@@ -3016,10 +3016,10 @@
    "n": "7",
    "t": "المراجع",
    "sha": {
-    "b04.jpg": "e421eb9ddbd12f1bcde3b111eff9cb9f01a82173efbf4a0f56a87f3624f65b35",
-    "b04.1000.webp": "f8a8d6eee89c7242aa4f05f05444d6b9a3213c9927fb83b6c97f2ee0ae1c4aae",
-    "b04.720.webp": "246bc0c3756369a3c816085f9deda076de36b0082ffdbab95a3e33cc48d6344e",
-    "b04.400.webp": "0e6c72b384760b4e556780fd6e4b8458fd020c85ce14f86dcfc68ac150d12e33"
+    "b04.jpg": "22f9fa76f2cd3caf29887006d4c87347fb7cd991aeaeb305cc710614ecacdc02",
+    "b04.1000.webp": "77ab17402e8bebade80665572bae23b9d33dd8c0b0fc02a686de508aeb1f19c6",
+    "b04.720.webp": "a05cd260632369af679df0f6d09b988a750bba82b04e983d163960b2152be2cc",
+    "b04.400.webp": "aeb594545784f199e240f54b6e635b16dc635b7ad60b56aad00d7ec38e4a78bb"
    }
   },
   "kings/051-swbk-nfrw/banners/b01": {
@@ -3053,13 +3053,13 @@
    }
   },
   "kings/051-swbk-nfrw/banners/b04": {
-   "n": "7",
+   "n": "6",
    "t": "المراجع",
    "sha": {
-    "b04.jpg": "3fe7f75851a703cc27df9295c5916dec9c9c0111fc384ef8e6b80fa79f01432f",
-    "b04.1000.webp": "4dc11605ee741a8d6a141b69124bffb79ad262ec90fb8f83a6af2a1c1711fe89",
-    "b04.720.webp": "30350cd533ae76d265d52153cdf8e9c4d0b5dbb14bd8dc63b38da3daec1c48f7",
-    "b04.400.webp": "f83cec99ee24328780c3b49b5e48577fd8858a06c3d0b05783646d2f0004cdea"
+    "b04.jpg": "18c3719d75e45c4cc8f2d86d1ce37be271476df837dfa4d098fd0405a03fd0e2",
+    "b04.1000.webp": "8bb43c389e94af34da8b67f9532081de4143e535c4b70cea192343dbff7cff23",
+    "b04.720.webp": "cebb5457973e97ce6027626fa7593f617e42228c692e0a46377df4ba5dc715a2",
+    "b04.400.webp": "97a7a7d32bfa473ca4718a5df604be7d268bafadc40b0bc173e46cddd1162f1a"
    }
   },
   "kings/052-swbk-htb-alraba/banners/b01": {
@@ -3523,13 +3523,13 @@
    }
   },
   "kings/056-amnhtb-alawl/banners/b06": {
-   "n": "9",
+   "n": "8",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "812b69cd3615bc0f60a0b86ecf32b8b2cfbf7b160099e7c4e56a9e82f212504e",
-    "b06.1000.webp": "919f6611049a49340f95bc19051d92463fd816fb03deb252821013ea1fcd0e76",
-    "b06.720.webp": "7e11fd765bc23733fe1b3705ff57fbf823aefdbbdda8b09240758d973caed6e4",
-    "b06.400.webp": "d884a886327fa7ee06d9cec14609f8f1500180979e5fc891d3a7cdd5bb7d5c44"
+    "b06.jpg": "9a972b22f242637a575ca2f1f0553120e074b970908d543cc5beb024e6a89ed9",
+    "b06.1000.webp": "68bd37331761ce52b0bf6c5d64f69d5ed488a93905619771c2b1a909cee7f3d3",
+    "b06.720.webp": "43eb5280808ba8fae8fe83b4d9f0a411b346d5911bff885dcf09af847e7bebe9",
+    "b06.400.webp": "8977a40ce9f84b08f21d58b4bce4585ec1e2de8e0277ddb2da3c6967fc5381b0"
    }
   },
   "kings/057-thtms-alawl/banners/b01": {
@@ -3633,13 +3633,13 @@
    }
   },
   "kings/058-thtms-althany/banners/b06": {
-   "n": "10",
+   "n": "9",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "1b5e5df79257cfd4e0cbca6cb4713e3f02af3d8e467586ab3023efd444acbd65",
-    "b06.1000.webp": "7cc97c263d8c201a32ddbc3759d4e33713c76c3b60dfe3d1e3c9efeee123851e",
-    "b06.720.webp": "59e5d0874c9a3d04f0d2813533072baa31a08ceff8cf22d85545d23e1ee123a8",
-    "b06.400.webp": "bda3f794f4ea2ef6900df426721701329de56726f8824097b65a1b321de3157b"
+    "b06.jpg": "bd903436ccc8cfe3521083ddfa28c8258e5c521c8dcee0853ea9b68bc14492fa",
+    "b06.1000.webp": "7add9b421981ae29ff94571572fd3b94acd8fa4ee2dc364f96a948b1caf8c619",
+    "b06.720.webp": "95a8a81a8a11898b51e4993578ff66cc16396498c5b3aba68ac1df7fa889fc90",
+    "b06.400.webp": "427b11a6534375566278746c491c63d7c77b18fed4ba90b44d04117d3daa0128"
    }
   },
   "kings/059-htshbswt/banners/b01": {
@@ -5406,10 +5406,10 @@
    "n": "11",
    "t": "المراجع",
    "sha": {
-    "b05.jpg": "3fe7f75851a703cc27df9295c5916dec9c9c0111fc384ef8e6b80fa79f01432f",
-    "b05.1000.webp": "4dc11605ee741a8d6a141b69124bffb79ad262ec90fb8f83a6af2a1c1711fe89",
-    "b05.720.webp": "30350cd533ae76d265d52153cdf8e9c4d0b5dbb14bd8dc63b38da3daec1c48f7",
-    "b05.400.webp": "f83cec99ee24328780c3b49b5e48577fd8858a06c3d0b05783646d2f0004cdea"
+    "b05.jpg": "86235b329ba648b5f5e5a7e85138272ab63f4073adb2887c77337e03eb77fabf",
+    "b05.1000.webp": "b451a1d43dfa863f7e83484c2b7c4973eba56af4c8bd46a77af8fdd62d6d7f23",
+    "b05.720.webp": "5d02902879108785995ed590b741bc454377efcbd5b07f5dfa0dd64ff3cb33b4",
+    "b05.400.webp": "f7b5c4075675d71ab5a410c3986286d7a6f577b03c443ced3d75f2a9ae5903f7"
    }
   },
   "kings/093-bsmatyk-alawl/banners/b01": {
@@ -5456,10 +5456,10 @@
    "n": "10",
    "t": "المراجع",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "8cbcef94fa9c475ce5e7aae671dbdbac2757e5b7965c64c3ce6f7f6b4968b04c",
+    "b05.1000.webp": "b9b79a1c74d323e824e80fcd228a272a635993729420bdbff3658443036ef06a",
+    "b05.720.webp": "e9255cda89c90fa40a1646ac2c0c10faeb99079246a1c4c644c787b9a934ac08",
+    "b05.400.webp": "358ae8a0c8a9edfd1bb1238bda33a755655cc29e627d0da6a705de05a2394a3e"
    }
   },
   "kings/094-nkhaw-althany/banners/b01": {
@@ -5776,10 +5776,10 @@
    "n": "11",
    "t": "المراجع",
    "sha": {
-    "b06.jpg": "180b0d699c06153e69d60f32d5cfc360cb97d7c277ad891458d184cad9e6a918",
-    "b06.1000.webp": "65a0d09c481fbeab235ff6f7b6602977d26eab62e20dd194dbf387d0325bb767",
-    "b06.720.webp": "1fe3f4cfc3345e7d9643a58b386ba9e389d336343085b364e5a4f87175e1946a",
-    "b06.400.webp": "d1cabace978e2d7209e28c76a583086232366bfc364626192fa7531ef1d67eff"
+    "b06.jpg": "f61a80a43ca73c928d2634ff25bb347fbda1203db02a59465a92bd723184951b",
+    "b06.1000.webp": "3b6d68bb928a5a8dae851fb51801dc5ac33bb78487e910302bf3e8c8f78d680d",
+    "b06.720.webp": "66fe9ba5dea2580c30febfd107e45da00cc3b2abe01d3a657dafb820a233e2a9",
+    "b06.400.webp": "793fce362a0681281dc339aede32ee2429ac8fe47d8a3cc76402be36e12b820e"
    }
   },
   "kings/100-nkht-nbf-althany/banners/b01": {
@@ -5826,10 +5826,10 @@
    "n": "10",
    "t": "المراجع",
    "sha": {
-    "b05.jpg": "3e90e40fd4021aa225fbd8473028493c348b5c79690df2e640eb28e21b05001d",
-    "b05.1000.webp": "11d7d18aa4d72b11fe3df7f2a4598ced14a9cccd65fef6993b4d419579eea857",
-    "b05.720.webp": "fd820141a17b27b898f9566287f04fc2d9ab1ff16a0bfbdeec1b1036f431452a",
-    "b05.400.webp": "48c2e71851f845768d90401f0569a8bd358f9c1ff4a6bf01ad94bac6e0836652"
+    "b05.jpg": "8cbcef94fa9c475ce5e7aae671dbdbac2757e5b7965c64c3ce6f7f6b4968b04c",
+    "b05.1000.webp": "b9b79a1c74d323e824e80fcd228a272a635993729420bdbff3658443036ef06a",
+    "b05.720.webp": "e9255cda89c90fa40a1646ac2c0c10faeb99079246a1c4c644c787b9a934ac08",
+    "b05.400.webp": "358ae8a0c8a9edfd1bb1238bda33a755655cc29e627d0da6a705de05a2394a3e"
    }
   },
   "kings/101-swbk-htb-alawl-skhm-ra-khwtawy/banners/b01": {

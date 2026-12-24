@@ -1,14 +1,9 @@
-# Banner cards whose section number is one higher than the page, one line each:
+# Banner cards whose printed section number differs from the page.
 #
 #   [DEBT] <card key> | owner: <id> | by: YYYY-MM-DD | why: <text>
 #
-# Measured on 2026-12-21: every line here is the same shape — the card says «المراجع» at one
-# section number higher than the page shows. The three cards the restore patch moved
-# (043 b06, 049 b06, 050 b04) were fixed in the manifest the same day; these 22 predate it
-# and need the banner rebuilt from the page, which is a design job, not a gate.
-[DEBT] kings/048-snwsrt-althalth/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/051-swbk-nfrw/banners/b04 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/056-amnhtb-alawl/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/037-qa-ka-ra-eby/banners/b05 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/042-mntwhtb-althalth/banners/b04 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
-[DEBT] kings/058-thtms-althany/banners/b06 | owner: main | by: 2027-01-05 | why: card says one section higher than the page for «المراجع»; the banner is rebuilt from the page in the design pass, not here
+# 2026-12-24: the six lines that used to sit here are gone. Those cards were repainted from the
+# site's own numeral stamps (noto-kufi-xb face, #d2b16c, the card's own ink box), and they now
+# print the page's number. Measured by reading the printed numeral off the pixels against the
+# page's pa-sec-n and the section number in data/kings/<slug>.json: 13 cards were wrong and all
+# 13 are repainted. check_cards is clean; the manifest's `n` and four file hashes moved with them.

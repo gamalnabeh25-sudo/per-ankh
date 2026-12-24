@@ -17,6 +17,32 @@
      "value": "public, max-age=604800, stale-while-revalidate=2592000"
     }
    ]
+  },
+  {
+   "source": "/sw.js",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    },
+    {
+     "key": "Service-Worker-Allowed",
+     "value": "/"
+    }
+   ]
+  },
+  {
+   "source": "/manifest.webmanifest",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/manifest+json"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
   }
  ],
  "redirects": [
@@ -29,6 +55,12 @@
    "source": "/founder/",
    "destination": "/community/member/?id=f43d4acc-0abb-46c9-8860-a9a0fac48113",
    "permanent": false
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/.well-known/assetlinks.json",
+   "destination": "/assetlinks.json"
   }
  ]
 }

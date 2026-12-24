@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بلا اتصال — بر عنخ</title>
+<meta name="theme-color" content="#071321">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#071321;--panel:#10263b;--gold:#d8b56b;--gold2:#f2dca0;--teal:#83d6ce;--muted:#a9b7c5}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(900px 500px at 85% -120px,#1d4a7a 0,transparent 70%),
+       radial-gradient(700px 400px at 0 300px,rgba(79,201,189,.10),transparent 70%),var(--bg);
+       color:#e8eef5;font:16px/1.8 "Amiri","Noto Naskh Arabic",system-ui,sans-serif;
+       display:grid;place-items:center;padding:24px;text-align:center}
+  .card{max-width:420px}
+  .mark{width:96px;height:96px;margin:0 auto 18px;display:block}
+  h1{font-size:1.5rem;margin:0 0 8px;color:var(--gold2);font-weight:700}
+  p{margin:0 0 18px;color:var(--muted)}
+  a.retry{display:inline-block;padding:10px 22px;border:1px solid rgba(216,181,107,.45);
+          border-radius:999px;color:var(--gold);text-decoration:none;font-weight:600}
+  a.retry:hover,a.retry:focus{background:rgba(216,181,107,.12)}
+  small{display:block;margin-top:22px;color:#6f8194}
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#d8b56b" stroke-opacity=".35" stroke-width="2"/>
+      <g fill="none" stroke="#d8b56b" stroke-width="7" stroke-linecap="round">
+        <ellipse cx="50" cy="30" rx="15" ry="17"/>
+        <line x1="24" y1="52" x2="76" y2="52"/>
+        <line x1="50" y1="52" x2="50" y2="84"/>
+      </g>
+    </svg>
+    <h1>لا يوجد اتصال</h1>
+    <p>هذه الصفحة لم تُحمَّل بعد، والموقع يحتاج الشبكة ليأتيك بالمصادر كما هي. الصفحات التي زرتها من قبل تُفتح بلا اتصال.</p>
+    <a class="retry" href="/">أعد المحاولة</a>
+    <small>بر عنخ — الموسوعة المصرية</small>
+  </div>
+</body>
+</html>

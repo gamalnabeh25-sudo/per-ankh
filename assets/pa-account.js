@@ -330,3 +330,36 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* PWA: the manifest link, the theme colour and the service worker.
+ *
+ * One place, because the site is 300 pages and a head tag copied into each of them is a
+ * tag that drifts: 294 carry the favicon line today and six do not. This file is on all
+ * 300, so the tags are added here and the worker is registered after load.
+ *
+ * Both blocks are feature-checked and silent on failure: a browser without service
+ * workers loses nothing, and a failed registration must never break the account panel.
+ */
+(function () {
+  var head = document.head || document.getElementsByTagName('head')[0];
+  if (head) {
+    if (!head.querySelector('link[rel="manifest"]')) {
+      var l = document.createElement('link');
+      l.rel = 'manifest';
+      l.href = '/manifest.webmanifest';
+      head.appendChild(l);
+    }
+    if (!head.querySelector('meta[name="theme-color"]')) {
+      var m = document.createElement('meta');
+      m.name = 'theme-color';
+      m.content = '#071321';
+      head.appendChild(m);
+    }
+  }
+  if (!('serviceWorker' in navigator)) return;
+  function reg() {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+  }
+  if (document.readyState === 'complete') reg();
+  else window.addEventListener('load', reg);
+})();

@@ -12,6 +12,7 @@
 .kp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 20px 6px;margin:0 0 20px}
 .kp-sec{padding:16px 0;border-bottom:1px solid rgba(216,181,107,.14)}
 .kp-sec:last-child{border-bottom:0}
+.kp-sec p+p{margin-top:14px}
 .kp-hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
 .kp-n{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:700;font-size:14px;transform:rotate(45deg);flex:none}
 .kp-n{transform:none;border-radius:50%}

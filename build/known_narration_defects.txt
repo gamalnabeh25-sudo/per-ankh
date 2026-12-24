@@ -48,7 +48,6 @@
 [DEBT] 093-bsmatyk-alawl.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٣ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
 [DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180
 [DEBT] 130-antf-alkhams.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
-[DEBT] 133-swbk-em-saf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
 [DEBT] 149-bsmatyk-althalth.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 156-nfrytys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 4 | chars: 360
 [DEBT] 157-mwts.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90

@@ -45,6 +45,9 @@ python3 build/check_narration.py --baseline build/known_narration_defects.txt --
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
 # The contrast stage may also be run by itself for diagnosis; do not bypass it here.
 sh build/stage-contrast.sh && gate_reported stage-contrast || exit 1
+# The contrast stage leaves build/out/contrast-progress.json behind, and it holds page text,
+# so the content guard below reads a banned word out of a build artifact and fails the run.
+rm -f build/out/contrast-progress.json
 python3 build/check_page_vs_data.py --baseline build/known_page_vs_data_defects.txt --strict-baseline >/tmp/pvd.out 2>&1 && gate_reported check_page_vs_data || { if gate_debt page_vs_data; then echo 'GATE DEBT: check_page_vs_data (build/known-gate-debt)'; else echo 'GATE FAIL: check_page_vs_data'; grep -E '^FAIL|^STALE|guard' /tmp/pvd.out | head -4; exit 1; fi; }
 # check_page_vs_data says the page and the data differ; this one says which way. Where the
 # page's citation continues past the data's, the data is missing words the page carries

@@ -1,0 +1,3 @@
+# Reference questions that need the printed book, not the site.
+# format: <page>/<section> | <question> | owner | by | note
+037-qa-ka-ra-eby/s3 | نور الدين، قائمة الأسرتين السابعة والثامنة: ص709-710 أم ص715-716؟ | main | 2026-12-25 | الصفحة تقول 709-710 في موضعين متسقين، والنسخة المحذوفة كانت تقول 715-716؛ لا أصل بين أيدينا ليحسم، ولم يُغيَّر رقم على التخمين

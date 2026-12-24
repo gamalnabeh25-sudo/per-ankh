@@ -147,3 +147,21 @@ old-kingdom:data-only | ملف داتا مشترك بلا صفحة ولا سرد
 135-dghwty:data | data untouched by the narration cleanup: its section list carries no «ما لا نعرفه» section
 135-dghwty:page | page text unchanged and it carries no «ما لا نعرفه» section either, so the narration now matches the page
 088-taklwt-althany:spoken | data and page changed (tag closure, motion selector, references S2/S3 dropped); the narration names no reference source at all, so nothing in it went stale
+110-amny-qmaw:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+110-amny-qmaw:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+136-mntwhtb-alsads:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+136-mntwhtb-alsads:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+132-antf-alsaba:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+132-antf-alsaba:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+134-swbk-em-saf-althany:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+134-swbk-em-saf-althany:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+127-mr-khbrw-ra:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+127-mr-khbrw-ra:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+131-antf-alsads:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+131-antf-alsads:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+125-swsr-en-ra-byby-ankh:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+125-swsr-en-ra-byby-ankh:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+123-swahn-ra-snb-myw:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+123-swahn-ra-snb-myw:spoken | tashkeel only: the narration was not touched and carries no marks to strip
+139-smn-ra:data | tashkeel only: the marks were removed from page text; the data carries no marks on this page's words, so it is unchanged
+139-smn-ra:spoken | tashkeel only: the narration was not touched and carries no marks to strip

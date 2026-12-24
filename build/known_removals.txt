@@ -1,4 +1,3 @@
-data/kings/019-khwfw.json | paragraphs 234 -> 234 | chars 32673 -> 32434 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
 data/kings/022-mnkawra.json | paragraphs 24 -> 23 | chars 5428 -> 5347 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
 data/kings/023-shbskaf.json | paragraphs 15 -> 14 | chars 2573 -> 2483 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost
 data/kings/028-nywsr-ra-eny.json | paragraphs 19 -> 18 | chars 3586 -> 3482 | owner: main | by: 2026-12-24 | why: 116: removal of unverified "ma la na3rifuh" block / unverified text - no cited fact lost

@@ -94,6 +94,18 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 def badge_class(b):
     return {'موثّق':'v','محل خلاف':'d','لم يُتحقق منه':'u'}.get(b or '','')
 
+def badge_html(p):
+    """A paragraph carries one badge (a string, as every file does today) or
+    several (a list). Both read here; an unknown value renders nothing."""
+    v = p.get('badge')
+    if not v: return ''
+    items = v if isinstance(v, list) else [v]
+    out = ''
+    for name in items:
+        c = badge_class(name)
+        if c: out += '<span class="pa-badge %s">%s</span>' % (c, name)
+    return out
+
 # id -> the anchor the page already gives that reference, so a marker points at
 # the id the page has rather than at a number nobody can find on it
 REF_HREF = {}
@@ -346,20 +358,17 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
         if not old_body:
             body = ''
             for p in paras:
-                b = badge_class(p.get('badge'))
-                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                badge = badge_html(p)
                 body += '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
         else:
             for mo, p in reversed(list(zip(old_ps, paras))):
-                b = badge_class(p.get('badge'))
-                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                badge = badge_html(p)
                 newp = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
                 body = body[:mo.start()] + newp + body[mo.end():]
             # the data carries more prose than the page did: the extra paragraphs go
             # after the last one, which is the page gaining what it was missing
             for p in paras[len(old_ps):]:
-                b = badge_class(p.get('badge'))
-                badge = '<span class="pa-badge %s">%s</span>' % (b, p['badge']) if b else ''
+                badge = badge_html(p)
                 extra = '<p>%s%s</p>' % (badge, para_text(p['text'], p.get('refs'), refs_meta))
                 at = (body.rfind('</p>') + 4) if old_ps else len(body)
                 body = body[:at] + extra + body[at:]

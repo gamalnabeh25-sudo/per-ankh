@@ -35,12 +35,19 @@ def pages():
 
 def main(argv):
     write = '--write' in argv
-    changed = same = nohead = 0
+    changed = same = nohead = stubs = 0
     rows = []
     for rel, path in pages():
         html = open(path, encoding='utf-8').read()
         if '</head>' not in html:
             nohead += 1
+            continue
+        # A redirect stub is not an entry point: one link, no sections, and no data file
+        # behind it. A manifest there would offer to install the stub, and the triplet gate
+        # reads a changed page against the data file it does not have (142-amnmsw).
+        body = html.split('<body', 1)[-1]
+        if '<details' not in body and body.count('<a href') == 1 and '/kings/' in body:
+            stubs += 1
             continue
         has_manifest = 'rel="manifest"' in html
         has_theme = 'name="theme-color"' in html
@@ -54,8 +61,8 @@ def main(argv):
         changed += 1
         rows.append(rel)
     verb = 'wrote' if write else 'would write'
-    print('%s head lines on %d page(s) · %d already had them · %d without a </head>'
-          % (verb, changed, same, nohead))
+    print('%s head lines on %d page(s) · %d already had them · %d without a </head> · %d redirect stub(s) skipped'
+          % (verb, changed, same, nohead, stubs))
     for r in rows[:8]:
         print('   ', r)
     if len(rows) > 8:

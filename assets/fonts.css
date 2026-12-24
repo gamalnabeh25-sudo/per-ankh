@@ -142,3 +142,26 @@ details.acc:has(button.lbtn[aria-label]) button.lbtn:not([aria-label]){display:n
 .acc>summary.pa-sec-head.nob{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 16px!important;min-height:56px!important;line-height:normal!important}
 .acc>summary.pa-sec-head.nob>.pa-sec-n,.acc>summary.pa-sec-head.nob>.pa-sec-ch{display:flex!important}
 .acc>summary.pa-sec-head.nob>.pa-sec-t{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important}
+
+/* The two families that were still on the older header systems — /sites/ (17 pages, 144
+   sections) and /daily-life/ (21) — take the king pages' header too, with one difference:
+   the bar for a section with no banner picture is pa-nob, not nob. /daily-life/ already
+   used nob for another meaning (21 summaries, 17 of them imageless), so a second meaning
+   on that class would have repainted the page it was meant to fix. build/unify_headers.py
+   writes the markup; this block and the one above are what draws it. The colour tokens
+   fall back to the ones these pages define (--gold, --gold2) because they do not carry
+   the king page's --gold-300 and --line-gold. */
+.acc>summary.pa-sec-head.pa-nob{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 16px!important;min-height:56px!important;line-height:normal!important;list-style:none;cursor:pointer}
+.acc>summary.pa-sec-head.pa-nob>.pa-sec-n{display:flex!important;flex:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold,var(--gold,#c6a15b));color:var(--gold-300,var(--gold2,#f3d68e));font-size:13px}
+.acc>summary.pa-sec-head.pa-nob>.pa-sec-t{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important;flex:1;min-width:0;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.15rem,1rem + .6vw,1.6rem);font-weight:700;line-height:1.35}
+.acc>summary.pa-sec-head.pa-nob>.pa-sec-ch{display:flex!important;flex:none;align-items:center;justify-content:center;width:44px;height:44px;color:var(--gold-300,var(--gold2,#f3d68e))}
+
+/* In these two families a banner picture is a photograph with nothing drawn in it, so the
+   king-page rule that keeps the title for the screen reader and does not draw it would
+   leave a picture with no name. The summary carries pa-cap (build/unify_headers.py) and
+   the title is drawn on the picture as a caption, over a scrim that holds it on a bright
+   sky and on a dark scene; the number and the chevron stay visible above it. */
+.acc>summary.pa-sec-head.pa-cap::after{content:"";position:absolute;inset-inline:0;bottom:0;height:62%;border-radius:0 0 13px 13px;background:linear-gradient(to top,rgba(4,8,14,.95) 0%,rgba(4,8,14,.88) 40%,rgba(4,8,14,.55) 72%,rgba(4,8,14,0) 100%);pointer-events:none;z-index:1}
+.acc>summary.pa-sec-head.pa-cap>.pa-sec-n{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:12px!important;inset-inline-start:12px!important;width:34px!important;height:34px!important;z-index:3;border-radius:50%;background:rgba(4,8,14,.72);border:1px solid rgba(243,214,142,.55);color:#f3d68e;font-size:14px}
+.acc>summary.pa-sec-head.pa-cap>.pa-sec-t{position:absolute!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important;inset-inline:16px 64px!important;bottom:16px!important;z-index:3;color:#fff;font-family:var(--pa-display,"PA Display",Amiri,serif);font-size:clamp(1.05rem,.95rem + .55vw,1.5rem);font-weight:700;line-height:1.35;text-align:start;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.65)}
+.acc>summary.pa-sec-head.pa-cap>.pa-sec-ch{display:flex!important;position:absolute!important;inset-inline-end:14px!important;bottom:14px!important;width:34px!important;height:34px!important;z-index:3;border:1.5px solid rgba(243,214,142,.7);border-radius:50%;background:rgba(4,8,14,.72);color:#f3d68e}

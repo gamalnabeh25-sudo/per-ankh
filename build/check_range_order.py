@@ -31,15 +31,23 @@ import html as H
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeout
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = os.environ.get('CHROME_BIN', 'google-chrome')
+# One page load may not outlive this. Chrome runs in its own session so the whole process
+# group can be killed after every load: a headless run that hangs, or one that exits and
+# leaves its zygote and crashpad children behind, otherwise piles up thousands of
+# processes and starves the machine for every later gate.
+PAGE_TIMEOUT = int(os.environ.get('PA_PAGE_TIMEOUT', '45'))
 
 # A wrap this tool could have written, on a page or in the escaped form the data carries.
 WRAP = re.compile(r'<span dir="ltr"(?: style="unicode-bidi:isolate-override")?>([^<]*)</span>')
@@ -151,14 +159,28 @@ CACHE = {}
 
 
 def measure_one(port, url, width):
-    r = subprocess.run(
+    p = subprocess.Popen(
         [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
          '--mute-audio', '--hide-scrollbars', '--window-size=%d,900' % width,
          '--virtual-time-budget=20000', '--dump-dom',
          'http://127.0.0.1:%d%s' % (port, url),
          '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
-        capture_output=True, text=True, timeout=90)
-    m = re.search(r'<pre id="pa-res">(.*?)</pre>', r.stdout, re.S)
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, _err = p.communicate(timeout=PAGE_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        out = ''
+    finally:
+        # Take the whole session down: the browser and every child it spawned.
+        try:
+            os.killpg(os.getpgid(p.pid), signal.SIGKILL)
+        except Exception:
+            pass
+        try:
+            p.communicate(timeout=10)
+        except Exception:
+            pass
+    m = re.search(r'<pre id="pa-res">(.*?)</pre>', out, re.S)
     if not m:
         return None
     return json.loads(H.unescape(m.group(1)))
@@ -218,7 +240,9 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--static', action='store_true', help='text scan only')
     ap.add_argument('--measure', action='store_true', help='browser pass only')
-    ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--jobs', type=int, default=1, help='concurrent browser loads (default 1)')
+    ap.add_argument('--deadline', type=int, default=0,
+                    help='stop measuring after N seconds; unmeasured pages are reported and fail')
     ap.add_argument('--limit', type=int, default=0, help='measure at most N pages')
     ap.add_argument('--skip', type=int, default=0, help='skip the first N pages (chunking)')
     ap.add_argument('--widths', default='390,1440')
@@ -262,12 +286,26 @@ def main(argv):
         th.start()
         jobs = [(p, w) for p in carry for w in widths]
         results = []
+        skipped = []
+        end = (time.time() + args.deadline) if args.deadline else None
         try:
             with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
                 futs = {pool.submit(measure_one, port, '/' + rel(p)[:-len('index.html')], w): (p, w)
                         for p, w in jobs}
                 for f, (p, w) in futs.items():
-                    results.append((p, w, f.result()))
+                    if end is None:
+                        results.append((p, w, f.result()))
+                        continue
+                    left = end - time.time()
+                    if left <= 0:
+                        f.cancel()
+                        skipped.append((rel(p), w))
+                        continue
+                    try:
+                        results.append((p, w, f.result(timeout=left)))
+                    except FuturesTimeout:
+                        f.cancel()
+                        skipped.append((rel(p), w))
         finally:
             srv.shutdown()
             th.join()
@@ -315,7 +353,13 @@ def main(argv):
         print('  FAIL page did not load: %s at %d' % u)
     if unloadable:
         print('ORDER: %d page/width combination(s) did not load' % len(unloadable))
-    return 1 if (bad or backwards or unloadable) else 0
+    if skipped:
+        print('ORDER: %d page/width combination(s) not measured inside the %ds deadline'
+              % (len(skipped), args.deadline))
+    print('MEASURED: %d of %d page(s) at %s · %d page(s) skipped · static %d wrapped range(s)'
+          % (len(set(p for p, w, rows in results if rows is not None)), len(carry), args.widths,
+             len(set(p for p, w in skipped)), bad))
+    return 1 if (bad or backwards or unloadable or skipped) else 0
 
 
 if __name__ == '__main__':

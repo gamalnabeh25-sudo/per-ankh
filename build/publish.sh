@@ -85,6 +85,8 @@ python3 build/check_grammar_agreement.py >/tmp/grammar.out 2>&1 && gate_reported
 # summary prints counters, conflicts and unchecked separately, because a counter with nothing
 # to compare against has not passed. content/sections-data joins this list once it is on main.
 python3 build/check_counts.py data audio build/cards-manifest.json && gate_reported check_counts || { echo 'GATE FAIL: check_counts'; exit 1; }
+# A known removal whose day passes stops the publish; say so a day early instead of at the window.
+python3 -c "import datetime,re;[print('REMOVAL EXPIRES IN <24h:',l.split('|')[0].strip()) for l in open('build/known_removals.txt',encoding='utf-8') if l.strip() and not l.startswith('#') and '|' in l and 0 <= (datetime.date.fromisoformat(re.search(r'by:\s*([0-9-]+)',l).group(1)) - datetime.date.today()).days <= 1]" || true
 python3 build/check_data_guard.py >/tmp/dataguard.out 2>&1 && gate_reported check_data_guard || { echo 'GATE FAIL: check_data_guard'; grep -E '^(FAIL|KNOWN EXPIRED|KNOWN UNOWNED)' /tmp/dataguard.out | head -3; exit 1; }
 # The other half of the audio question: a clip on disk that no player can reach, a button
 # that plays nothing, and a player hidden by a rule while clips sit beside it (002 had eight

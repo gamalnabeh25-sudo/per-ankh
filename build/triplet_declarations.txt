@@ -124,3 +124,26 @@
 115-ngm-eb-ra:markup | الفكّ: markup فقط، النص الظاهر مقارن بالبرنامج ومتطابق (1234 حرفًا)
 075-sabtah:markup | الفكّ: markup فقط، النص الظاهر مقارن بالبرنامج ومتطابق (16886 حرفًا)
 old-kingdom:data-only | ملف داتا مشترك بلا صفحة ولا سرد (data/kings/old-kingdom.json) — الفكّ فيه markup فقط
+083-rmsys-alhady-ashr:markup | markup only: visible text identical after tag strip (14355 chars both), tags 815->815, 4 tag tokens changed (banner picture/source set)
+093-bsmatyk-alawl:markup | markup only: visible text identical after tag strip (4615 chars both), tags 623->623, 4 tag tokens changed (banner picture/source set)
+030-wnys:markup | markup only: visible text identical after tag strip (6672 chars both), tags 883->883, 4 tag tokens changed (banner picture/source set)
+094-nkhaw-althany:markup | markup only: visible text identical after tag strip (1900 chars both), tags 476->476, 4 tag tokens changed (banner picture/source set)
+082-rmsys-altasa:markup | markup only: visible text identical after tag strip (11671 chars both), tags 759->759, 4 tag tokens changed (banner picture/source set)
+101-swbk-htb-alawl-skhm-ra-khwtawy:markup | markup only: visible text identical after tag strip (5775 chars both), tags 708->708, 4 tag tokens changed (banner picture/source set)
+081-rmsys-alsads:markup | markup only: visible text identical after tag strip (13294 chars both), tags 877->877, 4 tag tokens changed (banner picture/source set)
+105-khndgr-wsr-ka-ra:markup | markup only: visible text identical after tag strip (4305 chars both), tags 646->646, 4 tag tokens changed (banner picture/source set)
+092-tnwt-amwn:markup | markup only: visible text identical after tag strip (6777 chars both), tags 750->750, 4 tag tokens changed (banner picture/source set)
+103-nfr-htb-alawl-kha-skhm-ra:markup | markup only: visible text identical after tag strip (6958 chars both), tags 872->872, 4 tag tokens changed (banner picture/source set)
+104-swbk-htb-althany-kha-ankh-ra:markup | markup only: visible text identical after tag strip (3515 chars both), tags 552->552, 4 tag tokens changed (banner picture/source set)
+102-swbk-htb-althalth-skhm-ra-swa-dg-tawy:markup | markup only: visible text identical after tag strip (5076 chars both), tags 706->706, 4 tag tokens changed (banner picture/source set)
+099-tyws:markup | markup only: visible text identical after tag strip (6779 chars both), tags 675->675, 4 tag tokens changed (banner picture/source set)
+100-nkht-nbf-althany:markup | markup only: visible text identical after tag strip (5417 chars both), tags 628->628, 4 tag tokens changed (banner picture/source set)
+079-rmsys-alraba:markup | markup only: visible text identical after tag strip (17478 chars both), tags 1036->1036, 4 tag tokens changed (banner picture/source set)
+080-rmsys-alkhams:markup | markup only: visible text identical after tag strip (11167 chars both), tags 770->770, 4 tag tokens changed (banner picture/source set)
+073-syty-althany:data | data untouched: the citation already carried the Hindawi PDF; only the page link text was corrected to it
+073-syty-althany:spoken | the narration names no reference URL, so the link correction left nothing in it stale
+124-nfr-htb-althalth-eykhrnwfrt-skhm-ra-snkh-tawy:data | data untouched by the narration cleanup: its section list carries no «ما لا نعرفه» section
+124-nfr-htb-althalth-eykhrnwfrt-skhm-ra-snkh-tawy:page | page text unchanged and it carries no «ما لا نعرفه» section either, so the narration now matches the page
+135-dghwty:data | data untouched by the narration cleanup: its section list carries no «ما لا نعرفه» section
+135-dghwty:page | page text unchanged and it carries no «ما لا نعرفه» section either, so the narration now matches the page
+088-taklwt-althany:spoken | data and page changed (tag closure, motion selector, references S2/S3 dropped); the narration names no reference source at all, so nothing in it went stale

@@ -22,6 +22,7 @@ import datetime
 import hashlib, json, os, re, sys
 
 from number_normalization import normalize_numbers
+import card_numeral
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "build", "cards-manifest.json")
@@ -113,6 +114,27 @@ def main():
             known[key] = due
     today = datetime.date.today().isoformat()
     used = set()
+    # Cards whose printed number is wrong and cannot be repainted yet. Same shape as the debt
+    # lines above: a line with an owner and a day, expiring on its own, and STALE if the card
+    # reads correctly again.
+    known_numeral = {}
+    npath = os.path.join(ROOT, 'build', 'known_card_numeral_defects.txt')
+    if os.path.isfile(npath):
+        for line in open(npath, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            cells = [c.strip() for c in line.split('|')]
+            due = ''
+            for c in cells[1:]:
+                if c.startswith('by:'):
+                    due = c[3:].strip()
+            key = cells[0]
+            if key.startswith('[') and ']' in key:
+                key = key.split(']', 1)[1].strip()
+            known_numeral[key] = due
+    used_numeral = set()
+    read_count = 0
     rows = page_rows(root)
     fails = []
     cards = 0
@@ -141,18 +163,34 @@ def main():
                 fails.append("missing file  %s" % p)
             elif sha(p) != want:
                 fails.append("file changed  kings/%s/banners/%s" % (slug, name))
+        # the card's own pixels: what it prints, not what the manifest was told
+        printed, conf = card_numeral.read(os.path.join(root, 'kings', slug, 'banners', banner + '.jpg'))
+        read_count += 1
+        if printed is None:
+            fails.append('card unreadable  %s  no numeral found in the band' % key)
+        elif not same_number(printed, num):
+            due = known_numeral.get(key)
+            if due and due >= today:
+                used_numeral.add(key)
+                print('KNOWN numeral %s prints %s, page %s until %s' % (key, printed, num, due))
+            else:
+                fails.append('card prints %s, page %s  %s' % (printed, num, key))
         sec, ids = data_sections(root, slug)
         if sec is not None and sid in sec:
             dn, dt = sec[sid]
             if not same_number(dn, num) or dt != title:
                 fails.append("page != data  %s %s  page(%s, %s)  data(%s, %s)"
                              % (slug, sid, num, title, dn, dt))
+    for key in sorted(known_numeral):
+        if key not in used_numeral:
+            fails.append('STALE numeral line %s: the card now reads its page number, drop the line' % key)
     for key in sorted(known):
         if key not in used:
             fails.append("STALE %s listed in known_card_defects.txt but the card matches the page: drop the line" % key)
     dead = sorted(set(man) - seen)
     print("cards checked: %d, photographs skipped: %d, unused manifest entries: %d"
           % (cards, photos, len(dead)))
+    print("card numerals read from pixels: %d of %d cards" % (read_count, cards))
     for d in dead[:5]:
         print("WARN unused: %s" % d)
     for f in fails[:40]:

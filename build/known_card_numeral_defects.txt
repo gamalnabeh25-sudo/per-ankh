@@ -1,0 +1,8 @@
+# Cards whose printed number is not their section number, when the card cannot be repainted yet.
+#
+#   [DEBT] <card key> | owner: <id> | by: YYYY-MM-DD | why: <text>
+#
+# This is read by the pixel reader in check_cards.py, which reads the number off the card and
+# compares it with the number the page prints. A line silences one card until its date and then
+# expires on its own; a line whose card reads correctly again is STALE and fails, so the list
+# cannot outlive its reason. Empty on 2026-12-24: the 13 cards that were wrong were repainted.

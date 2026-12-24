@@ -38,19 +38,21 @@ OPENERS = {
 
 
 def parse(path):
-    """Return [(file, is_new, added_lines)] for one patch."""
+    """Return [(file, is_new, added_lines, removed_lines)] for one patch."""
     files = []
     cur = None
     new = False
     added = []
+    removed = []
     for line in open(path, encoding='utf-8', errors='replace'):
         if line.startswith('diff --git '):
             if cur is not None:
-                files.append((cur, new, added))
+                files.append((cur, new, added, removed))
             m = re.match(r'diff --git a/(\S+) b/(\S+)', line)
             cur = m.group(2) if m else line.strip()
             new = False
             added = []
+            removed = []
             continue
         if line.startswith('new file mode'):
             new = True
@@ -62,8 +64,10 @@ def parse(path):
             continue
         if line.startswith('+') and not line.startswith('+++'):
             added.append(line[1:])
+        elif line.startswith('-') and not line.startswith('---'):
+            removed.append(line[1:])
     if cur is not None:
-        files.append((cur, new, added))
+        files.append((cur, new, added, removed))
     return files
 
 
@@ -72,15 +76,20 @@ def check(path):
     touched = len(files)
     counts = {t: 0 for t in TAGS}
     offenders = []
-    for name, is_new, added in files:
+    for name, is_new, added, removed in files:
         body = '\n'.join(added)
+        gone = '\n'.join(removed)
         for tag in TAGS:
             n = len(OPENERS[tag].findall(body))
-            if not n:
+            m = len(OPENERS[tag].findall(gone))
+            if not n and not m:
                 continue
-            counts[tag] += n
-            if not is_new:
-                offenders.append((name, tag, n))
+            # A patch that rewrites a line which happens to carry </head> removes one and
+            # adds one: the tag moved, it was not duplicated. Count the net, per file.
+            net = n - m
+            counts[tag] += net
+            if not is_new and net > 0:
+                offenders.append((name, tag, net))
     hard = [o for o in offenders]
     soft = {t: n for t, n in counts.items() if n > touched}
     return touched, counts, hard, soft

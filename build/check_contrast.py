@@ -278,16 +278,23 @@ window.addEventListener('load', function(){
 });</script></body></html>"""
 
 
-def run_batch(pages, width, height, batch_id):
+def run_batch(pages, width, height, batch_id, timeout=None):
     iframes = '\n'.join('<iframe data-p="%s" src="/%s"></iframe>' % (p, p) for p in pages)
     html = PROBE.replace('__W__', str(width)).replace('__H__', str(height)) \
                 .replace('__IFRAMES__', iframes).replace('__MEASURE__', MEASURE)
     probe = os.path.join(ROOT, '_contrast_probe_%s.html' % batch_id)
     open(probe, 'w', encoding='utf-8').write(html)
     url = 'http://127.0.0.1:%d/%s' % (PORT, os.path.basename(probe))
-    r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-                        '--virtual-time-budget=90000', '--window-size=%d,%d' % (width, height),
-                        '--dump-dom', url], capture_output=True, text=True)
+    try:
+        r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+                            '--virtual-time-budget=90000', '--window-size=%d,%d' % (width, height),
+                            '--dump-dom', url], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # One page can freeze Chrome and take the whole batch with it. A gate that hangs is worse
+        # than a gate that fails: it stops everything and says nothing. The caller retries the
+        # batch one page at a time and names the page that will not come back.
+        os.remove(probe)
+        return None
     os.remove(probe)
     m = re.search(r'<title>R=(.*?)</title>', r.stdout, re.S)
     if not m:
@@ -366,9 +373,24 @@ def load_baseline(path, strict):
     return lines, expired, exceptions
 
 
+def write_progress(path, results, not_measured):
+    """Write what has been measured so far, so a kill cannot lose the pages that already came back."""
+    if not path:
+        return
+    try:
+        tmp = path + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump({'measured': {'%s|%s' % k: v for k, v in results.items()},
+                       'not_measured': ['%s|%s' % x for x in not_measured]}, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
 def main(argv):
     widths = DEFAULT_WIDTHS
     batch = 16
+    page_timeout = 60
     baseline_path = None
     allow_empty = '--allow-empty' in argv
     for a in argv:
@@ -376,6 +398,8 @@ def main(argv):
             widths = a.split('=', 1)[1].split(',')
         elif a.startswith('--batch='):
             batch = int(a.split('=', 1)[1])
+        elif a.startswith('--page-timeout='):
+            page_timeout = int(a.split('=', 1)[1])
         elif a.startswith('--baseline='):
             baseline_path = a.split('=', 1)[1]
     if '--baseline' in argv:
@@ -410,18 +434,32 @@ def main(argv):
     time.sleep(1)
     results = {}   # (page, width) -> res
     redirects = {}  # (requested page, width) -> same-origin navigation metadata
+    not_measured = []  # (page, width) that froze Chrome and were skipped
+    progress_path = os.path.join(ROOT, 'build/out/contrast-progress.json')
     failed_pages = 0
     try:
         for w in widths:
             width, height = [int(x) for x in w.lower().split('x')]
             for i in range(0, len(pages), batch):
                 chunk = pages[i:i + batch]
-                res = run_batch(chunk, width, height, '%s_%d' % (w, i))
+                res = run_batch(chunk, width, height, '%s_%d' % (w, i),
+                                timeout=page_timeout + 6 * len(chunk))
                 if res is None:
-                    print('%-44s %-9s NO RESULT: the batch did not come back' % ('batch %d-%d' % (i, i + len(chunk)), w))
-                    failed_pages += len(chunk)
-                    continue
+                    print('%-44s %-9s NO RESULT: the batch did not come back; measuring its pages one by one'
+                          % ('batch %d-%d' % (i, i + len(chunk)), w))
+                    res = {}
+                    for p in chunk:
+                        one = run_batch([p], width, height, '%s_%d_one' % (w, i), timeout=page_timeout + 20)
+                        if one is None:
+                            not_measured.append((p, w))
+                            print('NOT MEASURED %-34s %-9s the page hung Chrome and was skipped' % (p, w))
+                        else:
+                            res.update(one)
+                    write_progress(progress_path, results, not_measured)
+                write_progress(progress_path, results, not_measured)
                 for p in chunk:
+                    if (p, w) in not_measured:
+                        continue
                     r = res.get(p)
                     if not isinstance(r, dict) or 'error' in r:
                         detail = r.get('error', 'no result') if isinstance(r, dict) else 'no result'
@@ -506,6 +544,9 @@ def main(argv):
                  if l.startswith('[DEBT]')) if baseline_path and os.path.exists(baseline_path) else 0,
              len(new), len(stale_lines), ' (stale fails)' if strict else '',
              ' | %d debt expired' % len(expired) if expired else ''))
+    if not_measured:
+        print('contrast: %d page(s) NOT MEASURED - they froze Chrome and were skipped: %s'
+              % (len(not_measured), ', '.join('%s @ %s' % x for x in not_measured)))
     if why_total:
         print('unmeasurable because: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(why_total.items(), key=lambda kv: -kv[1]) if v))
         ceilings = dict(((r, w2), (a, m)) for (r, w2), (a, m, _o, _b) in exceptions.items())

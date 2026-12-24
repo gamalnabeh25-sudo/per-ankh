@@ -121,9 +121,12 @@ def check(path):
                 errs.append('section %s has an empty paragraph' % sid)
             if any(n in t for n in NOISE):
                 errs.append('section %s paragraph contains player text' % sid)
+            # A paragraph carries one badge, or several since 25 Dec (066 s2 needs
+            # «لم يُتحقق منه» beside «محل خلاف»): each name is checked on its own.
             b = p.get('badge')
-            if b and b not in BADGES:
-                warns.append('section %s has unknown badge %r' % (sid, b))
+            for name in (b if isinstance(b, list) else [b]):
+                if name and name not in BADGES:
+                    warns.append('section %s has unknown badge %r' % (sid, name))
         if not paras and not s.get('narration'):
             warns.append('section %s has no paragraphs and no narration' % sid)
         if not (s.get('narration') or '').strip():

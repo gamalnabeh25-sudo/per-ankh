@@ -4976,13 +4976,13 @@
  {
   "q": "بأي هيئة يُمثل أنوبيس عند بريتانيكا؟",
   "o": [
-   "بابن آوى أو برجل برأس ابن آوى",
+   "على هيئة ابن آوى",
    "بصقر أو برجل برأس صقر",
    "بثور أو برجل برأس ثور",
    "بكبش أو برجل برأس كبش"
   ],
-  "a": "بابن آوى أو برجل برأس ابن آوى",
-  "why": "صفحة أنوبيس، القسم 1: مقال بريتانيكا عن أنوبيس.",
+  "a": "على هيئة ابن آوى",
+  "why": "صفحة أنوبيس: تُصور المعبودات القديمة للموتى في هيئة بنات آوى، ومنها أنوبيس.",
   "source": "https://per-ankh-egypt.vercel.app/beliefs/anubis/",
   "topic": "deities",
   "topicLabel": "معبودات"
@@ -5088,13 +5088,13 @@
  {
   "q": "ماذا يعني اسم حتحور؟",
   "o": [
-   "«بيت حورس»",
+   "«بيت حور»",
    "«عين رع»",
    "«سيدة الفيروز»",
    "«البقرة السماوية»"
   ],
-  "a": "«بيت حورس»",
-  "why": "صفحة حتحور، القسم 1: اسمها يعني «بيت حورس».",
+  "a": "«بيت حور»",
+  "why": "صفحة حتحور: اسمها «بيت حور»، أي مسكن حور صقر السماء.",
   "source": "https://per-ankh-egypt.vercel.app/beliefs/hathor/",
   "topic": "deities",
   "topicLabel": "معبودات"
@@ -5122,8 +5122,8 @@
    "عُبدت مع تحوت"
   ],
   "a": "عُبدت مع حورس",
-  "why": "صفحة حتحور، القسم 1: في مركز عبادتها دندرة بالصعيد عُبدت مع حورس.",
-  "source": "https://per-ankh-egypt.vercel.app/beliefs/hathor/",
+  "why": "بريتانيكا، مقال Hathor: «In her cult centre at Dandarah … she was worshipped with Horus».",
+  "source": "https://www.britannica.com/topic/Hathor-Egyptian-goddess",
   "topic": "deities",
   "topicLabel": "معبودات"
  },
@@ -5136,8 +5136,8 @@
    "في العصر الروماني"
   ],
   "a": "في أوائل العصور الأسرية (الألف الثالث ق.م)",
-  "why": "صفحة حتحور، القسم 1.",
-  "source": "https://per-ankh-egypt.vercel.app/beliefs/hathor/",
+  "why": "بريتانيكا، مقال Hathor: «Hathor’s worship originated in early dynastic times (3rd millennium bce)».",
+  "source": "https://www.britannica.com/topic/Hathor-Egyptian-goddess",
   "topic": "deities",
   "topicLabel": "معبودات"
  },
@@ -5192,8 +5192,8 @@
    "ترتبط به كابنة وحيدة"
   ],
   "a": "ترتبط به أحيانًا أمًا وأحيانًا شريكة",
-  "why": "صفحة حتحور، القسم 3: يذكر مقال حورس أن حتحور ترتبط به أحيانًا أمًا وأحيانًا شريكة.",
-  "source": "https://per-ankh-egypt.vercel.app/beliefs/hathor/",
+  "why": "بريتانيكا، مقال Horus: «associated (sometimes as son, sometimes as partner) with … Hathor».",
+  "source": "https://www.britannica.com/topic/Horus",
   "topic": "deities",
   "topicLabel": "معبودات"
  }

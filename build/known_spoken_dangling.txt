@@ -8,10 +8,3 @@ spoken | data/narration/spoken/054-kams.json | s5 | من | same sentence in the 
 # visible page does not carry the sentence (it renders the paragraph, not the narration),
 # and fixing it means rewording a narration sentence, which is a content decision, not
 # a build fix. Listed so the gate prints them on every run until the wording is decided.
-narration | data/kings/049-amnmhat-althalth.json | two-figures | في | held: ««نحو ثمانية وأربعين» في و«نحو تسع وأربعين» في،» - needs wording
-narration | data/kings/052-swbk-htb-alraba.json | s4 | في | held: «بحسب ما في، وعبارة» - needs wording
-narration | data/kings/062-thtms-alraba.json | s10 | في | held: «عهد تحتمس الرابع في، وتردّده … في،» - needs wording
-narration | data/kings/062-thtms-alraba.json | s11 | إلى | held: «وهو يمتد من إلى،» - needs wording
-narration | data/kings/072-mrnbtah.json | s-status | من | held: «(قائمة مانيتون) من،» - needs wording
-narration | data/kings/123-swahn-ra-snb-myw.json | s2 | عند | held: «الأسرة الثالثة عشرة عند،» - needs wording
-narration | data/kings/127-mr-khbrw-ra.json | s2 | عند | held: «الأسرة الثالثة عشرة عند، … الرابعة عشرة عند.» - needs wording

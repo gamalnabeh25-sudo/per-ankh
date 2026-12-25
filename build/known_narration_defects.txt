@@ -35,7 +35,7 @@
 [DEBT] 036-mrn-ra-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 038-entf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 041-mntwhtb-althany.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
-[DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-01-15 | paragraphs: 2 | chars: 180 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
+[DEBT] 052-swbk-htb-alraba.json | owner: main | by: 2027-03-25 | paragraphs: 2 | chars: 180 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور
 [DEBT] 069-rmsys-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
 [DEBT] 070-syty-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 25 | chars: 2327
 [DEBT] 073-syty-althany.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 13 | chars: 1170 | why: حزمة ٠٧٣ (٢٣/١٢): فقرة نطاق جديدة + تصحيح النطاق، فزادت الفقرات من ١٠ لـ١٣
@@ -46,7 +46,7 @@
 [DEBT] 103-nfr-htb-alawl-kha-skhm-ra.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 2 | chars: 180 | why: حزمة ١٠٣ (٢٣/١٢): الفقرات اللي بتختلف نزلت من ٣ لـ٢ — السطر اتجدد على الرقم الجديد
 [DEBT] 092-tnwt-amwn.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٢ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
 [DEBT] 093-bsmatyk-alawl.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٣ (٢٣/١٢): قسم جديد سرده أطول من متنه بعد التنظيف
-[DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 3 | chars: 270 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
+[DEBT] 127-mr-khbrw-ra.json | owner: main | by: 2027-03-25 | paragraphs: 3 | chars: 270 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور
 [DEBT] 130-antf-alkhams.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
 [DEBT] 133-swbk-em-saf-alawl.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 62
 [DEBT] 149-bsmatyk-althalth.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 90
@@ -65,7 +65,7 @@
 [DEBT] 025-sahw-ra.json | owner: main | by: 2027-01-15 | paragraphs: 1 | chars: 120 | why: قسم s8 — تصحيح اسم المصدر (كتاب الموتى → كتالوج المتروبوليتان) على الصفحة، والـnarration لسه بالصياغة القديمة (21/12)
 [DEBT] 099-tyws.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ٠٩٩ (٢٣/١٢): أقسام جديدة سردها أطول من متنها بعد التنظيف
 [DEBT] 100-nkht-nbf-althany.json | owner: todo-01M9JCY6F3S2V97JR1CBY0HWVB | by: 2027-01-05 | paragraphs: 1 | chars: 90 | why: حزمة ١٠٠ (٢٣/١٢): أقسام جديدة سردها أطول من متنها بعد التنظيف
-[DEBT] 049-amnmhat-althalth.json | owner: main | by: 2027-01-15 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
-[DEBT] 062-thtms-alraba.json | owner: main | by: 2027-01-15 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
-[DEBT] 072-mrnbtah.json | owner: main | by: 2027-01-15 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
-[DEBT] 123-swahn-ra-snb-myw.json | owner: main | by: 2027-01-15 | why: الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py)
+[DEBT] 049-amnmhat-althalth.json | owner: main | by: 2027-03-25 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور
+[DEBT] 062-thtms-alraba.json | owner: main | by: 2027-03-25 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور
+[DEBT] 072-mrnbtah.json | owner: main | by: 2027-03-25 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور
+[DEBT] 123-swahn-ra-snb-myw.json | owner: main | by: 2027-03-25 | why: اتصلح 2026-12-25 — الحرف المعلّق اتشال مع رقم الصفحة (ca03346d residue, build/fix_narration_dangling.py); يُراجع بعد ٣ شهور

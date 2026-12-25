@@ -1,3 +1,17 @@
-# Spoken sentences that end on a function word and are still correct Arabic.
-# format: <slug>/<section> | <last word> | why
-054-kams/s5 | من | «فلا نذكر من أرسل الرسالة ولا إلى من.» is a complete sentence; «إلى من» is its object
+# Sentences that end on, or stop before a comma with, a function word and are still
+# correct Arabic. format: <layer> | <file> | <section or paragraph> | <word> | why
+page | beliefs/maat-judgement/index.html | p9 | ب | «الفصل 125 ب» and «الفصل 125 د» are chapter numbers, not a preposition with no object
+page | kings/054-kams/index.html | p15 | من | «فلا نذكر من أرسل الرسالة ولا إلى من.» is a complete sentence; «إلى من» is its object
+narration | data/kings/054-kams.json | s5 | من | same sentence in the narration layer
+spoken | data/narration/spoken/054-kams.json | s5 | من | same sentence in the spoken layer
+# held: the narration field dropped a page reference and left its preposition. The
+# visible page does not carry the sentence (it renders the paragraph, not the narration),
+# and fixing it means rewording a narration sentence, which is a content decision, not
+# a build fix. Listed so the gate prints them on every run until the wording is decided.
+narration | data/kings/049-amnmhat-althalth.json | two-figures | في | held: ««نحو ثمانية وأربعين» في و«نحو تسع وأربعين» في،» - needs wording
+narration | data/kings/052-swbk-htb-alraba.json | s4 | في | held: «بحسب ما في، وعبارة» - needs wording
+narration | data/kings/062-thtms-alraba.json | s10 | في | held: «عهد تحتمس الرابع في، وتردّده … في،» - needs wording
+narration | data/kings/062-thtms-alraba.json | s11 | إلى | held: «وهو يمتد من إلى،» - needs wording
+narration | data/kings/072-mrnbtah.json | s-status | من | held: «(قائمة مانيتون) من،» - needs wording
+narration | data/kings/123-swahn-ra-snb-myw.json | s2 | عند | held: «الأسرة الثالثة عشرة عند،» - needs wording
+narration | data/kings/127-mr-khbrw-ra.json | s2 | عند | held: «الأسرة الثالثة عشرة عند، … الرابعة عشرة عند.» - needs wording

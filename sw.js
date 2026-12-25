@@ -16,14 +16,15 @@
 // not on every deploy. Content freshness is network-first's job, so a new cache is only
 // needed when the precache list or a strategy changes; a new name on every publish would
 // throw away a working cache twice a day for nothing.
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'pa-' + VERSION;
 var OFFLINE = '/offline.html';
 var PRECACHE = [
   OFFLINE,
   '/manifest.webmanifest',
   '/assets/pwa/icon-192.png',
-  '/assets/pwa/icon-512.png'
+  '/assets/pwa/icon-512.png',
+  '/assets/fonts.css'
 ];
 var NET_TIMEOUT = 5000;
 

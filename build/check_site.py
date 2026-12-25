@@ -114,6 +114,45 @@ def unbalanced_tags(h):
             for t in STRUCTURAL if p.opens.get(t, 0) != p.closes.get(t, 0)]
 
 
+EXC_PATH = os.path.join(ROOT, 'build/known_site_exceptions.txt')
+
+
+def load_exceptions(path=None):
+    """Named exceptions, one line each: <page> | <check> | owner: .. | why: ..
+
+    A named exception is not a silent pass: every one prints its own KNOWN line with the
+    reason it was written, and the summary counts it apart from defects. A page named for
+    one check keeps the other three.
+    """
+    exc = {}
+    p = path or EXC_PATH
+    if not os.path.exists(p):
+        return exc
+    for n, line in enumerate(open(p, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        if len(parts) < 2:
+            print('EXCEPTIONS UNREADABLE line %d: %s' % (n, line[:70]))
+            continue
+        exc.setdefault(parts[0].lstrip('/'), {})[parts[1]] = line
+    return exc
+
+
+def split_known(rel, problems, exc):
+    """Problems allowed by name, and problems that are not."""
+    key = rel.lstrip('/')
+    known, new = [], []
+    for pr in problems:
+        check = pr.split(':', 1)[0].strip()
+        if check in exc.get(key, {}):
+            known.append((pr, exc[key][check]))
+        else:
+            new.append(pr)
+    return known, new
+
+
 def check_html(rel, h, word_hits=None):
     """The four checks on one page's HTML. Shared by the tree run and the live run."""
     problems = []
@@ -161,17 +200,22 @@ def fetch(url):
 
 
 def run_tree(args, cw):
-    total, bad, lines = 0, 0, []
+    exc = load_exceptions()
+    total, bad, known_total, lines = 0, 0, 0, []
     for p in sorted(tree_pages(args)):
         rel = os.path.relpath(p, ROOT)
         total += 1
         h = open(p, encoding='utf-8', errors='ignore').read()
-        word_hits = [w for _l, w, _c in cw.check_file(p) if w != 'مسافتان']
+        word_hits = [w for _l, w, _c in cw.check_file(p) if w != '\u0645\u0633\u0627\u0641\u062a\u0627\u0646']
         problems = check_html(rel, h, word_hits)
-        if problems:
+        known, new = split_known(rel, problems, exc)
+        for pr, src in known:
+            known_total += 1
+            lines.append('KNOWN %-42s %s  <- %s' % (rel[:42], pr, src.split('|', 2)[-1].strip()[:80]))
+        if new:
             bad += 1
-            lines.append('FAIL %-44s %s' % (rel[:44], '; '.join(problems)))
-    return total, bad, lines
+            lines.append('FAIL %-44s %s' % (rel[:44], '; '.join(new)))
+    return total, bad, known_total, lines
 
 
 def run_live(limit, cw):
@@ -191,10 +235,20 @@ def run_live(limit, cw):
 
     with ThreadPoolExecutor(max_workers=6) as ex:
         results = list(ex.map(one, urls))
-    bad = [(u, p) for u, p in results if p]
+    exc = load_exceptions()
+    bad, known_total = [], 0
+    for u, problems in results:
+        rel = u.replace(LIVE, '').strip('/') or 'index.html'
+        known, new = split_known(rel, problems, exc)
+        for pr, src in known:
+            known_total += 1
+            print('KNOWN %s  %s  <- %s' % (u.replace(LIVE, ''), pr, src.split('|', 2)[-1].strip()[:80]))
+        if new:
+            bad.append((u, new))
     for i, (u, problems) in enumerate(sorted(bad), 1):
         print('%2d. %s\n    %s' % (i, u.replace(LIVE, ''), '; '.join(problems)))
-    print('\nlive gate: %d URLs checked, %d with defects' % (len(urls), len(bad)))
+    print('\nlive gate: %d URLs checked, %d with defects, %d known by name'
+          % (len(urls), len(bad), known_total))
     return len(urls), len(bad)
 
 
@@ -211,10 +265,11 @@ def main(argv):
             limit = int(argv[argv.index('--limit') + 1])
         _total, bad = run_live(limit, cw)
         return 1 if bad else 0
-    total, bad, lines = run_tree([a for a in argv if not a.startswith('--')], cw)
+    total, bad, known_total, lines = run_tree([a for a in argv if not a.startswith('--')], cw)
     for line in lines:
         print(line)
-    print('\nsite gate: %d non-king pages, %d with defects' % (total, bad))
+    print('\nsite gate: %d non-king pages, %d with defects, %d known by name'
+          % (total, bad, known_total))
     return 1 if bad else 0
 
 

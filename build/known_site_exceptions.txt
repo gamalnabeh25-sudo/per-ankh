@@ -1,0 +1,9 @@
+# Named exceptions for build/check_site.py, one line each:
+#
+#   <page> | <check> | owner: <id> | why: <reason>
+#
+# <check> is one of: text · tags · words · claims. A page named here for one check keeps
+# the other three. Every exception prints its own KNOWN line with this reason and the
+# summary counts it apart from defects, so nothing passes here without saying so.
+
+offline.html | text | owner: user | why: صفحة إشعار «مفيش نت» — app shell مش مقال. قاعدة الـ٤٠ كلمة اتحطّت للمقالات، والصفحة دي بتقول للقارئ ٣ حاجات: إنه أوفلاين، وإن المحتوى المحفوظ متاح، وإنه يرجع لما النت يرجع. ٣٦ كلمة كفاية ليها.

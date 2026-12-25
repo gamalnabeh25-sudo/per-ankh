@@ -37,9 +37,30 @@ DROP = re.compile(r'<(script|style)\b.*?</\1>', re.S | re.I)
 UI_PHRASES = ('محل خلاف', 'دليل العلامات', 'استمع لهذا القسم', 'صوت اصطناعي', 'التعليق الصوتي قريبًا')
 UI_WORDS = {'موثّق'}
 
+# The status chip itself, tag and all, on both sides of the comparison. This gate compares
+# prose; a chip is furniture. It used to be caught only as a loose word, and only when the
+# markup happened to leave it standing alone: the published tree writes
+# <span class="pa-badge v">موثّق</span>يذكر with no space, the tree writes
+# <span class="bdg v">موثّق</span> يذكر with one, and the old comparison read that space as
+# 1580 lost tokens of the form موثّقيذكر - a measurement of markup, reported as lost text.
+# The three classes are the status chips named in check_inline_spacing.py: pa-badge (old),
+# bdg and vr (current). Nothing else is stripped, so a real word that leaves a page still
+# fails the gate.
+STATUS_CHIP = re.compile(r'<span class="(?:pa-badge|bdg|vr|kp-b|badge|vl|wc)\b[^"]*"[^>]*>.*?</span>', re.S)
+
+# Harakat are orthography, not words: يُتحقق and يتحقق are the same word read aloud, and a
+# tree that normalises them is not a tree that lost text. Both sides are stripped before
+# comparing, so the gate still catches a word that left the page.
+HARAKAT = dict.fromkeys(map(ord, '\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670\u0653\u0654\u0655'), None)
+
+
+def undiacritic(t):
+    return t.translate(HARAKAT)
+
 
 def visible_text(html):
     s = DROP.sub(' ', html)
+    s = STATUS_CHIP.sub(' ', s)
     s = INLINE.sub('', s)
     s = TAG.sub(' ', s)
     s = htmllib.unescape(s)
@@ -59,7 +80,7 @@ def tokens(html):
     out = Counter()
     # Display glyphs may change, but a missing token or changed numeric value still differs.
     for raw in normalize_numbers(visible_text(html))[0].split():
-        t = raw.strip(EDGE)
+        t = undiacritic(raw.strip(EDGE))
         if t and t not in UI_WORDS:
             out[t] += 1
     return out

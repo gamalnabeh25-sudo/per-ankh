@@ -219,6 +219,12 @@ def para_text(text, refs, refs_meta=None):
 AR_DIGITS = str.maketrans('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'
                           '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9',
                           '01234567890123456789')
+# The section numeral is written in the digits the site uses. AR_DIGITS above folds
+# Arabic-Indic to ASCII for comparison; this one writes them, because 119 of the 121 king
+# pages carry ١٢٣ and a re-render that wrote 123 changed every section numeral on the page
+# for no reader's benefit. Measured 2026-12-25: two pages (088, 066) were the only ones
+# with ASCII numerals, and both had been rendered by this script.
+OUT_DIGITS = str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')
 WORD = re.compile(r'[0-9\u0621-\u064Aa-zA-Z\u0671-\u06D3]+')
 
 
@@ -252,6 +258,18 @@ def _prose(h):
     return h
 
 
+# A printed page number is a citation, and a citation that moves from one edition to another
+# is not a word the page lost. On 2026-12-25 the renderer refused eleven sections whose only
+# difference was exactly that: «يقول صالح (ص265)» on the page, «(ص250)» in the data, after
+# commit 0e34dbf1 turned صالح's references into printed page numbers. Refusing there kept the
+# page on the old number forever, which is the opposite of what the guard is for.
+PAGE_CIT = re.compile(r'\u0635\s*[0-9\u0660-\u0669]+(?:\s*[-\u2013]\s*[0-9\u0660-\u0669]+)?')
+
+
+def _drop_citations(h):
+    return PAGE_CIT.sub(' \u0635# ', h)
+
+
 def _word_counts(h):
     d = {}
     for w in WORD.findall(_plain(h)):
@@ -275,8 +293,8 @@ def prose_gap(old_body, new_body, paras):
     The reader of the log has to be able to decide without opening the page, so the
     page's sentence and the data's nearest sentence are both printed.
     """
-    old_c = _word_counts(_prose(old_body))
-    new_c = _word_counts(_prose(new_body))
+    old_c = _word_counts(_drop_citations(_prose(old_body)))
+    new_c = _word_counts(_drop_citations(_prose(new_body)))
     missing = set(w for w, n in old_c.items() if n > new_c.get(w, 0))
     if not missing:
         return []
@@ -312,6 +330,48 @@ def refusal_line(slug, sid, pairs):
     return 'BUILD REFUSED %s %s: %s \u2014 left as the page has it' % (slug, sid, ' \u00B7 '.join(parts))
 
 
+
+DECLARED_PARAGRAPHS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   'declared_paragraph_changes.txt')
+
+
+def _declared_paragraph_change(slug, sid, before, after):
+    """A paragraph count that moved on purpose, written down before it moved.
+
+    The guard above stops a re-render from pairing paragraphs by index when the two sides
+    disagree: that is how 001 s4 lost a paragraph to its neighbour's text. But a paragraph
+    restored from a source is a change someone meant, and a guard that cannot tell the two
+    apart forces every restoration to be a hand edit. So a change is allowed when a line in
+    build/declared_paragraph_changes.txt names this page, this section and both counts, with
+    an owner, a reason and the day the line stops being valid.
+    """
+    if not os.path.exists(DECLARED_PARAGRAPHS):
+        return False
+    import time
+    today = time.strftime('%Y-%m-%d')
+    for line in open(DECLARED_PARAGRAPHS, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        if len(parts) < 2:
+            continue
+        head = parts[0].split()
+        if len(head) < 2 or head[0] not in (slug, 'kings/' + slug, 'sites/' + slug) or head[1] != sid:
+            continue
+        nums = re.findall(r'\d+', parts[1])
+        if len(nums) < 2 or int(nums[0]) != before or int(nums[1]) != after:
+            continue
+        by = ''
+        for x in parts[2:]:
+            if x.startswith('by:'):
+                by = x[len('by:'):].strip()
+        if by and by < today:
+            print('DECLARED EXPIRED %s %s by %s — the line no longer allows the change' % (slug, sid, by))
+            return False
+        return True
+    return False
+
 def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_meta=None, orig_banners=None, was_open=False, orig_full=None):
     """Rebuild one section by replacing its prose and nothing else.
 
@@ -344,7 +404,8 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     body = old_body
     if paras:
         old_ps = list(re.finditer(r'<p(?:\s(?![^>]*pa-nosource)[^>]*)?>.*?</p>', old_body, re.S))
-        if old_body and len(paras) != len(old_ps):
+        declared = _declared_paragraph_change(slug, sid, len(old_ps), len(paras))
+        if old_body and len(paras) != len(old_ps) and not declared:
             # Positional pairing is only safe when the two sides have the same number of
             # paragraphs. When they do not, zip() pairs the page's paragraphs with the
             # data's by index, and a paragraph that moved is replaced by its neighbour's
@@ -355,6 +416,9 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
             print('BUILD REFUSED %s section %s: page %d paragraphs, data %d — left as the page has it'
                   % (slug, sid, len(old_ps), len(paras)))
             return orig_full.get(sid, old)
+        if declared and len(paras) != len(old_ps):
+            print('BUILD DECLARED %s %s: paragraphs %d -> %d, allowed by build/declared_paragraph_changes.txt'
+                  % (slug, sid, len(old_ps), len(paras)))
         if not old_body:
             body = ''
             for p in paras:
@@ -414,9 +478,9 @@ def render_section(n, sec, orig_blocks, audio_dir, images=None, slug='', refs_me
     # when there is none. The class is written from the section's own state, so a
     # re-render cannot drop it and a section that gains a picture cannot keep it.
     head_cls = 'pa-sec-head' if banner.strip() else 'pa-sec-head nob'
-    return ('<details class="acc pa-sec" id="%s"%s><summary class="%s">%s<span class="pa-sec-n">%d</span>'
+    return ('<details class="acc pa-sec" id="%s"%s><summary class="%s">%s<span class="pa-sec-n">%s</span>'
             '<span class="pa-sec-t">%s</span><span class="pa-sec-ch">%s</span></summary>'
-            '<div class="pa-sec-body">%s%s</div></details>') % (sid, ' open' if was_open else '', head_cls, banner, n, html.escape(sec['title']),
+            '<div class="pa-sec-body">%s%s</div></details>') % (sid, ' open' if was_open else '', head_cls, banner, str(n).translate(OUT_DIGITS), html.escape(sec['title']),
             '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
             listen, body)

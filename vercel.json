@@ -1,4 +1,5 @@
 {
+ "trailingSlash": true,
  "headers": [
   {
    "source": "/(.*)\\.(webp|jpg|jpeg|png|gif|svg|ico|woff2|mp3)",

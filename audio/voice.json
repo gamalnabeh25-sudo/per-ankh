@@ -1,0 +1,11 @@
+{
+  "voice_id": "Achird",
+  "label_on_page": "صوت اصطناعي",
+  "decided_by": "user",
+  "decided_at": "2026-12-25T19:21:00+02:00",
+  "evidence": "app chat chatevent-01MAQ3GWA70000000000000000 — user: one voice across the site, the one already on it, not the one he picked earlier",
+  "supersedes": "chatevent-01MAQ38CN70000000000000000 (replied «2» = Charon) — overturned by the later voice note",
+  "generated_by": "tools speak (main agent only)",
+  "params": { "container": "mp3", "sample_rate_hz": 24000, "channels": 1, "bitrate": "48k" },
+  "note": "Achird is the tool default, so generation without an explicit --voice still lands on the decided voice. الافتراضي القديم كان مسجل في ١٤ مانيفست. ٤١١ من ٤٢٥ مقطع في الشجرة بلا أي سجل لصوتهم."
+}

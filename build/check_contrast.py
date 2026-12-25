@@ -285,16 +285,35 @@ def run_batch(pages, width, height, batch_id, timeout=None):
     probe = os.path.join(ROOT, '_contrast_probe_%s.html' % batch_id)
     open(probe, 'w', encoding='utf-8').write(html)
     url = 'http://127.0.0.1:%d/%s' % (PORT, os.path.basename(probe))
+    # Chrome gets its own session, so a batch that is killed takes every renderer with it.
+    # Without this the renderers outlive the gate: 163 google-chrome processes were still
+    # running on 2026-12-26, and each batch had less memory than the one before it.
+    proc = subprocess.Popen([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+                             '--disable-dev-shm-usage', '--virtual-time-budget=90000',
+                             '--window-size=%d,%d' % (width, height), '--dump-dom', url],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                            start_new_session=True)
     try:
-        r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-                            '--virtual-time-budget=90000', '--window-size=%d,%d' % (width, height),
-                            '--dump-dom', url], capture_output=True, text=True, timeout=timeout)
+        out, _err = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
         # One page can freeze Chrome and take the whole batch with it. A gate that hangs is worse
         # than a gate that fails: it stops everything and says nothing. The caller retries the
         # batch one page at a time and names the page that will not come back.
+        try:
+            os.killpg(os.getpgid(proc.pid), 9)
+        except OSError:
+            pass
+        proc.wait()
         os.remove(probe)
         return None
+    try:
+        os.killpg(os.getpgid(proc.pid), 9)
+    except OSError:
+        pass
+    class _R(object):
+        pass
+    r = _R()
+    r.stdout = out or ''
     os.remove(probe)
     m = re.search(r'<title>R=(.*?)</title>', r.stdout, re.S)
     if not m:

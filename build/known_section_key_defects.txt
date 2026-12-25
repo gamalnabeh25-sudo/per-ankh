@@ -13,10 +13,7 @@
 # never expires is an exemption with better manners. The gate fails on any HELD older than
 # build/section_keys.HELD_DAYS days: fix it, or delete the line and let it fail honestly.
 [DEBT] 043-mntwhtb-alraba | s1 | owner: main | by: 2026-12-27 | note: renewed 2026-12-24: keys unchanged since 2026-12-16; today's commit ea08b85d touched only CSS (section chevron) and removed a duplicate language script on these two pages. no section added, removed, reordered or reworded. debt lapsed 2026-12-23.
-[DEBT] 043-mntwhtb-alraba | s2 | owner: main | by: 2026-12-27 | note: renewed 2026-12-24: keys unchanged since 2026-12-16; today's commit ea08b85d touched only CSS (section chevron) and removed a duplicate language script on these two pages. no section added, removed, reordered or reworded. debt lapsed 2026-12-23.
-[DEBT] 043-mntwhtb-alraba | s4 | owner: main | by: 2026-12-27 | note: renewed 2026-12-24: keys unchanged since 2026-12-16; today's commit ea08b85d touched only CSS (section chevron) and removed a duplicate language script on these two pages. no section added, removed, reordered or reworded. debt lapsed 2026-12-23.
 [DEBT] 055-ahms-alawl | s2 | owner: main | by: 2026-12-27 | note: renewed 2026-12-24: keys unchanged since 2026-12-16; today's commit ea08b85d touched only CSS (section chevron) and removed a duplicate language script on these two pages. no section added, removed, reordered or reworded. debt lapsed 2026-12-23.
-[DEBT] 024-awsrkaf | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 025-sahw-ra | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 029-gd-ka-ra-esyzy | s9 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet
 [DEBT] 027-nfr-ef-ra | s4 | owner: main | by: 2026-12-27 | note: «ما لا نعرفه» restored 2026-12-21; no player key and no clip yet

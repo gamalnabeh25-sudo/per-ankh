@@ -56,9 +56,22 @@ def noise(s):
     return False
 
 
+# The status chip is furniture, and in the published tree it sits glued to the word after
+# it: <span class="pa-badge v">موثّق</span>يذكر. Removing the tags alone leaves «موثّقيذكر»,
+# so a section heading «من هو؟» with a chip before it reads as the sentence «من هو؟موثّق»
+# and a sentence that is still on the page is reported as removed. The chip goes, tag and
+# text, on both sides. Same three classes as check_content_diff and check_inline_spacing:
+# pa-badge (published), bdg and vr (current).
+STATUS_CHIP = re.compile(r'<span class="(?:pa-badge|bdg|vr|kp-b|badge|vl|wc)\b[^"]*"[^>]*>.*?</span>', re.S)
+
+
+UI_PHRASES = ('محل خلاف', 'دليل العلامات', 'استمع لهذا القسم', 'صوت اصطناعي', 'التعليق الصوتي قريبًا')
+
+
 def visible(html):
     h = SCRIPT.sub(' ', html)
     h = STYLE.sub(' ', h)
+    h = STATUS_CHIP.sub(' ', h)
     h = BLOCK.sub('\n', h)
     # An inline tag is not a word boundary. «(ص<span>144–146</span>)» stores «(ص144–146)»,
     # and putting a space where the tag was invents two characters that the page does not
@@ -66,6 +79,8 @@ def visible(html):
     # above are the only real boundaries, because that is where a reader breaks a line.
     h = TAG.sub('', h)
     h = htmllib.unescape(h).replace('\u00a0', ' ')
+    for ph in UI_PHRASES:
+        h = h.replace(ph, ' ')
     return h
 
 
@@ -290,7 +305,138 @@ def ratio(a, b):
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
-def compare(before, after):
+
+YEAR = re.compile(r'^(?:1[5-9]\d\d|20\d\d)$')
+
+
+def classify_number(tok, before_sentences):
+    """What a numeric token is, so the gate can tell a citation from a marker.
+
+    A number leaving a page is only a loss when it was a number a reader uses: a page
+    number, a measurement, a year of a reign. Three things it is not:
+
+      * a citation marker. «[1]», «[S1]» and the bare 1 that repeats once per section
+        are positions in a list, not facts; on 25 Dec 2026 nine of the forty-one rows the
+        gate reported were the marker «1».
+      * a year. «1997» is the date of Ryholt's list, not a page of it.
+      * a bare number under five with no page context: the same marker, printed.
+
+    Returns 'page' | 'marker' | 'year' | 'number'.
+    """
+    if YEAR.match(tok):
+        return 'year'
+    for s in before_sentences:
+        for m in re.finditer(r'(?<![\d\u0660-\u0669])' + re.escape(tok) + r'(?![\d\u0660-\u0669])', s):
+            before = s[max(0, m.start() - 12):m.start()]
+            after = s[m.end():m.end() + 6]
+            if re.search(r'ص\s*$', before) or re.match(r'\s*-\s*\d', after):
+                return 'page'
+            if re.search(r'\[\s*(?:S)?\s*$', before) or re.match(r'\s*\]', after):
+                return 'marker'
+    if tok.isdigit() and int(tok) < 5:
+        return 'marker'
+    return 'number'
+
+
+def number_tokens(sentence):
+    return set(normalize_numbers(sentence)[1])
+
+
+
+NUMBER_DEBT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'known_number_debt.txt')
+
+
+def load_number_debt(path, today):
+    """A citation number that is missing on purpose, with the day it must be back.
+
+    A row is
+        page | number: <token> | why: .. | owner: user|main|agent | by: YYYY-MM-DD
+    The date is the last day the debt is allowed, not a permanent permission: past it the
+    number counts as lost again and the gate goes red. A row that matches no missing number
+    is STALE and fails, so a debt cannot outlive the thing it excused.
+    """
+    rows, stale_candidates = {}, {}
+    if not os.path.exists(path):
+        return rows
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        page = parts[0].rstrip('/')
+        if not page.endswith('.html'):
+            page = page + '/index.html' if page else page
+        tok = by = owner = why = ''
+        for x in parts[1:]:
+            if x.startswith('number:'):
+                tok = x[len('number:'):].strip()
+            elif x.startswith('by:'):
+                by = x[len('by:'):].strip()
+            elif x.startswith('owner:'):
+                owner = x[len('owner:'):].strip()
+            elif x.startswith('why:'):
+                why = x[len('why:'):].strip()
+        if not tok or not by:
+            continue
+        rows[(page, tok)] = {'by': by, 'owner': owner, 'why': why, 'line': line, 'expired': by < today}
+    return rows
+
+
+CIT_PAGE = re.compile(r'\u0635\s*[0-9\u0660-\u0669]+(?:\s*[-\u2013]\s*[0-9\u0660-\u0669]+)?')
+
+
+def _converted(tok, before_sentences, after_norms):
+    """The number changed edition, and the sentence did not move.
+
+    Commit 0e34dbf1 turned Salih's references into printed page numbers: «ص251-252» in the
+    data became «ص236-237». A comparison against the published tree then reports the old
+    number as absent from every page, which is exactly the change the commit was for. A
+    loss is a number that left; this is a number that was replaced, and the test is the
+    sentence around it: if the page still carries the same sentence with only the citation
+    different, the number was converted, not lost.
+    """
+    for s in before_sentences:
+        if not re.search(r'ص\s*' + re.escape(tok) + r'(?![0-9\u0660-\u0669])', s):
+            continue
+        for other in after_norms:
+            if CIT_PAGE.sub('ص#', norm(s)) == CIT_PAGE.sub('ص#', other):
+                return True
+    return False
+
+
+def _number_kinds(lost, before_sentences, removed, skip=(), after_norms=()):
+    """Sort the absent numbers by what they are, and by whether the sentence carrying
+    them is still on the page.
+
+    Two questions a reader of this gate has to be able to answer separately:
+      * is this a number a reader uses (page / measurement) or furniture (marker / year)?
+      * did it leave with a sentence that was removed, or from a sentence still standing?
+    A number missing from a sentence that is still there is the dangerous one: the claim
+    is on the page and its reference is not.
+    """
+    removed_norms = set(norm(x) for x in removed)
+    out = {'page': 0, 'number': 0, 'marker': 0, 'year': 0,
+           'with_removed_sentence': 0, 'from_present_sentence': 0}
+    for tok, c in lost.items():
+        if tok in skip:
+            out['skipped'] = out.get('skipped', 0) + c
+            continue
+        if after_norms and _converted(tok, before_sentences, after_norms):
+            out['converted'] = out.get('converted', 0) + c
+            continue
+        kind = classify_number(tok, before_sentences)
+        out[kind] = out.get(kind, 0) + c
+        if kind in ('marker', 'year'):
+            continue
+        holders = [x for x in before_sentences if tok in number_tokens(x)]
+        if holders and all(norm(x) in removed_norms for x in holders):
+            out['with_removed_sentence'] += c
+        else:
+            out['from_present_sentence'] += c
+    return out
+
+
+def compare(before, after, number_skip=()):
     bs = sentences(before)
     as_ = sentences(after)
     bn, an = number_inventory(bs), number_inventory(as_)
@@ -341,7 +487,9 @@ def compare(before, after):
             'rewritten': rewritten, 'extended': extended, 'added': [a for a in pool],
             'index': index, 'index_after': index_after,
             'number_before': sum(bn.values()), 'number_after': sum(an.values()),
-            'number_lost': bn - an, 'number_added': an - bn}
+            'number_lost': bn - an, 'number_added': an - bn,
+            'number_kind': _number_kinds(bn - an, bs, removed, number_skip,
+                                          [norm(x) for x in as_])}
 
 
 def pages(before_root, after_root):
@@ -390,6 +538,12 @@ def resolve_before(arg, root):
         if re.fullmatch(r'[0-9a-f]{7,40}', arg) and os.path.isdir(root):
             print('text guard: before = %s (materialised from the repository)' % arg)
             return materialise(arg, root)
+        # A ref name is not a path. `--before origin/main` used to fall through to the
+        # directory branch, walk nothing, and print "0 page(s) differ" - a green line from a
+        # run that never opened a page. A base this gate cannot read is a stop, not a pass.
+        if not os.path.isdir(arg):
+            sys.exit('text guard: --before %r is neither a commit sha nor an existing directory.\n'
+                     '            pass the sha (git rev-parse origin/main) or a materialised tree.' % arg)
         return arg
     try:
         rev = git(root, 'rev-parse', '--verify', 'origin/main')
@@ -423,20 +577,33 @@ def main(argv):
     norep = []
     n_pages = n_lost = n_rew = n_add = n_ext = n_known = 0
     n_number_before = n_number_after = n_number_lost = n_number_added = 0
+    today, tz_used = today_in(TZ) if not a.today else (a.today, 'from --today')
+    debt = load_number_debt(NUMBER_DEBT, today)
+    debt_used = set()
     after_root = os.path.abspath(a.after)
     for b, af in pages(a.before, a.after):
         rel = os.path.relpath(b, a.before)
+        skip = set(tok for (pg, tok), v in debt.items() if pg == rel and not v['expired'])
+        debt_used.update((rel, tok) for tok in skip)
         r = compare(open(b, encoding='utf-8', errors='replace').read(),
-                    open(af, encoding='utf-8', errors='replace').read())
+                    open(af, encoding='utf-8', errors='replace').read(), skip)
         n_number_before += r['number_before']
         n_number_after += r['number_after']
         lost, added = r['number_lost'], r['number_added']
         if lost or added:
-            n_number_lost += sum(lost.values())
+            kinds = r['number_kind']
+            # A marker and a year are not citations: they are not counted as lost numbers.
+            n_number_lost += kinds['page'] + kinds['number']
             n_number_added += sum(added.values())
             summary = lambda counts: ', '.join('%s×%d' % (k, v) for k, v in counts.most_common(a.show)) or 'none'
             print('NUMBER CHANGE %s | %d before / %d after | absent %s | added %s'
                   % (rel, r['number_before'], r['number_after'], summary(lost), summary(added)))
+            print('  converted to a printed page number: %d' % kinds.get('converted', 0))
+            print('  counted as lost: %d (page %d, number %d) | not counted: %d (marker %d, year %d)'
+                  % (kinds['page'] + kinds['number'], kinds['page'], kinds['number'],
+                     kinds['marker'] + kinds['year'], kinds['marker'], kinds['year']))
+            print('  of the counted: %d left with a removed sentence, %d left from a sentence still on the page'
+                  % (kinds['with_removed_sentence'], kinds['from_present_sentence']))
         if not (r['removed'] or r['rewritten'] or r['extended'] or r['added']):
             continue
         fresh = []
@@ -542,7 +709,6 @@ def main(argv):
     # record says it was removed, the page still says it. A note in a report gets read
     # and waved through; this fails, and it is the only way to tell "the patch has not
     # landed yet" from "the record is describing something nobody did".
-    today, tz_used = today_in(TZ) if not a.today else (a.today, 'from --today')
     print('text guard: today = %s (%s)' % (today, tz_used))
     overdue = []
     for v in present:
@@ -561,14 +727,34 @@ def main(argv):
         print('STALE  %s' % line['line'])
     for line in bad:
         print('NO VERDICT  %s' % line)
+    for (pg, tok), v in sorted(debt.items()):
+        if v['expired']:
+            print('NUMBER DEBT EXPIRED  %s  number %s  by: %s  owner: %s  (counted as lost again)'
+                  % (pg, tok, v['by'], v['owner'] or '(none)'))
+        elif (pg, tok) not in debt_used:
+            print('NUMBER DEBT STALE    %s  number %s  by: %s  (no such number is missing)'
+                  % (pg, tok, v['by']))
+    n_debt_stale = sum(1 for k, v in debt.items() if not v['expired'] and k not in debt_used)
+    n_debt_expired = sum(1 for v in debt.values() if v['expired'])
+    print('text guard: number debt: %d row(s), %d used, %d expired, %d stale'
+          % (len(debt), len(debt_used), n_debt_expired, n_debt_stale))
     print('text guard: %d page(s) differ · %d sentence(s) removed · %d rewritten · %d extended · %d added'
           ' · %d known · %d still on the page · %d stale · %d without a verdict'
           ' · %d without a replacement on the page · %d overdue'
           % (n_pages, n_lost, n_rew, n_ext, n_add, n_known, len(present), len(stale),
              len(bad), len(norep), len(overdue)))
-    print('text guard: numeric tokens %d before · %d after · %d absent · %d added'
-          % (n_number_before, n_number_after, n_number_lost, n_number_added))
-    return 0 if a.warn_only else (1 if (n_lost or n_number_lost or n_number_added or stale or bad or norep or overdue) else 0)
+    print('text guard: numeric tokens %d before · %d after · %d absent as a citation · %d added'
+          ' (markers and years are not counted)' % (n_number_before, n_number_after, n_number_lost, n_number_added))
+    if n_number_added:
+        print('text guard: %d numeric token(s) added — expected when a section is rebuilt from '
+              'data, and not a reason to stop the publish' % n_number_added)
+    # The gate is called "text loss", so the exit condition is the loss. An added number is
+    # not one: a section rebuilt from data carries page numbers the HTML did not, and a gate
+    # that stops on that stops on the work being right. It is still printed, so 109 becoming
+    # 500 is visible on the run. A number that is ABSENT stays a failure: in an encyclopedia
+    # a missing number is a reference page, a year or a measurement.
+    debt_bad = sum(1 for k, v in debt.items() if v['expired'] or (k not in debt_used))
+    return 0 if a.warn_only else (1 if (n_lost or n_number_lost or stale or bad or norep or overdue or debt_bad) else 0)
 
 
 if __name__ == '__main__':

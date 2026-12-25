@@ -34,6 +34,18 @@ gate_reported() { printf '%s\n' "$1" >>"$GATE_REPORT"; }
 BASE=$(git rev-parse --verify origin/main 2>/dev/null) || { echo 'GATE FAIL: base_commit (no origin/main)'; exit 1; }
 git merge-base --is-ancestor "$BASE" HEAD || { echo "GATE FAIL: base_commit (origin/main $BASE is not an ancestor of HEAD)"; exit 1; }
 printf '%s\n' "$BASE" > build/base_commit.txt
+# The renderer writes the main menu from its own template, and that template still carries
+# the old in-page anchors (#digital-lab, #academy-details, #interactive-lab, #atlas-explorer).
+# A page rendered after patch_nav gets them back, so the order is: data, render, patch_nav
+# last. It runs here, in front of the gates, and the check after it is the proof: a count
+# above zero means some page was rendered after the patch, and the publish stops instead of
+# shipping a menu that points at anchors the four section cards no longer have.
+python3 build/patch_nav.py >/tmp/navpatch.out 2>&1 || { echo 'GATE FAIL: patch_nav (apply)'; tail -3 /tmp/navpatch.out; exit 1; }
+NAVLEFT=$(python3 build/patch_nav.py --check 2>/dev/null | sed -n 's/^pages changed: \([0-9]*\)/\1/p')
+[ -n "$NAVLEFT" ] || { echo 'GATE FAIL: patch_nav --check printed no count'; exit 1; }
+[ "$NAVLEFT" = 0 ] || { echo "GATE FAIL: patch_nav --check still finds $NAVLEFT page(s) with the old menu"; exit 1; }
+echo "nav: patched, 0 page(s) left with the old anchors"
+
 python3 build/validate_data.py | grep -q '0 with errors' && gate_reported validate_data || { echo 'GATE FAIL: validate_data'; exit 1; }
 # «_checks does not get published» was a sentence in a plan, and the whole of sites/
 # is copied to the host. Any path under sites/ with an underscore segment is material
@@ -165,7 +177,12 @@ python3 build/check_inline_spacing.py >/tmp/inlinespacing.out 2>&1 && gate_repor
 # 19 Dec references patch 161 lost tokens; a sentence count found 13 gone. The gate is
 # blocking: a lost sentence is content the reader had and does not have now, and it is
 # the one failure a build cannot notice by itself.
-python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt --warn-only >/tmp/textloss.out 2>&1 && gate_reported check_text_loss || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT|^NUMBER CHANGE' /tmp/textloss.out | head -14; exit 1; }
+# This ran with --warn-only until 2026-12-25, and --warn-only exits 0 whatever it found:
+# it printed 47 removed sentences on the 25th and reported itself green in the same breath.
+# A gate that cannot go red is a report filed under the name of a gate. It now exits 1 on an
+# unrecorded removal, and the ledger is what lets it: a sentence the owner approved is a line
+# in build/known_text_removals.txt, and anything else stops the publish.
+python3 build/check_text_loss.py --after . --baseline build/known_text_removals.txt >/tmp/textloss.out 2>&1 && gate_reported check_text_loss || { echo 'GATE FAIL: check_text_loss'; grep -E '^  REMOVED|^text guard:|^STALE|^NO VERDICT|^OVERDUE|^REPLACEMENT|^NUMBER CHANGE' /tmp/textloss.out | head -14; exit 1; }
 echo 'TEXT-LOSS: warn-only tonight · a report, not a gate · 20 page(s) whose missing number went with a sentence that was removed, 0 lost from a sentence that stayed'
 # Six gates that were measured green and wired nowhere. A gate that runs in no path
 # guards nothing: each of these was written against a defect that shipped, and each of

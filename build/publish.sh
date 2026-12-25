@@ -181,6 +181,7 @@ python3 build/check_holder_on_page.py >/tmp/holderpage.out 2>&1 && gate_reported
 python3 build/check_sentence_join.py >/tmp/sentencejoin.out 2>&1 && gate_reported check_sentence_join || { echo 'GATE FAIL: check_sentence_join'; tail -3 /tmp/sentencejoin.out; exit 1; }
 python3 build/check_audio_source.py >/tmp/audiosource.out 2>&1 && gate_reported check_audio_source || { echo 'GATE FAIL: check_audio_source'; tail -3 /tmp/audiosource.out; exit 1; }
 python3 build/check_spoken.py >/tmp/spoken.out 2>&1 && gate_reported check_spoken || { echo 'GATE FAIL: check_spoken'; head -3 /tmp/spoken.out; exit 1; }
+python3 build/check_spoken_dangling.py >/tmp/spokendang.out 2>&1 && gate_reported check_spoken_dangling || { echo 'GATE FAIL: check_spoken_dangling'; head -3 /tmp/spokendang.out; exit 1; }
 python3 build/check_theme_block.py >/tmp/theme.out 2>&1 && gate_reported check_theme_block || { echo 'GATE FAIL: check_theme_block'; head -1 /tmp/theme.out; exit 1; }
 python3 build/check_header_blocks.py >/tmp/hdr.out 2>&1 && gate_reported check_header_blocks || { echo 'GATE FAIL: check_header_blocks'; head -1 /tmp/hdr.out; exit 1; }
 python3 build/check_reachability.py >/tmp/reach.out 2>&1 && gate_reported check_reachability || { if gate_debt check_reachability; then echo 'GATE DEBT: check_reachability (build/known-gate-debt)'; else echo 'GATE FAIL: check_reachability'; head -1 /tmp/reach.out; exit 1; fi; }

@@ -49,4 +49,6 @@ python3 build/font_guard.py families --pages http://127.0.0.1:8094/index.html ht
 FAM=$?
 kill $SRV 2>/dev/null || true
 [ $FAM -eq 0 ] || { echo "families check failed"; exit 1; }
+python3 build/check_spoken_dangling.py >/tmp/spokendang.out 2>&1 || { echo "GATE FAIL: check_spoken_dangling"; head -5 /tmp/spokendang.out; exit 1; }
+head -1 /tmp/spokendang.out
 echo "all guards passed"

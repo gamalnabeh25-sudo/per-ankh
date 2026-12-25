@@ -13,6 +13,12 @@ survives into a spoken string. Anything that still has one is reported, not
 guessed at.
 
   python3 build/gen_spoken.py [--report /path.csv] [--check]
+
+  Do not regenerate the committed files blindly: several carry hand repairs made
+  after a reader reported them (001-narmr s2/s4/s9, 062-thtms-alraba s10b,
+  123-swahn-ra-snb-myw s2, 127-mr-khbrw-ra s2), and a full run rewrites 101 files.
+  Run with --check to see what the rules would do; check_spoken_dangling.py is the
+  gate that keeps a sentence from ending on a preposition whose object was dropped.
 """
 import glob, json, os, re, sys
 
@@ -227,6 +233,12 @@ REPAIRS = [
     # «وU16175» loses the code letter and leaves «و 16175»: a catalogue number with a
     # conjunction in front of it, which is not a sentence.
     (r'(?:^|\s)و\s+\d{4,6}(?=[\s،.]|$)', ' '),
+    # A page number is apparatus and goes by rule, and it took its preposition with
+    # it: «فالفصل يبدأ ب وينتهي … عند، ثم …» on 127-mr-khbrw-ra s2, and the same
+    # shape on 123-swahn-ra-snb-myw s2. A preposition with nothing after it is not a
+    # sentence, so it goes with the number it belonged to.
+    (r'\sبـ?\s+(?=وينتهي)', ' '),
+    (r'\sعند(?=[،.])', ''),
 ]
 # The page's own furniture, said aloud. The audio narrates the content, not the
 # interface: box titles, labels and hints belong on the screen only. On 2026-12-13
@@ -463,7 +475,7 @@ def build(check_only=False):
             # longer a reason to review. Only a reading that vanished without a trace is.
             slash_dropped = bool(re.search(r'\d\s*/\s*\d', src or '')) and ' أو ' not in sp
             suspicious = slash_dropped or bool(re.search(r'،\s*[.؟!]|\s+[.،]|\d\s*[–—-]\s*\d|\dق|'
-                                        r'(?:^|\s)(?:و|من|في|على|عن|إلى|لا|وموقع)\.?\s*$', sp))
+                                        r'(?:^|\s)(?:و|ب|بـ|بصيغة|ثم|من|في|على|عن|إلى|أن|إن|التي|الذي|حسب|وفق|قد|كما|عند|وموقع)\.?\s*$', sp))
             if latin or suspicious:
                 report.append({'file': slug, 'section': s.get('id'),
                                'latin_left': ''.join(sorted(set(latin))),

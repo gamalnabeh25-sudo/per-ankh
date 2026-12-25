@@ -1,0 +1,3 @@
+# Spoken sentences that end on a function word and are still correct Arabic.
+# format: <slug>/<section> | <last word> | why
+054-kams/s5 | من | «فلا نذكر من أرسل الرسالة ولا إلى من.» is a complete sentence; «إلى من» is its object

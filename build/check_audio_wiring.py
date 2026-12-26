@@ -36,6 +36,9 @@ SMAP = re.compile(r'var S\s*=\s*(\{.*?\})\s*,\s*[A-Za-z_$]', re.S)
 # whatever it finds on such a page is reported apart.
 TRAILING = re.compile(r',\s*([}\]])')
 BTN = re.compile(r'data-s="([^"]+)"')
+# The section ids the page actually shows, so "has a clip" can be told apart from
+# "is on the page and has a clip".
+SECTION_ID = re.compile(r'<details[^>]*\bid="([^"]+)"')
 
 
 STYLE_BLOCK = re.compile(r'<style[^>]*>(.*?)</style>', re.S)
@@ -200,6 +203,7 @@ def check(page, root):
             return ['player map is not valid JSON: %s' % e], [], False
     counts = {k: int(v[1]) for k, v in smap.items() if isinstance(v, list) and len(v) > 1}
     buttons = set(BTN.findall(html))
+    sections = set(SECTION_ID.findall(html))
     fails, warns = [], []
     for clip in clips:
         base, _, n = clip.rpartition('-')
@@ -213,6 +217,16 @@ def check(page, root):
     for b in sorted(buttons):
         if '%s-1' % b not in clips:
             fails.append('button "%s" has no clip %s-1.mp3' % (b, b))
+    # A section the page shows, a clip on disk, a map entry that names it, and no button:
+    # the reader sees the section and cannot hear it. On 2026-12-26 this state held on seven
+    # pages and eighteen clips (nine of them 019's «آراء العلماء كاملة») and this gate was
+    # green, because it compared clips with the map and buttons with clips, and never asked
+    # whether a section that has both also has a way to play it. A gate that checks two pairs
+    # of a three-way relation passes the third one broken.
+    for k in sorted(counts):
+        if '%s-1' % k in clips and k not in buttons and k in sections:
+            fails.append('section "%s" is on the page with %d clip(s) on disk and no button: '
+                         'the reader sees the section and cannot hear it' % (k, counts[k]))
     for k in sorted(counts):
         if '%s-1' % k not in clips and k not in buttons:
             warns.append('map entry "%s" has no clip and no button' % k)

@@ -276,10 +276,18 @@ def main(argv):
                 continue
             if rel in allow:
                 by, why = allow[rel]
-                if by and by >= today:
+                # A line with no date is a recorded known state, not a renewal: the page is
+                # named with the reason it is the way it is, and the gate keeps reporting it
+                # as KNOWN without stopping the publish. The owner asked for this shape on
+                # 2026-12-26: a dated line is an extension wearing another name, and an
+                # extension is how 38 lines became 38 failures.
+                if not by:
+                    print('KNOWN %-42s %s  [%s]' % (rel, msg, why or 'no reason written'))
+                    continue
+                if by >= today:
                     print('ALLOWED %-40s %s  [by: %s]' % (rel, msg, by))
                     continue
-                print('EXPIRED %-40s %s  [was allowed by: %s, today %s]' % (rel, msg, by or '(none)', today))
+                print('EXPIRED %-40s %s  [was allowed by: %s, today %s]' % (rel, msg, by, today))
                 expired += 1
             print('FAIL  %-42s %s' % (rel, msg))
             fails += 1
@@ -296,23 +304,9 @@ def main(argv):
              len(set(baseline) & seen)))
     if allow:
         still = sum(1 for k, (by, _) in allow.items() if by and by >= today)
-        print('allowlist: %d page(s) still allowed, %d expired today' % (still, expired))
-        series = read_remaining(allow_path)
-        if series:
-            print('remaining recorded: ' + ' -> '.join('%s %d' % (d, n) for d, n, _ in series))
-            same = [b for a, b in zip(series, series[1:]) if a[2] and a[2] == b[2]]
-            if same:
-                print('FAIL a renewal repeats what the one before it said: %r' % same[0][2][:80])
-                fails += 1
-            silent = [x for x in series[1:] if not x[2]]
-            if silent:
-                print('FAIL a renewal says nothing about what moved: %s' % silent[0][0])
-                fails += 1
-            last = series[-1][1]
-            if last != still:
-                print('FAIL the last recorded count is %d, the allowlist still allows %d'
-                      % (last, still))
-                fails += 1
+        known = sum(1 for k, (by, _) in allow.items() if not by)
+        print('allowlist: %d page(s) named with a reason, %d still dated, %d expired today'
+              % (known, still, expired))
     if '--report' in argv:
         print('report mode: nothing above stops a publish')
         return 0

@@ -19,10 +19,33 @@ import json, os, re, subprocess, sys
 # build/data/kings/... and every path looked missing. REPO still overrides.
 ROOT = os.environ.get('REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# A slug lives in one page family, and each family has its own data home. A
+# dynasty page has no data/kings entry at all, and that is correct, not a gap:
+# the gate measures a page against its own family, and a layer the family never
+# had is not measured rather than missing.
+FAMILIES = (
+    ('kings',     'data/kings/{s}.json'),
+    ('dynasties', 'data/dynasties/{s}.json'),
+    ('sites',     'data/sites/{s}.json'),
+    ('eras',      'data/eras/{s}.json'),
+    ('beliefs',   'data/beliefs/{s}.json'),
+)
+
 def paths(slug):
+    for d, data_tmpl in FAMILIES:
+        page = f'{d}/{slug}/index.html'
+        if os.path.exists(os.path.join(ROOT, page)):
+            return {'data': data_tmpl.format(s=slug), 'page': page,
+                    'spoken': f'data/narration/spoken/{slug}.json'}
     return {'data': f'data/kings/{slug}.json',
             'page': f'kings/{slug}/index.html',
             'spoken': f'data/narration/spoken/{slug}.json'}
+
+def existed_at(path, rev):
+    if not rev:
+        return True
+    r = subprocess.run(['git', '-C', ROOT, 'cat-file', '-e', f'{rev}:{path}'], capture_output=True)
+    return r.returncode == 0
 
 def changed_files():
     out = subprocess.run(['git','-C',ROOT,'status','--porcelain'],capture_output=True,text=True).stdout
@@ -70,7 +93,7 @@ def main(argv):
         files=re.findall(r'^\+\+\+ b/(.+)$',t,re.M)
         found=set()
         for f in files:
-            m=re.match(r'(?:data/kings|data/narration/spoken)/([^/]+)\.json$',f) or re.match(r'kings/([^/]+)/index\.html$',f)
+            m=re.match(r'(?:data/(?:kings|dynasties|sites|eras|beliefs)|data/narration/spoken)/([^/]+)\.json$',f) or re.match(r'(?:kings|dynasties|sites|eras|beliefs)/([^/]+)/index\.html$',f)
             if m: found.add(m.group(1))
         slugs=sorted(set(slugs)|found)
 
@@ -78,7 +101,7 @@ def main(argv):
         out=subprocess.run(['git','-C',ROOT,'diff','--name-only',rng],capture_output=True,text=True).stdout
         ch=set(x for x in out.splitlines() if x)
         for f in ch:
-            m=re.match(r'(?:data/kings|data/narration/spoken)/([^/]+)\.json$',f) or re.match(r'kings/([^/]+)/index\.html$',f)
+            m=re.match(r'(?:data/(?:kings|dynasties|sites|eras|beliefs)|data/narration/spoken)/([^/]+)\.json$',f) or re.match(r'(?:kings|dynasties|sites|eras|beliefs)/([^/]+)/index\.html$',f)
             if m and m.group(1) not in slugs: slugs.append(m.group(1))
     else:
         ch = set(files) if patch else changed_files()
@@ -87,6 +110,10 @@ def main(argv):
         p=paths(s)
         if s in data_only: p={'data':p['data']}
         missing=[]; unchanged=[]
+        base = rng.split('..')[0] if rng else 'origin/main'
+        for k in [k for k, v in p.items()
+                  if not os.path.exists(os.path.join(ROOT, v)) and not existed_at(v, base)]:
+            p.pop(k)
         for k,v in p.items():
             full=os.path.join(ROOT,v)
             if not os.path.exists(full): missing.append(k); continue

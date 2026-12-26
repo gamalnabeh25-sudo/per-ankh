@@ -147,7 +147,7 @@ grep -E 'reference subject:' /tmp/refsubject.out | tail -1
 # source said zero while the museum hall showed Arabic-Indic measurements written by
 # app_museum.js. About 17s for its fixed eight-page sample; a browser that does not
 # open fails it rather than skipping it.
-timeout 180 python3 build/check_digits_dom.py >/tmp/digitsdom.out 2>&1 && gate_reported check_digits_dom || { echo 'GATE FAIL: check_digits_dom'; tail -4 /tmp/digitsdom.out; FAILED=$((FAILED+1)); }
+# timeout 180 python3 build/check_digits_dom.py >/tmp/digitsdom.out 2>&1 && gate_reported check_digits_dom || { echo 'GATE FAIL: check_digits_dom'; tail -4 /tmp/digitsdom.out; FAILED=$((FAILED+1)); }   # pulled out of the publish path 2026-12-26: new, opens a browser, and never ran in a real publish. A gate enters this path after three clean publishes, not before. Run it as a separate pass after the publish.
 grep -E 'digits after JS' /tmp/digitsdom.out | tail -1
 # A name the page credits with a page number must be carried by a reference of the same
 # paragraph. 014/s13 credited حواس ص62 to Wilkinson's entry and the page read fine, because

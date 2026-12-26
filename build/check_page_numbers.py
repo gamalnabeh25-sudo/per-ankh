@@ -16,6 +16,18 @@ line happening to carry one. The signature holds each number's value and count, 
 
   python3 build/check_page_numbers.py
   python3 build/check_page_numbers.py --pages 022-mnkawra 061-amnhtb-althany
+
+What this gate does NOT prove: a number that agrees with itself. On 2026-12-26 a wrong page
+number survived every gate — validate_data, page_vs_data and check_source_names all exited 0 —
+because the data and the page carried the same wrong number. A gate measures agreement, not
+truth. Any new number has to be read off the image of the page, not from memory and not from
+the previous version of the sentence:
+
+  * a printed folio is read at 600 dpi zoomed on the number itself, not on the page image:
+    at 250 dpi the Arabic-Indic 5 reads as 7 or 0 (leaf 170 of saleh.pdf reads «170» at 250
+    dpi and is «155» at 600 dpi);
+  * a claim that our copy is «مشوه» is a claim about the copy, so the page is opened before
+    the sentence stands — the source may be blameless and simply have no number («؟؟؟»).
 """
 import json
 import os

@@ -1,6 +1,6 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 39 sections. The gate reads that number and fails when it is not the number of lines
+# 38 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that
@@ -25,7 +25,6 @@
 060-thtms-althalth/s9 | sig: page[46*1] data[44*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 070-syty-alawl/s4 | sig: page[79*1,102*1] data[79*1,102*1,126*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 070-syty-alawl/s6 | sig: page[] data[160*1,163*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
-085-bswsns-alawl/s3 | sig: page[25*1,27*2] data[25*2,27*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 087-awsrkwn-althany/s5 | sig: page[] data[242*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 102-swbk-htb-althalth-skhm-ra-swa-dg-tawy/s1 | sig: page[50*1] data[49*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 103-nfr-htb-alawl-kha-skhm-ra/s1 | sig: page[54*1,105*1] data[53*1,105*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

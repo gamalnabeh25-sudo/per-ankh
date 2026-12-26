@@ -143,6 +143,8 @@ grep -E 'guard' /tmp/refsep.out | tail -1
 # 12 pages / 18 locators / 1 found / 1 known even when the run passes.
 python3 build/check_reference_subject.py --baseline build/known_reference_subject_defects.txt >/tmp/refsubject.out 2>&1 && gate_reported check_reference_subject || { echo 'GATE FAIL: check_reference_subject'; grep -E 'reference subject:|^  (new|expired|stale)' /tmp/refsubject.out | head -5; FAILED=$((FAILED+1)); }
 grep -E 'reference subject:' /tmp/refsubject.out | tail -1
+python3 build/check_source_names.py --baseline build/known_source_name_defects.txt >/tmp/srcnames.out 2>&1 && gate_reported check_source_names || { echo 'GATE FAIL: check_source_names'; grep -E 'source names:|^  (new|stale)' /tmp/srcnames.out | head -5; FAILED=$((FAILED+1)); }
+grep -E 'source names:' /tmp/srcnames.out | tail -1
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 && gate_reported check_internal_links || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; FAILED=$((FAILED+1)); }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 && gate_reported check_head_integrity || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; FAILED=$((FAILED+1)); }
 python3 build/check_tag_closure.py --baseline build/known_markup_defects.txt --strict-baseline >/tmp/closure.out 2>&1 && gate_reported check_tag_closure || { echo 'GATE FAIL: check_tag_closure'; head -3 /tmp/closure.out; FAILED=$((FAILED+1)); }
@@ -232,7 +234,7 @@ fi
 # was green. Agents build on trees they can see: a patch from an older tree puts the wrong
 # name back, and it would come back the same way it came the first time - quietly.
 python3 build/check_institution_name.py >/tmp/institution.out 2>&1 && gate_reported check_institution_name || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; FAILED=$((FAILED+1)); }
-EXPECTED=54
+EXPECTED=55
 INSTRUMENTED=$(grep -c 'gate_reported ' "$0" | awk '{print $1-1}')
 REPORTED=$(wc -l <"$GATE_REPORT")
 if [ "$REPORTED" -ne "$EXPECTED" ] || [ "$INSTRUMENTED" -ne "$EXPECTED" ]; then
@@ -240,7 +242,7 @@ if [ "$REPORTED" -ne "$EXPECTED" ] || [ "$INSTRUMENTED" -ne "$EXPECTED" ]; then
 fi
 echo "GATES PASS $REPORTED/$EXPECTED reported"
 REPORTED=$(wc -l <"$GATE_REPORT")
-EXPECTED=51
+EXPECTED=52
 if [ "$REPORTED" -ne "$EXPECTED" ]; then
   echo "GATES-C SHORTFALL: $REPORTED of $EXPECTED gates reported"
 fi

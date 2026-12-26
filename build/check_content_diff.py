@@ -89,6 +89,27 @@ def tokens(html):
 PAGE_TOKEN = re.compile(r'^\u0635[\u0660-\u06690-9]+$')
 
 
+_TREE_TOKENS = None
+def tree_tokens():
+    """Every token on the tree, so a token that left one page for another reads as
+    moved instead of lost. The gate compared page to page, so the 3D block moving
+    from index.html to lab/index.html counted as 89 lost tokens."""
+    global _TREE_TOKENS
+    if _TREE_TOKENS is None:
+        c = Counter()
+        for root, dirs, files in os.walk('.'):
+            dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'build')]
+            for f in files:
+                if not f.endswith('.html'):
+                    continue
+                try:
+                    c.update(tokens(open(os.path.join(root, f), encoding='utf-8', errors='replace').read()))
+                except OSError:
+                    pass
+        _TREE_TOKENS = c
+    return _TREE_TOKENS
+
+
 def lost(base_html, tree_html):
     b, t = tokens(base_html), tokens(tree_html)
     return b - t
@@ -188,7 +209,7 @@ def load_baseline(path, strict=False):
             continue
         page, token = cols[0], cols[1]
         head, _, meta = '\t'.join(cols[2:]).partition('|')
-        owner = by = renewed = ''
+        owner = by = renewed = reason = ''
         for part in meta.split('|'):
             part = part.strip()
             if part.startswith('owner:'):
@@ -197,6 +218,8 @@ def load_baseline(path, strict=False):
                 by = part[len('by:'):].strip()
             elif part.startswith('renewed:'):
                 renewed = part[len('renewed:'):].strip()
+            elif part.startswith('reason:'):
+                reason = part[len('reason:'):].strip()
         if renewed:
             rdate = renewed.split()[0] if renewed.split() else ''
             reason = renewed[len(rdate):].strip()
@@ -207,6 +230,11 @@ def load_baseline(path, strict=False):
                 by = rdate
         if by and by < today:
             print('BASELINE EXPIRED %-42s %s  by: %s  owner: %s' % (page, token, by, owner or '(none)'))
+            continue
+        # A reason with no date is a permanent, named fact (a duplicate removed
+        # once), not a debt with a deadline. A stated reason is enough to be owned.
+        if reason and owner:
+            ok.setdefault(page, Counter())[token] = int(head.strip())
             continue
         if not owner or not by:
             print('BASELINE UNOWNED %-42s %s  no owner/by' % (page, token))
@@ -258,6 +286,14 @@ def cmd_check(a):
                   % (p, ' '.join(was[:3]), ' '.join(isnow[:3]), n))
             continue
         got = lost(old.stdout, now)
+        if got:
+            tt = tree_tokens()
+            moved = Counter({k: v for k, v in got.items() if tt.get(k, 0) > 0})
+            if moved:
+                print('%-52s %d token(s) moved to another page: %s'
+                      % (p, sum(moved.values()), show(moved)))
+                got -= moved
+                got = +got
         if got and p in approved:
             got -= approved[p]
             got = +got

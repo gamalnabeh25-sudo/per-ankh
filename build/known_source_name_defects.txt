@@ -7,21 +7,11 @@
 #
 # المصدر: check_source_names.py على 00998152، ٢٣/١٢ — 31 سطر: 14 إسناد بصفحة والمراجع
 # مش شايلاها، و17 مرجع مش مستشهد بيه. الإصلاح شغل محتوى، فالمالك main.
-# count: 24 as of 2026-12-26
+# count: 14 as of 2026-12-26
 data/kings/014-zwsr.json                             s10 cites صالح with a page, refs ['1'] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/019-khwfw.json                            reference 15 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/019-khwfw.json                            reference 25 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/019-khwfw.json                            reference ب2 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/024-awsrkaf.json                          s9 cites نور الدين with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/026-nfr-er-ka-ra-kakay.json               s8 cites نور الدين with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/031-tyty.json                             s9 cites نور الدين with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/031-tyty.json                             reference 4 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/055-ahms-alawl.json                       s9 cites صالح with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/057-thtms-alawl.json                      s4 cites صالح with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/059-htshbswt.json                         s9 cites نور الدين with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/063-amnhtb-althalth.json                  s8 cites صالح with a page, refs ['3'] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/067-ay.json                               s4 cites نور الدين with a page, refs [] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
-data/kings/087-awsrkwn-althany.json                  s5 cites سليم حسن with a page, refs ['4'] do not carry it  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/132-antf-alsaba.json                      reference S1 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/132-antf-alsaba.json                      reference S3 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى
 data/kings/133-swbk-em-saf-alawl.json                reference S3 is never cited  |  [DEBT] owner: main | by: 2026-12-30 | note: إسناد ناقص أو مرجع غير مستشهد — شغل محتوى

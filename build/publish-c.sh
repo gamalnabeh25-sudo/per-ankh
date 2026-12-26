@@ -149,7 +149,19 @@ grep -E 'reference subject:' /tmp/refsubject.out | tail -1
 # open fails it rather than skipping it.
 python3 build/check_digits_dom.py >/tmp/digitsdom.out 2>&1 && gate_reported check_digits_dom || { echo 'GATE FAIL: check_digits_dom'; tail -4 /tmp/digitsdom.out; FAILED=$((FAILED+1)); }
 grep -E 'digits after JS' /tmp/digitsdom.out | tail -1
-python3 build/check_source_names.py --baseline build/known_source_name_defects.txt >/tmp/srcnames.out 2>&1 && gate_reported check_source_names || { echo 'GATE FAIL: check_source_names'; grep -E 'source names:|^  (new|stale)' /tmp/srcnames.out | head -5; FAILED=$((FAILED+1)); }
+# A name the page credits with a page number must be carried by a reference of the same
+# paragraph. 014/s13 credited حواس ص62 to Wilkinson's entry and the page read fine, because
+# the marker was there and the entry it pointed at was somebody else. The counter prints on
+# every run — 154 pages / 10 pages whose refs drop a paged name / 39 claims — and the
+# baseline is what keeps it green: 13 known, 0 new, 0 stale on 2026-12-26.
+python3 build/check_source_names.py --baseline build/known_source_name_defects.txt --strict-baseline >/tmp/srcnames.out 2>&1 && gate_reported check_source_names || { echo 'GATE FAIL: check_source_names'; grep -E '^FAIL|^STALE|source names:' /tmp/srcnames.out | head -4; FAILED=$((FAILED+1)); }
+grep -E 'source names:' /tmp/srcnames.out | tail -1
+
+# Ref markers: the citations the reader can see against the refs the data cites. A report,
+# not a gate: 403 citations without a marker and 63 markers without a citation on
+# 2026-12-26 is a map of the work, not something to hide behind a baseline.
+python3 build/check_ref_markers.py >/tmp/refmarkers.out 2>&1; echo "REF-MARKERS: $(grep -E 'marker|ref' /tmp/refmarkers.out | tail -1)"
+
 grep -E 'source names:' /tmp/srcnames.out | tail -1
 python3 build/check_internal_links.py >/tmp/ilinks.out 2>&1 && gate_reported check_internal_links || { echo 'GATE FAIL: check_internal_links'; tail -3 /tmp/ilinks.out; FAILED=$((FAILED+1)); }
 python3 build/check_head_integrity.py --baseline build/known_head_defects.txt --strict-baseline >/tmp/head.out 2>&1 && gate_reported check_head_integrity || { echo 'GATE FAIL: check_head_integrity'; head -3 /tmp/head.out; FAILED=$((FAILED+1)); }

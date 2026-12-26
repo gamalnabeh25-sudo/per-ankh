@@ -50,6 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base_commit.txt')
 CHAR_FAIL = 200
 SKIP_NAMES = {'index.json', 'old-kingdom.json'}
+RECORDS_EMPTY = False
 KNOWN = os.path.join(ROOT, 'build/known_removals.txt')
 # The ten spent removals moved to known_removals_published.txt in f9922177 and the
 # live file kept only its header, so this guard went blind while every check read
@@ -112,8 +113,8 @@ def load_known():
     rows = []
     for f in files:
         rows.extend(enumerate(open(f, encoding='utf-8'), 1))
-    if not [r for r in rows if r[1].strip() and not r[1].lstrip().startswith('#')]:
-        print('FAIL the removal records are a header and nothing else: a counters file with no rows makes every guard that reads it look green')
+    global RECORDS_EMPTY
+    RECORDS_EMPTY = not [r for r in rows if r[1].strip() and not r[1].lstrip().startswith('#')]
     for n, line in rows:
         line = line.strip()
         if not line or line.startswith('#'):
@@ -288,6 +289,13 @@ def main(argv):
     elif len(known) > cap:
         print('FAIL CAP EXCEEDED %d named removal(s) against a cap of %d: a removal was added '
               'without a line, or a line was written without a removal' % (len(known), cap))
+        failed = True
+    # An empty record set is fine when nothing is missing and a lie when something is:
+    # the failure is the combination, not the emptiness.
+    if RECORDS_EMPTY and (para_drops or char_drops):
+        print('FAIL the removal records are a header and nothing else while %d drop(s) are '
+              'unexplained: a counters file with no rows makes every guard that reads it look green'
+              % (para_drops + char_drops))
         failed = True
     print('data guard: %d files · %d compared · %d skipped · %d paragraph drops · '
           '%d char drops over %d · %d warnings · %d named removal%s (cap %s) · base: %s (%s)'

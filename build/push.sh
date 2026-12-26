@@ -53,8 +53,9 @@ fi
 # The suite is two halves, and a push needs a success line from each of them. The combined
 # line is printed by build/publish.sh only when both halves exited 0, but it is checked here
 # as well: a wrapper edited to print it early must not be enough to move main.
-grep -q 'GATES-A PASS' /tmp/push-gates.out || { echo 'REFUSED: half A printed no PASS line.' >&2; exit 5; }
-grep -q 'GATES-B PASS' /tmp/push-gates.out || { echo 'REFUSED: half B printed no PASS line.' >&2; exit 5; }
+for part in A B C; do
+  grep -q "GATES-$part PASS" /tmp/push-gates.out || { echo "REFUSED: part $part printed no PASS line." >&2; exit 5; }
+done
 grep -E 'GATES PASS' /tmp/push-gates.out | tail -1
 
 HEAD_SHA=$(git rev-parse HEAD)

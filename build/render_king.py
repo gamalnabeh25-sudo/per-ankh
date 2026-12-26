@@ -224,7 +224,11 @@ AR_DIGITS = str.maketrans('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u066
 # pages carry ١٢٣ and a re-render that wrote 123 changed every section numeral on the page
 # for no reader's benefit. Measured 2026-12-25: two pages (088, 066) were the only ones
 # with ASCII numerals, and both had been rendered by this script.
-OUT_DIGITS = str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')
+# One numeral system for the whole site: Latin 0123456789 (owner's decision, 2026-12-26).
+# This used to translate the section number to Arabic-Indic, which is why a re-render put
+# the Arabic-Indic form back on a page that had just been converted. The table stays so
+# the call site does not change; it maps every digit to itself.
+OUT_DIGITS = str.maketrans('0123456789', '0123456789')
 WORD = re.compile(r'[0-9\u0621-\u064Aa-zA-Z\u0671-\u06D3]+')
 
 

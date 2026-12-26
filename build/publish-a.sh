@@ -1,8 +1,7 @@
 #!/bin/sh
-# Half A of the publish gate: the preparation, three fast gates and the 92-second contrast
-# stage. The whole suite takes 124 s and the shell that runs it gives up at 120, which is
-# why every window until 2026-12-26 ended with the gates half-run and the push by hand.
-# Measured after the cut: A about 100 s, B about 30 s.
+# Publish gate, part A: the preparation and the three fast gates. Part of a three-way split —
+# the whole suite takes 124 s, the shell gives up at 120, and any part that goes past 90 s is
+# cut rather than stretched (owner, 2026-12-26). A is about 3 s.
 # Stamp the run, so the last gate can say whether anything rewrote a king page.
 STAMP=$(mktemp /tmp/publish-stamp.XXXXXX)
 touch "$STAMP"
@@ -22,6 +21,7 @@ gate_debt() {
 }
 # The publish gate. Any failing check stops the push; nothing here warns.
 FAILED=0
+printf '%s\n' "$STAMP" > /tmp/publish-stamp.path
 # Every gate that reports is counted, and the count is what "GATES PASS" states. A gate that
 # runs and prints nothing is indistinguishable from a gate that never ran, and on 2026-12-23
 # 53 of 56 gates in this file were silent on success: the publish log said PASS about gates
@@ -49,7 +49,6 @@ NAVLEFT=$(python3 build/patch_nav.py --check 2>/dev/null | sed -n 's/^pages chan
 [ -n "$NAVLEFT" ] || { echo 'GATE FAIL: patch_nav --check printed no count'; FAILED=$((FAILED+1)); }
 [ "$NAVLEFT" = 0 ] || { echo "GATE FAIL: patch_nav --check still finds $NAVLEFT page(s) with the old menu"; FAILED=$((FAILED+1)); }
 echo "nav: patched, 0 page(s) left with the old anchors"
-
 python3 build/validate_data.py | grep -q '0 with errors' && gate_reported validate_data || { echo 'GATE FAIL: validate_data'; FAILED=$((FAILED+1)); }
 # «_checks does not get published» was a sentence in a plan, and the whole of sites/
 # is copied to the host. Any path under sites/ with an underscore segment is material
@@ -60,17 +59,13 @@ python3 build/check_narration.py --baseline build/known_narration_defects.txt --
 # minute. The 390 width and the real-pixel reading run on the live site at night: a gate
 # that takes seven minutes on every publish gets routed around, and then it guards nothing.
 # The contrast stage may also be run by itself for diagnosis; do not bypass it here.
-sh build/stage-contrast.sh && gate_reported stage-contrast || FAILED=$((FAILED+1))
-# The contrast stage leaves build/out/contrast-progress.json behind, and it holds page text,
-# so the content guard below reads a banned word out of a build artifact and fails the run.
-rm -f build/out/contrast-progress.json
 REPORTED=$(wc -l <"$GATE_REPORT")
-EXPECTED_A=4
-if [ "$REPORTED" -ne "$EXPECTED_A" ]; then
-  echo "GATES-A SHORTFALL: $REPORTED of $EXPECTED_A gates reported"
+EXPECTED=3
+if [ "$REPORTED" -ne "$EXPECTED" ]; then
+  echo "GATES-A SHORTFALL: $REPORTED of $EXPECTED gates reported"
 fi
 if [ "$FAILED" -ne 0 ]; then
-  echo "GATES-A FAIL: $FAILED gate(s) red, $REPORTED of $EXPECTED_A reported"
+  echo "GATES-A FAIL: $FAILED gate(s) red, $REPORTED of $EXPECTED reported"
   exit 1
 fi
-echo "GATES-A PASS $REPORTED/$EXPECTED_A reported"
+echo "GATES-A PASS $REPORTED/$EXPECTED reported"

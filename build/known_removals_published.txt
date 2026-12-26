@@ -2,5 +2,10 @@
 # Every line below was spent by that push: the removal is inside the new base, so
 # check_data_guard reads it as STALE («no such removal against 22cabfed»). Kept here
 # verbatim so the reasons are not lost; the live ledger is build/known_removals.txt.
-# Three of them still ask for a review and are not closed by this move:
-#   147-taklwt-althalth · 148-eywbwt-althany · 012-br-eb-sn  («مش تحقق — المراجعة مطلوبة»)
+# The three that asked for a review are closed by the review of 26/12 18:15. The paragraph
+# was split into sentences inside a section that is on the page and removed as a duplicate:
+# 012-br-eb-sn (fdcc7687d, the facts sit in «intro»: Set in the place of Horus, and the
+# Sekhem-ib possibility) · 147-taklwt-althalth (893017bf5, in «s6»: Salim Hassan and Gautier)
+# · 148-eywbwt-althany (893017bf5, in «s4»: Darssy, Oubot and Bienkhi). A correction, not a
+# loss. Counted against the published base 0c38f5ef: 012 28 paragraphs / 3314 chars,
+# 147 13 / 2671, 148 13 / 2888 — no drop on any of the three.

@@ -436,6 +436,35 @@ def _number_kinds(lost, before_sentences, removed, skip=(), after_norms=()):
     return out
 
 
+_MOVE_INDEX = {}
+def move_index(root):
+    """Where else on the after-tree does this sentence live? A sentence that left
+    one page and landed on another was moved, not lost: the owner asked for that
+    to be a verdict in the gate, not a question every time."""
+    if root in _MOVE_INDEX:
+        return _MOVE_INDEX[root]
+    idx = {}
+    for dirpath, _, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            fp = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fp, root)
+            try:
+                txt = open(fp, encoding='utf-8', errors='replace').read()
+            except OSError:
+                continue
+            for sent in sentences(txt):
+                idx.setdefault(norm(sent), set()).add(rel)
+    _MOVE_INDEX[root] = idx
+    return idx
+
+
+def moved_to(sentence, root, source_rel):
+    hits = move_index(root).get(norm(sentence), set()) - {source_rel}
+    return sorted(hits)
+
+
 def compare(before, after, number_skip=()):
     bs = sentences(before)
     as_ = sentences(after)
@@ -668,6 +697,17 @@ def main(argv):
               % (rel, r['before'], r['after'], len(fresh), len(r['rewritten']),
                  len(r['extended']), len(r['added']),
                  '  (KNOWN %d)' % (len(r['removed']) - len(fresh)) if len(r['removed']) != len(fresh) else ''))
+        moved = {}
+        still_lost = []
+        for s in fresh:
+            dest = moved_to(s, a.after, rel)
+            if dest:
+                moved[s] = dest
+            else:
+                still_lost.append(s)
+        for s, dest in moved.items():
+            print('  MOVED    #%d %s -> %s' % (r['index'].get(norm(s), 0), s, ', '.join(dest[:3])))
+        fresh = still_lost
         for s in fresh[:a.show]:
             print('  REMOVED  #%d %s' % (r['index'].get(norm(s), 0), s))
         for old, new, sc in r['rewritten'][:a.show]:

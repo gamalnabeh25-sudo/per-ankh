@@ -1,0 +1,22 @@
+/* حاوية الغلاف — كلاس خاص عشان ما يورّثش قصّ الصورة من .hero-img (max-height:420) */
+.pa-cover{position:relative;max-width:660px;margin:14px auto 0}
+/* نسخة صفحات الملوك والمواقع بس: بعرض عمود المحتوى ٧٢٠.
+   الهامش تحت ٧٥٢ بياخده من --pa-gutter عشان يطابق هامش الصفحة اللي هو فيها
+   (الملوك ٢٠ · المواقع ١٢) — مفيش هامش ثابت. */
+.pa-cover.pa-wide{max-width:720px}
+@media(max-width:752px){.pa-cover.pa-wide{margin-left:var(--pa-gutter,20px);margin-right:var(--pa-gutter,20px)}}
+.pa-cover img{display:block;width:100%;height:auto;border-radius:16px}
+.pa-bnr-wrap img{display:block;width:100%;height:auto;border-radius:14px}
+/* زر «استكشف التفاصيل» — HTML حقيقي جوّه الإطار تحت العنخ.
+   الكادر ١٠٠٠×٧٦٠: الإطار من ٨٦ إلى ٦٨٤، العنخ بينتهي عند ~٥٤٠، فالفسحة ٥٤٠–٦٦٣.
+   الزر في وسطها: bottom 18% · left 69.4% (مركز الرقعة). */
+.explore-btn{position:absolute;left:68.1%;top:67.1%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.5em 1.5em;border-radius:999px;
+  background:#5c3a1a;border:2px solid #e2ba60;color:#f5e2ba;
+  font:inherit;font-size:clamp(11px,1.6vw,16px);font-weight:700;line-height:1.15;
+  cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.55);z-index:3;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap}
+.explore-btn:hover{background:#6b4520}
+.explore-btn:focus-visible{outline:2px solid #ffe2a0;outline-offset:3px}
+@media(max-width:520px){.explore-btn{font-size:13px;padding:.45em 1.15em}}

@@ -51,6 +51,11 @@ BASE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base_commi
 CHAR_FAIL = 200
 SKIP_NAMES = {'index.json', 'old-kingdom.json'}
 KNOWN = os.path.join(ROOT, 'build/known_removals.txt')
+# The ten spent removals moved to known_removals_published.txt in f9922177 and the
+# live file kept only its header, so this guard went blind while every check read
+# green. It reads both: a counters file that is a header and nothing else hides a
+# defect instead of recording one.
+KNOWN_ALSO = [os.path.join(ROOT, 'build', n) for n in ('known_removals_published.txt',)]
 
 
 def metrics(node, in_paras=False):
@@ -101,9 +106,15 @@ def load_known():
     own removal. Keying by path collapsed those lines into one, and the earlier line
     vanished without a word, so the gate then reported the removal as unexplained."""
     out = []
-    if not os.path.exists(KNOWN):
+    files = [f for f in [KNOWN] + KNOWN_ALSO if os.path.exists(f)]
+    if not files:
         return out
-    for n, line in enumerate(open(KNOWN, encoding='utf-8'), 1):
+    rows = []
+    for f in files:
+        rows.extend(enumerate(open(f, encoding='utf-8'), 1))
+    if not [r for r in rows if r[1].strip() and not r[1].lstrip().startswith('#')]:
+        print('FAIL the removal records are a header and nothing else: a counters file with no rows makes every guard that reads it look green')
+    for n, line in rows:
         line = line.strip()
         if not line or line.startswith('#'):
             continue

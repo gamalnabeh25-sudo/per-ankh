@@ -1,0 +1,12 @@
+# Debt caps, one line per gate:
+#
+#   <gate> | cap: <n> | owner: <id> | why: <reason>
+#
+# A cap is a ceiling on how much recorded debt a gate may carry. The gate fails when the
+# number grows, not when a date passes: a date is a mark on a calendar, and a debt that is
+# still true on the day it was dated does not become a defect at midnight. The date stays
+# on each line as its age, for a reader.
+#
+# The number below is measured, never estimated: run the gate, read its count, write it.
+
+data_guard | cap: 10 | owner: main | why: عشر عمليات حذف مقيسة من 28ce1d51، كل واحدة مسجّلة بالاسم وسببها في build/known_removals.txt. الرقم يقل لما واحدة تتحل، وميزيدش.

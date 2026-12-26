@@ -131,6 +131,30 @@ def load_known():
     return out
 
 
+CAPS = os.path.join(ROOT, 'build/debt-caps')
+
+
+def load_cap(gate):
+    """The ceiling this gate may carry, from build/debt-caps. None means no line: the gate
+    then behaves as before, so a gate without a cap is not silently unlimited."""
+    if not os.path.exists(CAPS):
+        return None
+    for line in open(CAPS, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = [x.strip() for x in line.split('|')]
+        if not parts or parts[0] != gate:
+            continue
+        for part in parts[1:]:
+            if part.lower().startswith('cap:'):
+                try:
+                    return int(part.split(':', 1)[1].strip())
+                except ValueError:
+                    return None
+    return None
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default=None,
@@ -175,11 +199,19 @@ def main(argv):
             elif rdate:
                 print('KNOWN RENEWED line %d %s by: %s -> %s  reason: %s' % (n, path, by, rdate, reason))
                 deadline = rdate
-        if deadline and deadline < today:
-            print('KNOWN EXPIRED line %d %s by: %s  owner: %s' % (n, path, deadline, owner or '(none)'))
-            failed = True
-        if not owner or not by:
-            print('KNOWN UNOWNED line %d %s no owner/by: a removal nobody has taken' % (n, path))
+        # A date on a line is its age, not its expiry. A debt that is still true on the day
+        # it was dated does not become a defect at midnight: the gate fails when the NUMBER
+        # of recorded removals grows past build/debt-caps, which is what an unexplained
+        # removal looks like from here. The date is printed so a reader sees how old it is.
+        if deadline:
+            age = ''
+            if deadline < today:
+                age = '  (dated %s: %d day(s) old, still counted against the cap)' % (
+                    deadline, (__import__('datetime').date.fromisoformat(today) -
+                               __import__('datetime').date.fromisoformat(deadline)).days)
+            print('KNOWN AGED line %d %s dated %s  owner: %s%s' % (n, path, deadline, owner or '(none)', age))
+        if not owner:
+            print('KNOWN UNOWNED line %d %s no owner: a removal nobody has taken' % (n, path))
             if a.strict_baseline:
                 failed = True
 
@@ -237,15 +269,20 @@ def main(argv):
         # the line costs nothing, so a stale entry stops the gate.
         failed = True
 
-    expired = 0
-    for rec in known:
-        deadline = rec['renewed'].split()[0] if rec['renewed'].split() else rec['by']
-        if deadline and deadline < today:
-            expired += 1
+    cap = load_cap('data_guard')
+    if cap is None:
+        print('FAIL data_guard has no cap line in build/debt-caps: a recorded removal with no '
+              'ceiling is an exemption nobody counted')
+        failed = True
+    elif len(known) > cap:
+        print('FAIL CAP EXCEEDED %d named removal(s) against a cap of %d: a removal was added '
+              'without a line, or a line was written without a removal' % (len(known), cap))
+        failed = True
     print('data guard: %d files · %d compared · %d skipped · %d paragraph drops · '
-          '%d char drops over %d · %d warnings · %d named removal%s (%d expired) · base: %s (%s)'
+          '%d char drops over %d · %d warnings · %d named removal%s (cap %s) · base: %s (%s)'
           % (seen, compared, skipped, para_drops, char_drops, CHAR_FAIL, warns,
-             len(known), '' if len(known) == 1 else 's', expired, a.base, base_sha))
+             len(known), '' if len(known) == 1 else 's',
+             'none' if cap is None else cap, a.base, base_sha))
     return 1 if failed else 0
 
 

@@ -1,0 +1,1 @@
+035-byby-althany/s2 | sig: page[11*1,211*1,287*1] data[11*1,14*1,211*1,287*1] | owner: main | by: 2026-12-24 | why: the data carries ص14 in s2 and the page never did; the disagreement was invisible while the page was unchanged and surfaced when the popover line made the page a changed page. The sentence or the number needs a decision on 035, not a silent drop

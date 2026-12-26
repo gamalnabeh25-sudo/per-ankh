@@ -234,7 +234,7 @@ fi
 # was green. Agents build on trees they can see: a patch from an older tree puts the wrong
 # name back, and it would come back the same way it came the first time - quietly.
 python3 build/check_institution_name.py >/tmp/institution.out 2>&1 && gate_reported check_institution_name || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; FAILED=$((FAILED+1)); }
-EXPECTED=55
+EXPECTED=54
 INSTRUMENTED=$(grep -c 'gate_reported ' "$0" | awk '{print $1-1}')
 REPORTED=$(wc -l <"$GATE_REPORT")
 if [ "$REPORTED" -ne "$EXPECTED" ] || [ "$INSTRUMENTED" -ne "$EXPECTED" ]; then

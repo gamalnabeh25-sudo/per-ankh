@@ -8,4 +8,6 @@
 # Sekhem-ib possibility) · 147-taklwt-althalth (893017bf5, in «s6»: Salim Hassan and Gautier)
 # · 148-eywbwt-althany (893017bf5, in «s4»: Darssy, Oubot and Bienkhi). A correction, not a
 # loss. Counted against the published base 0c38f5ef: 012 28 paragraphs / 3314 chars,
-# 147 13 / 2671, 148 13 / 2888 — no drop on any of the three.
+# 147 13 / 2671, 148 13 / 2888 — no drop on any of the three. These counts are measured
+# against 0c38f5ef; the publishing tree measures against build/base_commit.txt, which moves
+# with every push, so a count taken here and a count taken there are not comparable.

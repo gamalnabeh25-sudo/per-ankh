@@ -1,5 +1,9 @@
 #!/bin/sh
-# Publish gate, part C: every gate after the contrast stage. About 30 s.
+# Publish gate, part C: every gate after the contrast stage. Measured 3.5-4 minutes on
+# 2026-12-26, not the 30 s this line claimed: duplicate_sections 33 s, predeploy 55 s,
+# check_pages 34 s, audio_wiring 24 s, sentence_join 18 s, check_cards 11 s. A runner with
+# a two-minute ceiling kills this half at line ~188 and never prints GATES PASS, which is
+# how a passing suite looks exactly like a hanging one.
 # Stamp the run, so the last gate can say whether anything rewrote a king page.
 STAMP=$(cat /tmp/publish-stamp.path 2>/dev/null || true)
 touch "$STAMP"
@@ -21,7 +25,9 @@ gate_debt() {
 # directories wait on each other, and the log stops at whichever line lost the race:
 # that is what looked like a hanging gate on 2026-12-26. A publish that cannot say which
 # run owns the files should not start.
-if pgrep -f 'bash build/publish-c.sh' | grep -qv "^$$\$"; then
+# Anchored: an unanchored pgrep matches the shell that launched the run, so the guard
+# refuses every start. That is exactly what happened on its first try, 2026-12-26.
+if pgrep -f '^bash build/publish-c\.sh' | grep -qv "^$$\$"; then
   echo 'REFUSED: another publish-c.sh is already running (pgrep found it)'
   exit 3
 fi

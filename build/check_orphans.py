@@ -75,7 +75,10 @@ function read(source) {
     f.width = width; f.height = height;
     f.style = 'position:absolute;left:0;top:0;border:0';
     let finished = false, settle = null, poll = null;
-    const deadline = setTimeout(() => done({error:'load timed out before DOM became readable'}), 9000);
+    // 9s was tight enough that a loaded machine timed out on four paths that a retry
+    // then read fine: a gate that fails at random on a healthy tree teaches people
+    // to ignore it. Longer first wait, and the runner retries a timed-out path once.
+    const deadline = setTimeout(() => done({error:'load timed out before DOM became readable'}), 20000);
     function done(r) {
       if (finished) return;
       finished = true;
@@ -131,7 +134,12 @@ function read(source) {
   for (let i = 0; i < sources.length; i += 10) {
     const group = sources.slice(i,i+10);
     const measures = await Promise.all(group.map(read));
-    for (let j = 0; j < group.length; j++) results.push([group[j], measures[j]]);
+    for (let j = 0; j < group.length; j++) {
+      let m = measures[j];
+      // One retry for a path the browser starved: a timeout says nothing about the page.
+      if (m && m.error) m = await read(group[j]);
+      results.push([group[j], m]);
+    }
   }
   document.getElementById('result').textContent = JSON.stringify(results);
   document.title = 'Orphan link probe complete';

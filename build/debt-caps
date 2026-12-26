@@ -12,3 +12,5 @@
 data_guard | cap: 10 | owner: main | why: عشر عمليات حذف مقيسة من 28ce1d51، كل واحدة مسجّلة بالاسم وسببها في build/known_removals.txt. الرقم يقل لما واحدة تتحل، وميزيدش.
 ref_markers | cap: 466 | owner: main | review: 2026-12-27 | why: 403 refs cited in data with no marker on the page across 154 pages; the gate reports only until it reads this cap and fails when the number grows
 publish_c_traceback | cap: 1 | owner: agent | review: 2026-12-27 | why: AttributeError NoneType.group from a python3 -c helper line inside publish-c.sh passes silently and the run still reports PASS — an exception that exits 0 is a guard nobody is running
+narration_drift | cap: 5 new | owner: main | review: 2026-12-27 | why: 47 files differ, 42 on the list, 5 NEW, 2 grew, 0 stale — والبوابة برّه publish-c.sh: الرقم ده مش سقف متابَع، ده رقم مكشوف. 041-mntwhtb-althany كبر 1 -> 2 فقرة، ويحتمل إنه من تصحيح 041 نفسه، فالسرد لسه بيقول الرقم القديم
+duplicate_text | cap: 2 | owner: main | review: 2026-12-27 | why: جملتين مكررتين (index.html p60 · sites/01-hdbh-algyzh p287) — والبوابة برّه publish-c.sh: رقم مكشوف مش سقف متابَع

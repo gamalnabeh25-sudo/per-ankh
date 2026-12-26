@@ -75,18 +75,22 @@ def files(target):
                 yield os.path.join(base, n)
 
 
-def baseline():
+def baseline(path):
     """The lines this gate already knows, each with an owner and a date.
 
     The date is a deadline, not a permission: a line past its `by:` is dropped, its finding
     counts as new and the gate fails. Before 23 Dec 2026 the file carried the words
     «measured, not yet fixed» and no owner and no date, so every line was permanent and
     nothing here would ever have expired.
+
+    A missing baseline file stops the run instead of meaning «nothing is known»: the old
+    `if not os.path.isfile(path): return known` turned a deleted file into a wall of new
+    findings, and a wall of new findings gets a gate bypassed rather than read.
     """
-    path = os.path.join(ROOT, 'build', 'known_source_name_defects.txt')
     known = set()
     if not os.path.isfile(path):
-        return known
+        print('BASELINE MISSING: %s' % path)
+        sys.exit(2)
     today = time.strftime('%Y-%m-%d')
     for n, raw in enumerate(open(path, encoding='utf-8'), 1):
         if not raw.strip() or raw.startswith('#'):
@@ -108,9 +112,31 @@ def baseline():
     return known
 
 
+def parse_args(argv):
+    """The call line says which baseline it trusts, and the gate reads that file.
+
+    Until 26 Dec 2026 this script took no options at all: `sys.argv[1]` was read as a
+    target path, so `--baseline build/known_source_name_defects.txt --strict-baseline`
+    silently became a target called «--baseline» that does not exist, fell through to a
+    walk of all of data/, and the hardcoded baseline was used anyway. The call line and
+    the behaviour agreed by luck, which is not the same as agreeing.
+    """
+    import argparse
+    ap = argparse.ArgumentParser(description='Source names on a page: named, carried by a ref, cited.')
+    ap.add_argument('target', nargs='?', default='',
+                    help='one page, data dir or json file; default: every page')
+    ap.add_argument('--baseline', default=os.path.join(ROOT, 'build', 'known_source_name_defects.txt'),
+                    help='the known-defect lines this run is allowed; missing file stops the run')
+    ap.add_argument('--strict-baseline', action='store_true',
+                    help='fail when a baseline line matches nothing on this tree '
+                         '(already the behaviour; the flag records that the call relies on it)')
+    return ap.parse_args(argv)
+
+
 def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else ''
-    known = baseline()
+    args = parse_args(sys.argv[1:])
+    target = args.target
+    known = baseline(args.baseline)
     new_findings = []
     produced = set()
     named, mentioned, unknown_id, unused, pages = 0, 0, 0, 0, 0

@@ -690,6 +690,7 @@ def main(argv):
             continue
         n_pages += 1
         n_lost += len(fresh)
+        n_moved = 0
         n_rew += len(r['rewritten'])
         n_ext += len(r['extended'])
         n_add += len(r['added'])
@@ -708,6 +709,8 @@ def main(argv):
         for s, dest in moved.items():
             print('  MOVED    #%d %s -> %s' % (r['index'].get(norm(s), 0), s, ', '.join(dest[:3])))
         fresh = still_lost
+        n_lost -= len(moved)
+        n_moved += len(moved)
         for s in fresh[:a.show]:
             print('  REMOVED  #%d %s' % (r['index'].get(norm(s), 0), s))
         for old, new, sc in r['rewritten'][:a.show]:
@@ -778,10 +781,11 @@ def main(argv):
     n_debt_expired = sum(1 for v in debt.values() if v['expired'])
     print('text guard: number debt: %d row(s), %d used, %d expired, %d stale'
           % (len(debt), len(debt_used), n_debt_expired, n_debt_stale))
-    print('text guard: %d page(s) differ · %d sentence(s) removed · %d rewritten · %d extended · %d added'
+    print('text guard: %d page(s) differ · %d sentence(s) removed · %d moved to another page'
+          ' · %d rewritten · %d extended · %d added'
           ' · %d known · %d still on the page · %d stale · %d without a verdict'
           ' · %d without a replacement on the page · %d overdue'
-          % (n_pages, n_lost, n_rew, n_ext, n_add, n_known, len(present), len(stale),
+          % (n_pages, n_lost, n_moved, n_rew, n_ext, n_add, n_known, len(present), len(stale),
              len(bad), len(norep), len(overdue)))
     print('text guard: numeric tokens %d before · %d after · %d absent as a citation · %d added'
           ' (markers and years are not counted)' % (n_number_before, n_number_after, n_number_lost, n_number_added))

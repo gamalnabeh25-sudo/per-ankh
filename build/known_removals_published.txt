@@ -1,0 +1,16 @@
+# The removals ledger as it stood when 22cabfed was published (26/12 12:00).
+# Every line below was spent by that push: the removal is inside the new base, so
+# check_data_guard reads it as STALE («no such removal against 22cabfed»). Kept here
+# verbatim so the reasons are not lost; the live ledger is build/known_removals.txt.
+# Three of them still ask for a review and are not closed by this move:
+#   147-taklwt-althalth · 148-eywbwt-althany · 012-br-eb-sn  («مش تحقق — المراجعة مطلوبة»)
+data/kings/146-awsrkwn-althalth.json | paragraphs 27 -> 25 | chars 7260 -> 6743 | owner: main | renewed: 2026-12-26 review scheduled 2026-12-26 in the 11:20 round; the gate expired on the clock at midnight before anyone looked | why: s1 كانت فيها جملة منسوبة للجران خطأ (٢٤ سنة وخلف أباه) وسليم حسن ج9 ص371 ينسبها لدارسي وهي في s2 بإحالتها؛ وبعد شيلها فضلت فقرة بتعيد التعريف بلا إحالة فاتشالت؛ والأم اتقدّمت مرة واحدة. وتفصيل نقوش الفيضان كان في الداتا مش على الصفحة فاتضاف للصفحة (٨→٩ فقرة في الصفحة، ١→٢ في القسم)
+data/kings/017-hwny.json | paragraphs 14 -> 12 | chars 1783 -> 1585 | owner: main | renewed: 2026-12-26 review scheduled 2026-12-26 in the 11:20 round; the gate expired on the clock at midnight before anyone looked | why: 137+138: the duplicated first section was removed (same facts already carried by s2 with its citation); no cited fact lost
+data/kings/019-khwfw.json | paragraphs 234 -> 233 | chars 32673 -> 31929 | owner: main | renewed: measured on the tree 2026-12-25 | why: خط تحريري (ملاحظة بتخاطب صاحب الموقع) اتشال بطلب الوالد 25/12، ومعه سطر «ما لا نعرفه» غير متحقق؛ الفرق اتقاس من الشجرة بعد إرجاع الـ14 جملة النهاردة
+data/kings/037-qa-ka-ra-eby.json | paragraphs 14 -> 12 | chars 2663 -> 2236 | owner: main | renewed: measured on the tree 2026-12-25 | why: قسم أول مكرر اتشال (نفس الوقائع موجودة في القسم الباقي بإحالته) + سطر «عن الصفحة»؛ مقيس من الشجرة 25/12
+data/kings/052-swbk-htb-alraba.json | paragraphs 26 -> 22 | chars 5850 -> 5309 | owner: main | renewed: measured on the tree 2026-12-25 | why: خمس فقرات في s1 ثلاث منهم بتعيد التانيين، والمعلومة نفسها في s4 برقم ص63؛ اتشال اللي بلا رقم واللي معاه الرقم فضل
+data/kings/149-bsmatyk-althalth.json | paragraphs 29 -> 28 | chars 6785 -> 6384 | owner: main | renewed: measured on the tree 2026-12-25 | why: فقرة مكررة اتشالت؛ الفرق مقيس من الشجرة 25/12
+data/kings/147-taklwt-althalth.json | paragraphs 14 -> 13 | chars 2856 -> 2670 | owner: main | renewed: measured on the tree 2026-12-25 | why: اتشال قبل شغل النهاردة · السبب مش مسجل · مش تحقق — المراجعة مطلوبة
+data/kings/148-eywbwt-althany.json | paragraphs 14 -> 13 | chars 3107 -> 2888 | owner: main | renewed: measured on the tree 2026-12-25 | why: اتشال قبل شغل النهاردة · السبب مش مسجل · مش تحقق — المراجعة مطلوبة
+data/kings/012-br-eb-sn.json | paragraphs 28 -> 27 | chars 3402 -> 3189 | owner: main | renewed: measured on the tree 2026-12-25 | why: فقرة واحدة لسه ناقصة بعد إرجاع الـ14 جملة النهاردة؛ مش تحقق — المراجعة مطلوبة
+data/kings/043-mntwhtb-alraba.json | paragraphs 19 -> 18 | chars 3954 -> 3733 | owner: main | renewed: measured on the tree 2026-12-26 | why: السبب معروف: الفقرة اتنقلت من s4 لـs2، والنسخة المكررة اتشالت. الشجرة مطابقة لـHEAD. مش خسارة، ومفيش مراجعة مطلوبة.

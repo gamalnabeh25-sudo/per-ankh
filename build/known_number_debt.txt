@@ -28,3 +28,6 @@ kings/035-byby-althany/index.html | number: 222 | why: المعلومة اللي
 sites/01-hdbh-algyzh/index.html | number: 12 | why: المعلومة اللي كانت في الجملة موجودة في الداتا، والرقم الجديد هو المطبوع (0e34dbf1) — المالك راجعها 25/12 وقفلها | owner: user | by: 2026-12-28
 kings/001-narmr/index.html | number: 30 | why: طقم صفحات 001 اتغيّر بقصد في ea08b85d (107-108 · 115-116 · 136) والقديم (122-123 · 130-131 · 151 · 30 · 91) هو اللي المفروض يختفي | owner: user | by: 2026-12-28
 kings/001-narmr/index.html | number: 91 | why: طقم صفحات 001 اتغيّر بقصد في ea08b85d (107-108 · 115-116 · 136) والقديم (122-123 · 130-131 · 151 · 30 · 91) هو اللي المفروض يختفي | owner: user | by: 2026-12-28
+lab/index.html | number: 360 | why: جولات ٣٦٠° كانت في لافتة الانتظار اللي اتشالت مع قسم الجولات البانورامية في /lab/ (رقعة v4، ٢٦/١٢)؛ الجولات نفسها لسه مطلوبة — todo-01M9JEXGH725YPV3K7QA88STK2 | owner: main | by: 2026-12-30
+lab/index.html | number: 6 | why: الرقم كان في نفس القسم (عدد الجولات)؛ القسم اتشال والجولات لسه مطلوبة — todo-01M9JEXGH725YPV3K7QA88STK2 | owner: main | by: 2026-12-30
+academy/index.html | number: 300 | why: بنك الأسئلة بقى ٣٦٨ سؤالًا، والرقم ٣٠٠ اتصلح في ٣ مواضع + وصف الصفحة (رقعة academy-lab-368-v4، الكوميت e347da19، ٢٦/١٢)؛ العدد الجديد مقيس من data/quiz/bank.json | owner: main | by: 2026-12-30

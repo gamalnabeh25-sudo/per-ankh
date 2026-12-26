@@ -1895,29 +1895,11 @@
    "sha256": "ca2bbbbee0c08de31fbe0f6b478dbc568a428d1ddf63d37cc7eaa677c3e801b7",
    "substance_sha256": "e7884da4e4ab9b8e494bb88895e4a8e60ddb08b4e12191042c80272235f00d36"
   },
-  "dynasties/01-alasrh-alawla/audio/s2-1.mp3": {
-   "page": "01-alasrh-alawla",
-   "section": "s2",
-   "sha256": "492bbc4bdf6e2a041505e60a1ac9bbd061fdd865b90858c1865666473821085d",
-   "chars": 313
-  },
-  "dynasties/01-alasrh-alawla/audio/s4-1.mp3": {
-   "page": "01-alasrh-alawla",
-   "section": "s4",
-   "sha256": "45133096b1f9791fc7aa794bb31c71eff96a7d58d500447f92e6ed5afff6111a",
-   "chars": 752
-  },
   "dynasties/01-alasrh-alawla/audio/s5-1.mp3": {
    "page": "01-alasrh-alawla",
    "section": "s5",
    "sha256": "2566f4eb543f2fa47fe0f1be33ef0522493b11cb377db6daf6b78a3487c1a51f",
    "chars": 244
-  },
-  "dynasties/02-alasrh-althanyh/audio/s1-1.mp3": {
-   "page": "02-alasrh-althanyh",
-   "section": "s1",
-   "sha256": "4c88e6d1e80adf32a794204ca92566c4f54d29b2067a4f9601156fb094c5d9bd",
-   "chars": 384
   },
   "dynasties/02-alasrh-althanyh/audio/s2-1.mp3": {
    "page": "02-alasrh-althanyh",
@@ -1931,35 +1913,11 @@
    "sha256": "35dc00c3d42ab9a4fa0df483fa71501f7b484948bc32f8e4884b9e932a4cdd7a",
    "chars": 259
   },
-  "dynasties/03-alasrh-althalthh/audio/s1-1.mp3": {
-   "page": "03-alasrh-althalthh",
-   "section": "s1",
-   "sha256": "2a13487671552095d93ea6469459c4f824cb82a0188ed536958aa19e6322cab0",
-   "chars": 528
-  },
   "dynasties/03-alasrh-althalthh/audio/s4-1.mp3": {
    "page": "03-alasrh-althalthh",
    "section": "s4",
    "sha256": "0d1c59da6c13889c579da1efde9a815ba02daa465f711ea02fa77238d7ea39de",
    "chars": 212
-  },
-  "dynasties/04-alasrh-alraabh/audio/s2-1.mp3": {
-   "page": "04-alasrh-alraabh",
-   "section": "s2",
-   "sha256": "25e6057892e48aef9c17e131b41729befde7fe9cf8f27849e641c90647e858f6",
-   "chars": 533
-  },
-  "dynasties/04-alasrh-alraabh/audio/s3-1.mp3": {
-   "page": "04-alasrh-alraabh",
-   "section": "s3",
-   "sha256": "46ed06cae70e4798b07b54dda7a51cc6d51ccaf13d51ff284efcebe6992ec6ad",
-   "chars": 503
-  },
-  "dynasties/05-alasrh-alkhamsh/audio/s2-1.mp3": {
-   "page": "05-alasrh-alkhamsh",
-   "section": "s2",
-   "sha256": "22c04b2ea678ecdde0ec312f30383cf16eef72954314c5fc88f85868b48da044",
-   "chars": 492
   },
   "dynasties/05-alasrh-alkhamsh/audio/s3-1.mp3": {
    "page": "05-alasrh-alkhamsh",
@@ -1985,23 +1943,11 @@
    "sha256": "6e838d0469c09ce75d25921dc4907918127f3a39ee57a634e0cd8b8ee1a52ced",
    "chars": 448
   },
-  "dynasties/08-alasrh-althamn/audio/s2-1.mp3": {
-   "page": "08-alasrh-althamn",
-   "section": "s2",
-   "sha256": "9528d413d88da6ed7b8369db65d73a67c86f4ef4b97dbd0ef66ba78ff9e82ada",
-   "chars": 550
-  },
   "dynasties/08-alasrh-althamn/audio/s3-1.mp3": {
    "page": "08-alasrh-althamn",
    "section": "s3",
    "sha256": "6fa06364631308913cef1d1c9754bd62229c4cf6eb1f85d787e055e6e9607acb",
    "chars": 141
-  },
-  "dynasties/09-alasrh-altasgh/audio/s1-1.mp3": {
-   "page": "09-alasrh-altasgh",
-   "section": "s1",
-   "sha256": "976bea8792cf62b08bfd2fc5d10792e4ec4afe217e7e51e220f2a35e9118d82f",
-   "chars": 526
   },
   "dynasties/09-alasrh-altasgh/audio/s2-1.mp3": {
    "page": "09-alasrh-altasgh",
@@ -2051,24 +1997,6 @@
    "sha256": "00bb6e7b9ee1f03c266661ff2f35479e24aa5c23785ed322985f9afd62512c0b",
    "chars": 182
   },
-  "dynasties/12-alasrh-althanyh-ashrh/audio/s1-1.mp3": {
-   "page": "12-alasrh-althanyh-ashrh",
-   "section": "s1",
-   "sha256": "7f3a8bc7f4c027bbee8d0f3963588491cf9354fe1e5b6e714eb8266f6f22f8ce",
-   "chars": 602
-  },
-  "dynasties/12-alasrh-althanyh-ashrh/audio/s2-1.mp3": {
-   "page": "12-alasrh-althanyh-ashrh",
-   "section": "s2",
-   "sha256": "4b2b356589330baa2a25bbd3c8ab5aa78c967fad20708a0472cb93e040fafcdb",
-   "chars": 640
-  },
-  "dynasties/12-alasrh-althanyh-ashrh/audio/s3-1.mp3": {
-   "page": "12-alasrh-althanyh-ashrh",
-   "section": "s3",
-   "sha256": "743f405e0044aa59f88b7b3b3da27095a0dd548cb2e9ef978294e17c3e8dad8b",
-   "chars": 541
-  },
   "dynasties/12-alasrh-althanyh-ashrh/audio/s4-1.mp3": {
    "page": "12-alasrh-althanyh-ashrh",
    "section": "s4",
@@ -2081,29 +2009,11 @@
    "sha256": "3aa361bb2effa2da06d40132dc897e58d91defc6130debed707ab38cb6138bfd",
    "chars": 260
   },
-  "dynasties/14-alasrh-alraabh-ashrh/audio/s1-1.mp3": {
-   "page": "14-alasrh-alraabh-ashrh",
-   "section": "s1",
-   "sha256": "e9b6926698ab843399e8efcf630dd5e5e3655f09a1bfc3b5e11979589be0e31a",
-   "chars": 619
-  },
   "dynasties/14-alasrh-alraabh-ashrh/audio/s2-1.mp3": {
    "page": "14-alasrh-alraabh-ashrh",
    "section": "s2",
    "sha256": "26ab7aa217aab4a744e8af64013db53ecd1f4260d4d3c199549dccc6f5bbbaae",
    "chars": 372
-  },
-  "dynasties/14-alasrh-alraabh-ashrh/audio/s3-1.mp3": {
-   "page": "14-alasrh-alraabh-ashrh",
-   "section": "s3",
-   "sha256": "cc30e4d638531c583f55d532dec41f06909db4ee0001bf9171c221ef8b8a954b",
-   "chars": 493
-  },
-  "dynasties/15-alasrh-alkhamsh-ashrh/audio/s1-1.mp3": {
-   "page": "15-alasrh-alkhamsh-ashrh",
-   "section": "s1",
-   "sha256": "06709352a2ac095dd916a5228182fb757cef3174561acbe2015b879dd8ed70f2",
-   "chars": 486
   },
   "dynasties/15-alasrh-alkhamsh-ashrh/audio/s2-1.mp3": {
    "page": "15-alasrh-alkhamsh-ashrh",
@@ -2122,18 +2032,6 @@
    "section": "s4",
    "sha256": "cb6417f5992c697b84e11476e42ec510b4eafb8fd3a328ba29a8076c67217259",
    "chars": 304
-  },
-  "dynasties/15-alasrh-alkhamsh-ashrh/audio/s5-1.mp3": {
-   "page": "15-alasrh-alkhamsh-ashrh",
-   "section": "s5",
-   "sha256": "adf3a010b128666750822f4ba6d338061449f764f0f01e498300511cf667a2e7",
-   "chars": 590
-  },
-  "dynasties/17-alasrh-alsabgh-ashrh/audio/s1-1.mp3": {
-   "page": "17-alasrh-alsabgh-ashrh",
-   "section": "s1",
-   "sha256": "31f5694b6917d630c792b91bcd3102ae65841fdad17750fcddff0919ef1b9def",
-   "chars": 567
   }
  }
 }

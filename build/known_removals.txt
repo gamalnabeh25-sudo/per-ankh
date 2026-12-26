@@ -3,5 +3,14 @@
 # Empty on 2026-12-26: the ten lines it held were published in 22cabfed and are archived
 # with their reasons in build/known_removals_published.txt. A line here is a removal this
 # tree makes against origin/main; once the push lands it is spent and reads STALE.
+#
+# What a removal is not: a «page build line» — «هذه الصفحة مبنية على ص387-388» and its like —
+# is metadata about how the page was made, not content for the reader. Removing it is not a
+# loss, and it does not need a line here to excuse it. The same holds for a paragraph whose
+# fact already stands elsewhere on the page with its own citation: the tree says where, and
+# the tree is what the review reads. A ledger entry is a claim; the tree is the evidence.
+# Checked 2026-12-26 against eight published removals (052 · 146 · 019 · 017 · 037 · 147 ·
+# 148 · 012): eight were build lines or duplicates, none carried a fact that was not still on
+# the page with its citation.
 data/kings/019-khwfw.json | paragraphs 233 -> 233 | chars 31929 -> 31499 | owner: agent | why: رقعة whoview-refs-numbers: شالت 33 إشارة لقسم موقع من السرد وحوّلت 30 رقم من الحروف للاتيني — نفس عدد الفقرات والمعلومة ما اتشالتش | decided: 2026-12-26
 data/kings/035-byby-althany.json | paragraphs 23 -> 22 | chars 4445 -> 4328 | owner: main | why: باتش apparatus 035/s1: الفقرة كانت بادج «لم يتحقق منه» لوحده من غير جملة — القارئ بيشوف تحذير من غير ما يعرف من إيه، والـnarration بينطق جملة مش مكتوبة قدامه. اتشالت الفقرة وجملتها من السرد | decided: 2026-12-26

@@ -109,6 +109,13 @@ def main(argv):
             continue
         page = page_words(pages[slug])
         low = []
+        # a section that exists on the page but whose script says almost nothing is a
+        # broken promise: the reader presses play and hears silence. Coverage alone
+        # cannot catch it, because coverage measures what the script does say.
+        if len(s['spoken_text'].strip()) < 40:
+            low.append({'kind': 'FAIL', 'sentence': s['spoken_text'][:40],
+                        'coverage': 0.0, 'longest_missing_run': 0,
+                        'words_not_on_page': [], 'reason': 'script shorter than 40 chars'})
         for sent in sentences(s['spoken_text']):
             c, missing, run = coverage(sent, page)
             if c < a.min_coverage and missing:

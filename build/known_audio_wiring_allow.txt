@@ -32,4 +32,4 @@ sites/09-alkrnk | by: 2026-12-27 | why: clips sit on disk and the page has no pl
 sites/10-aldyr-albhry | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
 sites/13-abw-smbl | by: 2026-12-27 | why: clips sit on disk and the page has no player map, so nothing can play them; the map and the buttons are the next window's item (main, 18 Dec 06:45)
 # remaining: 2026-12-26 19 · moved: 019/038/043/087/096/102 got their buttons back (17 clips); 138 s3 stays off on purpose
-kings/138-nb-eyraw-althany | by: 2026-12-28 | why: its s3 button was switched off on purpose when the text changed under the clip, and check_clip_freshness names the clip as stale; the button comes back with the re-recording, not before
+# remaining: 2026-12-26 18 · moved: 138 s3 got its clip re-recorded and its button back, so it leaves the list

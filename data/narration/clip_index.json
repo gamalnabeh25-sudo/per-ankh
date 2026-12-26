@@ -705,16 +705,6 @@
    "sha256": "08f15f5200b43638142a93789c689efce1dbea7048c0b02b2bbff488680a69de",
    "substance_sha256": "92c2bb673f29698e09c62999236f25a70874696fccfadf050ead278afbf5195c"
   },
-  "kings/037-qa-ka-ra-eby/audio/s5-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 122,
-   "page": "037-qa-ka-ra-eby",
-   "part": 1,
-   "recorded_commit": "d2662726ac",
-   "section": "s5",
-   "sha256": "d16246127fd36ca01049776c99633ca059f7551ff4844885c3ce373b6d168c7f",
-   "substance_sha256": "358c56b9a3436462f343716f6af393f96f0cdddf428be1a7166d29e52b5982ca"
-  },
   "kings/038-entf-alawl/audio/s1-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",
    "chars": 874,
@@ -1084,16 +1074,6 @@
    "section": "s5",
    "sha256": "7b571c144deafe185c42c6680f92e59cbca53da28d3f8a446e9f7b2f2e08aabf",
    "substance_sha256": "718adba4b9f29da7ac83fccf68ddfaae1f9dd207a7a2a6a344eee1f8e20c026e"
-  },
-  "kings/043-mntwhtb-alraba/audio/s6-1.mp3": {
-   "basis": "spoken text at the commit that wrote this clip",
-   "chars": 135,
-   "page": "043-mntwhtb-alraba",
-   "part": 1,
-   "recorded_commit": "d0aa34849d",
-   "section": "s6",
-   "sha256": "792512ac58a3019169877239effcc5e82eb0605837d84a50224c9ae83827ced7",
-   "substance_sha256": "8732ea5a9f847ecd2b1c7db779973170ec405e04f4a3ffd19d2c864bfb4a495f"
   },
   "kings/053-sqnn-ra-taw/audio/s1-1.mp3": {
    "basis": "spoken text at the commit that wrote this clip",

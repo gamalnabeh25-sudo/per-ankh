@@ -101,7 +101,6 @@ fi
 HEAD_SHA=$(git rev-parse HEAD)
 git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$(cat "$TOKEN_FILE")" | base64 -w0)" \
     push -q origin HEAD:main
-rm -f "$TOKEN_FILE"
 AFTER=$(git ls-remote origin main | cut -f1)
 if [ "$AFTER" != "$HEAD_SHA" ]; then
   echo "push finished but origin/main is $AFTER, not $HEAD_SHA" >&2

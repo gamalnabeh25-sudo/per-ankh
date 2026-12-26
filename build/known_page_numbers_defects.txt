@@ -1,13 +1,12 @@
 # Page numbers in the HTML that differ from the number the data carries.
 # One line per section: <slug>/<section> | sig: page[...] data[...] | owner | by | why.
-# 37 sections. The gate reads that number and fails when it is not the number of lines
+# 36 sections. The gate reads that number and fails when it is not the number of lines
 # below, so the statement cannot drift from the list. A section that stops differing
 # prints STALE and fails, so a fixed one leaves the list; a line with no sig: prints
 # UNSIGNED and fails, because a line without its pair covers any number inside that
 # section.
 # The signature carries each number's value and how many times it appears, not their
 # order, by decision: order is not what this gate is about.
-015-skhm-kht/s5 | sig: page[209*1,219*1] data[213*1,219*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 018-snfrw/s8 | sig: page[66*1,84*1,230*1] data[66*1,84*1,234*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 022-mnkawra/s6 | sig: page[7*1,182*1,243*1] data[7*1,182*1,247*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right
 028-nywsr-ra-eny/s2 | sig: page[53*1,188*1] data[51*1,188*1] | owner: main | by: 2026-12-20 | why: the page number and the data disagree; the printed page decides which is right

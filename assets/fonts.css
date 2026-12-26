@@ -20,22 +20,16 @@
   font-style:normal;
   font-display:swap;
 }
-/* Two more the body face never carried: U+00C9 (É) and U+00E8 (è) in the French book title
-   «Bibliothèque d'Étude 69», which is printed that way and may not be respelled. Same Gentium
-   face the transliteration uses, two glyphs, 2,248 bytes, unicode-range keeps it to those two
-   codepoints so the rest of the Latin text still comes from the body stack. */
-@font-face{
-  font-family:"Noto Naskh Arabic";
-  src:url("/assets/fonts/latin-fr.woff2") format("woff2");
-  unicode-range:U+00C9,U+00E8;
-  font-weight:400 700;
-  font-style:normal;
-  font-display:swap;
-}
+/* The transliteration face also carries the seven Latin letters with diacritics the body face
+   never had: U+00C9 É, U+00E2 â, U+00E8 è, U+0100 Ā, U+0101 ā, U+0107 ć, U+0151 ő. They sit
+   inside Latin citations (Budge's "Rā", "Ānkhet-kheperu", "Emőke Dénes", "Pirâmides") and fell
+   through the stack to a system face. 18 codepoints, 2,288 bytes.
+   This replaces the two-glyph latin-fr face: Chrome loaded that file and then refused to draw
+   from it, and a declared face it cannot use also stops the next family from being tried. */
 @font-face{
   font-family:"Per Ankh Translit";
   src:url("/assets/fonts/gentium-translit.woff2") format("woff2");
-  unicode-range:U+02BE-02BF,U+1E0F,U+1E25,U+1E2B,U+1E6F,U+1E96,U+A722-A725;
+  unicode-range:U+00C9,U+00E2,U+00E8,U+0100,U+0101,U+0107,U+0151,U+02BE-02BF,U+1E0F,U+1E25,U+1E2B,U+1E6F,U+1E96,U+A722-A725;
   font-weight:400 700;
   font-style:normal;
   font-display:swap;

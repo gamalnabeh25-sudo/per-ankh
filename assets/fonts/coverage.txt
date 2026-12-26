@@ -24,14 +24,10 @@ font /assets/fonts/noto-naskh-ext.woff2
 sha256 7b454aa13bb200547870e3be894df5d7c669c55202060987161ba15a6c1f4b13
 family Noto Naskh Arabic
 cps 00A7 00FC
-font /assets/fonts/latin-fr.woff2
-sha256 dfc7179c68490270882d65040c2fb0e691f8919769f8521c775abe0a90cddcc2
-family Noto Naskh Arabic
-cps 00C9 00E8
 font /assets/fonts/gentium-translit.woff2
-sha256 d5e2154ee82f8af3f9461980ad822f655e2e2c6a1403a20b1bc524c8457e42a5
+sha256 cdb25972629ec8274ee19a1a406c10649d8af3398dab0d0f993e4ae0331fc66d
 family Per Ankh Translit
-cps 02BE-02BF 1E0F 1E25 1E2B 1E6F 1E96 A722-A725
+cps 00C9 00E2 00E8 0100-0101 0107 0151 02BE-02BF 1E0F 1E25 1E2B 1E6F 1E96 A722-A725
 font /assets/fonts/amiri-700-sub186.woff2
 sha256 418ab5f4ce4fe953b366a39f9e42ced8b6c8396a3586381902c0e8e20ef25f7b
 family Amiri

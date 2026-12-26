@@ -2,3 +2,4 @@
 # <slug> <section> | paragraphs <before> -> <after> | owner: .. | by: YYYY-MM-DD | why: ..
 # A line past its by date stops allowing the change.
 kings/012-br-eb-sn s5 | paragraphs 3 -> 4 | owner: main | by: 2026-12-28 | why: استرجاع جملة UCL عن صورة المعبود ست أمام اسمه مكان صقر حور؛ الجملة كانت على الحيّة وضاعت، ونصها في الداتا بمرجع الصفحة [1]
+kings/091-thrqa s3 | paragraphs 5 -> 6 | owner: main | by: 2026-12-28 | why: استرجاع جملة سليم حسن عن نباتا والكرنك (ج11) بين فقرتي الكوة، ونصها في الداتا بمرجع [1]

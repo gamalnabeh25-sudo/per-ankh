@@ -85,6 +85,12 @@ def check_html(html):
             fails.append(('canonical unclosed', c[:90]))
         elif not h.group(1).startswith('https://%s/' % HOST):
             fails.append(('canonical host', h.group(1)[:90]))
+        # A canonical that names the file and not the page gives a crawler two addresses
+        # for one page: /kings/019-khwfw/index.html and /kings/019-khwfw/ both answer 200
+        # and each claims to be the canonical. 165 pages shipped that way and this gate
+        # was green, because it checked the host and never the shape of the path.
+        elif h.group(1).endswith('/index.html'):
+            fails.append(('canonical names the file', h.group(1)[:90]))
     return fails, warns
 
 

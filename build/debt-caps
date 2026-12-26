@@ -11,3 +11,4 @@
 
 data_guard | cap: 10 | owner: main | why: عشر عمليات حذف مقيسة من 28ce1d51، كل واحدة مسجّلة بالاسم وسببها في build/known_removals.txt. الرقم يقل لما واحدة تتحل، وميزيدش.
 ref_markers | cap: 466 | owner: main | review: 2026-12-27 | why: 403 refs cited in data with no marker on the page across 154 pages; the gate reports only until it reads this cap and fails when the number grows
+publish_c_traceback | cap: 1 | owner: agent | review: 2026-12-27 | why: AttributeError NoneType.group from a python3 -c helper line inside publish-c.sh passes silently and the run still reports PASS — an exception that exits 0 is a guard nobody is running

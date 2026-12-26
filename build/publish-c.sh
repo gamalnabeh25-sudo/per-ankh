@@ -17,6 +17,14 @@ gate_debt() {
   [ "$(date +%F)" \> "$due" ] && return 1
   return 0
 }
+# One run at a time. Two copies writing the same /tmp files and the same textloss-*
+# directories wait on each other, and the log stops at whichever line lost the race:
+# that is what looked like a hanging gate on 2026-12-26. A publish that cannot say which
+# run owns the files should not start.
+if pgrep -f 'bash build/publish-c.sh' | grep -qv "^$$\$"; then
+  echo 'REFUSED: another publish-c.sh is already running (pgrep found it)'
+  exit 3
+fi
 # The publish gate. Any failing check stops the push; nothing here warns.
 FAILED=0
 # Every gate that reports is counted, and the count is what "GATES PASS" states. A gate that
@@ -252,7 +260,7 @@ fi
 # was green. Agents build on trees they can see: a patch from an older tree puts the wrong
 # name back, and it would come back the same way it came the first time - quietly.
 timeout 180 python3 build/check_institution_name.py >/tmp/institution.out 2>&1 && gate_reported check_institution_name || { echo 'GATE FAIL: institution_name'; tail -4 /tmp/institution.out; FAILED=$((FAILED+1)); }
-EXPECTED=55
+EXPECTED=54   # check_digits_dom left the path on 2026-12-26; the counter follows the script, not the other way round
 INSTRUMENTED=$(grep -c 'gate_reported ' "$0" | awk '{print $1-1}')
 REPORTED=$(wc -l <"$GATE_REPORT")
 if [ "$REPORTED" -ne "$EXPECTED" ] || [ "$INSTRUMENTED" -ne "$EXPECTED" ]; then

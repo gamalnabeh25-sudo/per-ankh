@@ -86,7 +86,6 @@
 [DEBT] index.html | 1440x900 | BUTTON | 3.6 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | BUTTON | 3.6 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | BUTTON | 4.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
-[DEBT] index.html | 1440x900 | BUTTON | 4.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | DIV | 1.2 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | DIV | 3.3 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched
 [DEBT] index.html | 1440x900 | DIV | 3.5 | owner: main | by: 2027-01-15 | why: the owner interactive map panel: his area, recorded not touched

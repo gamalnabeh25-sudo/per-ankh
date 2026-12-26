@@ -33,6 +33,15 @@ if ! { [ "$HOUR" = 00 ] && [ "$MIN" -lt 30 ] || [ "$HOUR" = 12 ] && [ "$MIN" -lt
   exit 3
 fi
 
+# --- HTML safety, before anything else -------------------------------------
+# Twice a push has broken pages: 13/12 took out 78, and on 26/12 a truncated
+# lab/index.html (46747 bytes, body gone, <style> left open) was committed by a
+# blanket `git add -A`. Three hard stops on every changed HTML file: a shrink
+# over 10% against origin/main, an unclosed <style>/<script>, or <body> missing
+# or doubled. A deliberate shrink passes with ALLOW_SHRINK=<path>.
+# Never `git add -A`: add files by name and count them after the commit.
+python3 build/check_html_safety.py --all || { echo 'GATE FAIL: check_html_safety (a page is broken: see the three lines above)'; exit 4; }
+
 echo "window open: $NOW"
 
 # Build on what is on the remote, never on a stale local main.

@@ -686,11 +686,22 @@ def main(argv):
                 print('  KNOWN removed    #%d (reworded on the page)' % r['index'].get(norm(old_s), 0))
             else:
                 bad.append(entry['line'])
+        # A sentence that left this page and landed on another was moved, not lost:
+        # decide that before the page is counted or printed.
+        moved = {}
+        still_lost = []
+        for sent in fresh:
+            dest = moved_to(sent, a.after, rel)
+            if dest:
+                moved[sent] = dest
+            else:
+                still_lost.append(sent)
+        fresh = still_lost
         if a.quiet_pages and not fresh:
             continue
         n_pages += 1
         n_lost += len(fresh)
-        n_moved = 0
+        n_moved = len(moved)
         n_rew += len(r['rewritten'])
         n_ext += len(r['extended'])
         n_add += len(r['added'])
@@ -698,19 +709,8 @@ def main(argv):
               % (rel, r['before'], r['after'], len(fresh), len(r['rewritten']),
                  len(r['extended']), len(r['added']),
                  '  (KNOWN %d)' % (len(r['removed']) - len(fresh)) if len(r['removed']) != len(fresh) else ''))
-        moved = {}
-        still_lost = []
-        for s in fresh:
-            dest = moved_to(s, a.after, rel)
-            if dest:
-                moved[s] = dest
-            else:
-                still_lost.append(s)
         for s, dest in moved.items():
             print('  MOVED    #%d %s -> %s' % (r['index'].get(norm(s), 0), s, ', '.join(dest[:3])))
-        fresh = still_lost
-        n_lost -= len(moved)
-        n_moved += len(moved)
         for s in fresh[:a.show]:
             print('  REMOVED  #%d %s' % (r['index'].get(norm(s), 0), s))
         for old, new, sc in r['rewritten'][:a.show]:

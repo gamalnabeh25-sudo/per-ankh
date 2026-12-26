@@ -4,3 +4,4 @@
 # with their reasons in build/known_removals_published.txt. A line here is a removal this
 # tree makes against origin/main; once the push lands it is spent and reads STALE.
 data/kings/019-khwfw.json | paragraphs 233 -> 233 | chars 31929 -> 31499 | owner: agent | why: رقعة whoview-refs-numbers: شالت 33 إشارة لقسم موقع من السرد وحوّلت 30 رقم من الحروف للاتيني — نفس عدد الفقرات والمعلومة ما اتشالتش | decided: 2026-12-26
+data/kings/035-byby-althany.json | paragraphs 23 -> 22 | chars 4445 -> 4328 | owner: main | why: باتش apparatus 035/s1: الفقرة كانت بادج «لم يتحقق منه» لوحده من غير جملة — القارئ بيشوف تحذير من غير ما يعرف من إيه، والـnarration بينطق جملة مش مكتوبة قدامه. اتشالت الفقرة وجملتها من السرد | decided: 2026-12-26

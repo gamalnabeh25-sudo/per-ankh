@@ -10,3 +10,4 @@
 # The number below is measured, never estimated: run the gate, read its count, write it.
 
 data_guard | cap: 10 | owner: main | why: عشر عمليات حذف مقيسة من 28ce1d51، كل واحدة مسجّلة بالاسم وسببها في build/known_removals.txt. الرقم يقل لما واحدة تتحل، وميزيدش.
+ref_markers | cap: 466 | owner: main | review: 2026-12-27 | why: 403 refs cited in data with no marker on the page across 154 pages; the gate reports only until it reads this cap and fails when the number grows

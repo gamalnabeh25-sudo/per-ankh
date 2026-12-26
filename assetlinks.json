@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.perankh.egypt",
+      "sha256_cert_fingerprints": [
+        "20:75:D5:A6:3D:0F:F5:92:71:D5:EF:A1:76:91:3E:65:D5:5E:A1:D7:3B:C4:A4:7D:55:57:54:D1:19:60:8A:0F"
+      ]
+    }
+  }
+]

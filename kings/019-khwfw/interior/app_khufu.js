@@ -1,5 +1,5 @@
 /* الهرم الأكبر — المقطع الرأسي: الممرات والحجرات
-   كل رقم من صفحة مطبوعة من بيترى ١٨٨٣، والمقياس واحد في المشهد كله.
+   كل رقم من صفحة مطبوعة من بيترى 1883، والمقياس واحد في المشهد كله.
    المحور x شمالًا من مركز الهرم، و y فوق مستوى الرصيف (قاعدة الهرم)، بالمتر. */
 (function () {
   'use strict';
@@ -15,12 +15,12 @@
   var stage = document.getElementById('stage');
   var canvas = document.getElementById('gl');
 
-  /* ---------- الهندسة: بيترى ١٨٨٣، جدول ص٩٥ (بالبوصة) ---------- */
+  /* ---------- الهندسة: بيترى 1883، جدول ص95 (بالبوصة) ---------- */
   var IN26 = 0.0254;
   function m(v) { return v * IN26; }
   var P = {
-    halfBase: m(4534.4),        /* نصف القاعدة 9068.8 بوصة (ص٣٩) */
-    apex: m(4534.4) * Math.tan(51.8444 * Math.PI / 180),   /* الزاوية ٥١°٥٠′٤٠″ (ص٤٢) */
+    halfBase: m(4534.4),        /* نصف القاعدة 9068.8 بوصة (ص39) */
+    apex: m(4534.4) * Math.tan(51.8444 * Math.PI / 180),   /* الزاوية 51°50′40″ (ص42) */
     entrance: [m(4010.0), m(668.2)],
     junction: [m(3016.3), m(179.9)],
     descEnd:  [m(306),    m(-1181)],
@@ -38,12 +38,12 @@
     kFloor:   [m(-330.9), m(1692.8)],
     kRoof:    m(1921.6)
   };
-  P.kS = m(-537.0);            /* الجدار الجنوبي للحجرة الملكية (ص٨٣) */
-  P.qS = P.qN[0] - m(226.47);  /* طول حجرة الملكة ٢٢٦٫٤٧ بوصة (ص٦٦) */
-  P.qWall = P.qN[1] + m(184.47);  /* ارتفاع الجدران ١٨٤٫٤٧ بوصة (ص٦٦) */
+  P.kS = m(-537.0);            /* الجدار الجنوبي للحجرة الملكية (ص83) */
+  P.qS = P.qN[0] - m(226.47);  /* طول حجرة الملكة 226.47 بوصة (ص66) */
+  P.qWall = P.qN[1] + m(184.47);  /* ارتفاع الجدران 184.47 بوصة (ص66) */
   P.kH = P.kRoof - P.kFloor[1];
   P.passH = m(47.3);
-  P.galH = m(340);             /* نصف الارتفاع ١٦٧–١٧٢ بوصة (ص٧٤) */
+  P.galH = m(340);             /* نصف الارتفاع 167–172 بوصة (ص74) */
   P.galTop = P.galS[1] + P.galH;
 
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -249,10 +249,10 @@
   }
   function rectP(x0, x1, y0, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
 
-  /* ---------- تجاويف الممرات (من جدول ص٩٥) ---------- */
+  /* ---------- تجاويف الممرات (من جدول ص95) ---------- */
   poly(band(P.entrance, P.descEnd, P.passH), 0.14);          /* الممر الهابط */
   poly(band(P.junction, P.ascEnd, P.passH), 0.14);           /* الممر الصاعد */
-  /* الممر الكبير: ارتفاعه رأسي (١٦٧–١٧٢ بوصة نصف ارتفاع، ص٧٤) لا عمودي على الميل */
+  /* الممر الكبير: ارتفاعه رأسي (167–172 بوصة نصف ارتفاع، ص74) لا عمودي على الميل */
   poly([[P.ascEnd[0], P.ascEnd[1]], [P.galS[0], P.galS[1]],
         [P.galS[0], P.galS[1] + P.galH], [P.ascEnd[0], P.ascEnd[1] + P.galH]], 0.14);
   poly(band([P.ascEnd[0], P.qN[1] + P.passH / 2], [P.qN[0], P.qN[1] + P.passH / 2], P.passH), 0.14); /* ممر الملكة: أرضيته منسوب أرضية الحجرة */
@@ -373,10 +373,10 @@
     var ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), chanMat);
     ln.computeLineDistances(); ln.renderOrder = 5; root.add(ln);
   }
-  channel(P.kFloor[0], P.kRoof - .5, 31.55, 1, P.halfBase);        /* شمالي ٣١°٣٣′ (ص٨٣) */
-  channel(P.kS, P.kRoof - .5, 45.23, -1, P.halfBase);              /* جنوبي ٤٥°١٣′ (ص٨٣) */
-  channel(P.qN[0], P.qWall - .6, 37.47, 1, P.halfBase);            /* شمالي الملكة ٣٧°٢٨′ (ص٧١) */
-  channel(P.qS, P.qWall - .6, 38.47, -1, P.halfBase);              /* جنوبي الملكة ٣٨°٢٨′ (ص٧١) */
+  channel(P.kFloor[0], P.kRoof - .5, 31.55, 1, P.halfBase);        /* شمالي 31°33′ (ص83) */
+  channel(P.kS, P.kRoof - .5, 45.23, -1, P.halfBase);              /* جنوبي 45°13′ (ص83) */
+  channel(P.qN[0], P.qWall - .6, 37.47, 1, P.halfBase);            /* شمالي الملكة 37°28′ (ص71) */
+  channel(P.qS, P.qWall - .6, 38.47, -1, P.halfBase);              /* جنوبي الملكة 38°28′ (ص71) */
 
   /* ---------- الأسماء ---------- */
   var LABELS = [

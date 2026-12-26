@@ -69,7 +69,7 @@
     /* Both must hold, or the link keeps its normal jump: the marker points at a list item
        (5515 markers across the 300 pages all point at an <li>; none points at a section or
        a table row), and it reads as a citation token. Two token shapes exist on the site:
-       «[4]» / «[م18]» / «[1a]» on the king pages, and a bare numeral «١» / «٨» inside
+       «[4]» / «[م18]» / «[1a]» on the king pages, and a bare numeral «1» / «8» inside
        <sup class="cn"> on the site pages (/sites/…, 280 of them on Giza alone). The bare
        numeral is only a marker inside that sup — a stray «2» elsewhere is not a citation. */
     if (!ref || ref.tagName !== 'LI') return false;

@@ -31,6 +31,16 @@ def main():
         n = len(DIGIT.findall(text))
         if n:
             bad.append((os.path.relpath(f, ROOT), n, 'page text'))
+    # A script writes text the reader sees too: the museum hall's measurement labels
+    # were Arabic-Indic inside app_museum.js while every page and data file read 0.
+    # A gate that reads the source and not what runs says zero while the reader sees ٢٣٠٫٣٥.
+    for f in glob.glob(os.path.join(ROOT, '**', '*.js'), recursive=True):
+        if 'node_modules' in f or '/vendor/' in f:
+            continue
+        h = open(f, encoding='utf-8', errors='replace').read()
+        n = len(DIGIT.findall(h))
+        if n:
+            bad.append((os.path.relpath(f, ROOT), n, 'script'))
     for f in glob.glob(os.path.join(ROOT, 'data', '**', '*.json'), recursive=True):
         h = open(f, encoding='utf-8', errors='replace').read()
         n = len(DIGIT.findall(h))

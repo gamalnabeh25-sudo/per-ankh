@@ -79,7 +79,7 @@
     img.className = 'acc-av';
     img.alt = '';
     img.src = (window.paAv && window.paAv.src) ? window.paAv.src(u) : (u || '');
-    /* صورة فشلت: الشيب كان بيفضل .has-av (حشو ٧px وارتفاع صفر) فبيبان مربع فاضي.
+    /* صورة فشلت: الشيب كان بيفضل .has-av (حشو 7px وارتفاع صفر) فبيبان مربع فاضي.
        الإصلاح: يشيل .has-av ويرجّع نص «حسابي» الذهبي، بلا أي تغيير في الشكل ولا المكان. */
     img.onerror = function () { img.onerror = null; img.remove(); acc.classList.remove('has-av');
       acc.textContent = acc.getAttribute('data-ar') || 'حسابي';

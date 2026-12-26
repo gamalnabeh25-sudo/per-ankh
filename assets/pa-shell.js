@@ -1,6 +1,6 @@
 /* بر عنخ — شل الصفحة: قائمة الأقسام + تبديل اللغة والملاحظة (#paNote).
  *
- * منقول حرفيًا من النسخة المضمّنة اللي كانت مكرّرة في ٢٤٣ صفحة —
+ * منقول حرفيًا من النسخة المضمّنة اللي كانت مكرّرة في 243 صفحة —
  * نفس الكود بنفس السطور، بلا تحسين وبلا إعادة تنسيق.
  */
 (function(){var K='perAnkhLanguage',h=document.getElementById('pash'),nav=document.getElementById('panav'),mb=document.getElementById('paMenu'),lb=document.getElementById('paLang'),note=document.getElementById('paNote');

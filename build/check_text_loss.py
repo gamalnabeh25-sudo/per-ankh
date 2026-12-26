@@ -1,3 +1,9 @@
+# Two gates count pages and print different numbers, and both are right:
+# check_text_loss compares the 300 index.html pages, while check_section_headers
+# scans all 303 *.html files. The other three are google-return.html (the OAuth
+# return), google50cca9201ac901b3.html (a Google ownership proof) and offline.html
+# (the service worker's offline shell). None of them is a content page. An
+# unexplained difference between two counters reads as a defect a month later.
 #!/usr/bin/env python3
 """A page that loses a sentence, said as the sentence.
 
@@ -587,6 +593,23 @@ def resolve_before(arg, root):
     return materialise(rev, root)
 
 
+def resolve_after(arg, root):
+    """--after is a tree or a commit, the same two things --before takes.
+
+    It used to be a path only, and a sha typed here walked nothing: the loop never ran
+    and the summary printed "0 page(s) differ · 0 removed · 0 without a verdict" - a
+    clean line from a run that opened no page. The two arguments take the same shapes
+    now, because the difference between them was the defect.
+    """
+    if re.fullmatch(r'[0-9a-f]{7,40}', arg) and os.path.isdir(root):
+        print('text guard: after = %s (materialised from the repository)' % arg)
+        return materialise(arg, root)
+    if not os.path.isdir(arg):
+        sys.exit('text guard: --after %r is neither a commit sha nor an existing directory.\n'
+                 '            pass the sha or a materialised tree.' % arg)
+    return arg
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--before', help='a tree, a commit sha, or nothing for origin/main')
@@ -598,19 +621,27 @@ def main(argv):
     ap.add_argument('--today', help='YYYY-MM-DD used for `due:` lines; defaults to today')
     a = ap.parse_args(argv)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    before_label, after_label = (a.before or 'origin/main'), a.after
     a.before = resolve_before(a.before, here)
+    a.after = resolve_after(a.after, here)
 
     known = known_lines(a.baseline)
     used = set()
     bad = []
     norep = []
-    n_pages = n_lost = n_rew = n_add = n_ext = n_known = 0
+    n_pages = n_lost = n_moved = n_rew = n_add = n_ext = n_known = 0
     n_number_before = n_number_after = n_number_lost = n_number_added = 0
     today, tz_used = today_in(TZ) if not a.today else (a.today, 'from --today')
     debt = load_number_debt(NUMBER_DEBT, today)
     debt_used = set()
     after_root = os.path.abspath(a.after)
-    for b, af in pages(a.before, a.after):
+    pair = list(pages(a.before, a.after))
+    if not pair:
+        sys.exit('text guard: compared 0 page(s) between %s and %s — one of the two sides '
+                 'is not a tree this gate can read, so nothing was measured. A run that opens '
+                 'no page is a stop, not a pass.' % (before_label, after_label))
+    print('text guard: compared %d page(s) between %s and %s' % (len(pair), before_label, after_label))
+    for b, af in pair:
         rel = os.path.relpath(b, a.before)
         skip = set(tok for (pg, tok), v in debt.items() if pg == rel and not v['expired'])
         debt_used.update((rel, tok) for tok in skip)

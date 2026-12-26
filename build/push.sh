@@ -16,10 +16,31 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-TOKEN_FILE="${1:-}"
+# --urgent "reason": break the time window, and only the time window. Every gate
+# still runs. The reason is mandatory, one line goes to build/urgent-pushes.log,
+# and the cap is one urgent push per day.
+TOKEN_FILE=""; URGENT_REASON=""; URGENT_SET=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --urgent) URGENT_SET=1; URGENT_REASON="${2:-}"; shift 2 || true ;;
+    --urgent=*) URGENT_SET=1; URGENT_REASON="${1#--urgent=}"; shift ;;
+    *) TOKEN_FILE="$1"; shift ;;
+  esac
+done
 if [ -z "$TOKEN_FILE" ] || [ ! -s "$TOKEN_FILE" ]; then
-  echo 'usage: bash build/push.sh /path/to/token-file' >&2
+  echo 'usage: bash build/push.sh /path/to/token-file [--urgent "reason"]' >&2
   exit 2
+fi
+if [ -n "${URGENT_SET}" ]; then
+  if [ -z "$(printf '%s' "$URGENT_REASON" | tr -d '[:space:]')" ]; then
+    echo 'REFUSED: --urgent needs a written reason. An empty reason is not an emergency.' >&2
+    exit 2
+  fi
+  TODAY=$(TZ=Africa/Cairo date +%Y-%m-%d)
+  if [ -f build/urgent-pushes.log ] && grep -q "^$TODAY " build/urgent-pushes.log; then
+    echo "REFUSED: an urgent push already went out today ($TODAY). Cap is one a day; ask first." >&2
+    exit 5
+  fi
 fi
 
 # The window: the first half hour after midnight and after noon, Cairo time.
@@ -27,10 +48,14 @@ HOUR=$(TZ=Africa/Cairo date +%H)
 MIN=$(TZ=Africa/Cairo date +%M)
 NOW=$(TZ=Africa/Cairo date '+%Y-%m-%d %H:%M %Z')
 if ! { [ "$HOUR" = 00 ] && [ "$MIN" -lt 30 ] || [ "$HOUR" = 12 ] && [ "$MIN" -lt 30 ]; }; then
-  if [ "$HOUR" -lt 12 ]; then NEXT="12:00 اليوم"; else NEXT="00:00 بكرة"; fi
-  echo "REFUSED: $NOW ليس نافذة نشر. النافذة الجاية $NEXT بتوقيت القاهرة." >&2
-  echo 'main moves twice a day. A push now is a deploy nobody asked for.' >&2
-  exit 3
+  if [ -n "${URGENT_REASON}" ]; then
+    echo "URGENT: $NOW outside the window — reason: $URGENT_REASON" >&2
+  else
+    if [ "$HOUR" -lt 12 ]; then NEXT="12:00 اليوم"; else NEXT="00:00 بكرة"; fi
+    echo "REFUSED: $NOW ليس نافذة نشر. النافذة الجاية $NEXT بتوقيت القاهرة." >&2
+    echo 'main moves twice a day. A push now is a deploy nobody asked for.' >&2
+    exit 3
+  fi
 fi
 
 # --- HTML safety, before anything else -------------------------------------
@@ -66,6 +91,12 @@ for part in A B C; do
   grep -q "GATES-$part PASS" /tmp/push-gates.out || { echo "REFUSED: part $part printed no PASS line." >&2; exit 5; }
 done
 grep -E 'GATES PASS' /tmp/push-gates.out | tail -1
+
+if [ -n "${URGENT_REASON}" ]; then
+  NFILES=$(git diff --name-only "origin/main..HEAD" | wc -l)
+  printf '%s | %s | %s | %s files | %s\n' "$(TZ=Africa/Cairo date '+%Y-%m-%d %H:%M')" "$URGENT_REASON" "$(git rev-parse --short HEAD)" "$NFILES" "$(git log -1 --format=%s)" >> build/urgent-pushes.log
+  echo "urgent push logged: build/urgent-pushes.log" >&2
+fi
 
 HEAD_SHA=$(git rev-parse HEAD)
 git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$(cat "$TOKEN_FILE")" | base64 -w0)" \

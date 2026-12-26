@@ -39,7 +39,7 @@ main.wrap.pa-main{max-width:none;padding:0;overflow-x:clip}
 .pa-hero-txt{min-width:0}
 .pa-hero-art{margin:0}
 .pa-hero-art img{width:100%;max-width:520px;height:auto;display:block;border-radius:14px;border:1px solid var(--gold-500);box-shadow:0 0 0 6px rgba(198,161,91,.10),0 18px 40px rgba(0,0,0,.45)}
-.pa-eyebrow{margin:0 0 8px;color:var(--gold-300);font-size:15px;letter-spacing:.04em}
+.pa-eyebrow{margin:0 0 8px;color:var(--gold-300);font-size:15px;letter-spacing:0}
 .pa-hero-txt h1{margin:0 0 12px;font-family:var(--pa-display,"PA Display",Amiri,serif);font-weight:700;font-size:clamp(2.6rem,1.8rem+3.2vw,4.4rem);line-height:1.15;color:var(--gold-100)}
 .pa-lede{margin:0 0 16px;color:var(--text-2);font-size:var(--fs-body);line-height:1.75}
 .pa-stats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
